@@ -5,7 +5,7 @@ use crate::command::WorkingPlane;
 use crate::ui::window::find_replace::FindMsg;
 use glam::DVec3;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Align every selected object or complete group by one edge or center.
     fn align_selected_bounds(&mut self, i: usize, command: &str) {
         use crate::command::EntityTransform;
@@ -699,7 +699,7 @@ mod align_selected_bounds_tests {
     use document::entities::{EntityType, Line};
     use document::types::Vector3;
 
-    fn add_line(app: &mut OpenCADStudio, x1: f64, y1: f64, x2: f64, y2: f64) -> document::Handle {
+    fn add_line(app: &mut ThryvoCADStudio, x1: f64, y1: f64, x2: f64, y2: f64) -> document::Handle {
         app.tabs[app.active_tab]
             .scene
             .add_entity(EntityType::Line(Line::from_points(
@@ -708,14 +708,14 @@ mod align_selected_bounds_tests {
             )))
     }
 
-    fn line_start_x(app: &OpenCADStudio, handle: document::Handle) -> f64 {
+    fn line_start_x(app: &ThryvoCADStudio, handle: document::Handle) -> f64 {
         match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
             Some(EntityType::Line(l)) => l.start.x.min(l.end.x),
             other => panic!("expected a Line, got {other:?}"),
         }
     }
 
-    fn line_max_y(app: &OpenCADStudio, handle: document::Handle) -> f64 {
+    fn line_max_y(app: &ThryvoCADStudio, handle: document::Handle) -> f64 {
         match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
             Some(EntityType::Line(l)) => l.start.y.max(l.end.y),
             other => panic!("expected a Line, got {other:?}"),
@@ -727,7 +727,7 @@ mod align_selected_bounds_tests {
     /// (or panicking on the empty-bounds case).
     #[test]
     fn refuses_with_fewer_than_two_selected_objects() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let a = add_line(&mut app, 0.0, 0.0, 2.0, 1.0);
         app.tabs[app.active_tab].scene.select_entities(&[a]);
@@ -742,7 +742,7 @@ mod align_selected_bounds_tests {
     /// the topmost edge. Both are undoable as one step.
     #[test]
     fn aligns_left_and_top_edges_and_is_undoable() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let left = add_line(&mut app, 0.0, 0.0, 1.0, 1.0); // leftmost & topmost already
         let right = add_line(&mut app, 5.0, -3.0, 8.0, -2.0); // further right and lower
@@ -794,7 +794,7 @@ mod align_selected_bounds_tests {
     /// the *other* members of its own group.
     #[test]
     fn a_complete_group_aligns_as_one_rigid_unit() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let a = add_line(&mut app, 5.0, 0.0, 6.0, 1.0);
         let b = add_line(&mut app, 7.0, 0.0, 8.0, 1.0);
@@ -836,7 +836,7 @@ mod find_replace_command_tests {
             ("FINDALL ﬁ REPLACE fi", "ﬁ", "fi"),
             ("FIND ŉ replace n", "ŉ", "n"),
         ] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             let i = app.active_tab;
             let mut text = document::entities::Text::new();
             text.value = search.into();
@@ -859,7 +859,7 @@ mod find_replace_command_tests {
 
     #[test]
     fn dist_command_respects_drawing_units_precision() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let i = app.active_tab;
         // Simulate changing linear precision to 0 via UNITS dialog apply
         app.dialogs.drawing_units = Some(crate::ui::window::drawing_units::State {
@@ -919,7 +919,7 @@ mod cal_tests {
 
     #[test]
     fn cal_evaluates_on_the_shared_engine() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.session.document.header.insertion_units = 4;
@@ -951,7 +951,7 @@ mod select_similar_clipboard_tests {
 
     #[test]
     fn select_similar_releases_command_focus_for_copy_shortcut() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let handles = app.tabs[i].scene.add_entities(
@@ -997,7 +997,7 @@ mod select_similar_clipboard_tests {
     }
 }
 
-fn start_3dorbit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_3dorbit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.plan_lock_holds_orbit(i) {
         return Some(app.finish_dispatch(command_text));
     }
@@ -1011,7 +1011,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_3dorbit
 ));
 
-fn start_deselect(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_deselect(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].scene.session.deselect_all();
     app.command_line
         .push_output(crate::t!("Deselected.").as_ref());
@@ -1024,7 +1024,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_deselect
 ));
 
-fn start_selectprevious(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_selectprevious(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     match app.tabs[i].scene.select_previous() {
         Some(count) => app.command_line.push_output(
             crate::tf!("SELECTPREVIOUS: {} object(s) selected.", count).as_ref(),
@@ -1044,7 +1044,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// ADDSELECTED — draw a new object of the same type as the selected
 /// one, inheriting its general properties. (#239)
-fn start_addselected(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_addselected(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     Some(app.cmd_add_selected(i))
 }
 
@@ -1055,7 +1055,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// QSELECT builds a selection set from one or a few conditions;
 /// FILTER is the advanced one, with groups and NOT (#2611).
-fn start_qselect(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_qselect(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::QSelect(QSelectMsg::Open)))
 }
 
@@ -1066,7 +1066,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// COMMANDHISTORY (and TEXTSCR, the text window) shows or hides the
 /// Command History pallet.
-fn start_commandhistory(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_commandhistory(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     let id = crate::ui::dock::PanelId::CommandHistory;
     let open = !app.dock_panel_wanted(id);
     if open {
@@ -1084,7 +1084,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// active space (Model / which paper layout), a per-type and
 /// per-block breakdown, and the raw comma-separated hex handle list
 /// (so what renders on screen can be compared against the file).
-fn start_selhandles(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_selhandles(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let scene = &app.tabs[i].scene;
     let selected = scene.selected_entities();
     if selected.is_empty() {
@@ -1144,7 +1144,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// DBLIST — list data for every entity in the drawing (LIST over the
 /// whole database rather than the current selection).
-fn start_dblist(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dblist(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     // Format every entity first so the immutable document borrow is
     // released before writing to the command line.
     let plane = app.tabs[i].ucs_xform().working_plane();
@@ -1204,7 +1204,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── Break / Join ─────────────────────────────────────────────────
-fn start_join(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_join(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::join::JoinCommand;
     // Pickfirst: with objects already selected, join them right
     // away instead of asking for a selection again.
@@ -1232,7 +1232,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_join
 ));
 
-fn start_pedit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pedit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::pedit::{PeditCommand, PeditTarget};
     let info = app.tabs[i]
         .scene
@@ -1299,7 +1299,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_pedit
 ));
 
-fn start_mledit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_mledit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::mledit::{MlineEditCommand, MlineEditTarget};
     let document = &app.tabs[i].scene.session.document;
     let targets = document
@@ -1331,7 +1331,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_mledit
 ));
 
-fn start_splinedit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_splinedit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::splinedit::SplineditCommand;
     let mut cmd_obj =
         SplineditCommand::new().with_delete_source(app.prefs.delete_objects != 0);
@@ -1361,7 +1361,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// editor dialog. If a single block with attributes is already
 /// selected it opens on that block; otherwise the pick command runs
 /// and the editor opens once a block is chosen (see `command_driver`).
-fn start_eattedit(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_eattedit(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_attedit_dialog();
     Some(app.finish_dispatch(command_text))
 }
@@ -1372,7 +1372,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ATTEDIT edits the values in the attribute value form.
-fn start_attedit(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_attedit(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_attedit_pick(
         crate::modules::draw::modify::attedit::AtteditKind::Classic,
         None,
@@ -1385,7 +1385,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_attedit
 ));
 
-fn start_eattedit_value(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_eattedit_value(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].active_cmd = None;
     app.attr_editor_value_back();
     Some(app.finish_dispatch(command_text))
@@ -1396,7 +1396,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_eattedit_value
 ));
 
-fn start_attedit_form_value(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attedit_form_value(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].active_cmd = None;
     app.attribute_form_value_back();
     Some(app.finish_dispatch(command_text))
@@ -1407,7 +1407,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_attedit_form_value
 ));
 
-fn start_bedit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bedit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].refedit_session.is_some() {
         app.command_line.push_error(
             crate::t!("BEDIT: finish the active REFEDIT (REFCLOSE) first.").as_ref(),
@@ -1436,7 +1436,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bedit
 ));
 
-fn start_bsave(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bsave(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     // The saved block reaches the recovery copy now rather than at
     // the next SAVETIME tick, so a crash before leaving the editor
     // keeps it.
@@ -1464,7 +1464,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bsave
 ));
 
-fn start_bclose(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bclose(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].active_block_edit.is_none() {
         app.command_line
             .push_error(crate::t!("No block editor is open.").as_ref());
@@ -1482,7 +1482,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bclose
 ));
 
-fn start_bedit_save(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bedit_save(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.save_block_edit(i) {
         app.close_block_edit(i, false);
     }
@@ -1494,7 +1494,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bedit_save
 ));
 
-fn start_bedit_discard(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bedit_discard(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].active_block_edit.is_none() {
         app.command_line
             .push_error(crate::t!("No block editor is open.").as_ref());
@@ -1509,7 +1509,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bedit_discard
 ));
 
-fn start_alignleft(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_alignleft(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.align_selected_bounds(i, cmd);
     Some(app.finish_dispatch(command_text))
@@ -1527,7 +1527,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_alignleft
 ));
 
-fn start_divide(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_divide(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::inquiry::divide::DivideCommand;
     let cmd = DivideCommand::new().with_blocks(app.tabs[i].scene.custom_block_names());
     app.command_line.push_info(&cmd.prompt());
@@ -1540,7 +1540,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_divide
 ));
 
-fn start_measure(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_measure(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::inquiry::divide::MeasureCommand;
     let cmd =
         MeasureCommand::new().with_blocks(app.tabs[i].scene.custom_block_names());
@@ -1555,7 +1555,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── FLATTEN — move selected (or all) entities to Z=0 ─────────────
-fn start_flatten(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_flatten(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     // Without a selection, ask for the objects first.
     if app.tabs[i].scene.selected_entities().is_empty() {
         use crate::modules::draw::select::SelectObjectsCommand;
@@ -1610,7 +1610,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// -DATAEXTRACTION: run a saved extraction from the command line.
-fn start_dataextraction(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dataextraction(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let command = crate::modules::annotate::data_extract::TemplateCommand {
         drawing_dir: app.tabs[i]
             .current_path
@@ -1628,7 +1628,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_dataextraction
 ));
 
-fn start_find_objects_gathered(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_find_objects_gathered(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.find_objects_gathered(i);
     Some(app.finish_dispatch(command_text))
 }
@@ -1639,7 +1639,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 ));
 
 /// FILTER <name>: a saved filter, applied without the dialog.
-fn start_filter_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_filter_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     Some(app.apply_saved_filter(&cmd["FILTER ".len()..]))
 }
@@ -1649,7 +1649,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_filter_args,
 });
 
-fn start_bedit_new_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bedit_new_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.tabs[i].refedit_session.is_some() {
         app.command_line.push_error(
@@ -1695,7 +1695,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_bedit_new_args,
 });
 
-fn start_bsaveas_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bsaveas_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.save_block_edit_as(i, &cmd["BSAVEAS:".len()..]);
     Some(app.finish_dispatch(command_text))
@@ -1706,7 +1706,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_bsaveas_args,
 });
 
-fn start_dataextraction_run_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_dataextraction_run_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = cmd
         .trim_start_matches("-DATAEXTRACTION _RUN ")
@@ -1721,7 +1721,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_dataextraction_run_args,
 });
 
-fn start_bedit_begin_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bedit_begin_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.tabs[i].refedit_session.is_some() {
         app.command_line.push_error(
@@ -1802,7 +1802,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_bedit_begin_args,
 });
 
-fn start_find_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_find_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let all_mode = cmd.starts_with("FINDALL");
     let rest = cmd.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
@@ -1910,7 +1910,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_find_args,
 });
 
-fn start_selectsimilar_settings(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_selectsimilar_settings(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.dialogs.select_similar_settings = Some(app.prefs.select_similar_mode);
     app.active_modal = Some(crate::app::ModalKind::SelectSimilarSettings);
     app.reset_modal_geometry();
@@ -1922,7 +1922,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_selectsimilar_settings
 ));
 
-fn start_selectsimilar(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_selectsimilar(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].scene.session.selection_set.selected.is_empty() {
         use crate::modules::draw::select::SelectObjectsCommand;
         let command = SelectObjectsCommand::with_settings(
@@ -1953,7 +1953,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_selectsimilar
 ));
 
-fn start_filter(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_filter(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::FilterDialog(
         crate::app::filter_dialog::FilterMsg::Open(None),
     )))
@@ -1964,7 +1964,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_filter
 ));
 
-fn start_bsaveas(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bsaveas(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.open_block_save_as_dialog(i);
     Some(app.finish_dispatch(command_text))
 }
@@ -1979,7 +1979,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// The values are in the current UCS, as the Reference Application measures
 /// them, and in the drawing's units with every place LUPREC asks for, as LIST
 /// writes them.
-fn start_massprop(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_massprop(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::entities::prompt_values::{area_value as area, decimal, length};
     let selected = app.tabs[i].scene.selected_entities();
     let plane = app.tabs[i].ucs_xform().working_plane();
@@ -2183,7 +2183,7 @@ fn lies_in_xy_plane(entity: &document::EntityType, plane: WorkingPlane, centroid
     parallel && at_zero(centroid)
 }
 
-fn start_dataextraction_2(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_dataextraction_2(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_data_extraction();
     Some(app.finish_dispatch(command_text))
 }
@@ -2195,7 +2195,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// ATTEXT works on an unsaved drawing: it keeps its settings in memory
 /// instead of writing a `.dxex` file next to the drawing.
-fn start_attext(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_attext(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_attext();
     Some(app.finish_dispatch(command_text))
 }
@@ -2205,7 +2205,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_attext
 ));
 
-fn start_findall(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_findall(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     use crate::command::ValuePromptCommand;
     let c = ValuePromptCommand::new(
         "FINDALL",
@@ -2228,7 +2228,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// QSELECT NOT LINETYPE Hidden    — turn the whole test around
 /// Values take the dialog's wildcards (`*`, `?`, `#`, `~`, a
 /// comma-separated list). Bare QSELECT opens the dialog above.
-fn start_qselect_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_qselect_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
     let filter = match crate::filter::qselect::parse_command_line(rest) {
@@ -2266,7 +2266,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── Selection utilities ───────────────────────────────────────
-fn start_selectall(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_selectall(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     let count = app.tabs[i].scene.select_all_visible();
     app.command_line
         .push_output(crate::tf!("SELECTALL: {} object(s) selected.", count).as_ref());
@@ -2284,7 +2284,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── SELECT — a selection set for the next command ─────────────
 /// Objects already selected are taken as they are; otherwise the
 /// prompt gathers them. PICKADD=2 also leaves them selected.
-fn start_select(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_select(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if cmd != "_SELECT_DONE" {
         let found = app.tabs[i].scene.session.selection_set.selected.len();
@@ -2318,7 +2318,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 ));
 
 /// ── LIST — entity info ────────────────────────────────────────
-fn start_list(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_list(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let selected: Vec<_> = app.tabs[i].scene.selected_entities();
     if selected.is_empty() {
         // Without a selection, ask for the objects first.
@@ -2372,7 +2372,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_list
 ));
 
-fn start_align(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_align(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::align::AlignCommand;
 
     let selected: Vec<document::Handle> =
@@ -2390,7 +2390,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_align
 ));
 
-fn start_fit_transform(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_fit_transform(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::fit_transform::FitTransformCommand;
 
     let selected: Vec<document::Handle> =
@@ -2410,7 +2410,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// FIND <search>              — list all Text/MText/Dimension containing <search>
 /// FIND <search> REPLACE <rep> — replace first occurrence (case-insensitive)
 /// FINDALL <search> REPLACE <rep> — replace all occurrences
-fn start_find(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_find(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Find(FindMsg::Open)))
 }
 
@@ -2419,7 +2419,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_find
 ));
 
-fn start_cal(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_cal(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     use crate::command::FreeTextValuePromptCommand;
     let c = FreeTextValuePromptCommand::new("CAL", "CAL  expression  (e.g. (2+3)*4):");
     app.command_line.push_info(&c.prompt());
@@ -2437,7 +2437,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// functions, unit suffixes, variables and `ans`. Free text, so
 /// spaces inside the expression don't end the input.
 /// QUICKCALC / QC show or hide the QuickCalc pallet.
-fn start_quickcalc(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_quickcalc(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.toggle_quick_calc())
 }
 
@@ -2447,7 +2447,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ASSISTANT shows or hides the Assistant pallet.
-fn start_assistant(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_assistant(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.toggle_assistant())
 }
 
@@ -2456,7 +2456,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_assistant
 ));
 
-fn start_btestblock(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_btestblock(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     Some(app.open_block_test(i))
 }
 
@@ -2465,7 +2465,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_btestblock
 ));
 
-fn start_bclosetestblock(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bclosetestblock(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     Some(app.close_block_test(i))
 }
 
@@ -2474,7 +2474,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bclosetestblock
 ));
 
-fn start_cal_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_cal_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let expr = cmd
         .split_once(char::is_whitespace)

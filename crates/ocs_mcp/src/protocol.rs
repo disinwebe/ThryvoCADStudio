@@ -112,8 +112,8 @@ pub(crate) fn response(id: Value, result: Value) -> Value {
 /// surfaced via `capabilities.experimental` and the in-band `bridge` stamp.
 pub(crate) fn server_info() -> Value {
     json!({
-        "name":"OpenCADStudio",
-        "title":"Open CAD Studio",
+        "name":"ThryvoCADStudio",
+        "title":"ThryvoCAD Studio",
         "version":ocs_base::APP_VERSION,
     })
 }
@@ -123,7 +123,7 @@ pub(crate) fn server_info() -> Value {
 /// states, `hello`/`capabilities` responses) under the `bridge` key.
 pub(crate) fn bridge_identity() -> Value {
     json!({
-        "name":"OpenCADStudio",
+        "name":"ThryvoCADStudio",
         "version":ocs_base::APP_VERSION,
         "build_rev":env!("OCS_GIT_REV"),
         "build_profile":env!("OCS_BUILD_PROFILE"),
@@ -436,7 +436,7 @@ pub(crate) fn answer_without_state(message: &Value) -> Option<Option<Value>> {
                         "completions":{},
                         "logging":{},
                         "resources":{"subscribe":false,"listChanged":true},
-                        "experimental":{"opencadstudio.build":bridge_identity()}
+                        "experimental":{"thryvocadstudio.build":bridge_identity()}
                     },
                     "serverInfo":server_info(),
                     "instructions":INSTRUCTIONS
@@ -860,7 +860,7 @@ mod tests {
         );
         assert_eq!(
             discovered["result"]["_meta"]["io.modelcontextprotocol/serverInfo"]["name"],
-            "OpenCADStudio"
+            "ThryvoCADStudio"
         );
 
         let listed = handle_message(
@@ -934,8 +934,8 @@ mod tests {
             info.as_object().unwrap().keys().collect::<Vec<_>>(),
             ["name", "title", "version"]
         );
-        assert_eq!(info["name"], "OpenCADStudio");
-        let build = &initialized["result"]["capabilities"]["experimental"]["opencadstudio.build"];
+        assert_eq!(info["name"], "ThryvoCADStudio");
+        let build = &initialized["result"]["capabilities"]["experimental"]["thryvocadstudio.build"];
         assert_eq!(build["tool_schema"], Value::String(tool_schema_digest()));
         assert!(build["build_rev"].as_str().is_some());
         assert!(build["build_profile"].as_str().is_some());
@@ -2098,14 +2098,14 @@ mod tests {
         // Agents never see MCP serverInfo, so the build announcement must
         // ride on payloads they do see: session states and hello/capabilities.
         let identity = bridge_identity();
-        assert_eq!(identity["name"], "OpenCADStudio");
+        assert_eq!(identity["name"], "ThryvoCADStudio");
         assert!(identity["version"].as_str().is_some());
         assert!(identity["build_rev"].as_str().is_some());
         assert!(identity["build_profile"].as_str().is_some());
         assert_eq!(identity["tool_schema"], Value::String(tool_schema_digest()));
 
         let stamped = with_bridge_identity(json!({"ok": true, "session_id": "s"}));
-        assert_eq!(stamped["bridge"]["name"], "OpenCADStudio");
+        assert_eq!(stamped["bridge"]["name"], "ThryvoCADStudio");
         assert_eq!(stamped["ok"], true);
         // Non-objects pass through untouched.
         assert_eq!(with_bridge_identity(json!([1, 2])), json!([1, 2]));

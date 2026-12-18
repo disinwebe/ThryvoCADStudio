@@ -1,6 +1,6 @@
 # Web App and Desktop Program
 
-Open CAD Studio runs as a desktop program (Windows, Linux, macOS) and as a web app at [opencadstudio.com](https://www.opencadstudio.com). Both are built from the same code: the drawing tools, the 2D and 3D editing, DWG and DXF reading and writing are the same. The differences come from what a browser allows.
+ThryvoCAD Studio runs as a desktop program (Windows, Linux, macOS) and as a web app at [opencadstudio.com](https://www.opencadstudio.com). Both are built from the same code: the drawing tools, the 2D and 3D editing, DWG and DXF reading and writing are the same. The differences come from what a browser allows.
 
 | Area | Desktop | Web app |
 |---|---|---|

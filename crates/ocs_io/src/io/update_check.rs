@@ -1,11 +1,13 @@
 // Check for a newer published native release.
 
+/// ThryvoCAD Studio: GitHub "latest release" API for this fork's own releases,
+/// e.g. "https://api.github.com/repos/<owner>/ThryvoCADStudio/releases/latest".
+/// Empty disables the update check (so users are never offered upstream builds).
 #[cfg(not(target_arch = "wasm32"))]
-const RELEASES_API: &str =
-    "https://api.github.com/repos/HakanSeven12/OpenCADStudio/releases/latest";
+const RELEASES_API: &str = "";
 /// Where the update notice sends the user: the site's download page, whose
 /// links always name the latest release's files.
-pub const DOWNLOAD_PAGE: &str = "https://www.opencadstudio.com/download/";
+pub const DOWNLOAD_PAGE: &str = "";
 
 /// Give release assets time to propagate before offering an update.
 #[cfg(not(target_arch = "wasm32"))]
@@ -87,7 +89,7 @@ fn install_update_blocking(url: &str) -> Result<bool, String> {
     let download = match &how {
         // Next to the program, so the final rename stays on one disk.
         SelfUpdate::Replace(target) => target.with_extension("download"),
-        SelfUpdate::Installer => std::env::temp_dir().join("OpenCADStudio-update.msi"),
+        SelfUpdate::Installer => std::env::temp_dir().join("ThryvoCADStudio-update.msi"),
     };
     let agent = crate::network::agent(std::time::Duration::from_secs(30 * 60));
     let mut response = agent
@@ -154,6 +156,9 @@ pub async fn check_for_update() -> Option<UpdateInfo> {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn fetch_latest_if_outdated() -> Option<UpdateInfo> {
+    if RELEASES_API.is_empty() {
+        return None;
+    }
     let agent = crate::network::agent(std::time::Duration::from_secs(5));
     let body = agent
         .get(RELEASES_API)

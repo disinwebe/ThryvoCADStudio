@@ -1,12 +1,12 @@
 //! The Password Protected PDF window's state changes: the password checks,
 //! what runs once the file is unlocked and the messages when it is not.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::scene::model::pdf_password::{self, Check, Stage};
 use crate::ui::window::pdf_password_dialog::{PdfPasswordMsg, PdfPasswordState, PdfPasswordThen};
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Open the window on `path` at `stage`; `remembered` prints the notice
     /// of the password supplied earlier that opened the document.
     pub(in crate::app) fn open_pdf_password(
@@ -173,15 +173,15 @@ mod password_check_tests {
     use crate::app::ModalKind;
     use std::sync::Arc;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
     /// The password window for an encrypted file (PDFIMPORT's window read),
     /// with `typed` in its field.
-    fn password_window(app: &mut OpenCADStudio, path: &str, typed: &str) {
+    fn password_window(app: &mut ThryvoCADStudio, path: &str, typed: &str) {
         let file = "%PDF-1.4\ntrailer\n<< /Encrypt << /Filter /Standard /V 1 /R 2 \
             /O <95fe1f4219662a774442fb072e3d9f19e9d130ec09a4d0061e78fe920f7ab62f> \
             /U <0102030405060708090a0b0c0d0e0f100102030405060708090a0b0c0d0e0f10> /P -44 >> >>\n%%EOF\n";
@@ -194,7 +194,7 @@ mod password_check_tests {
         )));
     }
 
-    fn wrong(app: &OpenCADStudio) -> bool {
+    fn wrong(app: &ThryvoCADStudio) -> bool {
         app.pdf_dialogs.pdf_password.as_ref().is_some_and(|state| state.wrong)
     }
 

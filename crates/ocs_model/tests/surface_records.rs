@@ -419,7 +419,7 @@ mod volume {
         add_tin_surface_from_triangles(doc, name, v, t, &vec![false; t.len()], None).unwrap()
     }
     /// Cut and fill (both positive) of a volume surface's drawn triangles,
-    /// as Open CAD Studio sums them: each triangle a prism of its depths,
+    /// as ThryvoCAD Studio sums them: each triangle a prism of its depths,
     /// split along its zero line where they change sign.
     fn cut_fill(triangles: impl Iterator<Item = [Vector3; 3]>) -> (f64, f64) {
         let (mut cut, mut fill) = (0.0, 0.0);

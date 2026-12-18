@@ -3,7 +3,7 @@
 //! surface list, after a click in the list. A step sends what a click on the
 //! row sends.
 
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::ui::list_keys::step;
 use crate::ui::messages::ArrowKey;
 use crate::ui::window::find_replace::{self, FindMsg};
@@ -14,7 +14,7 @@ use crate::ui::window::surface_list::SurfaceListMsg;
 use crate::ui::window::user_command_editor as own;
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Up or Down in the list of the dialog `kind`: the row above or below,
     /// in the order shown. It stops at the first and the last row.
     pub(super) fn tool_list_step(&mut self, kind: ModalKind, direction: ArrowKey) -> Task<Message> {

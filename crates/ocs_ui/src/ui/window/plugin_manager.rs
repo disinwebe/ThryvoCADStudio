@@ -242,7 +242,7 @@ pub fn catalog<'c>(
             repository,
         });
     }
-    // Curated registry entries (from the OpenCADStudio repo).
+    // Curated registry entries (from the ThryvoCADStudio repo).
     for e in market.registry {
         // A plugin installed just now keeps its card, its button a Restart.
         if (repository_is_installed(&e.repo, Some(&e.name), externals)
@@ -499,7 +499,7 @@ fn external_card<'a>(
                 build = ocs_plugin_api::API_VERSION,
             )
         } else if ocs_plugin_api::version_info::is_wire_schema_mismatch(error) {
-            t!("This plugin was built for another version of Open CAD Studio. Update or rebuild the plugin.")
+            t!("This plugin was built for another version of ThryvoCAD Studio. Update or rebuild the plugin.")
         } else {
             t!("Load failed:  %{error}", error = error)
         };
@@ -573,7 +573,7 @@ fn external_card<'a>(
     }
     if p.bundled {
         actions = actions.push(
-            text(t!("Bundled with Open CAD Studio"))
+            text(t!("Bundled with ThryvoCAD Studio"))
                 .size(11)
                 .style(muted_style),
         );
@@ -933,7 +933,7 @@ fn registry_error_message(error: &str) -> (Cow<'static, str>, Cow<'static, str>)
         (
             t!("Unable to verify the server certificate"),
             t!(
-                "Open CAD Studio could not trust the certificate presented for the plugin registry. Check your system certificate and proxy settings, then retry."
+                "ThryvoCAD Studio could not trust the certificate presented for the plugin registry. Check your system certificate and proxy settings, then retry."
             ),
         )
     } else if error.contains("timed out") || error.contains("timeout") {
@@ -1042,7 +1042,7 @@ fn marketplace_section<'a>(
         col = col.push(notice);
     }
 
-    // Curated registry entries (from the OpenCADStudio repo).
+    // Curated registry entries (from the ThryvoCADStudio repo).
     for entry in cards {
         let CatalogCard::Registry(e) = entry.card else {
             continue;
@@ -1579,7 +1579,7 @@ pub fn view_web_notice<'a>() -> Element<'a, Message> {
                 .width(Length::Fit)
                 .align_x(iced::alignment::Horizontal::Center),
             text(t!(
-                "Open CAD Studio plugins are native packages and cannot run inside a browser. Download the desktop app to browse, install, and use plugins."
+                "ThryvoCAD Studio plugins are native packages and cannot run inside a browser. Download the desktop app to browse, install, and use plugins."
             ))
             .size(13)
             .width(Length::Fit)

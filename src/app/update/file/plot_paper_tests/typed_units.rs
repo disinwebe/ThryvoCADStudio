@@ -45,7 +45,7 @@ fn the_custom_scale_and_the_copies_read_as_numbers() {
     let _ = app.on_plot_dlg(PlotDlgMsg::CustomScaleDrawing("2m".into()));
     assert_eq!(app.plot_ui.plot_dialog.scale, "1:100");
     let _ = app.on_plot_dlg(PlotDlgMsg::Copies("=2*3".into()));
-    let copies = |app: &OpenCADStudio| app.plot_print_options(&app.plot_ui.plot_dialog).copies;
+    let copies = |app: &ThryvoCADStudio| app.plot_print_options(&app.plot_ui.plot_dialog).copies;
     assert_eq!(copies(&app), 6);
     let _ = app.on_plot_dlg(PlotDlgMsg::Copies("2.5".into()));
     assert_eq!(copies(&app), 1, "a fraction of a copy is refused");

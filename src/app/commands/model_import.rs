@@ -12,7 +12,7 @@ use crate::io::picture_import::{self, PictureFormat, PictureRead};
 use crate::ui::ribbon::RibbonMsg;
 use crate::ui::messages::FileImportMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// ACISIN and WMFIN; `None` defers to the other families.
     pub(super) fn dispatch_model_import(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let (verb, rest) = match cmd.trim().split_once(char::is_whitespace) {
@@ -516,7 +516,7 @@ fn picture_command(pasted: bool, format: PictureFormat, prompt: bool) -> &'stati
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Reads a 3D Studio file off the UI thread for the 3D Studio Import
     /// window, which opens when the read ends
     /// ([`Self::open_tds_import_dialog`]). A panic in the reader becomes an
@@ -1206,7 +1206,7 @@ fn with_attributes(
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The layer, style, application names and blocks the legacy render
     /// records of a 3D Studio import use.
     fn define_tds_legacy(&mut self, i: usize, import: &crate::io::tds_import::TdsImport) {
@@ -1293,13 +1293,13 @@ impl OpenCADStudio {
 #[doc(hidden)]
 #[cfg(any(test, not(target_arch = "wasm32")))]
 pub struct ModelImportBenchHarness {
-    app: OpenCADStudio,
+    app: ThryvoCADStudio,
 }
 
 #[cfg(any(test, not(target_arch = "wasm32")))]
 impl ModelImportBenchHarness {
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new();
         app.apply_config(crate::app::config::AppConfig::default());
         app.lifecycle.last_saved_config = Some(app.current_config());
         app
@@ -1406,8 +1406,8 @@ impl ModelImportBenchHarness {
 mod import_tests {
     use super::*;
 
-    fn app_with_new_drawing() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_new_drawing() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -1459,7 +1459,7 @@ mod import_tests {
         ))
     }
 
-    fn inserts(app: &OpenCADStudio, i: usize) -> Vec<String> {
+    fn inserts(app: &ThryvoCADStudio, i: usize) -> Vec<String> {
         app.tabs[i]
             .scene
             .session.document
@@ -1736,8 +1736,8 @@ mod import_tests {
 mod import_target_tests {
     use super::*;
 
-    fn app_with_new_drawing() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_new_drawing() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -1793,7 +1793,7 @@ mod window_read_ticket_tests {
     /// current.
     #[test]
     fn tickets_number_the_reads_and_only_the_newest_is_current() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let older = app.start_window_read(ModalKind::TdsImport);
         assert!(!older.from_window, "no window is open yet");
         app.active_modal = Some(ModalKind::TdsImport);
@@ -1809,7 +1809,7 @@ mod window_read_ticket_tests {
     /// window (a script's) opens it regardless.
     #[test]
     fn a_closed_window_takes_only_results_not_started_from_it() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.active_modal = Some(ModalKind::TdsImport);
         let ticket = app.start_window_read(ModalKind::TdsImport);
         app.active_modal = None;
@@ -1825,7 +1825,7 @@ mod window_read_ticket_tests {
     /// Studio Import window is not current for the DGN Import window.
     #[test]
     fn a_ticket_is_current_only_for_its_own_window_kind() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.active_modal = Some(ModalKind::TdsImport);
         let ticket = app.start_window_read(ModalKind::TdsImport);
         assert!(app.window_read_current(ticket, ModalKind::TdsImport));
@@ -1837,8 +1837,8 @@ mod window_read_ticket_tests {
 mod picture_import_tests {
     use super::*;
 
-    fn app_with_new_drawing() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_new_drawing() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -1847,7 +1847,7 @@ mod picture_import_tests {
         format!("{}/tests/fixtures/{name}", env!("CARGO_MANIFEST_DIR"))
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .last()
@@ -1855,11 +1855,11 @@ mod picture_import_tests {
             .unwrap_or_default()
     }
 
-    fn has_block(app: &OpenCADStudio, i: usize, name: &str) -> bool {
+    fn has_block(app: &ThryvoCADStudio, i: usize, name: &str) -> bool {
         app.tabs[i].scene.session.document.block_records.get(name).is_some()
     }
 
-    fn undo_steps(app: &mut OpenCADStudio, i: usize) -> usize {
+    fn undo_steps(app: &mut ThryvoCADStudio, i: usize) -> usize {
         app.finish_all_pending_history();
         app.tabs[i].history.undo_stack.len()
     }
@@ -2108,8 +2108,8 @@ mod tds_worker_tests {
     use crate::modules::insert::tds_import::TdsImportRequest;
     use crate::ui::window::import_dialogs::ImportDialogMsg;
 
-    fn app_with_new_drawing() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_new_drawing() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -2118,7 +2118,7 @@ mod tds_worker_tests {
         format!("{}/tests/fixtures/tds/{name}", env!("CARGO_MANIFEST_DIR"))
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .last()
@@ -2126,16 +2126,16 @@ mod tds_worker_tests {
             .unwrap_or_default()
     }
 
-    fn undo_steps(app: &mut OpenCADStudio, i: usize) -> usize {
+    fn undo_steps(app: &mut ThryvoCADStudio, i: usize) -> usize {
         app.finish_all_pending_history();
         app.tabs[i].history.undo_stack.len()
     }
 
-    fn has_layer(app: &OpenCADStudio, i: usize, name: &str) -> bool {
+    fn has_layer(app: &ThryvoCADStudio, i: usize, name: &str) -> bool {
         app.tabs[i].scene.session.document.layers.contains(name)
     }
 
-    fn row_names(app: &OpenCADStudio) -> Vec<String> {
+    fn row_names(app: &ThryvoCADStudio) -> Vec<String> {
         app.dialogs.import_dialogs
             .tds
             .as_ref()
@@ -2144,7 +2144,7 @@ mod tds_worker_tests {
     }
 
     /// Opens the 3D Studio Import window on `name` and runs its read.
-    fn open_window(app: &mut OpenCADStudio, name: &str) {
+    fn open_window(app: &mut ThryvoCADStudio, name: &str) {
         let task = app.read_tds_for_dialog(&fixture(name));
         app.drive_headless_task(task).expect("the read task");
         assert_eq!(app.active_modal, Some(ModalKind::TdsImport));
@@ -2152,7 +2152,7 @@ mod tds_worker_tests {
 
     /// Checks the rows named `names` and presses OK; returns the task OK
     /// starts, not run.
-    fn press_ok(app: &mut OpenCADStudio, names: &[&str]) -> Task<Message> {
+    fn press_ok(app: &mut ThryvoCADStudio, names: &[&str]) -> Task<Message> {
         for (k, name) in row_names(app).iter().enumerate() {
             if names.contains(&name.as_str()) {
                 let _ = app.update(Message::ImportDialog(ImportDialogMsg::TdsCheck(k, true)));
@@ -2406,7 +2406,7 @@ mod tds_worker_tests {
 mod svg_paste_tests {
     #[test]
     fn copied_svg_pastes_back_as_drawing() {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let line = app.tabs[i].scene.add_entity(document::EntityType::Line(

@@ -1223,7 +1223,7 @@ pub static PLUGIN_CALL: OpDef = OpDef {
 
 pub static PLUGIN_RELOAD: OpDef = OpDef {
     name: "plugin_reload",
-    doc: "Hot-reload an installed native plugin by id using a fresh shadow-copied binary without restarting OpenCADStudio.",
+    doc: "Hot-reload an installed native plugin by id using a fresh shadow-copied binary without restarting ThryvoCADStudio.",
     batchable: false,
     params: &[req(
         "plugin",

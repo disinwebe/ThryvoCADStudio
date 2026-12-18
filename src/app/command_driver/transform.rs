@@ -1,7 +1,7 @@
 use super::*;
 use crate::command::result::DocumentEdit;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Carry out on the faces picked of each partly selected solid in
     /// `handles` the solid edit `edit` makes of them, taking those solids out
     /// of `handles`; a solid picked only by edges, which these edits cannot
@@ -781,13 +781,13 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod stretch_window_feedback_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::{EntityType, Handle};
     use glam::DVec3;
 
     /// A 20x10 viewport centred on (10, 5).
-    fn app_with_viewport() -> (OpenCADStudio, usize, Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_viewport() -> (ThryvoCADStudio, usize, Handle) {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut viewport = document::entities::Viewport::default();
@@ -858,7 +858,7 @@ mod stretch_window_feedback_tests {
     #[test]
     fn polygon_area_over_rectangle_and_polyline_moves_only_interior_vertices() {
         use document::entities::{LwPolyline, LwVertex};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 900.0);
@@ -972,7 +972,7 @@ mod stretch_window_feedback_tests {
         use document::entities::Line;
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 900.0);
@@ -1035,7 +1035,7 @@ mod stretch_window_feedback_tests {
         use document::entities::Line;
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 900.0);
@@ -1085,7 +1085,7 @@ mod stretch_window_feedback_tests {
         use document::entities::Line;
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -1135,7 +1135,7 @@ mod stretch_window_feedback_tests {
 
 #[cfg(test)]
 mod selectable_custom_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::entities::{Line, LwPolyline, LwVertex};
     use document::types::Vector3;
     use document::xdata::{ExtendedDataRecord, XDataValue};
@@ -1152,7 +1152,7 @@ mod selectable_custom_tests {
 
     #[test]
     fn copy_and_explode_skip_selectable_custom_entities() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut custom = EntityType::Line(Line::from_points(

@@ -1,13 +1,13 @@
 //! Open in the External References list: a drawing can name any file as its
 //! image, so a program must not be started.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::window::xref_manager::{XrefMsg, XrefPaletteOp, XrefRowId};
 
 /// What the command line says after Open on an image that is the file `name`
 /// beside the drawing.
 fn open_image(folder: &std::path::Path, name: &str) -> String {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].current_path = Some(folder.join("host.dwg"));

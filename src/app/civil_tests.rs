@@ -1,7 +1,7 @@
 //! The civil commands carried out: `CREATEALIGNMENT` turns a bulged polyline
 //! into an alignment of fixed lines and fixed arcs.
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::modules::surface::command::SurfaceRequest;
 use document::entities::{LwPolyline, LwVertex};
 use document::types::Vector2;
@@ -10,8 +10,8 @@ use document::{classes::civil as c3d, EntityType, Handle};
 /// An alignment's decoded elements and solved pieces.
 type Alignment = (Vec<c3d::AlignmentElement>, Vec<(c3d::AlignmentPiece, f64, Vec<Vector2>)>);
 
-fn app() -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> (ThryvoCADStudio, usize) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     (app, i)
@@ -19,7 +19,7 @@ fn app() -> (OpenCADStudio, usize) {
 
 /// An open polyline through `points`, the bulge of each segment on the
 /// vertex it leaves.
-fn polyline(app: &mut OpenCADStudio, points: &[([f64; 2], f64)], closed: bool) -> Handle {
+fn polyline(app: &mut ThryvoCADStudio, points: &[([f64; 2], f64)], closed: bool) -> Handle {
     let i = app.active_tab;
     let mut pl = LwPolyline::new();
     pl.vertices = points
@@ -34,7 +34,7 @@ fn polyline(app: &mut OpenCADStudio, points: &[([f64; 2], f64)], closed: bool) -
     app.tabs[i].scene.add_entity(EntityType::LwPolyline(pl))
 }
 
-fn create(app: &mut OpenCADStudio, handle: Handle, radius: f64) -> Result<String, String> {
+fn create(app: &mut ThryvoCADStudio, handle: Handle, radius: f64) -> Result<String, String> {
     let i = app.active_tab;
     let mut values = std::collections::HashMap::new();
     values.insert("radius", radius);
@@ -44,7 +44,7 @@ fn create(app: &mut OpenCADStudio, handle: Handle, radius: f64) -> Result<String
 
 /// The elements and solved pieces (with curvature) of the drawing's
 /// alignments, in the order they were created.
-fn alignments(app: &OpenCADStudio) -> Vec<Alignment> {
+fn alignments(app: &ThryvoCADStudio) -> Vec<Alignment> {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     doc.entities()
         .filter_map(|e| match e {
@@ -259,7 +259,7 @@ fn the_radius_choice_stands_down_beside_an_arc() {
 
 /// A civil command carried out with the selections, points, values and texts given.
 fn run(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     command: &'static str,
     objects: [Vec<Handle>; 3],
     points: &[[f64; 3]],
@@ -271,7 +271,7 @@ fn run(
 
 fn run_at(
     i: usize,
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     command: &'static str,
     objects: [Vec<Handle>; 3],
     points: &[[f64; 3]],
@@ -290,7 +290,7 @@ fn run_at(
 }
 
 /// The handles of the drawing's civil entities of class `dxf`, in creation order.
-fn civil_of(app: &OpenCADStudio, dxf: &str) -> Vec<Handle> {
+fn civil_of(app: &ThryvoCADStudio, dxf: &str) -> Vec<Handle> {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     doc.entities()
         .filter_map(|e| match e {
@@ -304,7 +304,7 @@ fn civil_of(app: &OpenCADStudio, dxf: &str) -> Vec<Handle> {
 }
 
 /// The arch entity data of `handle`.
-fn arch_data<'a>(app: &'a OpenCADStudio, handle: Handle) -> &'a document::classes::arch::ArchEntityData {
+fn arch_data<'a>(app: &'a ThryvoCADStudio, handle: Handle) -> &'a document::classes::arch::ArchEntityData {
     match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
         Some(EntityType::Extended(x)) => match &x.data {
             document::entities::ExtendedEntityData::Arch(a) => a,
@@ -515,7 +515,7 @@ fn a_network_part_s_name_is_set_in_its_record() {
 
 /// A TIN surface over the square 0..100 m (local to E 500,000 / N 6,000,000)
 /// of `n` by `n` cells at `z(x, y)` (local).
-fn grid_surface(app: &mut OpenCADStudio, name: &str, n: usize, z: impl Fn(f64, f64) -> f64) -> Handle {
+fn grid_surface(app: &mut ThryvoCADStudio, name: &str, n: usize, z: impl Fn(f64, f64) -> f64) -> Handle {
     let (e, north) = (500_000.0, 6_000_000.0);
     let at = |i: usize, j: usize| {
         let (x, y) = (100.0 * i as f64 / n as f64, 100.0 * j as f64 / n as f64);
@@ -533,7 +533,7 @@ fn grid_surface(app: &mut OpenCADStudio, name: &str, n: usize, z: impl Fn(f64, f
 
 /// The surface intersections in the drawing: each reference and the 3D
 /// polylines of its block.
-fn intersections(app: &OpenCADStudio) -> Vec<(Handle, Vec<document::entities::Polyline3D>)> {
+fn intersections(app: &ThryvoCADStudio) -> Vec<(Handle, Vec<document::entities::Polyline3D>)> {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     doc.entities()
         .filter(|e| crate::scene::surface_intersect::link_of(e).is_some())
@@ -555,7 +555,7 @@ fn intersections(app: &OpenCADStudio) -> Vec<(Handle, Vec<document::entities::Po
 
 /// Two surfaces crossing along x = 50 m: A rises 1 % east, B is flat 0.5 m
 /// above A's west edge.
-fn crossing_surfaces(app: &mut OpenCADStudio) -> (Handle, Handle) {
+fn crossing_surfaces(app: &mut ThryvoCADStudio) -> (Handle, Handle) {
     let a = grid_surface(app, "A", 10, |x, _| 100.0 + 0.01 * x);
     let b = grid_surface(app, "B", 7, |_, _| 100.5);
     (a, b)
@@ -647,7 +647,7 @@ fn surfaceintersect_explodes_to_plain_3d_polylines() {
 }
 
 /// Two 3D strings, the way a design's kerb or edge lines come in.
-fn strings(app: &mut OpenCADStudio) -> [Handle; 2] {
+fn strings(app: &mut ThryvoCADStudio) -> [Handle; 2] {
     use document::types::Vector3;
     let i = app.active_tab;
     let mut add = |x: f64, z: f64| {

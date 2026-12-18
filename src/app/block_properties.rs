@@ -1,9 +1,9 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::scene::model::object::{PropSection, PropValue, Property};
 use document::{EntityType, Handle};
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn block_property_target(&self, i: usize) -> Option<(String, Handle, Handle)> {
         let tab = &self.tabs[i];
         if !tab.scene.selected_entities().is_empty() {

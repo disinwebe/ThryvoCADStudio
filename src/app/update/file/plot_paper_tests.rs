@@ -1,6 +1,6 @@
 use super::*;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::window::plot::PlotDlgMsg;
 use crate::ui::messages::LayoutMsg;
 
@@ -14,7 +14,7 @@ mod typed_units;
 fn colour_7_and_byblock_hatches_plot_dark_from_model() {
     use document::entities::{BoundaryEdge, BoundaryPath, Hatch, HatchPattern, PolylineEdge};
     use document::types::{Color, Vector2};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let colors = [Color::ByLayer, Color::Index(7), Color::ByBlock];
@@ -57,7 +57,7 @@ fn solids_and_thick_band_fills_reach_model_and_layout_plots() {
     use document::entities::{LwPolyline, LwVertex, Solid3D};
     use document::types::Vector2;
     use document::EntityType;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let base = crate::scene::model::solid_model::box_solid([0.0, 0.0, 2.5], 10.0, 10.0, 5.0)
@@ -75,7 +75,7 @@ fn solids_and_thick_band_fills_reach_model_and_layout_plots() {
     band.thickness = 3.0;
     let band = app.tabs[i].scene.add_entity(EntityType::LwPolyline(band));
 
-    let check = |app: &OpenCADStudio, space: &str| {
+    let check = |app: &ThryvoCADStudio, space: &str| {
         let page = app.layout_plot_page();
         let named = |handle: document::Handle| {
             let name = handle.value().to_string();
@@ -107,7 +107,7 @@ fn solids_and_thick_band_fills_reach_model_and_layout_plots() {
 fn hidden_line_plot_hides_the_edges_of_a_covered_solid() {
     use document::entities::{Solid3D, ViewportRenderMode};
     use document::EntityType;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut add_box = |center: [f64; 3], side: f64, height: f64| {
@@ -138,8 +138,8 @@ fn hidden_line_plot_hides_the_edges_of_a_covered_solid() {
 
 /// A drawing on `Layout1` whose page setup names its sheet the way a
 /// Windows printer driver does — a bare `A4` with landscape dimensions.
-fn app_with_printer_named_sheet() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_printer_named_sheet() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.update(Message::Layout(LayoutMsg::Switch("Layout1".into())));
     let i = app.active_tab;
@@ -159,7 +159,7 @@ fn app_with_printer_named_sheet() -> OpenCADStudio {
     app
 }
 
-fn layout_paper(app: &OpenCADStudio) -> (String, f64, f64) {
+fn layout_paper(app: &ThryvoCADStudio) -> (String, f64, f64) {
     let ps = layout_settings(app);
     (ps.paper_size, ps.paper_width, ps.paper_height)
 }
@@ -169,7 +169,7 @@ fn layout_paper(app: &OpenCADStudio) -> (String, f64, f64) {
 #[test]
 fn a_dialog_page_written_to_an_unopened_layout_survives_a_save() {
     use document::objects::ObjectType;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     assert!(app.tabs[i].scene.layout_setup.unopened_layouts.contains("Layout1"));
@@ -181,7 +181,7 @@ fn a_dialog_page_written_to_an_unopened_layout_survives_a_save() {
     let path = dir.path().join("page.dxf").to_string_lossy().to_string();
     let saved = app.automation_op(&serde_json::json!({"op":"save","path":path}).to_string());
     assert_eq!(saved["ok"], true, "the save reported success: {saved}");
-    let mut reopened = OpenCADStudio::new_for_test();
+    let mut reopened = ThryvoCADStudio::new_for_test();
     let opened = reopened.automation_op(&serde_json::json!({"op":"open","path":path}).to_string());
     assert_eq!(opened["ok"], true, "the open reported success: {opened}");
     let i = reopened.active_tab;
@@ -200,20 +200,20 @@ fn a_dialog_page_written_to_an_unopened_layout_survives_a_save() {
     assert_eq!(paper, Some((297.0, 420.0)));
 }
 
-fn layout_settings(app: &OpenCADStudio) -> document::objects::PlotSettings {
+fn layout_settings(app: &ThryvoCADStudio) -> document::objects::PlotSettings {
     app.tabs[app.active_tab]
         .scene
         .session.plot_settings_for("Layout1")
         .unwrap()
 }
 
-fn layout_rotation(app: &OpenCADStudio) -> document::objects::PlotRotation {
+fn layout_rotation(app: &ThryvoCADStudio) -> document::objects::PlotRotation {
     layout_settings(app).rotation
 }
 
 /// Store the drawing's plot settings for `Layout1` after `edit` touched them.
 fn edit_layout_settings(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     edit: impl FnOnce(&mut document::objects::PlotSettings),
 ) {
     let i = app.active_tab;
@@ -225,7 +225,7 @@ fn edit_layout_settings(
 #[test]
 fn a_new_drawing_starts_with_a_compatible_default_layout() {
     use document::objects::{PlotRotation, PlotType, ScaledType};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.update(Message::Layout(LayoutMsg::Switch("Layout1".into())));
     let ps = layout_settings(&app);
@@ -239,7 +239,7 @@ fn a_new_drawing_starts_with_a_compatible_default_layout() {
     // The sheet on screen is the landscape A4 the rotation describes.
     let ((x0, y0), (x1, y1)) = app.tabs[app.active_tab].scene.paper_limits().unwrap();
     assert_eq!((x1 - x0, y1 - y0), (297.0, 210.0));
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.on_plot_dialog_open();
     assert_eq!(app.plot_ui.plot_dialog.orientation, "Landscape");
@@ -411,7 +411,7 @@ fn metre_model_a3_layout_uses_millimetre_paper_space() {
 
 #[test]
 fn landscape_letter_at_one_to_one_in_an_inch_drawing() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = 1;
@@ -423,7 +423,7 @@ fn landscape_letter_at_one_to_one_in_an_inch_drawing() {
     let _ = app.on_plot_dlg(PlotDlgMsg::PaperUnits("Inches".into()));
     let _ = app.on_plot_dlg(PlotDlgMsg::SetCurrent);
 
-    let check_sheet = |app: &OpenCADStudio| {
+    let check_sheet = |app: &ThryvoCADStudio| {
         let ((x0, y0), (x1, y1)) = app.tabs[app.active_tab].scene.paper_limits().unwrap();
         let (w, h) = (x1 - x0, y1 - y0);
         assert!(
@@ -459,7 +459,7 @@ fn landscape_letter_at_one_to_one_in_an_inch_drawing() {
     let path = dir.path().join("letter.dxf");
     let saved = app.automation_op(&serde_json::json!({"op":"save","path":path}).to_string());
     assert_eq!(saved["ok"], true, "{saved}");
-    let mut reopened = OpenCADStudio::new_for_test();
+    let mut reopened = ThryvoCADStudio::new_for_test();
     let opened = reopened.automation_op(&serde_json::json!({"op":"open","path":path}).to_string());
     assert_eq!(opened["ok"], true, "{opened}");
     let _ = reopened.update(Message::Layout(LayoutMsg::Switch("Layout1".into())));
@@ -690,7 +690,7 @@ fn viewport_border_on_a_no_plot_layer_stays_off_the_plot() {
 fn layout_with_margins_and_stale_limmin(
     margins: (f64, f64, f64, f64),
     rotation: document::objects::PlotRotation,
-) -> OpenCADStudio {
+) -> ThryvoCADStudio {
     let mut app = app_with_printer_named_sheet();
     edit_layout_settings(&mut app, |ps| {
         ps.paper_size = "ISO_A4_(210.00_x_297.00_MM)".into();
@@ -829,8 +829,8 @@ fn layout_sheet_origin_follows_the_paper_image_origin() {
 /// Open the metric page-setup fixture written by the commercial
 /// application (see `tests/fixtures/plot/README.md`).
 #[cfg(not(target_arch = "wasm32"))]
-fn app_with_fixture() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_fixture() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let path = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/tests/fixtures/plot/page-setups-metric.dxf"
@@ -1024,7 +1024,7 @@ fn switching_the_page_setup_unit_respells_offsets_and_keeps_the_output() {
 
 /// The sheet a window plot leaves on the layout is the page that plot
 /// makes: page (0, 0) and (width, height) taken back to paper space.
-fn page_of_window_plot(app: &OpenCADStudio) -> ((f64, f64), (f64, f64)) {
+fn page_of_window_plot(app: &ThryvoCADStudio) -> ((f64, f64), (f64, f64)) {
     let job = app.window_plot_job().expect("a window plot job");
     let scale = f64::from(job.scale);
     (
@@ -1632,7 +1632,7 @@ fn direct_model_preview_normalizes_inherited_paper_layout_scale() {
     use document::entities::Line;
     use document::types::Vector3;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let from = Vector3::new(10_000.0, 10_000.0, 0.0);
@@ -1679,7 +1679,7 @@ fn direct_model_preview_normalizes_inherited_paper_layout_scale() {
 
 #[test]
 fn direct_model_preview_keeps_an_explicit_non_fit_extents_scale() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.plot_ui.plot_dialog.area = "Extents".into();
     app.plot_ui.plot_dialog.fit_to_paper = false;
@@ -1733,7 +1733,7 @@ fn a_fitted_window_fills_the_printable_area_exactly() {
 /// plain sheet, and the layout's content moved against the paper by them.
 #[test]
 fn exporting_a_sheet_without_margins_leaves_the_layout_in_place() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let _ = app.update(Message::Layout(LayoutMsg::Switch("Layout1".into())));

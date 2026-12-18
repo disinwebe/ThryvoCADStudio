@@ -1,6 +1,6 @@
 use super::*;
 
-use crate::app::{Message, OpenCADStudio, PendingExternalChange, SaveContinuation, SavePurpose};
+use crate::app::{Message, ThryvoCADStudio, PendingExternalChange, SaveContinuation, SavePurpose};
 use crate::ui::messages::ExternalChangeMsg;
 
 /// The file the reload is told to read back, gone whatever the test does
@@ -19,7 +19,7 @@ impl Drop for TempFile {
 /// TEXT would continue below, belong to the document that is gone.
 #[test]
 fn reloading_forgets_the_places_the_replaced_drawing_remembered() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let reloaded_id = app.push_test_document();
     let kept_id = app.push_test_document();
     let i = app

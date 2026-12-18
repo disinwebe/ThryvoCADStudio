@@ -8,7 +8,7 @@ use crate::ui::properties::PropMsg;
 /// The fixture reference is given its own evaluated `*U` copy, the way a
 /// visibility state change isolates an instance, and the definition carries a
 /// non-unitless record.
-fn anonymous_reference(app: &mut OpenCADStudio) -> Handle {
+fn anonymous_reference(app: &mut ThryvoCADStudio) -> Handle {
     let i = app.active_tab;
     let definition = app.tabs[i]
         .scene
@@ -45,7 +45,7 @@ fn anonymous_reference(app: &mut OpenCADStudio) -> Handle {
     reference
 }
 
-fn row(app: &OpenCADStudio, field: &str) -> String {
+fn row(app: &ThryvoCADStudio, field: &str) -> String {
     let row = app.tabs[app.active_tab]
         .properties
         .sections
@@ -261,7 +261,7 @@ fn block_reference_name_choice_drops_the_evaluated_link() {
 
 /// Data the panel never touches must survive a re-point: an unrelated XDATA
 /// record and an unrelated extension-dictionary entry.
-fn add_unrelated_data(app: &mut OpenCADStudio, reference: Handle) -> Handle {
+fn add_unrelated_data(app: &mut ThryvoCADStudio, reference: Handle) -> Handle {
     use document::objects::{Dictionary, ObjectType};
     use document::xdata::{ExtendedDataRecord, XDataValue};
     let doc = &mut app.tabs[app.active_tab].scene.session.document;

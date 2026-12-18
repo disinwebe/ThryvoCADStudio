@@ -9,8 +9,8 @@ fn table(doc: &Document, handle: Handle) -> &Table {
     table
 }
 
-fn fixture() -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (ThryvoCADStudio, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.snapper.snap_enabled = false;
     app.snapper.grid_snap_on = false;
@@ -82,7 +82,7 @@ fn assert_picture(doc: &Document, handle: Handle, width: f64) {
     }
 }
 
-fn drag(app: &mut OpenCADStudio, handle: Handle, id: usize, delta: glam::DVec3) {
+fn drag(app: &mut ThryvoCADStudio, handle: Handle, id: usize, delta: glam::DVec3) {
     let i = app.active_tab;
     let t = table(&app.tabs[i].scene.session.document, handle);
     let range_grips = crate::entities::table::prop_cell_range()
@@ -113,7 +113,7 @@ fn drag(app: &mut OpenCADStudio, handle: Handle, id: usize, delta: glam::DVec3) 
 /// would then display as-is.
 #[test]
 fn table_picture_formula_cell_shows_computed_value_not_raw_text() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut source = Table::new(Vector3::ZERO, 1, 3);
@@ -320,7 +320,7 @@ fn table_fill_drag_reaches_the_cell_under_the_cursor_with_drawing_aids_on() {
 /// the fill back.
 #[test]
 fn table_fill_copies_formulas_with_moved_references_and_fields() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.snapper.snap_enabled = false;
     app.snapper.grid_snap_on = false;
@@ -361,11 +361,11 @@ fn table_fill_copies_formulas_with_moved_references_and_fields() {
             vec![document::fields::NewField::new("\\AcVar Author", "someone")],
         )
         .expect("field cell");
-    let formula = |app: &OpenCADStudio, row: usize, column: usize| {
+    let formula = |app: &ThryvoCADStudio, row: usize, column: usize| {
         let document = &app.tabs[app.active_tab].scene.session.document;
         crate::entities::table::cell_formula_text(document, table(document, h), row, column)
     };
-    let field_code = |app: &OpenCADStudio, row: usize, column: usize| {
+    let field_code = |app: &ThryvoCADStudio, row: usize, column: usize| {
         use document::objects::ObjectType;
         let document = &app.tabs[app.active_tab].scene.session.document;
         let container = table(document, h)
@@ -384,7 +384,7 @@ fn table_fill_copies_formulas_with_moved_references_and_fields() {
             _ => None,
         }
     };
-    let shown = |app: &OpenCADStudio, row: usize, column: usize| {
+    let shown = |app: &ThryvoCADStudio, row: usize, column: usize| {
         table(&app.tabs[app.active_tab].scene.session.document, h)
             .cell(row, column)
             .unwrap()

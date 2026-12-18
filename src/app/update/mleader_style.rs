@@ -5,7 +5,7 @@
 //! one undo step. Cancel in Modify (or its ✕) puts the style back as it was
 //! when Modify opened; a style made by New is dropped again.
 
-use crate::app::{Message, ModalKind, OpenCADStudio, StyleKind};
+use crate::app::{Message, ModalKind, ThryvoCADStudio, StyleKind};
 use crate::ui::style::mleaderstyle::{
     field_id, field_tab, trim_number, CreateDraft, LoadDraft, MlsMsg, Modify, Notice, Pick,
     ReloadAsk, OTHER,
@@ -126,7 +126,7 @@ pub(crate) fn user_blocks(doc: &document::Document) -> Vec<String> {
     names
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Mutable access to the currently selected multileader style.
     pub(in crate::app) fn mleaderstyle_mut(&mut self, tab: usize) -> Option<&mut MultiLeaderStyle> {
         let name = self.style_dialogs.mleaderstyle_selected.clone();

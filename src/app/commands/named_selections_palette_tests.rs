@@ -1,6 +1,6 @@
 //! The Selection Sets palette: its rows, their cache, and its actions.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::StepInput;
 use crate::ui::window::named_selections::NamedSelectionsMsg as Msg;
 use document::entities::Line;
@@ -9,13 +9,13 @@ use document::{EntityType, Handle};
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::messages::HistoryMsg;
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn add_lines(app: &mut OpenCADStudio, count: usize) -> Vec<Handle> {
+fn add_lines(app: &mut ThryvoCADStudio, count: usize) -> Vec<Handle> {
     let i = app.active_tab;
     (0..count)
         .map(|row| {
@@ -39,7 +39,7 @@ fn hex(handles: &[Handle]) -> String {
 }
 
 /// The rows as (name, members, out of reach).
-fn rows(app: &OpenCADStudio) -> Vec<(String, usize, usize)> {
+fn rows(app: &ThryvoCADStudio) -> Vec<(String, usize, usize)> {
     app.palettes.named_selections
         .rows()
         .iter()
@@ -51,12 +51,12 @@ fn builds() -> usize {
     super::named_selections_palette::ROW_BUILDS.with(|count| count.get())
 }
 
-fn open(app: &mut OpenCADStudio) {
+fn open(app: &mut ThryvoCADStudio) {
     app.palettes.named_selections.show = true;
     let _ = app.update(Message::Noop);
 }
 
-fn freeze_layer_of(app: &mut OpenCADStudio, handle: Handle, name: &str) {
+fn freeze_layer_of(app: &mut ThryvoCADStudio, handle: Handle, name: &str) {
     let i = app.active_tab;
     let mut layer = document::tables::Layer::new(name);
     layer.flags.frozen = true;
@@ -205,11 +205,11 @@ fn the_pick_is_dropped_when_its_set_is_gone() {
     assert_eq!(app.palettes.named_selections.picked, None);
 }
 
-fn send(app: &mut OpenCADStudio, msg: Msg) {
+fn send(app: &mut ThryvoCADStudio, msg: Msg) {
     let _ = app.update(Message::NamedSelections(msg));
 }
 
-fn selected(app: &OpenCADStudio) -> Vec<Handle> {
+fn selected(app: &ThryvoCADStudio) -> Vec<Handle> {
     let mut handles: Vec<Handle> = app.tabs[app.active_tab]
         .scene
         .selected_entities()
@@ -220,18 +220,18 @@ fn selected(app: &OpenCADStudio) -> Vec<Handle> {
     handles
 }
 
-fn members(app: &OpenCADStudio, name: &str) -> Option<Vec<Handle>> {
+fn members(app: &ThryvoCADStudio, name: &str) -> Option<Vec<Handle>> {
     app.tabs[app.active_tab]
         .scene
         .named_selection(name)
         .map(|(_, members)| members)
 }
 
-fn out(app: &OpenCADStudio) -> String {
+fn out(app: &ThryvoCADStudio) -> String {
     app.command_line.history_plain_text()
 }
 
-fn pick(app: &mut OpenCADStudio, name: &str, add: bool) {
+fn pick(app: &mut ThryvoCADStudio, name: &str, add: bool) {
     send(
         app,
         Msg::Pick {
@@ -242,7 +242,7 @@ fn pick(app: &mut OpenCADStudio, name: &str, add: bool) {
 }
 
 /// An app with set A = lines 0..2 and set B = line 2, the palette open.
-fn with_sets() -> (OpenCADStudio, Vec<Handle>) {
+fn with_sets() -> (ThryvoCADStudio, Vec<Handle>) {
     let mut app = new_app();
     let lines = add_lines(&mut app, 4);
     let _ = app.dispatch_command(&format!("NAMEDSEL SAVE A {}", hex(&lines[..2])));
@@ -442,7 +442,7 @@ fn chrome() -> crate::ui::dock::Chrome {
     }
 }
 
-fn messages_of_a_click(app: &OpenCADStudio, label: &str) -> Vec<Message> {
+fn messages_of_a_click(app: &ThryvoCADStudio, label: &str) -> Vec<Message> {
     let _one = crate::headless_ui_lock();
     let view = crate::ui::window::named_selections::view(&app.palettes.named_selections, 280.0, chrome());
     let mut ui = iced_test::simulator(view);
@@ -568,7 +568,7 @@ fn the_groups_panel_has_the_selection_sets_tool() {
     )));
 }
 
-fn open_rename(app: &mut OpenCADStudio, name: &str, text: &str) {
+fn open_rename(app: &mut ThryvoCADStudio, name: &str, text: &str) {
     pick(app, name, false);
     send(app, Msg::RenameStart);
     send(app, Msg::RenameName(text.into()));
@@ -755,7 +755,7 @@ fn the_palette_hides_on_clean_screen_and_on_the_start_tab() {
     );
     app.clean_screen_saved.clean_screen = false;
 
-    let mut start = OpenCADStudio::new_for_test();
+    let mut start = ThryvoCADStudio::new_for_test();
     assert!(start.tabs[start.active_tab].is_start);
     start.palettes.named_selections.show = true;
     assert!(

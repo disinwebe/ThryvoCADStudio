@@ -152,9 +152,9 @@ fn ctrl_pixel_scroll_zooms_in_touchpad_mode() {
 
 #[test]
 fn smooth_mouse_scroll_changes_camera_zoom_and_honors_reverse() {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.prefs.touchpad_pan = false;
     app.keys.ctrl_down = false;

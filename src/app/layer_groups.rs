@@ -260,10 +260,10 @@ mod tests {
     }
 }
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The drawing's groups by layer name, for the Layer Manager.
     pub(in crate::app) fn layer_group_names(&self, i: usize) -> Vec<(String, Vec<String>)> {
         let document = &self.tabs[i].scene.session.document;

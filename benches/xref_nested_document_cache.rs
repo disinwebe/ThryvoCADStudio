@@ -1,4 +1,4 @@
-//! OpenCADStudio nested-xref document cache benchmark suite.
+//! ThryvoCADStudio nested-xref document cache benchmark suite.
 //!
 //! Full deep clone vs `Arc` sharing.
 //!

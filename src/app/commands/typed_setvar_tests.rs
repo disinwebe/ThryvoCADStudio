@@ -2,11 +2,11 @@
 //! names, angles are in degrees unless a unit is named, and every number
 //! takes arithmetic.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 
 /// A new drawing in millimetres, with this thread's unit context read from it.
-fn millimetre_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn millimetre_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = 4;
@@ -75,7 +75,7 @@ fn a_variable_command_reads_with_its_kind() {
 }
 
 /// Types `text` in the QuickCalc palette and presses Enter.
-fn quick_calc(app: &mut OpenCADStudio, text: &str) {
+fn quick_calc(app: &mut ThryvoCADStudio, text: &str) {
     use crate::ui::window::quick_calc::QuickCalcMsg;
     let _ = app.update(Message::QuickCalc(QuickCalcMsg::Input(text.into())));
     let _ = app.update(Message::QuickCalc(QuickCalcMsg::Submit));

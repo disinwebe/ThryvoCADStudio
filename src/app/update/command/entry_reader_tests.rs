@@ -1,5 +1,5 @@
 use crate::app::tab_document::{DynComponent, DynFieldEntry};
-use crate::app::{GripPendingValue, Message, OpenCADStudio};
+use crate::app::{GripPendingValue, Message, ThryvoCADStudio};
 use crate::entities::entry::{set_entry_conventions, EntryConventions};
 use crate::scene::model::object::GripMenuAction;
 use crate::scene::pick::grip::GripEdit;
@@ -9,8 +9,8 @@ use glam::DVec3;
 
 /// A new drawing in millimetres (INSUNITS 4), with this thread's unit
 /// context read from it.
-fn millimetre_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn millimetre_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = 4;
@@ -19,7 +19,7 @@ fn millimetre_drawing() -> OpenCADStudio {
     app
 }
 
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
@@ -29,7 +29,7 @@ fn close(a: DVec3, b: DVec3) -> bool {
 }
 
 /// The radius of the only circle in the drawing.
-fn circle_radius(app: &OpenCADStudio) -> f64 {
+fn circle_radius(app: &ThryvoCADStudio) -> f64 {
     let i = app.active_tab;
     app.tabs[i]
         .scene
@@ -44,7 +44,7 @@ fn circle_radius(app: &OpenCADStudio) -> f64 {
 }
 
 /// A circle of radius 10 at the origin, its radius grip waiting for a value.
-fn circle_waiting_for_radius() -> OpenCADStudio {
+fn circle_waiting_for_radius() -> ThryvoCADStudio {
     let mut app = millimetre_drawing();
     type_line(&mut app, "CIRCLE");
     type_line(&mut app, "0,0");
@@ -202,7 +202,7 @@ fn a_dynamic_input_box_obeys_arithmetic_needs_equals() {
     set_entry_conventions(EntryConventions::DEFAULT);
 }
 
-fn type_chars(app: &mut OpenCADStudio, text: &str) {
+fn type_chars(app: &mut ThryvoCADStudio, text: &str) {
     for c in text.chars() {
         let _ = app.update(Message::CommandLine(CommandLineMsg::AppendChar(
             c.to_string(),
@@ -212,7 +212,7 @@ fn type_chars(app: &mut OpenCADStudio, text: &str) {
 
 /// LINE with dynamic input on, after its first point at the origin, the
 /// cursor along +X.
-fn line_with_dynamic_input() -> OpenCADStudio {
+fn line_with_dynamic_input() -> ThryvoCADStudio {
     let mut app = millimetre_drawing();
     app.prefs.dyn_input = true;
     let i = app.active_tab;
@@ -224,7 +224,7 @@ fn line_with_dynamic_input() -> OpenCADStudio {
     app
 }
 
-fn line_end(app: &OpenCADStudio) -> DVec3 {
+fn line_end(app: &ThryvoCADStudio) -> DVec3 {
     let i = app.active_tab;
     app.tabs[i]
         .scene
@@ -348,7 +348,7 @@ fn a_letter_after_command_line_text_stays_on_the_command_line() {
 
 /// A 93-unit line along +X with the grip `grip_id` of it hot, the cursor at
 /// `cursor`.
-fn line_with_hot_grip(grip_id: usize, cursor: DVec3) -> (OpenCADStudio, document::Handle) {
+fn line_with_hot_grip(grip_id: usize, cursor: DVec3) -> (ThryvoCADStudio, document::Handle) {
     let mut app = millimetre_drawing();
     app.prefs.dyn_input = true;
     let i = app.active_tab;

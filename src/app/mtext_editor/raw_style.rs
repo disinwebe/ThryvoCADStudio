@@ -496,7 +496,7 @@ fn number_text(value: f64) -> String {
     text.trim_end_matches('0').trim_end_matches('.').to_string()
 }
 
-impl crate::app::OpenCADStudio {
+impl crate::app::ThryvoCADStudio {
     /// Put an object-default change into the source as one undo step; a
     /// refused change leaves everything as it was and says why.
     pub(super) fn set_object_source(&mut self, result: Result<String, EditError>) -> bool {
@@ -707,11 +707,11 @@ impl crate::app::OpenCADStudio {
 #[cfg(test)]
 mod tests {
     use super::ValueOrigin;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use glam::DVec3;
 
-    fn app(raw: &str) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app(raw: &str) -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.tabs
             .push(crate::app::tab_document::DocumentTab::new_drawing(1));
         app.active_tab = 1;
@@ -723,10 +723,10 @@ mod tests {
         app.open_mtext_editor(DVec3::ZERO, None, raw, 2.5, None);
         app
     }
-    fn raw(app: &OpenCADStudio) -> String {
+    fn raw(app: &ThryvoCADStudio) -> String {
         app.mtext_editor.as_ref().unwrap().content.text()
     }
-    fn ed(app: &OpenCADStudio) -> &crate::app::mtext_editor::MTextEditorState {
+    fn ed(app: &ThryvoCADStudio) -> &crate::app::mtext_editor::MTextEditorState {
         app.mtext_editor.as_ref().unwrap()
     }
 
@@ -861,7 +861,7 @@ mod tests {
     #[test]
     fn the_font_field_shows_the_selections_own_font() {
         let mut app = app(r"a{\fCourier New;bc}");
-        let select = |app: &mut OpenCADStudio, a: usize, b: usize| {
+        let select = |app: &mut ThryvoCADStudio, a: usize, b: usize| {
             let ed = app.mtext_editor.as_mut().unwrap();
             ed.sel = Some((a, b));
             ed.sel_anchor = a;

@@ -1,4 +1,4 @@
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::Task;
 
 pub(crate) const NAMES: &[&str] = &[
@@ -29,7 +29,7 @@ inventory::submit!(super::AppTransparentFamily {
     dispatch: |app, cmd, i| app.dispatch_block_editor_vars(cmd, i),
 });
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn block_editor_session_variable(&self, name: &str, i: usize) -> Option<u8> {
         let tab = self.tabs.get(i)?;
         Some(match name {
@@ -150,8 +150,8 @@ mod tests {
     use super::*;
     use document::{entities::Insert, types::Vector3, EntityType, Handle};
 
-    fn fixture() -> (OpenCADStudio, Handle, Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fixture() -> (ThryvoCADStudio, Handle, Handle) {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i]
@@ -244,7 +244,7 @@ mod tests {
         let _ = app.run_command_line("BPARAMETER LOOKUP 3,3");
         let bounds =
             iced::Rectangle::new(iced::Point::new(0.0, 0.0), iced::Size::new(800.0, 600.0));
-        let last = |app: &OpenCADStudio| app.command_line.history.last().unwrap().text.clone();
+        let last = |app: &ThryvoCADStudio| app.command_line.history.last().unwrap().text.clone();
         assert!(
             !app.action_bar_layout(bounds).is_empty(),
             "a parameter that carries a bar shows it while the mode is on"
@@ -311,7 +311,7 @@ mod tests {
     #[test]
     fn the_authoring_palette_variable_reports_the_pane_the_screen_shows() {
         use crate::ui::dock::PanelId;
-        let mut bare = OpenCADStudio::new_for_test();
+        let mut bare = ThryvoCADStudio::new_for_test();
         bare.panels_shown.show_authoring_palettes = true;
         assert!(
             bare.tabs[bare.active_tab].is_start,
@@ -398,7 +398,7 @@ mod tests {
         assert_eq!(saved["block_editor"]["locked"], true);
         assert!(saved["block_editor"].get("BLOCKEDITOR").is_none());
         let loaded = serde_json::from_value(saved).unwrap();
-        let mut restored = OpenCADStudio::new_for_test();
+        let mut restored = ThryvoCADStudio::new_for_test();
         restored.apply_settings(&loaded);
         assert!(restored.prefs.block_editor.locked);
         let defaults: crate::app::settings::UserSettings = serde_json::from_str("{}").unwrap();
@@ -455,7 +455,7 @@ mod tests {
             assert_eq!(app.prefs.block_editor, valid, "{command}");
         }
         let saved = serde_json::to_value(app.current_settings()).unwrap();
-        let mut restored = OpenCADStudio::new_for_test();
+        let mut restored = ThryvoCADStudio::new_for_test();
         restored.apply_settings(&serde_json::from_value(saved).unwrap());
         assert_eq!(restored.prefs.block_editor, valid);
         assert_eq!(app.tabs[i].scene.session.document, before);

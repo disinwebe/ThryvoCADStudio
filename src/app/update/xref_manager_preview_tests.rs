@@ -1,12 +1,12 @@
 //! The Xref Manager decodes a selected reference's preview on a worker.
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::window::xref_manager::{SelectExtend, XrefRowId};
 use crate::ui::window::xref_manager::XrefMsg;
 use crate::ui::messages::BackgroundMsg;
 
 /// An app whose drawing references an 8 x 8 PNG, the Xref Manager filled;
 /// the image row.
-fn app_with_an_image(stem: &str) -> (OpenCADStudio, XrefRowId) {
+fn app_with_an_image(stem: &str) -> (ThryvoCADStudio, XrefRowId) {
     use document::objects::{ImageDefinition, ObjectType};
     let dir = std::env::temp_dir().join(format!("ocs-xref-preview-{stem}-{}", std::process::id()));
     let _ = std::fs::create_dir_all(&dir);
@@ -15,7 +15,7 @@ fn app_with_an_image(stem: &str) -> (OpenCADStudio, XrefRowId) {
         .save(&path)
         .unwrap();
     let path = path.to_string_lossy().into_owned();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let doc = &mut app.tabs[app.active_tab].scene.session.document;
     let h = doc.allocate_handle();
@@ -51,7 +51,7 @@ fn a_row_click_decodes_its_preview_on_a_worker() {
         app.xref_ui.xref_manager.previews.is_empty(),
         "no decode during the click"
     );
-    let message = OpenCADStudio::first_task_message(task);
+    let message = ThryvoCADStudio::first_task_message(task);
     assert!(
         matches!(message, Message::Xref(XrefMsg::PreviewRead(_, _, Some(_)))),
         "{message:?}"
@@ -71,7 +71,7 @@ fn a_preview_decoder_panic_keeps_the_app() {
         .take_preview_request()
         .expect("the click asks for the preview");
     let task = app.read_xref_manager_preview_with(request, |_| panic!("a decoder bug"));
-    let message = OpenCADStudio::first_task_message(task);
+    let message = ThryvoCADStudio::first_task_message(task);
     assert!(
         matches!(message, Message::Background(BackgroundMsg::BackgroundTaskFailed { .. })),
         "{message:?}"

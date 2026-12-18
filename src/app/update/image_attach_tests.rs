@@ -1,10 +1,10 @@
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::{AttachFileMsg, TabMsg};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 
-fn new_drawing_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_drawing_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app
 }

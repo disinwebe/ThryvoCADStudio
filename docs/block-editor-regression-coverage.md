@@ -117,7 +117,7 @@ cargo test --lib scene::block_
 cargo test --locked -p ocs_save
 cargo test --lib app::dock::tests
 cargo test --lib i18n
-cargo build --locked --bin OpenCADStudio
+cargo build --locked --bin ThryvoCADStudio
 cargo check --locked --target wasm32-unknown-unknown --lib
 ```
 

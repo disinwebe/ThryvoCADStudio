@@ -95,7 +95,7 @@ pub fn write(design: &Prepared, options: &Options) -> String {
     );
     let _ = writeln!(out, "  <Units>\n    {}\n  </Units>", units(design.units));
     let _ = writeln!(out, r#"  <Project name="{}"/>"#, escape(&design.name));
-    let _ = writeln!(out, r#"  <Application name="Open CAD Studio" version="{}"/>"#, escape(&options.version));
+    let _ = writeln!(out, r#"  <Application name="ThryvoCAD Studio" version="{}"/>"#, escape(&options.version));
     if !design.surfaces.is_empty() {
         let _ = writeln!(out, r#"  <Surfaces name="{}">"#, escape(&design.name));
         for checked in &design.surfaces {

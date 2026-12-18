@@ -1,7 +1,7 @@
 use super::*;
 use crate::command::result::DocumentEdit;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// `scale` names a listed scale to link to the viewport; `lock` locks its
     /// display.
     pub(super) fn handle_mview_create(

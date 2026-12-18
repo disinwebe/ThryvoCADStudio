@@ -1,11 +1,11 @@
 use super::*;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::scene::model::object::PropValue;
 use crate::ui::properties::FieldKey;
 use crate::ui::properties::PropMsg;
 
-fn type_value(app: &mut OpenCADStudio, value: &str) {
+fn type_value(app: &mut ThryvoCADStudio, value: &str) {
     let _ = app.update(Message::Prop(PropMsg::GeomInput {
         field: "transparency",
         value: value.into(),
@@ -15,7 +15,7 @@ fn type_value(app: &mut OpenCADStudio, value: &str) {
 
 #[test]
 fn transparency_typed_values_and_presets_update_a_solid_hatch() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let i = app.active_tab;
     let handle = app
         .commit_entity_handle(document::EntityType::Hatch(Box::new(
@@ -92,7 +92,7 @@ fn transparency_typed_values_and_presets_update_a_solid_hatch() {
 
 #[test]
 fn transparency_typing_without_selection_updates_the_creation_default() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let i = app.active_tab;
     app.refresh_properties();
     type_value(&mut app, "37");

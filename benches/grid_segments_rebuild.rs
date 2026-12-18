@@ -1,4 +1,4 @@
-//! OpenCADStudio grid overlay rebuild benchmark suite.
+//! ThryvoCADStudio grid overlay rebuild benchmark suite.
 //!
 //! `grid_segments` rebuild cost on the camera-motion hot path.
 //!
@@ -25,8 +25,8 @@ use std::time::Instant;
 use glam::{DVec3, Mat4};
 use iced::Rectangle;
 
-use OpenCADStudio::scene::view::camera::{Camera, Projection};
-use OpenCADStudio::ui::overlay::{compute_grid_steps, grid_segments, GridParams, GridStyle};
+use ThryvoCADStudio::scene::view::camera::{Camera, Projection};
+use ThryvoCADStudio::ui::overlay::{compute_grid_steps, grid_segments, GridParams, GridStyle};
 
 /// Cache-miss rebuilds per op — one per frame of a short pan gesture.
 const PAN_STEPS: usize = 10;

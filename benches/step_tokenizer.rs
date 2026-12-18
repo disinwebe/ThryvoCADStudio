@@ -1,4 +1,4 @@
-//! OpenCADStudio STEP tokenizer benchmark suite.
+//! ThryvoCADStudio STEP tokenizer benchmark suite.
 //!
 //! Every numeric token used to run two `str::replace` calls
 //! (`".E" -> ".0E"`, `".e" -> ".0e"`), each allocating a fresh String even
@@ -28,7 +28,7 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use OpenCADStudio::io::step_import::read;
+use ThryvoCADStudio::io::step_import::read;
 
 #[path = "support/step_fixture.rs"]
 mod step_fixture;
@@ -43,7 +43,7 @@ const WARMUP: usize = 1;
 /// (products, roots, bodies, vertices, faces) and the parsed point
 /// coordinates themselves, so both sides of the optimization must agree
 /// bit for bit.
-fn sink(model: &OpenCADStudio::io::step_import::StepModel) -> u64 {
+fn sink(model: &ThryvoCADStudio::io::step_import::StepModel) -> u64 {
     let mut hash: u64 = 0x9e37_79b9_7f4a_7c15;
     let mix = |hash: &mut u64, value: u64| {
         *hash = hash.wrapping_mul(0x100_0000_01b3).wrapping_add(value);

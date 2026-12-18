@@ -70,7 +70,7 @@ pub struct PrintOptions {
 }
 
 /// Job name for a print that does not come from a named drawing.
-pub const DEFAULT_JOB_NAME: &str = "OpenCADStudio Plot";
+pub const DEFAULT_JOB_NAME: &str = "ThryvoCADStudio Plot";
 
 #[cfg(target_arch = "wasm32")]
 pub fn list_printers() -> Result<Vec<String>, String> {

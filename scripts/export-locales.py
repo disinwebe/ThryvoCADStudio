@@ -59,7 +59,7 @@ def labels(path):
 
 def outputs():
     localized = {path.parent.name: labels(path)
-                 for path in sorted((ROOT / 'locales').glob('*/opencadstudio.ftl'))}
+                 for path in sorted((ROOT / 'locales').glob('*/thryvocadstudio.ftl'))}
     english = localized['en-US']
     yield ROOT / 'web/locale-labels.json', json.dumps(
         {locale: {key: text[key] for key in ('title', 'loading')}
@@ -72,7 +72,7 @@ def outputs():
                      lambda match: match[1] + html.escape(english['loading']) + match[2], content)
     yield page, content
 
-    desktop = ROOT / 'packaging/OpenCADStudio.desktop'
+    desktop = ROOT / 'packaging/ThryvoCADStudio.desktop'
     lines = [line for line in desktop.read_text().splitlines()
              if not re.match(r'^(Comment|Keywords)(\[|=)', line)]
     for locale, text in localized.items():
@@ -83,7 +83,7 @@ def outputs():
         lines.append(f'Keywords{suffix}=CAD;DWG;DXF;{text["drawing"]};{text["design"]};{text["engineering"]};2D;3D;')
     yield desktop, '\n'.join(lines) + '\n'
 
-    metainfo = ROOT / 'packaging/io.github.HakanSeven12.OpenCadStudio.metainfo.xml'
+    metainfo = ROOT / 'packaging/com.thryvo.ThryvoCADStudio.metainfo.xml'
     component = ET.fromstring(metainfo.read_text())
     for child in list(component):
         if child.tag in ('summary', 'description', 'keywords'):

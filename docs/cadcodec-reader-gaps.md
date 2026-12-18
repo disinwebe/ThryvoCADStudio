@@ -24,9 +24,9 @@ OCS repository:
 ```sh
 STAGE="$PWD/work/bundled-plugins/opencad.python"
 bash plugins/opencad-python/tools/stage-bundled.sh "$STAGE" --debug
-cargo build --bin OpenCADStudio
+cargo build --bin ThryvoCADStudio
 OCS_TEST_PYTHON_PLUGIN="$STAGE/libopencad_python.dylib" \
-OCS_PLUGIN_RUNNER_EXE="$PWD/target/debug/OpenCADStudio" \
+OCS_PLUGIN_RUNNER_EXE="$PWD/target/debug/ThryvoCADStudio" \
 cargo test --lib app::plugin_host::tests::<test name> -- --test-threads=1
 ```
 

@@ -2,7 +2,7 @@
 //! with the cursor a few pixels off the grip, and that offset must not
 //! become the first lengthen (#337).
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::entities::traits::Grippable;
 use crate::scene::model::object::GripMenuAction;
 use crate::ui::messages::GripMsg;
@@ -13,7 +13,7 @@ use glam::DVec3;
 
 #[test]
 fn lengthen_from_the_grip_menu_measures_from_the_grip_not_the_cursor() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);

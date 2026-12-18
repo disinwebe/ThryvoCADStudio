@@ -5,7 +5,7 @@
 use std::path::PathBuf;
 
 use crate::app::settings::PaletteBlockRef;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::window::block_palette::{BlockPaletteMsg, Item, MenuAction, Tab};
 
 fn library(name: &str) -> PathBuf {
@@ -16,7 +16,7 @@ fn library(name: &str) -> PathBuf {
     root
 }
 
-fn send(app: &mut OpenCADStudio, msg: BlockPaletteMsg) {
+fn send(app: &mut ThryvoCADStudio, msg: BlockPaletteMsg) {
     let _ = app.update_root(Message::BlockPalette(msg));
 }
 
@@ -24,7 +24,7 @@ fn send(app: &mut OpenCADStudio, msg: BlockPaletteMsg) {
 fn a_library_drawing_opens_from_the_context_menu() {
     let root = library("open");
     let drawing = root.join("Pfeile/Pfeil.dwg");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     send(
         &mut app,
         BlockPaletteMsg::Menu(Item::File(drawing.clone()), MenuAction::OpenDrawing),
@@ -65,7 +65,7 @@ fn only_drawings_offer_open_drawing() {
 #[test]
 fn the_palette_comes_back_on_its_tab_and_library_folder() {
     let root = library("resume");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     send(
         &mut app,
         BlockPaletteMsg::LibrarySelect(root.display().to_string()),
@@ -84,7 +84,7 @@ fn the_palette_comes_back_on_its_tab_and_library_folder() {
     );
 
     // The next session opens on the Libraries tab, in that folder.
-    let mut next = OpenCADStudio::new_for_test();
+    let mut next = ThryvoCADStudio::new_for_test();
     next.apply_settings(&settings);
     assert_eq!(next.block_dialogs.block_palette.tab, Tab::Libraries);
     let _ = next.open_blocks_palette(None);
@@ -100,7 +100,7 @@ fn the_palette_comes_back_on_its_tab_and_library_folder() {
     // A folder that is gone falls back to the library root.
     let mut gone = settings.clone();
     gone.block_library_folder = root.join("weg").display().to_string();
-    let mut fallback = OpenCADStudio::new_for_test();
+    let mut fallback = ThryvoCADStudio::new_for_test();
     fallback.apply_settings(&gone);
     let _ = fallback.open_blocks_palette(None);
     assert_eq!(fallback.block_dialogs.block_palette.library_dir, Some(root.clone()));

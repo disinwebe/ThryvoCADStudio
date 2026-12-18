@@ -7,9 +7,9 @@
 //! `ucs_from_normal` in `src/app/helpers.rs`, which is `pub(crate)` and so out
 //! of reach from here.
 
-use OpenCADStudio::command::EntityPickOptions;
+use ThryvoCADStudio::command::EntityPickOptions;
 use document::{entities::Circle, types::Vector3, EntityType};
-use OpenCADStudio::scene::model::{presspull_model, solid_model};
+use ThryvoCADStudio::scene::model::{presspull_model, solid_model};
 
 /// Extrude a disc into a puck 10 units tall, centred on the origin.
 fn puck() -> ocs_solid::model::Brep {
@@ -86,7 +86,7 @@ fn the_curved_side_is_not_offered_as_a_plane() {
 #[test]
 fn ucs_pick_command_enables_solid_face_picking() {
     use glam::DVec3;
-    use OpenCADStudio::command::{CadCommand, CmdResult, UcsPickCommand};
+    use ThryvoCADStudio::command::{CadCommand, CmdResult, UcsPickCommand};
 
     let cmd_face = UcsPickCommand { face: true };
     assert!(cmd_face.needs_entity_pick(), "UCS FACE needs entity pick");

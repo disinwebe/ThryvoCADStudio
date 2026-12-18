@@ -1,14 +1,14 @@
-# OpenCADStudio Community Fonts
+# ThryvoCADStudio Community Fonts
 
-Thư mục này là **kho font cộng đồng** của OpenCADStudio. Khi mở một bản vẽ
+Thư mục này là **kho font cộng đồng** của ThryvoCADStudio. Khi mở một bản vẽ
 DWG/DXF tham chiếu font (`.shx`) không có trên máy, ứng dụng sẽ hỏi người dùng
 và tự động tải font từ thư mục này, thay vì vẽ chữ bằng font thay thế bị lệch/vỡ.
 
 When a drawing references an `.shx` font that is missing on the machine,
-OpenCADStudio offers to download it from this folder automatically instead of
+ThryvoCADStudio offers to download it from this folder automatically instead of
 rendering with a mismatched substitute font.
 
-OpenCADStudio checks a path-qualified SHX reference by filename. If no local
+ThryvoCADStudio checks a path-qualified SHX reference by filename. If no local
 `SIMPLEX2.shx` is available, the application uses its bundled Simplex font and
 skips the download prompt for that reference.
 
@@ -27,7 +27,7 @@ skips the download prompt for that reference.
    source and license below.
 
 Ứng dụng tải font về thư mục cài đặt người dùng
-(`%APPDATA%/OpenCADStudio/fonts` trên Windows) và dùng lại cho các lần mở sau.
+(`%APPDATA%/ThryvoCADStudio/fonts` trên Windows) và dùng lại cho các lần mở sau.
 
 ## Danh mục font / Font catalog
 

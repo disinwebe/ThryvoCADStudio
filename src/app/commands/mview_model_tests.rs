@@ -1,25 +1,25 @@
 //! MVIEW started in model space: an area picked in the model becomes a locked
 //! viewport at a listed scale on a layout.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::command_line::CommandLineMsg;
 use document::entities::Viewport;
 use document::EntityType;
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn paper_layouts(app: &OpenCADStudio) -> Vec<String> {
+fn paper_layouts(app: &ThryvoCADStudio) -> Vec<String> {
     let mut names = app.tabs[app.active_tab].scene.layout_names();
     names.retain(|name| name != "Model");
     names
 }
 
 /// A drawing in model space whose only layout is `Layout1`.
-fn one_layout_app() -> OpenCADStudio {
+fn one_layout_app() -> ThryvoCADStudio {
     let mut app = new_app();
     for name in paper_layouts(&app).into_iter().skip(1) {
         let i = app.active_tab;
@@ -29,7 +29,7 @@ fn one_layout_app() -> OpenCADStudio {
     app
 }
 
-fn layout(app: &OpenCADStudio) -> String {
+fn layout(app: &ThryvoCADStudio) -> String {
     app.tabs[app.active_tab]
         .scene
         .session
@@ -38,7 +38,7 @@ fn layout(app: &OpenCADStudio) -> String {
 }
 
 /// The viewports onto the model, on every layout.
-fn viewports(app: &OpenCADStudio) -> Vec<Viewport> {
+fn viewports(app: &ThryvoCADStudio) -> Vec<Viewport> {
     let scene = &app.tabs[app.active_tab].scene;
     scene
         .session
@@ -53,7 +53,7 @@ fn viewports(app: &OpenCADStudio) -> Vec<Viewport> {
         .collect()
 }
 
-fn only_viewport(app: &OpenCADStudio) -> Viewport {
+fn only_viewport(app: &ThryvoCADStudio) -> Viewport {
     let found = viewports(app);
     assert_eq!(
         found.len(),
@@ -64,7 +64,7 @@ fn only_viewport(app: &OpenCADStudio) -> Viewport {
     found.into_iter().next().unwrap()
 }
 
-fn active(app: &OpenCADStudio) -> Option<&'static str> {
+fn active(app: &ThryvoCADStudio) -> Option<&'static str> {
     app.tabs[app.active_tab]
         .active_cmd
         .as_ref()
@@ -72,7 +72,7 @@ fn active(app: &OpenCADStudio) -> Option<&'static str> {
 }
 
 /// MVIEW in model space, up to the second corner.
-fn pick_area(app: &mut OpenCADStudio, first: &str, second: &str) {
+fn pick_area(app: &mut ThryvoCADStudio, first: &str, second: &str) {
     let _ = app.run_command_line("MVIEW");
     let _ = app.feed_active_cmd(first);
     let _ = app.feed_active_cmd(second);
@@ -259,7 +259,7 @@ fn escape_adds_nothing_to_a_layout_opened_before() {
 fn the_viewport_is_one_undo_step() {
     let mut app = one_layout_app();
     pick_area(&mut app, "0,0", "100,50");
-    let objects = |app: &OpenCADStudio| {
+    let objects = |app: &ThryvoCADStudio| {
         app.tabs[app.active_tab]
             .scene
             .session

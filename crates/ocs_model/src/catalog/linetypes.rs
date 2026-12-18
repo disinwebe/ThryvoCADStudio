@@ -1,4 +1,4 @@
-//! OpenCADStudio linetype catalog — loaded from `assets/linetypes/OpenCADStudio.lin`.
+//! ThryvoCADStudio linetype catalog — loaded from `assets/linetypes/ThryvoCADStudio.lin`.
 //!
 //! Call [`populate_document`] to add all standard linetypes to a new document.
 //! Linetypes that already exist in the document are skipped.
@@ -328,7 +328,7 @@ pub fn resolve_complex_lt(document: &Document, name: &str) -> Option<ComplexLt> 
     }
 }
 
-const LIN_SOURCE: &str = include_str!("../../../../assets/linetypes/OpenCADStudio.lin");
+const LIN_SOURCE: &str = include_str!("../../../../assets/linetypes/ThryvoCADStudio.lin");
 
 // ── Imperial drawings ─────────────────────────────────────────────────────
 
@@ -411,7 +411,7 @@ pub fn extract_pattern(desc: &str) -> String {
 
 // ── Public API ────────────────────────────────────────────────────────────
 
-/// Add the standard OpenCADStudio linetypes to `doc`, skipping existing ones.
+/// Add the standard ThryvoCADStudio linetypes to `doc`, skipping existing ones.
 /// Linetypes drawing a shape only the bundled substitutes define (see
 /// [`is_own_shape`]) stay out: a new drawing would name a shape file no other
 /// reader can supply. The pickers still offer them ([`catalog_missing_from`]).

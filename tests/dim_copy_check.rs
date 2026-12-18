@@ -5,8 +5,8 @@ use document::tables::BlockRecord;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 use glam::DVec3;
-use OpenCADStudio::command::EntityTransform;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::command::EntityTransform;
+use ThryvoCADStudio::scene::Scene;
 
 #[test]
 fn copy_dimension_duplicates_its_block() {

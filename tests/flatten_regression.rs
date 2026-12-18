@@ -5,10 +5,10 @@ use document::entities::{Line, Polyline2D, Polyline3D, Solid, Vertex2D, Vertex3D
 use document::types::Vector3;
 use document::{EntityType, Handle};
 
-use OpenCADStudio::modules::draw::modify::flatten::{
+use ThryvoCADStudio::modules::draw::modify::flatten::{
     apply_flatten_updates, collect_flatten_handles, flatten_entity_z, plan_flatten,
 };
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 fn line_with_z(z0: f64, z1: f64) -> EntityType {
     let mut line = Line::new();

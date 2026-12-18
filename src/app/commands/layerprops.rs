@@ -5,7 +5,7 @@ use crate::ui::style::textstyle::TextStyleMsg;
 use crate::ui::style::mleaderstyle::MLeaderMsg;
 use crate::ui::style::dimstyle::DsMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
 
     /// Snap to the plan view of the UCS whose rotation is `r_ucs`, straight —
     /// no "already there → flip to the opposite face" cube behaviour (#326).
@@ -368,7 +368,7 @@ fn object_ucs_axes(
 }
 
 /// BROWSER — toggle the docked outline of planes, sketch and bodies.
-fn start_browser(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_browser(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.panels_shown.show_browser ^= true;
     if app.panels_shown.show_browser {
         // Dock it on first use rather than shipping it in the
@@ -391,7 +391,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_browser
 ));
 
-fn start_finishsketch(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_finishsketch(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.finish_sketch(i);
     Some(app.finish_dispatch(command_text))
 }
@@ -405,7 +405,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// The command gathers the input; `-VIEW >…` carries out what it
 /// gathered. A whole line (`-VIEW _O _FRONT`) feeds its words to
 /// the command one by one, as typed.
-fn start_view(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_view(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     let c =
         crate::modules::view::view_cmd::DashViewCommand::new(app.dash_view_names(i));
@@ -421,7 +421,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// ── MLeader Style management ──────────────────────────────────
 /// The multi-line editor opened by the style window's Default text.
-fn start_mleaderstyle_text(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_mleaderstyle_text(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.mleader_style_text_back())
 }
 
@@ -430,7 +430,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_mleaderstyle_text
 ));
 
-fn start_plan_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_plan_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let parts: Vec<&str> = cmd.splitn(3, ' ').collect();
     let sub = parts.get(1).map(|s| s.to_uppercase()).unwrap_or_default();
@@ -486,7 +486,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_plan_args,
 });
 
-fn start_view_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_view_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let parts: Vec<&str> = cmd.splitn(3, ' ').collect();
     let sub = parts.get(1).map(|s| s.to_uppercase()).unwrap_or_default();
@@ -634,7 +634,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── LAYER management ─────────────────────────────────────────
-fn start_layer_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layer_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use document::tables::Layer;
     let raw_rest = if cmd.starts_with("LAYER ") {
@@ -869,7 +869,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// for the drafting aids. A sketch is a mode, not a document
 /// object, so what it produces is ordinary model-space geometry
 /// and the file stays a DWG every other program can still open.
-fn start_createsketch_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_createsketch_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.tabs[i].sketch_session.is_some() {
         app.command_line.push_error(
@@ -913,7 +913,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// ── DimStyle management ───────────────────────────────────────
 /// TABLESTYLE — Table Style Manager.
-fn start_tablestyle_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_tablestyle_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use document::objects::ObjectType;
     let raw_rest = cmd.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
@@ -1166,7 +1166,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// MLSTYLE NEW <name>     — create a new style
 /// MLSTYLE SET <name>     — set current multiline style
 /// MLSTYLE DEL <name>     — delete a style (not Standard)
-fn start_mlstyle_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_mlstyle_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use document::objects::ObjectType;
     let raw_rest = cmd.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
@@ -1307,7 +1307,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── UCS management (inline `UCS <option> …`) ─────────────────────
-fn start_ucs_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_ucs_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use super::super::helpers::{ucs_rotated_z, ucs_to_wcs, ucs_z_axis};
     use document::tables::Ucs;
@@ -1790,7 +1790,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_ucs_args,
 });
 
-fn start_mleaderstyle_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_mleaderstyle_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use document::objects::{MultiLeaderStyle, ObjectType};
     let raw_rest = cmd.trim_start_matches("MLEADERSTYLE").trim();
@@ -2121,7 +2121,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// Bare UCS → interactive front-end (option then value as steps), so
 /// `UCS Z 90` is typable in the command line and works headlessly.
 /// The front-end delegates back to the inline handler below. (#169)
-fn start_ucs(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_ucs(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::view::ucs_cmd::UcsCommand;
     let cmd_obj = UcsCommand::new();
     app.command_line.push_info(&cmd_obj.prompt());
@@ -2134,7 +2134,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_ucs
 ));
 
-fn start_plan(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_plan(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::KeywordCommand;
     let c = KeywordCommand::new(
         "PLAN",
@@ -2156,7 +2156,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_plan
 ));
 
-fn start_view_args_3(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_view_args_3(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     Some(app.run_dash_view(&cmd["-VIEW >".len()..], i))
 }
@@ -2166,7 +2166,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_view_args_3,
 });
 
-fn start_view_args_2(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_view_args_2(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     Some(app.run_command_line(cmd))
 }
@@ -2176,7 +2176,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_view_args_2,
 });
 
-fn start_view_2(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_view_2(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::KeywordCommand;
     let c = KeywordCommand::new(
         "VIEW",
@@ -2198,7 +2198,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_view_2
 ));
 
-fn start_dimstyle_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimstyle_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use document::tables::DimStyle;
     let raw_rest = cmd.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
@@ -2362,7 +2362,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── TextStyle / Style management ──────────────────────────────
-fn start_style_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_style_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let (prefix, rest) = if cmd.starts_with("TEXTSTYLE") {
         ("TEXTSTYLE", cmd.trim_start_matches("TEXTSTYLE").trim())
@@ -2580,19 +2580,19 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn run(app: &mut OpenCADStudio, line: &str) {
+    fn run(app: &mut ThryvoCADStudio, line: &str) {
         let result = app.automation_op(&serde_json::json!({"op": "run", "cmd": line}).to_string());
         assert_eq!(result["status"], "completed", "{line}: {result}");
     }
 
-    fn layers(app: &OpenCADStudio) -> Vec<document::tables::Layer> {
+    fn layers(app: &ThryvoCADStudio) -> Vec<document::tables::Layer> {
         let doc = &app.tabs[app.active_tab].scene.session.document;
         doc.layers.iter().cloned().collect()
     }
 
-    fn entities(app: &OpenCADStudio) -> usize {
+    fn entities(app: &ThryvoCADStudio) -> usize {
         app.tabs[app.active_tab].scene.session.document.entities().count()
     }
 
@@ -2611,7 +2611,7 @@ mod tests {
             ("-LAYER LOCK Walls ", "LAYER UNLOCK Walls"),
             ("", "LAYER COLOR 1 Walls"),
         ] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             run(&mut app, "-LAYER NEW Walls");
             if !setup.is_empty() {

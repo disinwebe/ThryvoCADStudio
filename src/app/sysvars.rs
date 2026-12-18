@@ -15,7 +15,7 @@ pub(crate) type Outcome = Result<(String, bool), String>;
 /// Variables kept in the application's settings, and who answers for them.
 pub(crate) struct AppVar {
     pub names: &'static [&'static str],
-    pub run: fn(&mut OpenCADStudio, usize, &String, &Option<String>) -> Outcome,
+    pub run: fn(&mut ThryvoCADStudio, usize, &String, &Option<String>) -> Outcome,
 }
 
 /// The application-setting variables SETVAR reads and writes.
@@ -326,7 +326,7 @@ fn parse_bool(s: &str) -> Option<bool> {
 
 /// DYNMODE.
 fn setvar_dynmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -348,7 +348,7 @@ fn setvar_dynmode(
 /// cartesian, relative or absolute; and whether its
 /// tooltip waits for typing (0) or the prompt (1).
 fn setvar_dynpiformat(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -382,7 +382,7 @@ fn setvar_dynpiformat(
 
 /// ZOOMWHEEL.
 fn setvar_zoomwheel(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -404,7 +404,7 @@ fn setvar_zoomwheel(
 
 /// PLANLOCK.
 fn setvar_planlock(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -422,7 +422,7 @@ fn setvar_planlock(
 }
 
 fn setvar_mbuttonpan(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -449,7 +449,7 @@ fn setvar_mbuttonpan(
 /// `SETVAR ZOOMFACTOR` still reports; only setting
 /// one is held to the range of the variable.
 fn setvar_zoomfactor(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -480,7 +480,7 @@ fn setvar_zoomfactor(
 /// (11 = default+edit+command menus, +16 when
 /// time-sensitive).
 fn setvar_shortcutmenu(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -522,7 +522,7 @@ fn setvar_shortcutmenu(
 
 /// SHORTCUTMENUDURATION.
 fn setvar_shortcutmenuduration(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -543,7 +543,7 @@ fn setvar_shortcutmenuduration(
 }
 
 fn setvar_inputsearchdelay(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -567,7 +567,7 @@ fn setvar_inputsearchdelay(
 /// shows its list; the list shows when both are set. The other bits are
 /// accepted and not stored.
 fn setvar_autocompletemode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -592,7 +592,7 @@ fn setvar_autocompletemode(
 /// CMDDESCRIPTIONS: 1 shows each command's description beside its name in
 /// the command line's suggestion list, 0 shows the names only.
 fn setvar_cmddescriptions(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -618,7 +618,7 @@ fn setvar_cmddescriptions(
 /// boolean variable; the display options the menu
 /// honours live in the settings, not the variable.
 fn setvar_quad(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -640,7 +640,7 @@ fn setvar_quad(
 /// that range lands on the bounds so the quad
 /// stays renderable, a non-integer is refused.
 fn setvar_quadwidth(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -667,7 +667,7 @@ fn setvar_quadwidth(
 /// default command directly instead of only
 /// clicking the icon.
 fn setvar_quadcommandlaunch(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -692,7 +692,7 @@ fn setvar_quadcommandlaunch(
 
 /// CURSORSIZE.
 fn setvar_cursorsize(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -711,7 +711,7 @@ fn setvar_cursorsize(
 
 /// PICKADD / PICKAUTO / PICKDRAG / PICKFIRST.
 fn setvar_pickadd(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -757,7 +757,7 @@ fn setvar_pickadd(
 /// (SOURCE) and the current drawing (TARGET) are taken to have when their
 /// INSUNITS is 0. 0 = no scale.
 fn setvar_insunitsdef(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -795,7 +795,7 @@ fn setvar_insunitsdef(
 /// SCALEPICKMODE: 0 = a picked SCALE factor is the distance from the base
 /// point; 1 = that distance over half the larger side of the selection.
 fn setvar_scalepickmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -818,7 +818,7 @@ fn setvar_scalepickmode(
 
 /// PICKBOX.
 fn setvar_pickbox(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -837,7 +837,7 @@ fn setvar_pickbox(
 
 /// APERTURE.
 fn setvar_aperture(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -867,7 +867,7 @@ fn setvar_aperture(
 
 /// MENUBAR.
 fn setvar_menubar(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -888,7 +888,7 @@ fn setvar_menubar(
 /// LINESMOOTHING: soft line edges (1) or sharp pixels (0), in every
 /// drawing.
 fn setvar_linesmoothing(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -911,7 +911,7 @@ fn setvar_linesmoothing(
 
 /// STATUSBAR.
 fn setvar_statusbar(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -931,7 +931,7 @@ fn setvar_statusbar(
 
 /// HPASSOC.
 fn setvar_hpassoc(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -951,7 +951,7 @@ fn setvar_hpassoc(
 
 /// XREFNOTIFY: 0 off, 1 and 2 report changed references.
 fn setvar_xrefnotify(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -968,7 +968,7 @@ fn setvar_xrefnotify(
 
 /// XNOTIFYTIME: minutes between the checks for changed references.
 fn setvar_xnotifytime(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -985,7 +985,7 @@ fn setvar_xnotifytime(
 
 /// HPGAPTOL.
 fn setvar_hpgaptol(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1013,7 +1013,7 @@ fn setvar_hpgaptol(
 
 /// CURSORTYPE.
 fn setvar_cursortype(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1047,7 +1047,7 @@ fn setvar_cursortype(
 
 /// COLORTHEME.
 fn setvar_colortheme(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1102,7 +1102,7 @@ fn setvar_colortheme(
 
 /// SELECTIONAREA.
 fn setvar_selectionarea(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1137,7 +1137,7 @@ fn setvar_selectionarea(
 
 /// SELECTIONAREAOPACITY.
 fn setvar_selectionareaopacity(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1163,7 +1163,7 @@ fn setvar_selectionareaopacity(
 
 /// VPHIGHLIGHT.
 fn setvar_vphighlight(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1198,7 +1198,7 @@ fn setvar_vphighlight(
 
 /// VPHIGHLIGHTOPACITY.
 fn setvar_vphighlightopacity(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1223,7 +1223,7 @@ fn setvar_vphighlightopacity(
 
 /// SELECTIONEFFECT.
 fn setvar_selectioneffect(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1258,7 +1258,7 @@ fn setvar_selectioneffect(
 
 /// SELECTIONEFFECTCOLOR.
 fn setvar_selectioneffectcolor(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1289,7 +1289,7 @@ fn setvar_selectioneffectcolor(
 /// An index, a colour name or R,G,B; BLACK (or 0)
 /// goes back to the default black edges.
 fn setvar_vsedgecolor(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1325,7 +1325,7 @@ fn setvar_vsedgecolor(
 /// The crease angle (0–180°) below which mesh
 /// edges are not drawn in shaded-with-edges modes.
 fn setvar_vsedgesmooth(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1349,7 +1349,7 @@ fn setvar_vsedgesmooth(
 /// Edges behind faces in the Hidden style: 0 off,
 /// 1 dashed.
 fn setvar_vsoccludededges(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1373,7 +1373,7 @@ fn setvar_vsoccludededges(
 
 /// HPDLGMODE.
 fn setvar_hpdlgmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1395,7 +1395,7 @@ fn setvar_hpdlgmode(
 
 /// COMPARETOLERANCE.
 fn setvar_comparetolerance(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1423,7 +1423,7 @@ fn setvar_comparetolerance(
 
 /// WINDOWSAREACOLOR / WINDOWAREACOLOR.
 fn setvar_windowsareacolor(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1452,7 +1452,7 @@ fn setvar_windowsareacolor(
 
 /// CROSSINGAREACOLOR.
 fn setvar_crossingareacolor(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1481,7 +1481,7 @@ fn setvar_crossingareacolor(
 
 /// SELECTIONPREVIEW.
 fn setvar_selectionpreview(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1506,7 +1506,7 @@ fn setvar_selectionpreview(
 
 /// SELECTIONPREVIEWLIMIT.
 fn setvar_selectionpreviewlimit(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1528,7 +1528,7 @@ fn setvar_selectionpreviewlimit(
 
 /// GRIPSIZE.
 fn setvar_gripsize(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1551,7 +1551,7 @@ fn setvar_gripsize(
 
 /// GRIPOBJLIMIT.
 fn setvar_gripobjlimit(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1576,7 +1576,7 @@ fn setvar_gripobjlimit(
 
 /// GRIPCOLOR.
 fn setvar_gripcolor(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1603,7 +1603,7 @@ fn setvar_gripcolor(
 
 /// GRIPHOT.
 fn setvar_griphot(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1629,7 +1629,7 @@ fn setvar_griphot(
 
 /// GRIPHOVER.
 fn setvar_griphover(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1656,7 +1656,7 @@ fn setvar_griphover(
 
 /// SNAPANG.
 fn setvar_snapang(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1675,7 +1675,7 @@ fn setvar_snapang(
 
 /// CLIPROMPTLINES.
 fn setvar_clipromptlines(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1698,7 +1698,7 @@ fn setvar_clipromptlines(
 
 /// COMMANDLINEOPACITY.
 fn setvar_commandlineopacity(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1723,7 +1723,7 @@ fn setvar_commandlineopacity(
 
 /// NAVVCUBEOPACITY.
 fn setvar_navvcubeopacity(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1748,7 +1748,7 @@ fn setvar_navvcubeopacity(
 
 /// COMMANDLINEFADETIME.
 fn setvar_commandlinefadetime(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -1788,7 +1788,7 @@ pub(crate) fn parse_edge_color(value: &str) -> Option<Option<[u8; 3]>> {
 /// cases).
 pub(crate) struct CommandVar {
     pub names: &'static [&'static str],
-    pub run: fn(&mut OpenCADStudio, usize, &String, &Option<String>, &str) -> Option<Task<Message>>,
+    pub run: fn(&mut ThryvoCADStudio, usize, &String, &Option<String>, &str) -> Option<Task<Message>>,
 }
 
 /// The variables with a handler of their own.
@@ -2085,7 +2085,7 @@ pub(crate) fn command_var(name: &str) -> Option<&'static CommandVar> {
 /// route them here so SETVAR can read and write them like
 /// the variables that have their own commands (#M025).
 fn setvar_cannoscale(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -2096,7 +2096,7 @@ fn setvar_cannoscale(
 
 /// GROUPDISPLAYMODE.
 fn setvar_groupdisplaymode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -2108,7 +2108,7 @@ fn setvar_groupdisplaymode(
 
 /// LOGFILEMODE / LOGFILEON / LOGFILEOFF.
 fn setvar_logfilemode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2120,7 +2120,7 @@ fn setvar_logfilemode(
 
 /// LOGFILEPATH.
 fn setvar_logfilepath(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -2132,7 +2132,7 @@ fn setvar_logfilepath(
 
 /// SAVEFILEPATH.
 fn setvar_savefilepath(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -2144,7 +2144,7 @@ fn setvar_savefilepath(
 
 /// MEASUREMODE.
 fn setvar_measuremode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -2156,7 +2156,7 @@ fn setvar_measuremode(
 
 /// OFFSETGAPTYPE.
 fn setvar_offsetgaptype(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -2168,7 +2168,7 @@ fn setvar_offsetgaptype(
 
 /// MATCHMODE.
 fn setvar_matchmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -2180,7 +2180,7 @@ fn setvar_matchmode(
 
 /// XDWGFADECTL / LAYLOCKFADECTL.
 fn setvar_xdwgfadectl(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2230,7 +2230,7 @@ fn parse_celweight(value: &str) -> Option<i16> {
 
 /// CELWEIGHT: the lineweight new objects get.
 fn setvar_celweight(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -2262,7 +2262,7 @@ fn setvar_celweight(
 
 /// CETRANSPARENCY.
 fn setvar_cetransparency(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -2303,7 +2303,7 @@ fn setvar_cetransparency(
 /// PDF underlays and underlays in general).
 /// The PDF Import Settings' options as bits.
 fn setvar_pdfimportmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2350,7 +2350,7 @@ fn setvar_pdfimportmode(
 
 /// A folder name; "." clears it.
 fn setvar_pdfimportimagepath(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2382,7 +2382,7 @@ fn setvar_pdfimportimagepath(
 /// PDFSHXTEXT's profile switches, taken as 1 / 0 or ON / OFF;
 /// PDFSHXTEXTSETTINGS shows its value as a number.
 fn setvar_pdfshxlayer(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2448,7 +2448,7 @@ fn setvar_pdfshxlayer(
 
 /// UCSORTHO / UCSVIEW.
 fn setvar_ucsortho(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2495,7 +2495,7 @@ fn setvar_ucsortho(
 
 /// DGNIMPORTMODE.
 fn setvar_dgnimportmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2545,7 +2545,7 @@ fn setvar_dgnimportmode(
 
 /// SURFACEASSOCIATIVITY.
 fn setvar_surfaceassociativity(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2589,7 +2589,7 @@ fn setvar_surfaceassociativity(
 
 /// FIELDDISPLAY.
 fn setvar_fielddisplay(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2656,7 +2656,7 @@ fn setvar_fielddisplay(
 
 /// TRIMEXTENDMODE.
 fn setvar_trimextendmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2693,7 +2693,7 @@ fn setvar_trimextendmode(
 
 /// UCSDETECT.
 fn setvar_ucsdetect(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2725,7 +2725,7 @@ fn setvar_ucsdetect(
 
 /// SELECTSIMILARMODE.
 fn setvar_selectsimilarmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2762,7 +2762,7 @@ fn setvar_selectsimilarmode(
 
 /// OSNAPZ.
 fn setvar_osnapz(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2798,7 +2798,7 @@ fn setvar_osnapz(
 
 /// SELECTIONCYCLING.
 fn setvar_selectioncycling(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2835,7 +2835,7 @@ fn setvar_selectioncycling(
 
 /// VPCONTROL.
 fn setvar_vpcontrol(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2867,7 +2867,7 @@ fn setvar_vpcontrol(
 
 /// SDI 1: one drawing at a time (OPEN closes the current one).
 fn setvar_sdi(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2896,7 +2896,7 @@ fn setvar_sdi(
 
 /// FILEDIA.
 fn setvar_filedia(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -2934,7 +2934,7 @@ fn setvar_filedia(
 
 /// PDFOSNAP / DWFOSNAP / DGNOSNAP / UOSNAP.
 fn setvar_pdfosnap(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -2981,7 +2981,7 @@ fn setvar_pdfosnap(
 
 /// SHOWHIST / SOLIDHIST.
 fn setvar_showhist(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -3039,7 +3039,7 @@ fn setvar_showhist(
 
 /// DIMCONTINUEMODE.
 fn setvar_dimcontinuemode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -3070,7 +3070,7 @@ fn setvar_dimcontinuemode(
 /// The parametric constraint variables (CONSTRAINTSOLVEMODE, CONSTRAINTINFER,
 /// the constraint bar and name format, DYNCONSTRAINTDISPLAY, CCONSTRAINTFORM).
 fn setvar_constraintsolvemode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -3148,7 +3148,7 @@ fn setvar_constraintsolvemode(
 
 /// PLINEWID: the width PLINE starts with. PLINE's Width option sets it too.
 fn setvar_plinewid(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -3174,7 +3174,7 @@ fn setvar_plinewid(
 
 /// DONUTID / DONUTOD.
 fn setvar_donutid(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -3318,7 +3318,7 @@ pub(crate) fn listing() -> String {
 /// COMPARE's overlay colours: an index, a
 /// colour name or R,G,B.
 fn setvar_comparecoloradded(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -3353,7 +3353,7 @@ fn setvar_comparecoloradded(
 /// Global (not stored in the drawing): fill vs. hollow TrueType text.
 /// SETVAR re-tessellates the active tab after a change.
 fn setvar_textfill(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3375,7 +3375,7 @@ fn setvar_textfill(
 
 /// Typed and shown in degrees, stored in radians.
 fn setvar_angbase(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3399,7 +3399,7 @@ fn setvar_angbase(
 /// Only 0 or 1; anything else is refused and
 /// asked for again, an accepted value is silent.
 fn setvar_splframe(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3421,7 +3421,7 @@ fn setvar_splframe(
 
 /// SETVAR's DELOBJ.
 fn setvar_delobj(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3440,7 +3440,7 @@ fn setvar_delobj(
 
 /// SETVAR's ISOLINES.
 fn setvar_isolines(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3468,7 +3468,7 @@ fn setvar_isolines(
 
 /// SETVAR's ATTMODE.
 fn setvar_attmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3490,7 +3490,7 @@ fn setvar_attmode(
 
 /// SETVAR's OSMODE.
 fn setvar_osmode(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3510,7 +3510,7 @@ fn setvar_osmode(
 
 /// SETVAR's SURFTYPE.
 fn setvar_surftype(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3531,7 +3531,7 @@ fn setvar_surftype(
 
 /// SETVAR's CMLJUST.
 fn setvar_cmljust(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3553,7 +3553,7 @@ fn setvar_cmljust(
 
 /// SETVAR's CMLSCALE.
 fn setvar_cmlscale(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3577,7 +3577,7 @@ fn setvar_cmlscale(
 
 /// SETVAR's CMLSTYLE.
 fn setvar_cmlstyle(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3594,7 +3594,7 @@ fn setvar_cmlstyle(
 
 /// SETVAR's SKETCHINC.
 fn setvar_sketchinc(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3618,7 +3618,7 @@ fn setvar_sketchinc(
 
 /// SETVAR's SKPOLY.
 fn setvar_skpoly(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3639,7 +3639,7 @@ fn setvar_skpoly(
 
 /// SETVAR's SKTOLERANCE.
 fn setvar_sktolerance(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3669,7 +3669,7 @@ fn setvar_sktolerance(
 
 /// SETVAR's CLAYER.
 fn setvar_clayer(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3686,7 +3686,7 @@ fn setvar_clayer(
 
 /// SETVAR's CELTYPE.
 fn setvar_celtype(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3705,7 +3705,7 @@ fn setvar_celtype(
 
 /// SETVAR's TEXTSTYLE.
 fn setvar_textstyle(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     _name: &String,
     value: &Option<String>,
@@ -3727,7 +3727,7 @@ fn setvar_textstyle(
 /// whether attached images, underlays, wipeouts and clip boundaries show
 /// and plot their frame.
 fn setvar_frame(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -3826,7 +3826,7 @@ fn setvar_frame(
 
 /// The centre mark and centre line settings (CENTEREXE, CENTERLAYER, ...).
 fn setvar_center(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -3839,7 +3839,7 @@ fn setvar_center(
 
 /// The user registers USERI1-5, USERR1-5 and USERS1-5, kept with the drawing.
 fn setvar_user_register(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -3856,7 +3856,7 @@ fn setvar_user_register(
 
 /// REVCLOUD's settings (arc length, variance, creation mode, grips).
 fn setvar_revcloud(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -3872,7 +3872,7 @@ fn setvar_revcloud(
 
 /// Point cloud settings, kept with the drawing.
 fn setvar_point_cloud(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -3922,7 +3922,7 @@ fn setvar_point_cloud(
 
 /// LAYOUTCREATEVIEWPORT and PICKLOCKED, switches of the application.
 fn setvar_layout_switches(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -4000,7 +4000,7 @@ fn setvar_layout_switches(
 /// XREFOVERRIDE, kept with the drawing: 1 draws every object of an xref
 /// with the properties of its layer, as if they were ByLayer.
 fn setvar_xref_override(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -4045,7 +4045,7 @@ fn setvar_xref_override(
 
 /// TXT2MTXT's settings, kept in the user profile.
 fn setvar_txt2mtxt(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     _i: usize,
     name: &String,
     value: &Option<String>,
@@ -4102,7 +4102,7 @@ fn setvar_txt2mtxt(
 
 /// PELLIPSE: whether ELLIPSE draws a polyline, kept in the drawing.
 fn setvar_pellipse(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -4171,7 +4171,7 @@ fn bare(name: &str, value: &Option<String>) -> String {
 
 /// The plot preferences and the current layout (`commands::plotvars`).
 fn setvar_plot(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -4182,7 +4182,7 @@ fn setvar_plot(
 
 /// The block variables (`commands::blockvars`).
 fn setvar_block(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -4195,7 +4195,7 @@ fn setvar_block(
 /// answered before a running command ends, `SETVAR` form included, so this
 /// row serves the listing and the lookups.
 fn setvar_block_editor(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -4206,7 +4206,7 @@ fn setvar_block_editor(
 
 /// UCSFOLLOW, kept with the viewport (`commands::ucsfollow`).
 fn setvar_ucsfollow(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -4218,7 +4218,7 @@ fn setvar_ucsfollow(
 /// The view and grid variables kept by the application: PERSPECTIVE,
 /// GRIDMODE, GRIDUNIT, QPMODE and QPLOCATION (#1524, #1618).
 fn setvar_view_grid(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,
@@ -4303,7 +4303,7 @@ fn setvar_view_grid(
 
 /// COLORSCHEME, the interface theme (`commands::view`).
 fn setvar_colorscheme(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     name: &String,
     value: &Option<String>,

@@ -9,7 +9,7 @@ use document::types::{Vector2, Vector3};
 use document::{EntityType, Handle};
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::traverse::{self as trv, AngleFormat, CurveMode, Method, Row, Side};
 use crate::modules::civil::traverse_pick::{DirectionPick, PointPick, PolylinePick, RenumberPrompt, DIRECTION_PICKED, POINT_PICKED, POLYLINE_PICKED, RENUMBER_PICKED};
 use crate::scene::ChangeKind;
@@ -162,7 +162,7 @@ fn settings_from(p: &trv::Prefs) -> EditorSettings {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     // ── The editor ──────────────────────────────────────────────────────
 
     /// TRAVERSEEDITOR: the pallet, along the bottom of the drawing the
@@ -2155,7 +2155,7 @@ fn fmt_num(v: f64) -> String {
     s.to_string()
 }
 
-fn start_traverse_editor(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_traverse_editor(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_traverse_editor();
     Some(app.finish_dispatch(command_text))
 }
@@ -2165,7 +2165,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_traverse_editor
 ));
 
-fn start_traverse_adjustment(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_traverse_adjustment(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_traverse_adjustment(None);
     Some(app.finish_dispatch(command_text))
 }
@@ -2175,7 +2175,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_traverse_adjustment
 ));
 
-fn start_point_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_point_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.traverse_point_picked(command_text[POINT_PICKED.len()..].trim());
     Some(app.finish_dispatch(command_text))
 }
@@ -2185,7 +2185,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_point_picked,
 });
 
-fn start_direction_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_direction_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.traverse_direction_picked(command_text[DIRECTION_PICKED.len()..].trim());
     Some(app.finish_dispatch(command_text))
 }
@@ -2195,7 +2195,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_direction_picked,
 });
 
-fn start_polyline_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_polyline_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let rest = command_text[POLYLINE_PICKED.len()..].trim().to_string();
     if rest.is_empty() {
         let i = app.active_tab;
@@ -2212,7 +2212,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 
-fn start_renumber(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_renumber(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.traverse_renumber(command_text[RENUMBER_PICKED.len()..].trim());
     Some(app.finish_dispatch(command_text))
 }

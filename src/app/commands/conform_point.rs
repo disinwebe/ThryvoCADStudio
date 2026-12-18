@@ -19,7 +19,7 @@ use iced::Task;
 use ocs_survey::conform::{self, point};
 
 use super::conform_surface::{alignments, point_id, safe, today, units};
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::conform_point::{parse, Check, Pair, Request, Source, NAME};
 use crate::ui::window::conform_point::source_label;
 
@@ -77,7 +77,7 @@ fn default_file(current: Option<&std::path::Path>, group: &str) -> Option<String
     Some(path.with_file_name(format!("{} {} conformance.txt", safe(&stem), safe(group))).to_string_lossy().into_owned())
 }
 
-fn start_conformpoint(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_conformpoint(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let request = match parse(command_text) {
         Ok(r) => r,
         Err(e) => {
@@ -139,10 +139,10 @@ fn survey_point(p: &c3d::CogoPoint) -> point::Point {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Writes the point conformance report `request` asks for.
     fn conform_point(&mut self, i: usize, request: &Request) {
-        let fail = |app: &mut OpenCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
+        let fail = |app: &mut ThryvoCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
         let doc = &self.tabs[i].scene.session.document;
         let Some(design_source) = request.design.as_ref() else {
             return fail(self, crate::t!("name the design points (DESIGN \"<point group>\" or DESIGNLAYER \"<layer>\").").into_owned());

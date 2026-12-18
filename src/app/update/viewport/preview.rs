@@ -2,7 +2,7 @@ use super::*;
 use super::super::util::*;
 use crate::ui::messages::ViewportMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The colour a drawing command's new object will be drawn in, for its
     /// preview; `None` for any other command.
     pub(in crate::app) fn creation_preview_color(&self, i: usize) -> Option<[f32; 4]> {

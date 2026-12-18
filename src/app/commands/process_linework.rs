@@ -30,7 +30,7 @@ use document::types::Vector3;
 use document::{EntityType, Handle};
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::linework::{
     self, CodeTable, Colour, Figure, Line, Output, Shot, Style, Warning,
 };
@@ -371,7 +371,7 @@ fn warn(line: &Line, message: String) -> Warning {
 }
 
 fn start_processlinework(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     command_text: &str,
     i: usize,
 ) -> Option<Task<Message>> {
@@ -520,7 +520,7 @@ fn start_processlinework(
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The output PROCESSLINEWORK writes: the user's last choice, else 3D
     /// polylines.
     pub(crate) fn linework_output(&self) -> Output {
@@ -804,12 +804,12 @@ inventory::submit!(crate::command::CommandRegistration {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
     /// A new drawing with the points of `csv` (PNEZD) imported from a file,
     /// as IMPORTPOINTS does.
-    fn app_with_points(csv: &str, name: &str) -> (OpenCADStudio, usize) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_points(csv: &str, name: &str) -> (ThryvoCADStudio, usize) {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let dir = std::env::temp_dir().join(format!("ocs_linework_{}_{name}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -821,12 +821,12 @@ mod tests {
     }
 
     /// `text` as the command line hands it to the command (spaces kept).
-    fn run(app: &mut OpenCADStudio, text: &str) {
+    fn run(app: &mut ThryvoCADStudio, text: &str) {
         let i = app.active_tab;
         let _ = start_processlinework(app, text, i);
     }
 
-    fn polylines(app: &OpenCADStudio) -> Vec<(String, Vec<[f64; 3]>, bool)> {
+    fn polylines(app: &ThryvoCADStudio) -> Vec<(String, Vec<[f64; 3]>, bool)> {
         app.tabs[app.active_tab]
             .scene
             .session
@@ -970,7 +970,7 @@ mod tests {
     }
 
     /// The drawing's Civil 3D records of class `dxf`.
-    fn civil_of(app: &OpenCADStudio, dxf: &str) -> Vec<Handle> {
+    fn civil_of(app: &ThryvoCADStudio, dxf: &str) -> Vec<Handle> {
         app.tabs[app.active_tab]
             .scene
             .session
@@ -1135,7 +1135,7 @@ mod tests {
     }
 
     /// The drawing's block references: block, layer, insertion point, scale, colour.
-    fn inserts(app: &OpenCADStudio) -> Vec<(String, String, Vector3, f64, document::types::Color)> {
+    fn inserts(app: &ThryvoCADStudio) -> Vec<(String, String, Vector3, f64, document::types::Color)> {
         app.tabs[app.active_tab]
             .scene
             .session
@@ -1160,7 +1160,7 @@ mod tests {
     /// A library drawing `symbols.dxf` in `dir/lib`: a `VALVE` block (a
     /// circle of radius 0.5) and the complex linetype `FENCE-TEXT`.
     fn library(dir: &std::path::Path) {
-        let mut lib = OpenCADStudio::new_for_test();
+        let mut lib = ThryvoCADStudio::new_for_test();
         lib.automation_op(r#"{"op":"new"}"#);
         let i = lib.active_tab;
         let mut circle = document::entities::Circle::new();
@@ -1179,7 +1179,7 @@ mod tests {
         crate::io::save(doc, &dir.join("lib").join("symbols.dxf")).unwrap();
     }
 
-    fn log(app: &OpenCADStudio) -> String {
+    fn log(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .iter()
@@ -1216,7 +1216,7 @@ TREE,point,VEGETATION,,Tree,,,green,TREE,3
 
     /// `app` with the table `STYLED_TABLE` (library beside it) picked and
     /// the annotation scale 1:500.
-    fn styled_app(name: &str) -> (OpenCADStudio, usize) {
+    fn styled_app(name: &str) -> (ThryvoCADStudio, usize) {
         let (mut app, i) = app_with_points(&styled_points(), name);
         let dir = std::env::temp_dir().join(format!("ocs_linework_{}_{name}", std::process::id()));
         library(&dir);
@@ -1349,7 +1349,7 @@ TREE,point,VEGETATION,,Tree,,,green,TREE,3
         assert_eq!(doc.line_types.len(), linetypes);
         assert_eq!(inserts(&app).len(), 6);
         // Each run is one undo step, the copied definitions with it.
-        let undo = |app: &mut OpenCADStudio| {
+        let undo = |app: &mut ThryvoCADStudio| {
             let _ = app.update(crate::app::Message::History(
                 crate::ui::messages::HistoryMsg::Undo,
             ));

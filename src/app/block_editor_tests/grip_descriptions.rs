@@ -12,7 +12,7 @@ use crate::ui::command_line::CommandLineMsg;
 const AUTHORED_DESCRIPTION: &str = "  Façade — مسافة — 距離 ";
 const AUTHORED_SECONDARY_DESCRIPTION: &str = "Angle help \\ literal";
 
-fn numeric_fixture(kind: &str, testing: bool) -> (OpenCADStudio, usize, Handle, Handle, Handle) {
+fn numeric_fixture(kind: &str, testing: bool) -> (ThryvoCADStudio, usize, Handle, Handle, Handle) {
     let (mut app, reference) = fixture();
     let source = app.active_tab;
     begin(&mut app, reference);

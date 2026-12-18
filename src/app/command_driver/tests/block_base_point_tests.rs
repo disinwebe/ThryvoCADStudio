@@ -13,7 +13,7 @@ mod block_base_point_tests {
     /// that the committed attribute lands on the codec transform's position.
     #[test]
     fn locked_attreq_injects_the_block_base_point_for_attribute_placement() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         // These tests follow the prompt chain, so the insertion form that
@@ -97,7 +97,7 @@ mod block_base_point_tests {
     /// so that the saved file carries it and the reference stays attributed.
     #[test]
     fn locked_attreq_attributes_are_written_as_objects_of_their_own() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.session.document.header.attribute_dialog = false;
@@ -207,7 +207,7 @@ mod block_base_point_tests {
     /// shows.
     #[test]
     fn locked_attreq_places_a_constant_attribute_without_asking() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut attdef =
@@ -269,7 +269,7 @@ mod block_base_point_tests {
     /// Definition dialog prefills the base point from that definition.
     #[test]
     fn locked_block_def_name_select_prefills_the_definition_base_point() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(
@@ -309,7 +309,7 @@ mod block_base_point_tests {
     /// A block with base (10,5,0) and LINE (10,5)-(30,5), referenced by an
     /// INSERT at (100,100) with 30° rotation and uniform scale 2. Under the
     /// convention the LINE renders at (100,100)-(134.641016,120).
-    fn block_and_instance_with_base(app: &mut OpenCADStudio, name: &str) -> document::Handle {
+    fn block_and_instance_with_base(app: &mut ThryvoCADStudio, name: &str) -> document::Handle {
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(
@@ -334,7 +334,7 @@ mod block_base_point_tests {
     /// reference, and saving folds it back to the same block-local geometry.
     #[test]
     fn locked_refedit_working_copy_sits_on_the_rendered_reference() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let handle = block_and_instance_with_base(&mut app, "REFEDIT_BP");
         let i = app.active_tab;
 
@@ -410,7 +410,7 @@ mod block_base_point_tests {
     /// after the new body.
     #[test]
     fn a_refedit_save_ends_the_definition_after_its_body() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let handle = block_and_instance_with_base(&mut app, "REFEDIT_ORDER");
         let i = app.active_tab;
         let _ = app.dispatch_command(&format!("REFEDIT_BEGIN:{}", handle.value()));
@@ -454,7 +454,7 @@ mod block_base_point_tests {
     /// too: (100,100) + Rot(30)*2*((12,3) - (10,5)) = (105.464102, 98.535898).
     #[test]
     fn locked_visibility_grip_follows_the_base_point_convention() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let handle = block_and_instance_with_base(&mut app, "VIS_BP");
         let i = app.active_tab;
 
@@ -497,7 +497,7 @@ mod block_base_point_tests {
     /// list arrow, even on a rotated reference (the fixture turns it 30 deg).
     #[test]
     fn visibility_grip_points_down() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let handle = block_and_instance_with_base(&mut app, "VIS_DOWN");
         let i = app.active_tab;
         let def_block = app.tabs[i]

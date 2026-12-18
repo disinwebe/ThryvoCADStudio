@@ -11,8 +11,8 @@ use crate::ui::messages::ViewportMsg;
 use crate::ui::messages::StatusBarMsg;
 
 /// The dialog open as the app opens it: a tool window, with the keyboard.
-fn app_with_open_dialog() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_open_dialog() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.snapper.grid_snap_on = false;
     app.panels_shown.show_grid = false;
@@ -24,14 +24,14 @@ fn app_with_open_dialog() -> OpenCADStudio {
     app
 }
 
-fn in_dialog(app: &mut OpenCADStudio, msg: Message) {
+fn in_dialog(app: &mut ThryvoCADStudio, msg: Message) {
     let _ = app.update_root(Message::ToolWindow(
         ModalKind::DraftingSettings,
         Box::new(msg),
     ));
 }
 
-fn checkboxes(app: &OpenCADStudio) -> (bool, bool) {
+fn checkboxes(app: &ThryvoCADStudio) -> (bool, bool) {
     let state = app.drafting_settings.drafting_settings_state.as_ref().expect("the dialog");
     (state.grid_on, state.snap_on)
 }

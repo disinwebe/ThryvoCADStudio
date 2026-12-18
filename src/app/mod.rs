@@ -539,7 +539,7 @@ struct AddSelectedRestore {
 }
 
 /// What the Space / Enter keys currently mean at the command line. One
-/// decision point (`OpenCADStudio::text_entry_mode`) for every keyboard
+/// decision point (`ThryvoCADStudio::text_entry_mode`) for every keyboard
 /// route that used to re-derive the answer from editor state.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum TextEntryMode {
@@ -599,7 +599,7 @@ impl VpMaxState {
     }
 }
 
-pub(super) struct OpenCADStudio {
+pub(super) struct ThryvoCADStudio {
     /// The application's run (`Lifecycle`).
     pub(crate) lifecycle: Lifecycle,
     /// Data extraction tables gone out of date (`ExtractionState`).
@@ -2751,7 +2751,7 @@ pub(crate) struct PluginHost {
     /// started again once none of them is in a command or dialog.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     plugin_restart_pending: bool,
-    /// Curated plugin registry fetched from the OpenCADStudio repo.
+    /// Curated plugin registry fetched from the ThryvoCADStudio repo.
     plugin_registry: Vec<crate::plugin::external::RegistryEntry>,
     /// True while the curated registry request is in flight.
     plugin_registry_loading: bool,
@@ -2934,7 +2934,7 @@ pub use crate::scene::clipboard::*;
 
 pub use crate::ui::message::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Install the Start-page video list, decoding each thumbnail's JPEG into
     /// an image Handle exactly once (a fresh Handle per view frame would
     /// re-upload the texture every frame).
@@ -4564,13 +4564,13 @@ impl OpenCADStudio {
             crate::io::host_bridge::install();
         }
         // A web host that intends to automate can opt in before the first
-        // control request by setting `opencadstudio.automation` to "1" in
+        // control request by setting `thryvocadstudio.automation` to "1" in
         // localStorage (the same pre-load mechanism the settings use): the
         // startup donation prompt then never queues (#1349).
         if !embed_mode
             && web_sys::window()
                 .and_then(|window| window.local_storage().ok().flatten())
-                .and_then(|storage| storage.get_item("opencadstudio.automation").ok().flatten())
+                .and_then(|storage| storage.get_item("thryvocadstudio.automation").ok().flatten())
                 == Some("1".to_string())
         {
             s.control.automation_seen = true;
@@ -4693,7 +4693,7 @@ mod stack_footprint_tests {
     #[test]
     fn stack_footprint_diagnostics() {
         let mut sizes: Vec<(&str, usize)> = vec![
-            ("OpenCADStudio", size_of::<OpenCADStudio>()),
+            ("ThryvoCADStudio", size_of::<ThryvoCADStudio>()),
             ("DocumentTab", size_of::<DocumentTab>()),
             ("Scene", size_of::<crate::scene::Scene>()),
             ("Palettes", size_of::<Palettes>()),
@@ -4741,9 +4741,9 @@ mod stack_footprint_tests {
             println!("{name:24}: {sz:6} bytes");
         }
         assert!(
-            size_of::<OpenCADStudio>() < 45_000,
-            "OpenCADStudio grew back above 45 KB: {} bytes",
-            size_of::<OpenCADStudio>()
+            size_of::<ThryvoCADStudio>() < 45_000,
+            "ThryvoCADStudio grew back above 45 KB: {} bytes",
+            size_of::<ThryvoCADStudio>()
         );
         assert!(
             size_of::<DocumentTab>() < 30_000,
@@ -4758,7 +4758,7 @@ mod stack_footprint_tests {
             .name("ocs-2mb-stack-check".to_string())
             .stack_size(2 * 1024 * 1024)
             .spawn(|| {
-                let mut app = OpenCADStudio::new_for_test();
+                let mut app = ThryvoCADStudio::new_for_test();
                 let (resp, _task) = app.control_request(serde_json::json!({"op": "state"}));
                 assert_eq!(resp["ok"], true);
             })

@@ -11,7 +11,7 @@ fn boxes_outside_pane_and_zero_area_use_full_pick() {
 
 #[test]
 fn keeps_latest_position_until_frame_and_respects_due_time() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().gesture.box_anchor = Some(Point::new(10.0, 10.0));
@@ -40,7 +40,7 @@ fn keeps_latest_position_until_frame_and_respects_due_time() {
 
 #[test]
 fn disabled_preview_never_queues_work() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.theme.model_space.selection_preview = 0;
@@ -54,7 +54,7 @@ fn incremental_box_hits_match_full_pick_when_growing_shrinking_and_switching_mod
     use document::entities::{BoundaryEdge, BoundaryPath, Hatch, Line, PolylineEdge};
     use document::types::{Vector2, Vector3};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);

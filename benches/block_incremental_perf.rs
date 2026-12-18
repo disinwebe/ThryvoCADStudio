@@ -1,4 +1,4 @@
-//! OpenCADStudio incremental block-invalidation benchmark suite.
+//! ThryvoCADStudio incremental block-invalidation benchmark suite.
 //!
 //! Measures end-to-end app update + next-frame `Scene::entity_wires()` rebuild
 //! across paths targeted by scoped block invalidation:
@@ -26,7 +26,7 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use OpenCADStudio::app::BlockBenchHarness;
+use ThryvoCADStudio::app::BlockBenchHarness;
 
 const BACKGROUND_LINES: usize = 10_000;
 const OTHER_BLOCKS: usize = 40;

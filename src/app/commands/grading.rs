@@ -10,7 +10,7 @@ use document::Handle;
 use iced::Task;
 
 use super::surfaces::{arch, arch_entity, layer_colours, new_layer, site_of, surface_name, surface_styles};
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::modules::civil::grading_tools::{
     CreateGradingCommand, Criteria, CriteriaTarget, GradingDeleteCommand, GradingInfillCommand, GradingPickCommand, Slope, GRADING_BUTTON, GRADING_CREATE, GRADING_DELETE, GRADING_FEATURE, GRADING_INFILL, GRADING_PICK,
@@ -314,7 +314,7 @@ fn fresh_doc(doc: &document::Document) -> GradingDoc {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The pallet state of the drawing in front (made with the drawing's
     /// defaults on first use).
     fn grading_doc(&mut self) -> &mut GradingDoc {
@@ -1525,42 +1525,42 @@ impl OpenCADStudio {
     }
 }
 
-fn start_create_grading_group(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_create_grading_group(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_create_grading_group();
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["CREATEGRADINGGROUP", "AECCCREATEGRADINGGROUP"], start_create_grading_group));
 
-fn start_grading_tools(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_grading_tools(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_grading_tools();
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["GRADINGTOOLS", "AECCGRADINGTOOLS"], start_grading_tools));
 
-fn start_grading_volume_tools(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_grading_volume_tools(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_grading_volume_tools();
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["GRADINGVOLUMETOOLS", "AECCGRADINGVOLUMETOOLS"], start_grading_volume_tools));
 
-fn start_create_grading_command(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_create_grading_command(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_create_grading();
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["CREATEGRADING", "AECCCREATEGRADING"], start_create_grading_command));
 
-fn start_infill(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_infill(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_grading_infill();
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["CREATEGRADINGINFILL", "AECCCREATEGRADINGINFILL"], start_infill));
 
-fn start_delete(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_delete(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_grading_delete();
     Some(app.finish_dispatch(command_text))
 }
@@ -1568,7 +1568,7 @@ fn start_delete(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Optio
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["DELETEGRADING", "AECCDELETEGRADING"], start_delete));
 
 /// The command-line hand-backs: `prefix args`.
-fn hand_back(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn hand_back(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let i = app.active_tab;
     app.tabs[i].active_cmd = None;
     let (prefix, args) = command_text.split_once(' ').unwrap_or((command_text, ""));

@@ -12,7 +12,7 @@ use document::entities::hatch::{BoundaryEdge, BoundaryPath, LineEdge};
 use document::entities::{Hatch, Line};
 use document::types::{Vector2, Vector3};
 use document::EntityType;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 fn add_line(scene: &mut Scene, x1: f64, y1: f64, x2: f64, y2: f64) {
     let mut line = Line::new();

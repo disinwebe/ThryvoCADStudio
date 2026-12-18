@@ -87,7 +87,7 @@ fn apply_xplode_overrides(piece: &mut document::EntityType, overrides: &XplodeOv
     }
 }
 
-fn selected_edge_body(app: &OpenCADStudio, tab: usize) -> Option<document::Handle> {
+fn selected_edge_body(app: &ThryvoCADStudio, tab: usize) -> Option<document::Handle> {
     let scene = &app.tabs.get(tab)?.scene;
     let selected = scene.selected_handles_in_order();
     let [handle] = selected.as_slice() else {
@@ -105,7 +105,7 @@ fn selected_edge_body(app: &OpenCADStudio, tab: usize) -> Option<document::Handl
 }
 
 fn solid_edge_sources(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     tab: usize,
 ) -> Vec<(document::Handle, ocs_solid::model::Brep)> {
     let handles = app.tabs[tab]
@@ -134,7 +134,7 @@ fn solid_edge_sources(
         .collect()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
 
     /// EXPLODE and BURST: break the selection into simple entities. BURST
     /// keeps a block reference's attribute values as text.
@@ -335,7 +335,7 @@ fn title_case(s: &str) -> String {
         .join(" ")
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// TXT2MTXT on the selection (in selection order), as one undo step.
     fn apply_txt2mtxt(&mut self, i: usize) {
         let scene = &self.tabs[i].scene;
@@ -709,7 +709,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_dimjogged(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimjogged(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::annotate::jogged_radius_dim::JoggedRadiusDimensionCommand;
     let defaults = crate::scene::creation_style::current_dimension_defaults(
         &app.tabs[i].scene.session.document,
@@ -728,7 +728,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// LEADER draws a leader line with an annotation; QLEADER is the same
 /// quick leader-plus-annotation operation.
-fn start_leader(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_leader(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::annotate::leader_cmd::LeaderCommand;
     let defaults = crate::scene::creation_style::current_dimension_defaults(
         &app.tabs[i].scene.session.document,
@@ -745,7 +745,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_leader
 ));
 
-fn start_mleader(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_mleader(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::annotate::mleader_cmd::MLeaderCommand;
     let name = app.tabs[i]
         .scene
@@ -808,7 +808,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_mleader
 ));
 
-fn start_tolerance(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_tolerance(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_tolerance_dialog(None);
     Some(app.finish_dispatch(command_text))
 }
@@ -818,7 +818,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_tolerance
 ));
 
-fn start_table(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_table(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_command_line_table();
     Some(app.finish_dispatch(command_text))
 }
@@ -828,7 +828,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_table
 ));
 
-fn start_tabledit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_tabledit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.table_edit_ui.table_edit_command_line = cmd == "-TABLEDIT" || app.script_answers();
     use crate::modules::annotate::table_cmd::TableditCommand;
@@ -843,7 +843,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_tabledit
 ));
 
-fn start_dimcontinue(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimcontinue(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = app.dim_continue_command(i, false);
     app.command_line.push_info(&cmd.prompt());
     app.tabs[i].active_cmd = Some(Box::new(cmd));
@@ -855,7 +855,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_dimcontinue
 ));
 
-fn start_dimbaseline(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimbaseline(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = app.dim_baseline_command(i, false);
     app.command_line.push_info(&cmd.prompt());
     app.tabs[i].active_cmd = Some(Box::new(cmd));
@@ -867,7 +867,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_dimbaseline
 ));
 
-fn start_qdim(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_qdim(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::annotate::qdim::QdimCommand;
     // Spaced like DIMBASELINE: by the drawing's DIMDLI.
     let dim_spacing = app.current_dimdli(i);
@@ -899,7 +899,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_qdim
 ));
 
-fn start_plotwindow(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_plotwindow(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::view::plot_window::PlotWindowCommand;
     let mut cmd = PlotWindowCommand::new();
     cmd.twist = app.model_plot_twist();
@@ -913,7 +913,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_plotwindow
 ));
 
-fn start_dview(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dview(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::view::dview::DviewCommand;
     let twist = {
         let scene = &app.tabs[i].scene;
@@ -934,7 +934,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_dview
 ));
 
-fn start_stretch(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_stretch(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     // With a prior selection the command goes directly to the base point
     // prompt, as it should behave. If selected by a crossing window, only
     // vertices within that window stretch (wholly enclosed objects move).
@@ -1029,7 +1029,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_stretch
 ));
 
-fn start_filletedge(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_filletedge(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::model::edge_cmd::{EdgeOperation, SolidEdgeCommand};
     let target = selected_edge_body(app, i);
     let bodies = solid_edge_sources(app, i);
@@ -1049,7 +1049,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_filletedge
 ));
 
-fn start_blend(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_blend(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::blend::BlendCommand;
     let all_entities: Vec<_> = app.tabs[i]
         .scene
@@ -1068,7 +1068,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_blend
 ));
 
-fn start_array(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_array(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -1096,7 +1096,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ARRAYCLASSIC: the Array window for the selected objects (#4937).
-fn start_arrayclassic(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_arrayclassic(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -1139,7 +1139,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_arrayclassic
 ));
 
-fn start_arraypolar(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_arraypolar(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -1166,7 +1166,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_arraypolar
 ));
 
-fn start_arraypath(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_arraypath(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -1199,7 +1199,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_arraypath
 ));
 
-fn start_array3d(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_array3d(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -1225,7 +1225,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_array3d
 ));
 
-fn start_chamferedge(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_chamferedge(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::model::edge_cmd::SolidEdgeCommand;
     let target = selected_edge_body(app, i);
     let header = &app.tabs[i].scene.session.document.header;
@@ -1256,7 +1256,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_chamferedge
 ));
 
-fn start_explode(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_explode(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.explode_selection(i, cmd == "BURST");
     Some(app.finish_dispatch(command_text))
@@ -1268,7 +1268,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// TXTEXP — text becomes the polylines of its character outlines.
-fn start_txtexp(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_txtexp(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let selected: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -1310,7 +1310,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// TXT2MTXT — TEXT / MTEXT combined into MTEXT. A preselection is
 /// used at once; otherwise the selection prompt with SEttings.
-fn start_txt2mtxt(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_txt2mtxt(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if !app.tabs[i].scene.session.selection_set.selected.is_empty() {
         return Some(app.dispatch_command("_TXT2MTXTSEL"));
     }
@@ -1334,7 +1334,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_txt2mtxt
 ));
 
-fn start_txt2mtxtsel(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_txt2mtxtsel(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.apply_txt2mtxt(i);
     Some(app.finish_dispatch("TXT2MTXT"))
 }
@@ -1344,7 +1344,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_txt2mtxtsel
 ));
 
-fn start_offset(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_offset(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::offset::{is_offsettable, OffsetCommand};
     let all_entities: Vec<_> = app.tabs[i]
         .scene
@@ -1379,7 +1379,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_offset
 ));
 
-fn start_extrim(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_extrim(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::trim::{is_trim_boundary_entity, ExtrimCommand};
     let all = app.tabs[i]
         .scene
@@ -1395,7 +1395,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_extrim
 ));
 
-fn start_extend(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_extend(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::trim::{is_trim_boundary_entity, ExtendCommand};
     // A linear or aligned dimension is extended but never bounds (#3434).
     let entities = app.tabs[i].scene.visible_entities_for_edit(|entity| {
@@ -1425,7 +1425,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_extend
 ));
 
-fn start_dimoverride(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimoverride(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::annotate::dimoverride::DimOverrideCommand;
     let document = &app.tabs[i].scene.session.document;
     let style = document
@@ -1485,7 +1485,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// DIMREASSOCIATE's Disassociated: every dimension of the space
 /// without associations.
-fn start_dimreassociate_disassociated(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimreassociate_disassociated(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let scene = &app.tabs[i].scene;
     let handles: Vec<document::Handle> = scene
@@ -1521,7 +1521,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 
 /// DIMREGEN: solve every association against the current geometry,
 /// drop each generated picture, and report what could not be solved.
-fn start_dimregen(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimregen(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::scene::ChangeKind;
     let (refreshed, broken, pictures, total, associated) = {
         let scene = &mut app.tabs[i].scene;
@@ -1614,7 +1614,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_dimregen
 ));
 
-fn start_tcase_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_tcase_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let opt = cmd.split_whitespace().nth(1).unwrap_or("").to_uppercase();
     let handles: Vec<document::Handle> = app.tabs[i]
@@ -1691,7 +1691,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_tcase_args,
 });
 
-fn start_tcircle_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_tcircle_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let mut shape = TCircleShape::Circle;
     let mut factor = 0.35;
@@ -1747,7 +1747,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_tcircle_args,
 });
 
-fn start_tcount_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_tcount_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let mut args = cmd.split_whitespace().skip(1);
 
@@ -1850,7 +1850,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_tcount_args,
 });
 
-fn start_table_link_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_table_link_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.place_command_line_link_table(&cmd["-TABLE _LINK ".len()..]);
     Some(app.finish_dispatch(command_text))
@@ -1863,7 +1863,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// ZOOM CENTER x y z <nX | height>: the view centred on the point,
 /// magnified by n or showing `height` drawing units top to bottom.
-fn start_zoom_center_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_center_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let words: Vec<&str> = cmd["ZOOM CENTER ".len()..].split_whitespace().collect();
     let coord = |k: usize| {
@@ -1903,7 +1903,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_zoom_center_args,
 });
 
-fn start_xplode_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xplode_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     match XplodeOverrides::parse(&cmd["XPLODE ".len()..]) {
         Ok(overrides) => app.xplode_selection(i, &overrides),
@@ -1917,7 +1917,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_xplode_args,
 });
 
-fn start_arctext_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_arctext_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let text = cmd.strip_prefix("ARCTEXT").unwrap_or("").trim().to_string();
     if text.is_empty() {
@@ -2022,7 +2022,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_arctext_args,
 });
 
-fn start_dimoverride_apply_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimoverride_apply_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let spec = cmd.trim_start_matches("DIMOVERRIDE_APPLY ").trim();
     // Arrowhead blocks and the text style are written as handles,
@@ -2126,7 +2126,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_dimoverride_apply_args,
 });
 
-fn start_textmask_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_textmask_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd
         .trim_start_matches('-')
@@ -2225,7 +2225,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// Apply the current dimension style to the selected dimensions.
 /// Overrides are cleared by default, as the reference asks; KEEP
 /// leaves them in place.
-fn start_dimupdate_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimupdate_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let argument = cmd
         .strip_prefix("DIMUPDATE")
@@ -2308,7 +2308,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_dimupdate_args,
 });
 
-fn start_textfit_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_textfit_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let target: f64 = match cmd
         .split_whitespace()
@@ -2385,7 +2385,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// TCASE <Upper|Lower|Sentence|Title> — change the case of the text in
 /// selected text and multiline-text objects.
-fn start_tcase(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_tcase(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::SelectThenKeywordCommand;
     let has_sel = !app.tabs[i].scene.selected_entities().is_empty();
     let c = SelectThenKeywordCommand::new(
@@ -2416,7 +2416,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// TEXTMASK                 mask the selection with the current offset
 /// TEXTMASK OFFSET <n>      set the mask offset (drawing units)
 /// TEXTMASK OFF             remove the masks from the selection (or all)
-fn start_textmask(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_textmask(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::SelectThenValueCommand;
     let has_sel = !app.tabs[i].scene.selected_entities().is_empty();
     let c = SelectThenValueCommand::new(
@@ -2438,7 +2438,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// rectangles. Options in any order on one line:
 /// TCIRCLE [Circles|Slots|Rectangles] [offset factor] [Constant|Variable]
 /// Enter alone takes Circles, 0.35 × the text height, Variable.
-fn start_tcircle(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_tcircle(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::SelectThenValueCommand;
     let has_sel = !app.tabs[i].scene.selected_entities().is_empty();
     let c = SelectThenValueCommand::new(
@@ -2459,7 +2459,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// (text width fit)
 /// TEXTFIT <width> — adjust the width factor of selected single-line
 /// text so its rendered width matches the target.
-fn start_textfit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_textfit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::SelectThenValueCommand;
     let has_sel = !app.tabs[i].scene.selected_entities().is_empty();
     let c = SelectThenValueCommand::new("TEXTFIT", "TEXTFIT  target width:", has_sel);
@@ -2476,7 +2476,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// (text sequential numbering)
 /// TCOUNT [start] — prefix selected single-line text with sequential
 /// numbers in reading order (top-to-bottom, then left-to-right).
-fn start_tcount(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_tcount(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::TCountCommand;
 
     let has_sel = !app.tabs[i].scene.selected_entities().is_empty();
@@ -2492,7 +2492,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_tcount
 ));
 
-fn start_table_2(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_table_2(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_table_insert();
     Some(app.finish_dispatch(command_text))
 }
@@ -2502,7 +2502,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_table_2
 ));
 
-fn start_zoom_extents_all(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_extents_all(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].scene.remember_current_view();
     app.tabs[i].scene.fit_all_model_viewports();
     app.command_line
@@ -2520,7 +2520,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_zoom_extents_all
 ));
 
-fn start_zoom_extents(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_extents(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].scene.remember_current_view();
     app.tabs[i].scene.fit_all();
     // It regenerates (measured: temporary graphics go, an open Traverse
@@ -2537,7 +2537,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_zoom_extents
 ));
 
-fn start_zoom_in(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_in(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].scene.remember_current_view();
     app.tabs[i].scene.zoom_camera(1.0 / 1.5);
     app.command_line.push_output(crate::t!("Zoom In").as_ref());
@@ -2549,7 +2549,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_zoom_in
 ));
 
-fn start_zoom_out(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_out(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].scene.remember_current_view();
     app.tabs[i].scene.zoom_camera(1.5);
     app.command_line
@@ -2563,7 +2563,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ZOOM ALL — fit the configured drawing limits.
-fn start_zoom_all(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_all(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].scene.remember_current_view();
     app.tabs[i].scene.fit_all_with_limits();
     app.tabs[i].scene.clear_temp_graphics();
@@ -2578,7 +2578,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_zoom_all
 ));
 
-fn start_zoom_previous(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_previous(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].scene.restore_previous_view() {
         app.command_line
             .push_output(crate::t!("Zoom Previous").as_ref());
@@ -2594,7 +2594,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_zoom_previous
 ));
 
-fn start_zoom_object(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_object(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -2625,7 +2625,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_zoom_object
 ));
 
-fn start_zoom_dynamic(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_dynamic(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].zoom_dynamic_mode = true;
     app.clear_navigation_hover(i);
     app.command_line.push_output(
@@ -2642,7 +2642,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_zoom_dynamic
 ));
 
-fn start_fillet(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_fillet(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if selected_edge_body(app, i).is_some() {
         use crate::modules::model::edge_cmd::{EdgeOperation, SolidEdgeCommand};
         let target = selected_edge_body(app, i);
@@ -2674,7 +2674,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_fillet
 ));
 
-fn start_chamfer(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_chamfer(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if selected_edge_body(app, i).is_some() {
         use crate::modules::model::edge_cmd::SolidEdgeCommand;
         let target = selected_edge_body(app, i);
@@ -2719,7 +2719,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// XPLODE — explode, then give every resulting object the
 /// properties named on the command line.
-fn start_xplode(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xplode(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.xplode_selection(i, &XplodeOverrides::default());
     Some(app.finish_dispatch(command_text))
 }
@@ -2734,7 +2734,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// reference counts too (#5127): its objects only bound, never change, so
 /// the EXPLODE refusal of xrefs does not apply here.
 fn trim_block_boundaries(
-    app: &OpenCADStudio,
+    app: &ThryvoCADStudio,
     i: usize,
 ) -> Vec<(document::Handle, Vec<document::EntityType>)> {
     use crate::modules::draw::modify::trim::is_trim_boundary_entity;
@@ -2811,7 +2811,7 @@ fn xref_block_entities(
     )
 }
 
-fn start_trim(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_trim(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::trim::{is_trim_boundary_entity, TrimCommand};
     // Only curves cut or get cut: text and the like stay out of
     // the working copy (#1978), and a block reference cuts only
@@ -2866,7 +2866,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// ARCTEXT <text> — lay the text out as one Text entity per character
 /// along the selected arc, each rotated to follow the tangent.
-fn start_arctext(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_arctext(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::SelectThenValueCommand;
     let has_sel = !app.tabs[i].scene.selected_entities().is_empty();
     let c = SelectThenValueCommand::new(
@@ -2887,7 +2887,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// DIMOVERRIDELIST: print every dimension variable that the
 /// selected dimensions override, one `DIMTXT = 4.0000` line per
 /// variable, or "No overrides." when none is overridden.
-fn start_dimoverridelist(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimoverridelist(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let handles = app.selected_editable_dimensions(i);
     if handles.is_empty() {
@@ -2967,7 +2967,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_dimoverridelist
 ));
 
-fn start_dimdisassociate(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimdisassociate(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let handles = app.selected_editable_dimensions(i);
     if handles.is_empty() {
@@ -3074,7 +3074,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// The Dimensions panel's text buttons: pick, then the option.
-fn start_dimtedit_angle(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dimtedit_angle(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::modules::annotate::dimtedit::DimTeditCommand;
     let option = match cmd {
@@ -3099,7 +3099,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_dimtedit_angle
 ));
 
-fn start_mleaderedit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_mleaderedit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::modules::annotate::mleader_edit::MLeaderEditCommand;
     let name = match cmd {
@@ -3124,7 +3124,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_mleaderedit
 ));
 
-fn start_zoom(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::view::zoom_window::ZoomWindowCommand;
     let new_cmd = ZoomWindowCommand::new();
     app.command_line.push_info(&new_cmd.prompt());
@@ -3138,7 +3138,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ZOOM SCALE — set zoom factor (e.g. "ZOOM SCALE 2" or "ZS 0.5")
-fn start_zoom_scale_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_zoom_scale_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd
         .strip_prefix("ZOOM SCALE ")
@@ -3191,11 +3191,11 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 #[cfg(test)]
 mod typed_unit_tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
 
     #[test]
     fn textmask_offset_reads_a_length() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.session.document.header.insertion_units = 4;

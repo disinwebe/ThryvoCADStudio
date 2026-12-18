@@ -6,8 +6,8 @@ use crate::input::spacemouse::NavigationMode;
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::messages::{PaneMsg, SpaceMouseMsg, ViewCubeMsg};
 
-fn fresh_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn fresh_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.tabs[app.active_tab]
         .scene
@@ -23,22 +23,22 @@ fn fresh_app() -> OpenCADStudio {
 /// A line typed at the command line and ended with Enter. A space already
 /// ends a word as Enter does, so a line with a space has gone in once it is
 /// typed; Enter then would be one more answer.
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     if text.is_empty() || !app.command_line.input.is_empty() {
         let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
     }
 }
 
-fn on_plane(app: &OpenCADStudio) -> bool {
+fn on_plane(app: &ThryvoCADStudio) -> bool {
     app.model_view_on_plane(app.active_tab)
 }
 
-fn locked(app: &OpenCADStudio) -> bool {
+fn locked(app: &ThryvoCADStudio) -> bool {
     app.plan_lock_on(app.active_tab)
 }
 
-fn prompt_open(app: &OpenCADStudio) -> bool {
+fn prompt_open(app: &ThryvoCADStudio) -> bool {
     app.tabs[app.active_tab].active_cmd.is_some()
 }
 
@@ -129,7 +129,7 @@ fn an_orbit_gesture_pans_while_locked() {
     assert_eq!(app.nav_drag_action(i), NavAction::Pan);
 }
 
-fn rotates(app: &OpenCADStudio) -> bool {
+fn rotates(app: &ThryvoCADStudio) -> bool {
     app.sync_spacemouse();
     app.space_mouse
         .spacemouse
@@ -147,12 +147,12 @@ fn the_spacemouse_does_not_rotate_while_locked() {
     assert!(!rotates(&app));
 }
 
-fn pick(app: &mut OpenCADStudio, mode: NavigationMode) {
+fn pick(app: &mut ThryvoCADStudio, mode: NavigationMode) {
     let _ = app.update(Message::SpaceMouse(SpaceMouseMsg::Mode(mode)));
 }
 
 /// The mode the menu marks, and the status bar text.
-fn shown(app: &OpenCADStudio) -> (NavigationMode, String) {
+fn shown(app: &ThryvoCADStudio) -> (NavigationMode, String) {
     (app.spacemouse_mode(), app.spacemouse_label())
 }
 
@@ -208,7 +208,7 @@ fn the_lock_changes_only_the_drawing_where_it_is_set() {
     let mut app = fresh_app();
     let first = app.active_tab;
     type_line(&mut app, "VIEW SWISO");
-    let mut other = OpenCADStudio::new_for_test().tabs.remove(0);
+    let mut other = ThryvoCADStudio::new_for_test().tabs.remove(0);
     other.is_start = false;
     app.tabs.push(other);
     let second = app.tabs.len() - 1;
@@ -233,7 +233,7 @@ fn the_option_is_the_start_state_of_drawings_opened_later() {
     let first = app.active_tab;
     let _ = app.update(Message::Options(OptionsMsg::PlanLockChanged(true)));
     assert!(!locked(&app), "an open drawing keeps its state");
-    let mut other = OpenCADStudio::new_for_test().tabs.remove(0);
+    let mut other = ThryvoCADStudio::new_for_test().tabs.remove(0);
     other.is_start = false;
     app.tabs.push(other);
     app.active_tab = app.tabs.len() - 1;
@@ -297,7 +297,7 @@ fn a_2d_mode_picked_under_the_lock_stays_after_it() {
 
 #[test]
 fn picking_3d_turns_the_lock_off_and_says_so() {
-    let said = |app: &OpenCADStudio| {
+    let said = |app: &ThryvoCADStudio| {
         app.command_line
             .history
             .iter()
@@ -337,7 +337,7 @@ fn the_older_mode_commands_pick_the_mode_and_the_zoom() {
 
 #[test]
 fn the_zoom_switch_acts_only_while_the_device_is_in_2d() {
-    let zooms = |app: &OpenCADStudio| {
+    let zooms = |app: &ThryvoCADStudio| {
         app.sync_spacemouse();
         app.space_mouse.spacemouse.test_view().unwrap().zoom
     };
@@ -391,13 +391,13 @@ fn esc_puts_back_the_view_as_it_was() {
 }
 
 /// Two model views side by side; the first one is active.
-fn split_app() -> OpenCADStudio {
+fn split_app() -> ThryvoCADStudio {
     let mut app = fresh_app();
     split(&mut app);
     app
 }
 
-fn split(app: &mut OpenCADStudio) {
+fn split(app: &mut ThryvoCADStudio) {
     let scene = &mut app.tabs[app.active_tab].scene;
     scene.split_active_pane(false);
     scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -407,7 +407,7 @@ fn split(app: &mut OpenCADStudio) {
 }
 
 /// The cursor enters a view, which makes it the active one.
-fn move_into(app: &mut OpenCADStudio, pane: usize) {
+fn move_into(app: &mut ThryvoCADStudio, pane: usize) {
     let position = iced::Point::new(40.0, 40.0);
     let _ = app.update(Message::Pane(PaneMsg::Move(pane, position)));
     let scene = &app.tabs[app.active_tab].scene;

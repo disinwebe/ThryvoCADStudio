@@ -1,4 +1,4 @@
-//! OpenCADStudio transform_entities dedup benchmark suite.
+//! ThryvoCADStudio transform_entities dedup benchmark suite.
 //!
 //! Measures the REAL production entry point `Scene::transform_entities` on a
 //! large ROTATE selection in two arms:
@@ -24,11 +24,11 @@ use std::time::Instant;
 
 use document::entities::{EntityType, Line};
 use document::types::{Handle, Vector3};
-use OpenCADStudio::command::EntityTransform;
-use OpenCADStudio::scene::parametric_constraints::{
+use ThryvoCADStudio::command::EntityTransform;
+use ThryvoCADStudio::scene::parametric_constraints::{
     ConstraintKind, ParametricRef, ParametricScope,
 };
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 const SELECTED: usize = 5000;
 const CONSTRAINTS: usize = 300;

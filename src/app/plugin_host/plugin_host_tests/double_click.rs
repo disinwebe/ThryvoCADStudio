@@ -13,11 +13,11 @@ thread_local! {
 
 /// A solid hatch over (0,0)–(10,10) carrying XDATA of `app_name`, and the
 /// viewport-local point at its centre.
-pub(super) fn app_with_owned_hatch(app_name: &str) -> (OpenCADStudio, Handle, iced::Point) {
+pub(super) fn app_with_owned_hatch(app_name: &str) -> (ThryvoCADStudio, Handle, iced::Point) {
     use document::entities::{BoundaryEdge, BoundaryPath, Hatch, PolylineEdge};
     use document::types::Vector2;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut hatch = Hatch::new();
@@ -69,7 +69,7 @@ pub(super) fn app_with_owned_hatch(app_name: &str) -> (OpenCADStudio, Handle, ic
 /// A double-click at `cursor`, through the model-space double-click
 /// handler. Driving it by clicks would time the pair with the wall clock,
 /// which a slow first update in a test build can push past the window.
-fn double_click(app: &mut OpenCADStudio, cursor: iced::Point) {
+fn double_click(app: &mut ThryvoCADStudio, cursor: iced::Point) {
     let i = app.active_tab;
     let (width, height) = app.tabs[i].scene.selection.borrow().view.vp_size;
     let bounds = iced::Rectangle {

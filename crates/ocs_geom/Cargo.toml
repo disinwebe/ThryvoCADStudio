@@ -3,7 +3,7 @@ name = "ocs_geom"
 version = "0.1.0"
 edition = "2021"
 license = "MPL-2.0"
-description = "OpenCADStudio's 2D curve algebra and the 3D space a curve lives in (from opencadkernel)"
+description = "ThryvoCADStudio's 2D curve algebra and the 3D space a curve lives in (from opencadkernel)"
 publish = false
 
 [lints]

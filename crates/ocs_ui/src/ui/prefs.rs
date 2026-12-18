@@ -27,7 +27,7 @@ pub enum RightClickMode {
     /// repeats the last command when idle); holding the button longer than
     /// `right_click_hold_ms` opens the shortcut menu.
     TimeSensitive,
-    /// Original Open CAD Studio behaviour: while a command runs the first
+    /// Original ThryvoCAD Studio behaviour: while a command runs the first
     /// right-click is Enter and a second consecutive one opens the menu;
     /// when idle a right-click opens the menu.
     EnterFirst,

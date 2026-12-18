@@ -1,4 +1,4 @@
-//! Shared expression engine for Open CAD Studio.
+//! Shared expression engine for ThryvoCAD Studio.
 //!
 //! Provides a single pure-Rust, span-preserving infix lexer, recursive-descent
 //! parser, AST, unit suffix table, and math/trig function library shared by:

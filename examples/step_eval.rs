@@ -11,7 +11,7 @@
 //! "faces", "closed"}]}`, one entry per body occurrence: every product
 //! counted as often as the assembly places it.
 
-use OpenCADStudio::io::step_import::{read, StepBody, StepModel};
+use ThryvoCADStudio::io::step_import::{read, StepBody, StepModel};
 
 fn body_json(body: &StepBody, mm: f64) -> serde_json::Value {
     let solid = &body.body;

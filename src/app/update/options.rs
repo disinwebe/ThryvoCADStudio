@@ -3,7 +3,7 @@
 use super::*;
 use crate::ui::window::options::OptionsMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_options(&mut self, msg: OptionsMsg) -> Task<Message> {
         let Some(msg) = self.prefs.apply_option(msg) else {
             self.persist_settings_if_changed();

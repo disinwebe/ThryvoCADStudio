@@ -93,7 +93,7 @@ impl Drop for InstalledPackage {
 /// Load the test plugin into the app's plugin manager, as startup does, and
 /// install it as an approved package for the restart to find.
 fn load(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     path: &std::path::Path,
 ) -> (
     String,
@@ -119,7 +119,7 @@ fn runner(id: &str) -> Option<std::sync::Arc<ocs_plugin_api::process::PluginProc
     crate::plugin::external::with_manager(|manager| manager.process(id))
 }
 
-fn has_ribbon_tab(app: &OpenCADStudio, id: &str) -> bool {
+fn has_ribbon_tab(app: &ThryvoCADStudio, id: &str) -> bool {
     crate::plugin::ribbon_modules_enabled(&app.plugin_ui.disabled_plugins)
         .iter()
         .any(|module| module.id() == id)
@@ -133,7 +133,7 @@ fn a_language_change_starts_the_loaded_plugins_again() {
     let _serial = crate::plugin::external::PROCESS_TESTS_LOCK
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let (id, before, _package) = load(&mut app, &path);
 
     let _ = app.update(Message::Options(OptionsMsg::LanguageChanged(crate::i18n::Language::EnUs)));
@@ -163,7 +163,7 @@ fn a_language_change_waits_for_an_open_plugin_dialog() {
     let _serial = crate::plugin::external::PROCESS_TESTS_LOCK
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let (id, before, _package) = load(&mut app, &path);
     app.open_plugin_dialog(ocs_plugin_api::dialog::DialogDef::new("Dialog"));
 
@@ -200,7 +200,7 @@ fn a_plugin_tab_is_titled_by_its_ribbon_module() {
     let _serial = crate::plugin::external::PROCESS_TESTS_LOCK
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     // Kept whole until the end: `load` may hand back more than the id.
     let loaded = load(&mut app, &path);
     let id = loaded.0.clone();

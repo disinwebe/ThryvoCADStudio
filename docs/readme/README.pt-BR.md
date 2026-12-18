@@ -2,8 +2,8 @@
   <a href="../../README.md">English</a> · <a href="README.bg.md">Български</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.cs.md">Čeština</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.fr.md">Français</a> · <a href="README.fi.md">Suomi</a> · <a href="README.de.md">Deutsch</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.hu.md">Magyar</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.lo.md">ລາວ</a> · <a href="README.pl.md">Polski</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ar.md">العربية</a> · <a href="README.uz.md">Özbekça</a>
 </p>
 
-<p align="center"><img src="../../assets/logo.svg" width="112" alt="Logotipo do Open CAD Studio"></p>
-<h1 align="center">Open CAD Studio</h1>
+<p align="center"><img src="../../assets/logo.svg" width="112" alt="Logotipo do ThryvoCAD Studio"></p>
+<h1 align="center">ThryvoCAD Studio</h1>
 <p align="center">Desenho 2D e modelagem 3D de código aberto para desktop e web, desenvolvido em Rust.</p>
 
 <p align="center">
@@ -19,11 +19,11 @@
   <a href="https://github.com/HakanSeven12/OpenCADStudio/discussions"><strong>Participar da discussão</strong></a>
 </p>
 
-<p align="center"><img src="../../site/workspace.png" alt="Área de trabalho do Open CAD Studio" width="100%"></p>
+<p align="center"><img src="../../site/workspace.png" alt="Área de trabalho do ThryvoCAD Studio" width="100%"></p>
 
 ## Visão geral
 
-Open CAD Studio é um aplicativo multiplataforma para desenho técnico, trabalho com layouts e modelagem de sólidos. Ele lê e grava desenhos DWG e DXF nativamente, com um núcleo de edição compartilhado entre as versões desktop e web.
+ThryvoCAD Studio é um aplicativo multiplataforma para desenho técnico, trabalho com layouts e modelagem de sólidos. Ele lê e grava desenhos DWG e DXF nativamente, com um núcleo de edição compartilhado entre as versões desktop e web.
 
 O projeto está em desenvolvimento ativo. Mantenha cópias de segurança de desenhos de produção importantes e relate problemas reproduzíveis pelo [GitHub Issues](https://github.com/HakanSeven12/OpenCADStudio/issues).
 
@@ -36,7 +36,7 @@ O projeto está em desenvolvimento ativo. Mantenha cópias de segurança de dese
 - **Renderização por GPU** — viewports 2D e 3D aceleradas por `wgpu`, com câmeras ortográfica e em perspectiva.
 - **Fluxos extensíveis** — plugins nativos, scripts de comandos, conversão sem interface e API de automação JSON baseada em linhas.
 
-<p align="center"><img src="../../site/modeling.png" alt="Modelo 3D no Open CAD Studio" width="100%"></p>
+<p align="center"><img src="../../site/modeling.png" alt="Modelo 3D no ThryvoCAD Studio" width="100%"></p>
 
 ## Fluxos de arquivos
 
@@ -67,31 +67,31 @@ Baixe todos os pacotes atuais na [versão mais recente](https://github.com/Hakan
 
 Escolha um destes pacotes x86-64 assinados:
 
-- `OpenCADStudio-*-windows-x86_64-installer.msi` — instalador recomendado com atalhos no menu Iniciar, associações DWG/DXF e miniaturas de desenhos.
-- `OpenCADStudio-*-windows-x86_64-portable.exe` — aplicativo independente; não requer instalação.
+- `ThryvoCADStudio-*-windows-x86_64-installer.msi` — instalador recomendado com atalhos no menu Iniciar, associações DWG/DXF e miniaturas de desenhos.
+- `ThryvoCADStudio-*-windows-x86_64-portable.exe` — aplicativo independente; não requer instalação.
 
 ### Linux
 
 Baixe o AppImage x86-64, torne-o executável e execute:
 
 ```bash
-chmod +x OpenCADStudio-*-linux-x86_64.AppImage
-./OpenCADStudio-*-linux-x86_64.AppImage
+chmod +x ThryvoCADStudio-*-linux-x86_64.AppImage
+./ThryvoCADStudio-*-linux-x86_64.AppImage
 ```
 
 ### macOS
 
 O pacote publicado para macOS é compatível com Apple Silicon:
 
-1. Baixe `OpenCADStudio-*-macos-arm64.dmg`.
-2. Abra a imagem e arraste `OpenCADStudio.app` para **Applications**.
+1. Baixe `ThryvoCADStudio-*-macos-arm64.dmg`.
+2. Abra a imagem e arraste `ThryvoCADStudio.app` para **Applications**.
 3. Se o Gatekeeper bloquear a primeira abertura, autorize o aplicativo em **System Settings → Privacy & Security**.
 
 O aplicativo possui assinatura ad hoc, mas atualmente não é notarizado pela Apple.
 
 ## Idiomas
 
-Open CAD Studio pode seguir o idioma do sistema ou usar um destes 23 idiomas de interface:
+ThryvoCAD Studio pode seguir o idioma do sistema ou usar um destes 23 idiomas de interface:
 
 > Árabe · Português do Brasil · Búlgaro · Tcheco · Holandês · Inglês · Finlandês · Francês · Alemão · Grego · Hindi · Húngaro · Italiano · Japonês · Coreano · Laosiano · Polonês · Russo · Chinês simplificado · Espanhol · Chinês tradicional · Turco · Vietnamita
 
@@ -120,11 +120,11 @@ Depois compile:
 
 ```bash
 git clone https://github.com/HakanSeven12/OpenCADStudio.git
-cd OpenCADStudio
-cargo build --release --bin OpenCADStudio
+cd ThryvoCADStudio
+cargo build --release --bin ThryvoCADStudio
 ```
 
-O binário resultante é gravado em `target/release/OpenCADStudio` (`OpenCADStudio.exe` no Windows).
+O binário resultante é gravado em `target/release/ThryvoCADStudio` (`ThryvoCADStudio.exe` no Windows).
 
 ### Web
 
@@ -146,10 +146,10 @@ trunk serve
 O binário desktop oferece conversão única e um servidor persistente sem interface:
 
 ```bash
-OpenCADStudio --export input.dwg output.dxf
-OpenCADStudio --serve
-OpenCADStudio --serve --port 4242
-OpenCADStudio --mcp
+ThryvoCADStudio --export input.dwg output.dxf
+ThryvoCADStudio --serve
+ThryvoCADStudio --serve --port 4242
+ThryvoCADStudio --mcp
 ```
 
 O servidor troca um objeto JSON por linha pela entrada/saída padrão ou por um socket TCP local. Consulte o [guia de automação](../automation/README.md).
@@ -183,14 +183,14 @@ Relatos de erros, pull requests focados, traduções, melhorias na documentaçã
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.opencadstudio.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.opencadstudio.com/star-history-light.svg">
-    <img alt="Estrelas e downloads de versões do Open CAD Studio" src="https://www.opencadstudio.com/star-history-light.svg">
+    <img alt="Estrelas e downloads de versões do ThryvoCAD Studio" src="https://www.opencadstudio.com/star-history-light.svg">
   </picture>
 </a>
 
 ## Apoie o projeto
 
-Se o Open CAD Studio ajuda no seu trabalho, apoie o desenvolvimento contínuo pelo [GitHub Sponsors](https://github.com/sponsors/HakanSeven12) ou [Patreon](https://www.patreon.com/HakanSeven12).
+Se o ThryvoCAD Studio ajuda no seu trabalho, apoie o desenvolvimento contínuo pelo [GitHub Sponsors](https://github.com/sponsors/HakanSeven12) ou [Patreon](https://www.patreon.com/HakanSeven12).
 
 ## Licença
 
-Open CAD Studio é distribuído sob a [Licença Pública Geral GNU v3.0](../../LICENSE).
+ThryvoCAD Studio é distribuído sob a [Licença Pública Geral GNU v3.0](../../LICENSE).

@@ -7,7 +7,7 @@
 //! every answer comes back as `_ANNOSCALEANS {state}\t{text}` and the next
 //! prompt is started from the state the answer leaves.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, CmdOption, CmdResult, InputKind};
 use document::Handle;
 use iced::Task;
@@ -370,7 +370,7 @@ inventory::submit!(super::AppCommandStart::internal(
     }
 ));
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// SELECTIONANNODISPLAY, a profile setting every drawing's scene follows.
     pub(crate) fn set_selection_anno_display(&mut self, value: i16) {
         self.prefs.selection_anno_display = value.clamp(0, 1);

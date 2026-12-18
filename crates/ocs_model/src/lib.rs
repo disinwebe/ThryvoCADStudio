@@ -1,4 +1,4 @@
-//! Open CAD Studio's drawing model: the entities and their geometry, display
+//! ThryvoCAD Studio's drawing model: the entities and their geometry, display
 //! styles, text and fonts, parametrics, filters, the calculator, catalogs
 //! and media pages. It knows nothing of the scene, the file code or the UI.
 

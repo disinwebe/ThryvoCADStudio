@@ -6,7 +6,7 @@ use crate::ui::popup::context_menu::MenuRow;
 #[cfg(test)]
 use super::plugin_host_tests::context_menu::{TEST_CONTEXT_MENU_OWNER, TEST_CONTEXT_MENU_PICKS};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The group of plugin entries the idle right-click menu ends with: the
     /// declared entries of every plugin whose manifest `xdata_apps` name an
     /// application of the XDATA of a selected entity, in load order.

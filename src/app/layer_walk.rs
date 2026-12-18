@@ -8,14 +8,14 @@
 //! closing the pallet with *Restore on exit* — the default — returns the
 //! drawing to exactly what it was.
 //!
-//! Rows are rebuilt from the layer table by [`OpenCADStudio::walk_rebuild`],
+//! Rows are rebuilt from the layer table by [`ThryvoCADStudio::walk_rebuild`],
 //! which `refresh_layer_panel` calls while a walk is open. That is how layers
 //! created, renamed or deleted by another command mid-walk reach the list.
 
 use iced::{Element, Fill, Task};
 use rustc_hash::{FxHashMap, FxHashSet};
 
-use super::{DocumentTab, Message, OpenCADStudio};
+use super::{DocumentTab, Message, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::ui::dock::PanelId;
 use crate::ui::window::layer_walk::{
@@ -23,7 +23,7 @@ use crate::ui::window::layer_walk::{
 };
 use document::Handle;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     // ── Open / close ──────────────────────────────────────────────────────
 
     /// LAYWALK: open the pallet with a fresh walk, or close the open one

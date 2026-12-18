@@ -38,7 +38,7 @@ use ocs_plugin_api::host::{
     CurveSegmentDef, ParametricChain, ParametricPlane, ParametricSegment, Ramp,
     MAX_PLUGIN_LIVE_ENTITIES,
 };
-use OpenCADStudio::parametric::{build_display_entities, sample_chain};
+use ThryvoCADStudio::parametric::{build_display_entities, sample_chain};
 
 const RUNS: usize = 5;
 const WARMUP: usize = 2;

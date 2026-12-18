@@ -10,7 +10,7 @@ use document::EntityType;
 use iced::Task;
 use serde_json::json;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::{PromptAnswers, PromptStep, ScriptPromptCommand};
 
 fn parse_xy(text: &str) -> Option<[f64; 2]> {
@@ -102,7 +102,7 @@ pub(crate) fn topo_grid(lo: [f64; 2], hi: [f64; 2], spacing: f64, size: f64, dec
     out
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn topo_grid_apply(&mut self, i: usize, args: &[String]) {
         let (Some(a), Some(b)) = (
             args.first().and_then(|t| parse_xy(t)),
@@ -142,7 +142,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_topo_grid(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_topo_grid(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let rest = command_text.split_once(' ').map_or("", |(_, rest)| rest).trim();
     if rest.is_empty() {
         use crate::command::CadCommand;

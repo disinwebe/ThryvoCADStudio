@@ -78,7 +78,7 @@ fn flow(answers: &[String]) -> PromptStep {
     step.unwrap_or_else(|step| step)
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn dispatch_clip_boundary(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let (verb, rest) = cmd.split_once(' ').unwrap_or((cmd, ""));
         if !verb.eq_ignore_ascii_case("CLIPBOUNDARY") {

@@ -8,9 +8,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use document::EntityType;
-use OpenCADStudio::entities::transform::EntityTransform;
-use OpenCADStudio::scene::view::dispatch::apply_transform;
-use OpenCADStudio::scene::view::transform::codec_transform;
+use ThryvoCADStudio::entities::transform::EntityTransform;
+use ThryvoCADStudio::scene::view::dispatch::apply_transform;
+use ThryvoCADStudio::scene::view::transform::codec_transform;
 
 use super::entity_transform_regression::{describe, entities, first_difference, transforms};
 

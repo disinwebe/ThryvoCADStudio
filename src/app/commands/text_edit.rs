@@ -1,6 +1,6 @@
 //! JUSTIFYTEXT, SCALETEXT and TEXTALIGN (Annotate > Text).
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::modules::annotate::text_edit::{
     align_anchor, align_positions, frame_size, is_text, justified, moved, parse_handles, scaled,
@@ -11,7 +11,7 @@ use crate::modules::draw::select::SelectObjectsCommand;
 use document::{EntityType, Handle};
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn dispatch_text_edit(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let (verb, rest) = cmd.split_once(char::is_whitespace).unwrap_or((cmd, ""));
         let rest = rest.trim();

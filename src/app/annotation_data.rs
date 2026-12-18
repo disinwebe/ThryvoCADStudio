@@ -9,7 +9,7 @@ use document::types::{Handle, Vector3};
 use document::{Document, EntityType};
 use iced::Task;
 
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::ui::window::annotation_data::{
     DataExtractionField, DataExtractionState, DataLinkChoice, DataLinkField, ExtractionBegin,
@@ -192,7 +192,7 @@ pub(crate) const DATA_LINK_DICTIONARY: &str = "ACAD_DATALINK";
 /// Data adapter of spreadsheet links.
 pub(crate) const EXCEL_LINK_ADAPTER: &str = "AcExcel";
 /// Data adapter of the links a data extraction table keeps to its settings.
-pub(crate) const EXTRACTION_LINK_ADAPTER: &str = "OpenCADStudio.DataExtraction.DataLinkAdapter";
+pub(crate) const EXTRACTION_LINK_ADAPTER: &str = "ThryvoCADStudio.DataExtraction.DataLinkAdapter";
 
 /// Whether a link adapter is a data extraction one: ours, or the adapter
 /// other extraction tools file their links under (`...DataExtraction.DxDataLinkAdapter`).
@@ -1836,7 +1836,7 @@ fn load_extractor_settings(state: &mut DataExtractionState, value: &serde_json::
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn reset_annotation_modal(&mut self, modal: ModalKind) {
         self.active_modal = Some(modal);
         self.reset_modal_geometry();
@@ -3519,7 +3519,7 @@ mod tests {
         use document::entities::{AttributeDefinition, AttributeEntity, Insert, Line};
         use document::types::Vector3;
 
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let doc = &mut app.tabs[i].scene.session.document;
@@ -3612,7 +3612,7 @@ mod tests {
         use document::types::Vector3;
         use glam::DVec3;
 
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let reference;

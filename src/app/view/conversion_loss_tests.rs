@@ -14,7 +14,7 @@ fn with_ui_test(test: impl FnOnce() + Send + 'static) {
         .unwrap_or_else(|error| std::panic::resume_unwind(error));
 }
 
-fn warning(app: &OpenCADStudio) -> Element<'_, Message> {
+fn warning(app: &ThryvoCADStudio) -> Element<'_, Message> {
     crate::ui::modal::modal(
         Space::new().width(Fill).height(Fill),
         "Save warning",
@@ -51,7 +51,7 @@ fn capture(ui: &mut Simulator<'_, Message>, name: &str) {
 #[test]
 fn conversion_loss_short_list_keeps_compact_dialog_and_existing_actions() {
     with_ui_test(|| {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.active_modal = Some(ModalKind::ConversionLoss);
         app.save_warnings.conversion_losses = vec!["First diagnostic".into(); 4];
         let mut ui =
@@ -75,7 +75,7 @@ fn conversion_loss_short_list_keeps_compact_dialog_and_existing_actions() {
 #[test]
 fn conversion_loss_long_list_scrolls_without_moving_actions() {
     with_ui_test(|| {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.active_modal = Some(ModalKind::ConversionLoss);
         app.save_warnings.conversion_losses = (1..=90).map(|i| format!("Diagnostic {i}")).collect();
         for (name, size, extra) in [
@@ -120,7 +120,7 @@ fn conversion_loss_long_list_scrolls_without_moving_actions() {
 #[test]
 fn conversion_loss_wrapped_and_unbroken_messages_remain_readable() {
     with_ui_test(|| {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.active_modal = Some(ModalKind::ConversionLoss);
         app.save_warnings.conversion_losses = vec![
             "A long diagnostic with multiple words that must wrap inside the available dialog width. ".repeat(6),
@@ -194,8 +194,8 @@ mod drawing_properties_loss {
         }
     }
 
-    fn app_with_properties() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_properties() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let info = &mut app.tabs[0].scene.session.document.summary_info;
         info.custom_properties = vec![
             ("Project".into(), "Bridge".into()),
@@ -206,7 +206,7 @@ mod drawing_properties_loss {
     }
 
     fn save_as(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         path: &std::path::Path,
         version: document::DxfVersion,
     ) -> Task<Message> {
@@ -226,7 +226,7 @@ mod drawing_properties_loss {
     fn last_saved_by_alone_saves_to_dwg_r2000_without_asking() {
         let scratch = Scratch::new("stamped");
         let path = scratch.0.join("old.dwg");
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.tabs[0].scene.session.document.summary_info.last_saved_by = "someone".into();
         let _ = run(save_as(&mut app, &path, document::DxfVersion::AC1015));
         assert_ne!(app.active_modal, Some(ModalKind::ConversionLoss));
@@ -314,7 +314,7 @@ mod drawing_properties_loss {
     fn nothing_to_lose_saves_to_dwg_r2000_without_asking() {
         let scratch = Scratch::new("empty");
         let path = scratch.0.join("old.dwg");
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = run(save_as(&mut app, &path, document::DxfVersion::AC1015));
         assert_eq!(app.active_modal, None);
         assert!(path.exists());

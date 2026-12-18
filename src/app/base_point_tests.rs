@@ -1,13 +1,13 @@
 //! The base point of an edit is a free point: Ortho and Polar have nothing to
 //! measure it from, though the selection's clicks are the last points.
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::ui::command_line::CommandLineMsg;
 use document::entities::{EntityType, LwPolyline};
 use document::types::Vector2;
 
 /// A closed square, 10 wide, seen from above in an 800 x 600 view.
-fn square() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn square() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.snapper.snap_enabled = false;
     app.snapper.grid_snap_on = false;
@@ -25,7 +25,7 @@ fn square() -> OpenCADStudio {
     app
 }
 
-fn click(app: &mut OpenCADStudio, x: f64, y: f64) {
+fn click(app: &mut ThryvoCADStudio, x: f64, y: f64) {
     let bounds = iced::Rectangle::with_size(iced::Size::new(800.0, 600.0));
     let at = app.tabs[app.active_tab]
         .scene
@@ -39,13 +39,13 @@ fn click(app: &mut OpenCADStudio, x: f64, y: f64) {
     let _ = app.on_viewport_left_release();
 }
 
-fn enter(app: &mut OpenCADStudio) {
+fn enter(app: &mut ThryvoCADStudio) {
     let _ = app.update(Message::CommandInput(String::new()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
 /// The lowest x of each polyline, in order.
-fn left_edges(app: &OpenCADStudio) -> Vec<f64> {
+fn left_edges(app: &ThryvoCADStudio) -> Vec<f64> {
     let mut edges: Vec<f64> = app.tabs[app.active_tab]
         .scene
         .session

@@ -9,7 +9,7 @@ fn message(event: IfcPlanMsg) -> Message {
     Message::ImportDialog(ImportDialogMsg::IfcPlan(event))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn begin_ifc_plan(&mut self) -> Task<Message> {
         use crate::app::ModalKind::IfcPlan;
         if self.focus_dialog(IfcPlan) {
@@ -446,7 +446,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Update session flags only for rows that did not stop at an upgrade offer.
     pub(crate) fn finish_xref_reload_flags(
         &mut self,
@@ -491,11 +491,11 @@ mod upgrade_tests {
         Document, EntityType, Handle,
     };
 
-    fn setup() -> (OpenCADStudio, tempfile::TempDir, Handle) {
+    fn setup() -> (ThryvoCADStudio, tempfile::TempDir, Handle) {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("building.ifc");
         std::fs::write(&path, ifc_plan::TWO_WALLS_FIXTURE).unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].current_path = Some(dir.path().join("host.dxf"));
@@ -568,7 +568,7 @@ mod upgrade_tests {
         app.post_ref_op(i);
         (app, dir, h)
     }
-    fn review_row(app: &mut OpenCADStudio) -> crate::ui::window::xref_manager::XrefRowId {
+    fn review_row(app: &mut ThryvoCADStudio) -> crate::ui::window::xref_manager::XrefRowId {
         let entry = app
             .xref_ui
             .xref_manager
@@ -582,7 +582,7 @@ mod upgrade_tests {
             .click_select(&row, crate::ui::window::xref_manager::SelectExtend::Single);
         row
     }
-    fn offer(app: &mut OpenCADStudio, dir: &std::path::Path, h: Handle) {
+    fn offer(app: &mut ThryvoCADStudio, dir: &std::path::Path, h: Handle) {
         app.refresh_xref_manager();
         let row = review_row(app);
         let i = app.active_tab;
@@ -605,7 +605,7 @@ mod upgrade_tests {
         );
     }
     fn apply_method(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         method: crate::ui::window::ifc_xref_details::DrawingMethod,
     ) {
         let row = review_row(app);
@@ -892,7 +892,7 @@ mod upgrade_tests {
         app.tabs[i].current_path = Some(dir.path().join("host.ifccad"));
         app.tabs[i].ifccad_session = Some(session.clone());
         assert!(!dir.path().join(name).exists());
-        let reload = |app: &mut OpenCADStudio| {
+        let reload = |app: &mut ThryvoCADStudio| {
             app.start_ifc_reload(Some(vec![block.value()]), Vec::new())
                 .unwrap()
         };
@@ -1158,7 +1158,7 @@ mod upgrade_tests {
         }
     }
     fn add_follow_dimension(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         block: Handle,
         midpoint: bool,
         two_anchors: bool,
@@ -1243,7 +1243,7 @@ mod upgrade_tests {
         app.post_ref_op(i);
         (dimension, handle, first, second)
     }
-    fn dimension_points(app: &OpenCADStudio, dimension: Handle) -> (Vector3, Vector3) {
+    fn dimension_points(app: &ThryvoCADStudio, dimension: Handle) -> (Vector3, Vector3) {
         let EntityType::Dimension(d) = app.tabs[app.active_tab]
             .scene
             .session
@@ -1294,13 +1294,13 @@ mod upgrade_tests {
                 .collect::<Vec<_>>();
             dimensions.sort();
             assert_eq!(dimensions.len(), 2);
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             let _ = app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             app.tabs[i].current_path = Some(dir.path().join("before.dxf"));
             app.tabs[i].scene.session.document = doc;
             app.post_ref_op(i);
-            let read_points = |app: &OpenCADStudio| {
+            let read_points = |app: &ThryvoCADStudio| {
                 dimensions
                     .iter()
                     .map(|h| dimension_points(app, *h))
@@ -1421,7 +1421,7 @@ mod upgrade_tests {
     fn actual_ifc_dimension_text_follows_source_edits_and_moved_insert() {
         let _lock = crate::headless_ui_lock();
         fn text_position(
-            app: &OpenCADStudio,
+            app: &ThryvoCADStudio,
             handle: Handle,
             style: &document::tables::DimStyle,
         ) -> Vector3 {
@@ -2145,7 +2145,7 @@ mod upgrade_tests {
     fn actual_ifc_choice_marker_disappears_after_remembering_a_method() {
         let _lock = crate::headless_ui_lock();
         let (mut app, dir, block) = setup();
-        fn marker(app: &OpenCADStudio) -> bool {
+        fn marker(app: &ThryvoCADStudio) -> bool {
             let doc = &app.tabs[app.active_tab].scene.session.document;
             let view = app.xref_ui.xref_manager.view(
                 900.,

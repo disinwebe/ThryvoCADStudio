@@ -14,7 +14,7 @@ use std::time::Instant;
 use ocs_geom::geom2d::{
     signed_area, triangulate_rings, Curve, Polyline, PolylineVertex,
 };
-use OpenCADStudio::scene::pick::xclip::clip_hatch_boundary;
+use ThryvoCADStudio::scene::pick::xclip::clip_hatch_boundary;
 
 #[path = "support/harness.rs"]
 mod harness;
@@ -185,7 +185,7 @@ fn build_xclip_hatch_fixture() -> (Vec<[f32; 2]>, [f64; 2], Vec<[f64; 2]>) {
 
 fn main() {
     let mut runner = BenchmarkRunner::new(
-        "OpenCADStudio 2D Polygon Overlay & Clipping Benchmark",
+        "ThryvoCADStudio 2D Polygon Overlay & Clipping Benchmark",
         "polygon_overlay_metrics.json",
     );
 

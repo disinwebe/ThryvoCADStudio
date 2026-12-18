@@ -42,7 +42,7 @@ fn block_actions_topology_save_updates_values_members_properties_and_history() {
             value: actions::Value::Point(glam::DVec3::new(x, 0., 0.)),
         }));
     }
-    let check = |app: &OpenCADStudio, end: f64, center: f64| {
+    let check = |app: &ThryvoCADStudio, end: f64, center: f64| {
         let doc = &app.tabs[app.active_tab].scene.session.document;
         for (insert, delta) in [(reference, 2.), (second, 4.)] {
             let EntityType::Insert(ins) = doc.get_entity(insert).unwrap() else {
@@ -393,7 +393,7 @@ fn block_actions_set_edit_refresh_local_history_discard_save_and_drawing_history
         .id;
     assert!(app.start_test_action_grip(reference, grip));
     feed(&mut app, "12,0");
-    let check = |app: &OpenCADStudio, start: f64, center: f64| {
+    let check = |app: &ThryvoCADStudio, start: f64, center: f64| {
         let doc = &app.tabs[app.active_tab].scene.session.document;
         let EntityType::Insert(ins) = doc.get_entity(reference).unwrap() else {
             panic!()

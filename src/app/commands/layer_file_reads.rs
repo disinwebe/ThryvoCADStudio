@@ -2,7 +2,7 @@
 //! layer state, a mapping list, a standards drawing), read off the UI
 //! thread. Each command reads its words at once (a bad word is an error
 //! before any read), a worker reads the files, and the command goes on
-//! when the read ends ([`OpenCADStudio::finish_layer_file_read`]): in the
+//! when the read ends ([`ThryvoCADStudio::finish_layer_file_read`]): in the
 //! drawing it was started for, or in the Layer Translator window while it
 //! is open.
 
@@ -33,7 +33,7 @@ fn shown(path: &Option<PathBuf>) -> String {
         .unwrap_or_default()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Reads `files` off the UI thread for drawing `i`; `job` goes on when
     /// the read ends.
     pub(in crate::app) fn read_layer_files(
@@ -152,7 +152,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The Layer Translator window's standards file when it is read.
     pub(in crate::app) fn take_layer_translator_targets(
         &mut self,
@@ -187,8 +187,8 @@ mod tests {
     use super::*;
     use crate::app::ModalKind;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -225,7 +225,7 @@ mod tests {
         path
     }
 
-    fn has_state(app: &OpenCADStudio, name: &str) -> bool {
+    fn has_state(app: &ThryvoCADStudio, name: &str) -> bool {
         app.tabs[app.active_tab]
             .scene
             .session.document
@@ -233,7 +233,7 @@ mod tests {
             .is_some()
     }
 
-    fn output(app: &OpenCADStudio) -> String {
+    fn output(app: &ThryvoCADStudio) -> String {
         app.command_line.history_plain_text()
     }
 

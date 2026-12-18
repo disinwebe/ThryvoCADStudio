@@ -4,10 +4,10 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::window::surface_list::{SurfaceList, SurfaceListMsg};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// A drawing that opens with a large surface asks whether to draw its
     /// large surfaces with less detail (measured: from about 272 000 grid
     /// nodes or 256 000 TIN vertices).

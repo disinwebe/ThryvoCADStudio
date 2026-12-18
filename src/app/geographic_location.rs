@@ -1,12 +1,12 @@
 //! GEOGRAPHICLOCATION: edit the root drawing CRS as native GEODATA.
 
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use crate::io::crs::{self, CrsDefinition};
 use crate::ui::window::geographic_location::{GeographicLocationMsg, State};
 use document::objects::GeoData;
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn open_geographic_location(&mut self) {
         let document = &self.tabs[self.active_tab].scene.session.document;
         let definition = crs::model_space_geo_data(document)
@@ -109,36 +109,36 @@ mod tests {
     use super::*;
     use document::objects::ObjectType;
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.tabs[app.active_tab].dirty = false;
         app
     }
 
-    fn undo_len(app: &mut OpenCADStudio) -> usize {
+    fn undo_len(app: &mut ThryvoCADStudio) -> usize {
         app.finish_all_pending_history();
         app.tabs[app.active_tab].history.undo_stack.len()
     }
 
-    fn apply(app: &mut OpenCADStudio, definition: &str) {
+    fn apply(app: &mut ThryvoCADStudio, definition: &str) {
         let _ = app.update(Message::GeographicLocation(
             GeographicLocationMsg::Definition(definition.to_string()),
         ));
         let _ = app.update(Message::GeographicLocation(GeographicLocationMsg::Apply));
     }
 
-    fn open_and_apply(app: &mut OpenCADStudio, definition: &str) {
+    fn open_and_apply(app: &mut ThryvoCADStudio, definition: &str) {
         let _ = app.dispatch_command("GEOGRAPHICLOCATION");
         apply(app, definition);
     }
 
-    fn geo(app: &OpenCADStudio) -> &GeoData {
+    fn geo(app: &ThryvoCADStudio) -> &GeoData {
         crs::model_space_geo_data(&app.tabs[app.active_tab].scene.session.document)
             .expect("model-space GEODATA")
     }
 
-    fn cache_has(app: &OpenCADStudio, handle: document::Handle) -> bool {
+    fn cache_has(app: &ThryvoCADStudio, handle: document::Handle) -> bool {
         let scene = &app.tabs[app.active_tab].scene;
         crate::entities::object_data::geo_objects(&scene.caches.object_data_cache).contains(&handle)
     }

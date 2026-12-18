@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Screen positions of the UCS-icon grips (origin + axis tips, absolute px)
     /// for the active pane, or `None` when the icon is not shown / not anchored
     /// at its on-screen origin / a command is active. The single source of truth

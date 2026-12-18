@@ -1293,7 +1293,7 @@ pub mod web_diag {
                 };
                 title.set_id("ocs-err-title");
                 title.set_text_content(Some(
-                    crate::t!("OpenCADStudio renderer error — copy this into a bug report:")
+                    crate::t!("ThryvoCADStudio renderer error — copy this into a bug report:")
                         .as_ref(),
                 ));
                 let Ok(copy_btn) = doc.create_element("button") else {

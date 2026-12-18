@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::io::office::{convert_docx_to_pdf, soffice};
 use crate::ui::messages::FileImportMsg;
 use iced::Task;
@@ -15,7 +15,7 @@ inventory::submit!(crate::command::CommandRegistration {
 
 const MISSING_LIBREOFFICE: &str = "DOCX import requires LibreOffice Writer (soffice).";
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn offer_docx_drop(&mut self, path: PathBuf) -> Task<Message> {
         let tab = &self.tabs[self.active_tab];
         self.dialogs.import_dialogs.docx_drop_queue.push_back(
@@ -167,7 +167,7 @@ mod tests {
     fn docx_import_queues_drops_during_a_command_and_escape_skips_only_one() {
         use crate::ui::command_line::CommandLineMsg;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::Command("LINE".into()));
         assert!(app.tabs[app.active_tab].active_cmd.is_some());
@@ -220,7 +220,7 @@ mod tests {
         let temp = tempfile::tempdir().unwrap();
         let docx = temp.path().join("drawing title.v2.docx");
         write_test_docx(&docx);
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::DocumentFile(crate::ui::messages::DocumentFileMsg::FileDropped(docx.clone())));
         assert!(app.dialog_open(crate::app::ModalKind::DocxDrop));
@@ -247,7 +247,7 @@ mod tests {
         let folder = tempfile::tempdir().unwrap();
         let docx = folder.path().join("Antet draft.docx");
         write_test_docx(&docx);
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::DocumentFile(crate::ui::messages::DocumentFileMsg::FileDropped(docx.clone())));
         let task = app.update_root(Message::CommandLine(

@@ -8,7 +8,7 @@
 // The list records what happens; it does not say that each entry is correct.
 
 use document::{Document, EntityType};
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 use super::entity_transform_regression::{describe, entities, first_difference};
 
@@ -40,9 +40,9 @@ const KNOWN_DIFFERENCES: &[(&str, &str, &str)] = &[
 ];
 
 fn roundtrip(doc: &Document, ext: &str) -> Result<Document, String> {
-    let bytes = OpenCADStudio::io::save_to_bytes(doc, ext, doc.version)
+    let bytes = ThryvoCADStudio::io::save_to_bytes(doc, ext, doc.version)
         .map_err(|error| format!("save: {error}"))?;
-    OpenCADStudio::io::load_bytes(&format!("sweep.{ext}"), bytes)
+    ThryvoCADStudio::io::load_bytes(&format!("sweep.{ext}"), bytes)
         .map_err(|error| format!("reload: {error}"))
 }
 

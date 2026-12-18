@@ -2,7 +2,7 @@
 //! ATTSYNC, INSBASE, and the BATTMAN check for attributed blocks. The
 //! interactive steps live in `modules::insert::block_cmdline`.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::insert::block_cmdline::{
     AttsyncCommand, BlockReplaceCommand, BlockTable, DashBeditCommand, DashBlockCommand,
     DashWblockCommand, WblockSource,
@@ -14,7 +14,7 @@ use crate::ui::window::wblock::WblockMsg;
 // `SETVAR ?` (`modules::registry::VariableNames`).
 inventory::submit!(crate::modules::registry::VariableNames(|| vec!["INSBASE"]));
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
 
     fn start_block_cmdline(&mut self, i: usize, command: Box<dyn crate::command::CadCommand>) {
         self.command_line.push_info(&command.prompt());
@@ -485,7 +485,7 @@ inventory::submit!(crate::command::CommandStart::new(&["ATTREDEF"], || {
     ))
 }));
 
-fn start_block(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_block(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let preselected: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -506,7 +506,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_block
 ));
 
-fn start_wblock(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wblock(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.lifecycle.read_only {
         app.command_line.push_error(
             crate::t!("Read-only session (--read-only): saving is disabled.").as_ref(),
@@ -531,7 +531,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_wblock
 ));
 
-fn start_bedit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bedit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].refedit_session.is_some() {
         app.command_line.push_error(
             crate::t!("BEDIT: finish the active REFEDIT (REFCLOSE) first.").as_ref(),
@@ -550,7 +550,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// BLOCKREPLACE — retarget references of one block to another and
 /// rebuild their attributes from the new definition.
-fn start_blockreplace(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_blockreplace(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let doc = &app.tabs[i].scene.session.document;
     let preselected: Vec<_> = app.tabs[i].scene.session.selection_set.selected.iter().copied().collect();
     let command = BlockReplaceCommand::new(BlockTable::of(doc), reference_blocks(doc), &preselected);
@@ -564,7 +564,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_blockreplace
 ));
 
-fn start_insbase(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_insbase(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let base = app.current_insertion_base(i);
     let command = crate::modules::insert::base_point::BaseCommand::insbase(base);
     app.start_block_cmdline(i, Box::new(command));
@@ -576,7 +576,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_insbase
 ));
 
-fn start_wblockfile_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wblockfile_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.lifecycle.read_only {
         app.command_line.push_error(
@@ -598,7 +598,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_wblockfile_args,
 });
 
-fn start_wblockwrite_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wblockwrite_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.tabs[i].active_cmd = None;
     let Ok(request) =
@@ -646,7 +646,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_wblockwrite_args,
 });
 
-fn start_attsyncblock_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attsyncblock_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.tabs[i].active_cmd = None;
     // Several blocks (a wildcard name) are separated by tabs and share one
@@ -666,7 +666,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_attsyncblock_args,
 });
 
-fn start_attredef_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attredef_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let name = cmd["ATTREDEF ".len()..].trim().to_string();
     if name.is_empty() {
@@ -683,7 +683,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_attredef_args,
 });
 
-fn start_blockreplace_apply_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_blockreplace_apply_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.tabs[i].active_cmd = None;
     let rest = &cmd["_BLOCKREPLACE_APPLY ".len()..];
@@ -721,7 +721,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_blockreplace_apply_args,
 });
 
-fn start_attman_pick_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attman_pick_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.tabs[i].active_cmd = None;
     Some(app.attman_picked(i, cmd["_ATTMAN_PICK".len()..].trim()))
@@ -754,7 +754,7 @@ fn reference_blocks(doc: &document::Document) -> rustc_hash::FxHashMap<document:
         .collect()
 }
 
-fn start_attsync(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attsync(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let doc = &app.tabs[i].scene.session.document;
     let table = BlockTable::of(doc);
     let references = reference_blocks(doc);
@@ -767,7 +767,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_attsync
 ));
 
-fn start_attman_args(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attman_args(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     if BlockTable::of(&app.tabs[i].scene.session.document)
         .attributed
         .is_empty()

@@ -13,7 +13,7 @@ workspace = true
 
 # Android only: elsewhere the crate is empty, so workspace builds skip past it.
 [target.'cfg(target_os = "android")'.dependencies]
-OpenCADStudio = { path = ".." }
+ThryvoCADStudio = { path = ".." }
 iced = { git = "https://github.com/iced-rs/iced.git", rev = "23604ff22ab0aad9e00b9327cb7b8546ed84db39" }
 rfd_android = { path = "../crates/rfd_android" }
 log = "0.4"
@@ -25,7 +25,7 @@ winit = { git = "https://github.com/iced-rs/winit.git", rev = "05b8ff17a06562f0a
 
 [package.metadata.android]
 package = "org.opencadstudio.app"
-apk_name = "OpenCADStudio"
+apk_name = "ThryvoCADStudio"
 build_targets = ["x86_64-linux-android", "aarch64-linux-android"]
 runtime_libs = "runtime_libs"
 resources = "res"
@@ -36,7 +36,7 @@ min_sdk_version = 26
 target_sdk_version = 34
 
 [package.metadata.android.application]
-label = "Open CAD Studio"
+label = "ThryvoCAD Studio"
 icon = "@mipmap/ic_launcher"
 # OcsActivity (java/, added by build-apk.sh): NativeActivity plus the file
 # picker and links.

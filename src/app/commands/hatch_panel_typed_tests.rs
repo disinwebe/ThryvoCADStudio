@@ -2,7 +2,7 @@
 //! with its kind. The angle boxes show degrees, so a plain number stays
 //! degrees; a unit name converts.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::draw::draw::hatch::{HatchFill, HatchSettings};
 use crate::ui::window::gradient_editor::{GradientEditorState, GradientMsg};
 use crate::ui::window::graphic_attributes::GraphicAttributesMsg;
@@ -10,8 +10,8 @@ use crate::ui::window::hatch_panel::HatchPanelMsg as M;
 
 /// HATCH running in a new millimetre drawing whose angles show in grads,
 /// with this thread's unit context read from it.
-fn hatching_in_grads() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn hatching_in_grads() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -23,7 +23,7 @@ fn hatching_in_grads() -> OpenCADStudio {
     app
 }
 
-fn settings(app: &OpenCADStudio) -> HatchSettings {
+fn settings(app: &ThryvoCADStudio) -> HatchSettings {
     app.tabs[app.active_tab]
         .active_cmd
         .as_ref()
@@ -79,7 +79,7 @@ fn the_hatch_panel_reads_each_box_with_its_kind() {
 }
 
 /// A gradient hatch, selected, with the gradient editor open on it.
-fn gradient_editor_on_a_hatch(app: &mut OpenCADStudio) -> document::Handle {
+fn gradient_editor_on_a_hatch(app: &mut ThryvoCADStudio) -> document::Handle {
     use document::entities::{BoundaryEdge, BoundaryPath, Hatch, PolylineEdge};
     let mut hatch = Hatch::new();
     hatch.gradient_color.enabled = true;
@@ -106,13 +106,13 @@ fn gradient_editor_on_a_hatch(app: &mut OpenCADStudio) -> document::Handle {
     handle
 }
 
-fn gradient(app: &mut OpenCADStudio, message: GradientMsg) {
+fn gradient(app: &mut ThryvoCADStudio, message: GradientMsg) {
     let _ = app.update(Message::GraphicAttributes(GraphicAttributesMsg::Gradient(
         message,
     )));
 }
 
-fn gradient_angle_deg(app: &OpenCADStudio, handle: document::Handle) -> f64 {
+fn gradient_angle_deg(app: &ThryvoCADStudio, handle: document::Handle) -> f64 {
     match app.tabs[app.active_tab]
         .scene
         .session

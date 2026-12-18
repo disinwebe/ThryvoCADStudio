@@ -7,7 +7,7 @@ use document::types::{Color, Vector2};
 use document::{EntityType, Handle};
 use iced::Task;
 
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::modules::civil::parcel_layout::{LayoutMark, ParcelLayoutCommand, Picks, Step, Tool, LAYOUT_ACCEPT, LAYOUT_ADD, LAYOUT_END, LAYOUT_FREE, LAYOUT_JOIN, LAYOUT_PI, LAYOUT_PICK, LAYOUT_SOLVE, LAYOUT_TOOL};
 use crate::modules::civil::parcel_solve::{self as solve, Frontage, Sizing};
 use glam::{DVec2, DVec3};
@@ -181,7 +181,7 @@ fn label_points(line: &LotLine, others: &[&LotLine]) -> Vec<(usize, f64, Vector2
     out
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Create Parcels - From objects (with the lines picked) or - Layout,
     /// with the measured defaults: the drawing's sites (a new "Site 1"
     /// without one), the styles the command's settings give, the layers
@@ -1292,7 +1292,7 @@ fn arch_name(doc: &document::Document, h: Handle) -> Option<String> {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The lot line piece a pick took: the picked lot line's nearest piece,
     /// or (a parcel picked on its boundary) the nearest piece of any lot
     /// line; nothing when no lot line or parcel lay under the pick.
@@ -1484,7 +1484,7 @@ pub(super) fn parcel_ring_in(doc: &document::Document, parcel: Handle) -> Option
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
 
     /// The parcel a pick names: its record, else the one around the point.
     fn layout_parcel(&self, h: u64, at: DVec2) -> Option<Handle> {
@@ -1815,7 +1815,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Pick from Drawing answered (`site|style [handle]`): the site the
     /// object lies in, or the parcel's style, becomes the window's; the
     /// window comes back either way.
@@ -2564,7 +2564,7 @@ pub(in crate::app) fn local_stamp(secs: Option<f64>) -> String {
     format!("{d}.{m:02}.{y} {:02}:{:02}:{:02}", rest / 3600, rest % 3600 / 60, rest % 60)
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn style_list(&self, list: StyleList) -> (Vec<(String, u64)>, usize) {
         let Some(w) = self.dialogs.parcel_dialogs.create.as_ref() else { return (Vec::new(), 0) };
         match list {
@@ -3228,7 +3228,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_editsite(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_editsite(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     let i = app.active_tab;
     let c = crate::modules::civil::parcel_layout::DialogPickCommand::new("editsite");
@@ -3242,7 +3242,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_editsite
 ));
 
-fn start_editparcelnumbers(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_editparcelnumbers(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_parcel_renumber(false);
     Some(app.finish_dispatch(command_text))
 }
@@ -3252,7 +3252,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_editparcelnumbers
 ));
 
-fn start_renumber_path(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_renumber_path(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let i = app.active_tab;
     app.tabs[i].active_cmd = None;
     app.parcel_renumber_path(&command_text[crate::modules::civil::parcel_layout::RENUMBER.len()..]);
@@ -3261,7 +3261,7 @@ fn start_renumber_path(app: &mut OpenCADStudio, command_text: &str, _i: usize) -
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: crate::modules::civil::parcel_layout::RENUMBER, start: start_renumber_path });
 
-fn start_dialog_pick(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_dialog_pick(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let i = app.active_tab;
     app.tabs[i].active_cmd = None;
     app.parcel_dialog_pick(&command_text[crate::modules::civil::parcel_layout::DIALOG_PICK.len()..]);
@@ -3270,49 +3270,49 @@ fn start_dialog_pick(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> 
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: crate::modules::civil::parcel_layout::DIALOG_PICK, start: start_dialog_pick });
 
-fn start_layout_pick(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layout_pick(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let task = app.parcel_layout_pick(&command_text[LAYOUT_PICK.len()..]);
     Some(task.chain(app.finish_dispatch(command_text)))
 }
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: LAYOUT_PICK, start: start_layout_pick });
 
-fn start_layout_solve(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layout_solve(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.parcel_layout_solve(&command_text[LAYOUT_SOLVE.len()..]);
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: LAYOUT_SOLVE, start: start_layout_solve });
 
-fn start_layout_accept(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layout_accept(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.parcel_layout_accept(command_text[LAYOUT_ACCEPT.len()..].trim() != "N");
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: LAYOUT_ACCEPT, start: start_layout_accept });
 
-fn start_layout_free(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layout_free(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.parcel_layout_free(&command_text[LAYOUT_FREE.len()..]);
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: LAYOUT_FREE, start: start_layout_free });
 
-fn start_layout_pi(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layout_pi(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.parcel_layout_pi(&command_text[LAYOUT_PI.len()..]);
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: LAYOUT_PI, start: start_layout_pi });
 
-fn start_layout_join(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layout_join(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.parcel_layout_join();
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: LAYOUT_JOIN, start: start_layout_join });
 
-fn start_createparcelbylayout(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createparcelbylayout(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_parcel_layout();
     Some(app.finish_dispatch(command_text))
 }
@@ -3322,7 +3322,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_createparcelbylayout
 ));
 
-fn start_layout_tool(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layout_tool(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let tool = command_text[LAYOUT_TOOL.len()..].trim().to_string();
     let task = app.parcel_layout_tool(&tool);
     Some(task.chain(app.finish_dispatch(command_text)))
@@ -3330,14 +3330,14 @@ fn start_layout_tool(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> 
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: LAYOUT_TOOL, start: start_layout_tool });
 
-fn start_layout_add(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layout_add(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.parcel_layout_add(&command_text[LAYOUT_ADD.len()..]);
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: LAYOUT_ADD, start: start_layout_add });
 
-fn start_layout_end(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layout_end(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.close_parcel_layout())
 }
 

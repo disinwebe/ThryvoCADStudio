@@ -1,6 +1,6 @@
 use super::*;
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use document::EntityType;
 use glam::DVec3;
 
@@ -9,7 +9,7 @@ fn shift_click_takes_a_whole_object_out_of_stretch() {
     use crate::modules::draw::modify::stretch::StretchCommand;
     use document::entities::Line;
     use document::types::Vector3;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.prefs.show_ucs_icon = false;

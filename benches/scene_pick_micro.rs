@@ -40,10 +40,10 @@ use document::types::Vector3;
 use document::{EntityType, Handle};
 use glam::{DVec3, Mat4};
 use iced::{Point as ScreenPoint, Rectangle};
-use OpenCADStudio::scene::model::wire_model::WireModel;
-use OpenCADStudio::scene::pick::hit_test::click_hits_all;
-use OpenCADStudio::scene::pick::interaction_index::InteractionIndex;
-use OpenCADStudio::scene::{ChangeKind, Scene};
+use ThryvoCADStudio::scene::model::wire_model::WireModel;
+use ThryvoCADStudio::scene::pick::hit_test::click_hits_all;
+use ThryvoCADStudio::scene::pick::interaction_index::InteractionIndex;
+use ThryvoCADStudio::scene::{ChangeKind, Scene};
 
 const RUNS: usize = 5;
 const WARMUP: usize = 1;

@@ -55,8 +55,8 @@ fn drawing_with_image(folder: &std::path::Path, reference: &str) -> PathBuf {
 }
 
 /// Opens `path` as a click on it does.
-fn open(path: &std::path::Path) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn open(path: &std::path::Path) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     // The question needs a window.
     app.lifecycle.headless = false;
     let task = app.update(Message::FileOpen(FileOpenMsg::OpenRecent(path.into())));
@@ -65,19 +65,19 @@ fn open(path: &std::path::Path) -> OpenCADStudio {
     app
 }
 
-fn answer(app: &mut OpenCADStudio, answer: ServerMsg) {
+fn answer(app: &mut ThryvoCADStudio, answer: ServerMsg) {
     let task = app.update(Message::Server(answer));
     app.drive_headless_task(task).unwrap();
 }
 
-fn asked(app: &OpenCADStudio) -> Vec<String> {
+fn asked(app: &ThryvoCADStudio) -> Vec<String> {
     let open = app.active_modal == Some(ModalKind::ServerPrompt);
     let asked = app.server_prompt.asked();
     assert_eq!(open, asked.is_some());
     asked.map_or_else(Vec::new, |(_, servers)| servers.to_vec())
 }
 
-fn images(app: &OpenCADStudio) -> usize {
+fn images(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].scene.models.images.len()
 }
 
@@ -154,7 +154,7 @@ fn closing_the_question_does_not_allow_the_server() {
 fn a_run_without_a_window_reports_the_server_and_does_not_ask() {
     let folder = tempfile::tempdir().unwrap();
     let path = drawing_with_image(folder.path(), "https://silent.invalid/a.png");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.lifecycle.headless = true;
     let task = app.update(Message::FileOpen(FileOpenMsg::OpenRecent(path)));
     app.drive_headless_task(task).unwrap();
@@ -323,8 +323,8 @@ fn an_xref_on_a_file_server_loads_after_allow() {
         return;
     };
     let mut app = open(&host.path);
-    let status = |app: &OpenCADStudio| app.tabs[app.active_tab].xref_report[0].2.to_string();
-    let lines = |app: &OpenCADStudio| {
+    let status = |app: &ThryvoCADStudio| app.tabs[app.active_tab].xref_report[0].2.to_string();
+    let lines = |app: &ThryvoCADStudio| {
         let doc = &app.tabs[app.active_tab].scene.session.document;
         doc.entities()
             .filter(|entity| matches!(entity, document::EntityType::Line(_)))
@@ -526,7 +526,7 @@ fn a_local_file_of_the_same_name_does_not_replace_the_path_on_a_server() {
     let path = own.path().join("host.dwg");
     crate::io::save(&doc, &path).unwrap();
     let mut app = open(&path);
-    let named = |app: &OpenCADStudio| {
+    let named = |app: &ThryvoCADStudio| {
         let doc = &app.tabs[app.active_tab].scene.session.document;
         match doc.objects.get(&handle) {
             Some(document::objects::ObjectType::UnderlayDefinition(d)) => d.file_path.clone(),
@@ -544,8 +544,8 @@ fn a_local_file_of_the_same_name_does_not_replace_the_path_on_a_server() {
 #[test]
 fn the_options_window_adds_and_removes_servers() {
     use crate::ui::window::options::OptionsMsg;
-    let mut app = OpenCADStudio::new_for_test();
-    let send = |app: &mut OpenCADStudio, msg| {
+    let mut app = ThryvoCADStudio::new_for_test();
+    let send = |app: &mut ThryvoCADStudio, msg| {
         let _ = app.update(Message::Options(msg));
     };
     send(&mut app, OptionsMsg::Open);
@@ -571,7 +571,7 @@ fn the_options_window_adds_and_removes_servers() {
 #[test]
 fn cancel_in_options_puts_the_servers_back() {
     use crate::ui::window::options::OptionsMsg;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.prefs.trusted_servers = vec!["kept.invalid".into()];
     for msg in [
         OptionsMsg::Open,
@@ -593,7 +593,7 @@ fn cancel_in_options_puts_the_servers_back() {
 fn allow_all_servers_is_off_at_first_and_is_kept() {
     let settings = crate::app::settings::UserSettings::default();
     assert!(!settings.allow_all_servers);
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.prefs.allow_all_servers = true;
     assert!(app.current_settings().allow_all_servers);
 }
@@ -609,7 +609,7 @@ fn set_naming(folder: &std::path::Path, server_path: &str) -> PathBuf {
     file
 }
 
-fn open_set(app: &mut OpenCADStudio, file: &std::path::Path) {
+fn open_set(app: &mut ThryvoCADStudio, file: &std::path::Path) {
     use crate::ui::window::sheet_set::SheetSetMsg;
     let task = app.update(Message::SheetSet(SheetSetMsg::OpenPicked(Some(
         file.into(),
@@ -621,7 +621,7 @@ fn open_set(app: &mut OpenCADStudio, file: &std::path::Path) {
 fn a_sheet_set_that_the_user_opens_asks_for_the_servers_it_names() {
     let folder = tempfile::tempdir().unwrap();
     let file = set_naming(folder.path(), "https://sheets.invalid/plans");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     open_set(&mut app, &file);
     assert_eq!(asked(&app), ["sheets.invalid"]);
     assert!(app.sheet_sets.sheet_set.sets.is_empty());
@@ -649,12 +649,12 @@ fn an_open_sheet_set_that_gets_a_new_server_asks_too() {
     let (folder, other) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
     let file = set_naming(folder.path(), "sheets");
     let shown = set_naming(other.path(), "sheets");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     open_set(&mut app, &file);
     open_set(&mut app, &shown);
     let _ = app.update(Message::SheetSet(SheetSetMsg::Poll));
     assert!(asked(&app).is_empty(), "local sheets need no question");
-    let names_server = |app: &OpenCADStudio| {
+    let names_server = |app: &ThryvoCADStudio| {
         let set = &app.sheet_sets.sheet_set.sets[0];
         assert_eq!(set.path.as_deref(), file.to_str());
         format!("{:?}", set.root).contains("changed.invalid")
@@ -681,7 +681,7 @@ fn an_open_sheet_set_that_gets_a_new_server_asks_too() {
 fn a_sheet_set_does_not_wait_when_nobody_can_answer() {
     let folder = tempfile::tempdir().unwrap();
     let file = set_naming(folder.path(), "https://script-set.invalid/plans");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.lifecycle.headless = true;
     let error = app.open_sheet_set(&file, true).unwrap_err();
     assert!(error.contains("script-set.invalid"), "{error}");
@@ -695,7 +695,7 @@ fn a_sheet_set_opened_by_a_typed_path_uses_that_server_without_a_question() {
         return;
     };
     set_naming(folder.path(), &share.path("sheets"));
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     open_set(&mut app, std::path::Path::new(&share.path("plans.dst")));
     assert!(asked(&app).is_empty());
     assert_eq!(app.sheet_sets.sheet_set.sets.len(), 1);
@@ -706,7 +706,7 @@ fn a_sheet_set_opened_by_a_typed_path_uses_that_server_without_a_question() {
 #[test]
 fn no_question_opens_while_a_node_graph_runs() {
     let folder = tempfile::tempdir().unwrap();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let file = set_naming(folder.path(), "https://graph-runs.invalid/plans");
     app.check_servers_of(crate::app::server_prompt::Subject::SheetSet(file));
     app.graph_undo_open = true;
@@ -724,7 +724,7 @@ fn a_folder_that_the_user_types_for_a_sheet_set_needs_no_question() {
     use crate::ui::window::sheet_set::{MenuAction, RowKey, SheetSetMsg, SsDialog};
     let folder = tempfile::tempdir().unwrap();
     let file = set_naming(folder.path(), "sheets");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     open_set(&mut app, &file);
     let id = app.sheet_set_target("set").unwrap();
     let properties = || Message::SheetSet(SheetSetMsg::Menu(id.clone(), MenuAction::Properties));
@@ -754,7 +754,7 @@ fn a_typed_folder_for_a_new_subset_needs_no_question() {
     use crate::ui::window::sheet_set::{MenuAction, SheetSetMsg, SsDialog};
     let folder = tempfile::tempdir().unwrap();
     let file = set_naming(folder.path(), "sheets");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     open_set(&mut app, &file);
     let id = app.sheet_set_target("set").unwrap();
     let new_subset = |id| Message::SheetSet(SheetSetMsg::Menu(id, MenuAction::NewSubset));
@@ -789,7 +789,7 @@ fn a_new_sheet_set_in_a_typed_folder_needs_no_question() {
     let Some(share) = crate::servers::for_tests::Share::of(folder.path()) else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.dispatch_command("NEWSHEETSET");
     let Some(SsDialog::Wizard(wizard)) = &mut app.sheet_sets.sheet_set.dialog else {

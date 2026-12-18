@@ -7,7 +7,7 @@ use glam::DVec3;
 use iced::Task;
 use ocs_solid::model::Brep;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::entities::mesh_edit;
 use crate::modules::mesh::{self as module, var};
 use crate::modules::surface::command::{SurfaceCommand, SurfaceRequest};
@@ -45,7 +45,7 @@ fn sampled(entity: &EntityType, steps: usize) -> Option<(Vec<DVec3>, bool)> {
     Some((points, closed))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn surftab(&self, i: usize, second: bool) -> usize {
         let header = &self.tabs[i].scene.session.document.header;
         let value = if second { header.surface_tab2 } else { header.surface_tab1 };

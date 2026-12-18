@@ -1,19 +1,19 @@
 //! NAMEDSEL: the typed form, its undo steps, and the sets in a saved file.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use document::entities::Line;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::messages::HistoryMsg;
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn add_lines(app: &mut OpenCADStudio, count: usize) -> Vec<Handle> {
+fn add_lines(app: &mut ThryvoCADStudio, count: usize) -> Vec<Handle> {
     let i = app.active_tab;
     (0..count)
         .map(|row| {
@@ -36,11 +36,11 @@ fn hex(handles: &[Handle]) -> String {
         .join(" ")
 }
 
-fn set(app: &OpenCADStudio, name: &str) -> Option<(String, Vec<Handle>)> {
+fn set(app: &ThryvoCADStudio, name: &str) -> Option<(String, Vec<Handle>)> {
     app.tabs[app.active_tab].scene.named_selection(name)
 }
 
-fn selected(app: &OpenCADStudio) -> Vec<Handle> {
+fn selected(app: &ThryvoCADStudio) -> Vec<Handle> {
     let mut handles: Vec<Handle> = app.tabs[app.active_tab]
         .scene
         .selected_entities()
@@ -51,7 +51,7 @@ fn selected(app: &OpenCADStudio) -> Vec<Handle> {
     handles
 }
 
-fn out(app: &OpenCADStudio) -> String {
+fn out(app: &ThryvoCADStudio) -> String {
     app.command_line.history_plain_text()
 }
 
@@ -293,14 +293,14 @@ fn save_and_open(extension: &str) {
 }
 
 /// Save the drawing to a file and open the file in a new app.
-fn saved_and_opened(app: &mut OpenCADStudio, extension: &str) -> OpenCADStudio {
+fn saved_and_opened(app: &mut ThryvoCADStudio, extension: &str) -> ThryvoCADStudio {
     let dir = tempfile::tempdir().expect("a temporary directory");
     let path = dir.path().join(format!("named-selections.{extension}"));
     let path = path.to_string_lossy().to_string();
     let saved = app.automation_op(&serde_json::json!({"op":"save","path":path}).to_string());
     assert_eq!(saved["ok"], true, "the save reported success: {saved}");
     // A new app: its only copy of the drawing is the one read from the file.
-    let mut reopened = OpenCADStudio::new_for_test();
+    let mut reopened = ThryvoCADStudio::new_for_test();
     let opened = reopened.automation_op(&serde_json::json!({"op":"open","path":path}).to_string());
     assert_eq!(opened["ok"], true, "the open reported success: {opened}");
     reopened
@@ -338,7 +338,7 @@ fn namedsel_saves_the_pickfirst_selection() {
     );
 }
 
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
@@ -411,14 +411,14 @@ fn namedsel_recall_at_the_command_prompt_shows_grips() {
     );
 }
 
-fn line_start_x(app: &OpenCADStudio, handle: Handle) -> f64 {
+fn line_start_x(app: &ThryvoCADStudio, handle: Handle) -> f64 {
     match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
         Some(EntityType::Line(line)) => line.start.x,
         _ => panic!("a line"),
     }
 }
 
-fn start_move_with_frame(app: &mut OpenCADStudio, lines: &[Handle]) {
+fn start_move_with_frame(app: &mut ThryvoCADStudio, lines: &[Handle]) {
     let _ = app.dispatch_command(&format!("NAMEDSEL SAVE FRAME {}", hex(&lines[..2])));
     app.tabs[app.active_tab].scene.session.deselect_all();
     let _ = app.run_command_line("MOVE");
@@ -520,7 +520,7 @@ fn the_question_mark_lists_named() {
 }
 
 /// The kind of the last history line that holds `text`.
-fn kind_of(app: &OpenCADStudio, text: &str) -> crate::ui::command_line::EntryKind {
+fn kind_of(app: &ThryvoCADStudio, text: &str) -> crate::ui::command_line::EntryKind {
     app.command_line
         .history
         .iter()
@@ -530,7 +530,7 @@ fn kind_of(app: &OpenCADStudio, text: &str) -> crate::ui::command_line::EntryKin
         .expect(text)
 }
 
-fn undo_steps(app: &OpenCADStudio) -> usize {
+fn undo_steps(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].history.undo_stack.len()
 }
 

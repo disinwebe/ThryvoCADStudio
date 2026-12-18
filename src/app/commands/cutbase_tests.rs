@@ -1,21 +1,21 @@
 //! CUTBASE: the base point it puts on the clipboard, its one undo step,
 //! locked layers, and its key and menu entries.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use document::entities::Line;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::messages::HistoryMsg;
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
 /// Two lines off the axes, so a wrong base point or offset shows.
-fn add_lines(app: &mut OpenCADStudio) -> Vec<Handle> {
+fn add_lines(app: &mut ThryvoCADStudio) -> Vec<Handle> {
     let i = app.active_tab;
     [
         (Vector3::new(1.25, 2.5, 0.0), Vector3::new(7.75, 4.125, 0.0)),
@@ -30,19 +30,19 @@ fn add_lines(app: &mut OpenCADStudio) -> Vec<Handle> {
     .collect()
 }
 
-fn select(app: &mut OpenCADStudio, handles: &[Handle]) {
+fn select(app: &mut ThryvoCADStudio, handles: &[Handle]) {
     let i = app.active_tab;
     for &handle in handles {
         app.tabs[i].scene.select_entity(handle, false);
     }
 }
 
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
-fn exists(app: &OpenCADStudio, handle: Handle) -> bool {
+fn exists(app: &ThryvoCADStudio, handle: Handle) -> bool {
     app.tabs[app.active_tab]
         .scene
         .session.document
@@ -50,19 +50,19 @@ fn exists(app: &OpenCADStudio, handle: Handle) -> bool {
         .is_some()
 }
 
-fn active_name(app: &OpenCADStudio) -> Option<&'static str> {
+fn active_name(app: &ThryvoCADStudio) -> Option<&'static str> {
     app.tabs[app.active_tab]
         .active_cmd
         .as_ref()
         .map(|command| command.name())
 }
 
-fn out(app: &OpenCADStudio) -> String {
+fn out(app: &ThryvoCADStudio) -> String {
     app.command_line.history_plain_text()
 }
 
 /// The start of each line in the drawing, sorted.
-fn line_starts(app: &OpenCADStudio) -> Vec<(f64, f64)> {
+fn line_starts(app: &ThryvoCADStudio) -> Vec<(f64, f64)> {
     let mut starts: Vec<(f64, f64)> = app.tabs[app.active_tab]
         .scene
         .session.document

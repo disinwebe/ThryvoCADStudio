@@ -1,10 +1,10 @@
 use super::*;
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use document::entities::Line;
 use document::types::Vector3;
 
-fn line_handle(app: &mut OpenCADStudio) -> document::Handle {
+fn line_handle(app: &mut ThryvoCADStudio) -> document::Handle {
     let mut line = Line::new();
     line.start = Vector3::ZERO;
     line.end = Vector3::new(1.0, 0.0, 0.0);
@@ -14,7 +14,7 @@ fn line_handle(app: &mut OpenCADStudio) -> document::Handle {
 
 #[test]
 fn ctb_mode_plot_style_choice_pushes_no_undo_entry() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let i = app.active_tab;
     let h = line_handle(&mut app);
     // Mirror `chprop_integration_tests`: seed `source_handles` so

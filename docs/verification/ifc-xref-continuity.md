@@ -18,9 +18,9 @@ acceptance. This is not a claim that every target or the full upstream CI is gre
 
 | Check | Result |
 | --- | --- |
-| `cargo test -p OpenCADStudio --lib ifc_ --locked --timings` | 33 passed, 0 failed |
+| `cargo test -p ThryvoCADStudio --lib ifc_ --locked --timings` | 33 passed, 0 failed |
 | `cargo test -p ocs_ui --lib ifc_xref_ --locked --timings` | 7 passed, 0 failed |
-| `cargo build --locked --bin OpenCADStudio --timings` | Passed; incremental build 1m09s |
+| `cargo build --locked --bin ThryvoCADStudio --timings` | Passed; incremental build 1m09s |
 | Native desktop user review | Accepted after testing reload, method choice, moves, dimension repair and undo/save workflows |
 
 The host regressions include real DWG/DXF codec roundtrips, source moves,

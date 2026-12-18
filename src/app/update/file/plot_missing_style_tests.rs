@@ -7,7 +7,7 @@ use super::*;
 const MISSING_CTB: &str = "no-such-table-for-test.ctb";
 
 /// Name the missing table in the page setup of `layout`.
-fn name_missing_table(app: &mut OpenCADStudio, layout: &str) {
+fn name_missing_table(app: &mut ThryvoCADStudio, layout: &str) {
     let i = app.active_tab;
     let mut setup = app.tabs[i]
         .scene
@@ -19,7 +19,7 @@ fn name_missing_table(app: &mut OpenCADStudio, layout: &str) {
     assert!(app.tabs[i].scene.set_layout_plot_settings(layout, &setup));
 }
 
-fn warning_count(app: &OpenCADStudio) -> usize {
+fn warning_count(app: &ThryvoCADStudio) -> usize {
     app.command_line
         .history_plain_text()
         .lines()
@@ -29,7 +29,7 @@ fn warning_count(app: &OpenCADStudio) -> usize {
 
 #[test]
 fn print_all_plots_without_a_style_table_when_the_named_one_is_missing() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     name_missing_table(&mut app, "Layout1");
     // Two sheets naming the same table: still one message.
     let sheets = vec![("Layout1".to_string(), None), ("Layout1".to_string(), None)];
@@ -48,7 +48,7 @@ fn print_all_plots_without_a_style_table_when_the_named_one_is_missing() {
 
 #[test]
 fn single_layout_plot_goes_on_when_the_named_style_table_is_missing() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.plot_ui.plot_dialog.style_name = MISSING_CTB.into();
     app.plot_ui.plot_dialog.apply_plot_styles = true;
     app.plot_ui.plot_dialog.style_missing = true;

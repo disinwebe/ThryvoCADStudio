@@ -5,7 +5,7 @@
 
 use crate::catalog::{INSTRUCTIONS, tool_definitions};
 use serde_json::json;
-/// Synchronize agent tool schemas and instructions to ~/.gemini/antigravity/mcp/opencadstudio/.
+/// Synchronize agent tool schemas and instructions to ~/.gemini/antigravity/mcp/thryvocadstudio/.
 /// Returns true if the target directory was found or created and schemas were written.
 pub fn sync_agent_tool_schemas() -> bool {
     let home = std::env::var("USERPROFILE")
@@ -21,7 +21,7 @@ pub fn sync_agent_tool_schemas() -> bool {
     if !mcp_root.exists() {
         return false;
     }
-    let base_dir = mcp_root.join("opencadstudio");
+    let base_dir = mcp_root.join("thryvocadstudio");
     if std::fs::create_dir_all(&base_dir).is_err() {
         return false;
     }
@@ -62,7 +62,7 @@ mod tests {
             .join(".gemini")
             .join("antigravity")
             .join("mcp")
-            .join("opencadstudio");
+            .join("thryvocadstudio");
         if base_dir.exists() {
             assert!(
                 synced,

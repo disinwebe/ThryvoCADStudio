@@ -177,8 +177,8 @@ class ReleaseTests(unittest.TestCase):
                 original_run("git", "config", "user.email", "test@example.invalid")
                 original_run("git", "init", "--bare", "-b", "main", str(temp / "origin.git"))
                 original_run("git", "remote", "add", "origin", str(temp / "origin.git"))
-                Path("Cargo.toml").write_text('[package]\nname = "OpenCADStudio"\nversion = "0.9.8"\n')
-                Path("Cargo.lock").write_text('version = 4\n[[package]]\nname = "OpenCADStudio"\nversion = "0.9.8"\n')
+                Path("Cargo.toml").write_text('[package]\nname = "ThryvoCADStudio"\nversion = "0.9.8"\n')
+                Path("Cargo.lock").write_text('version = 4\n[[package]]\nname = "ThryvoCADStudio"\nversion = "0.9.8"\n')
                 original_run("git", "add", ".")
                 original_run("git", "commit", "-m", "Initial release")
                 original_run("git", "tag", "v0.9.8")
@@ -232,7 +232,7 @@ class ReleaseTests(unittest.TestCase):
     def test_scoped_manifest_version_updates(self):
         cargo_toml = textwrap.dedent("""\
             [package]
-            name = "OpenCADStudio"
+            name = "ThryvoCADStudio"
             version = "2026.47.0"
             edition = "2021"
 
@@ -240,7 +240,7 @@ class ReleaseTests(unittest.TestCase):
             other = { version = "2026.47.0" }
         """)
         updated_toml = release.update_cargo_toml_version(cargo_toml, "2026.47.0", "2026.48.0")
-        self.assertIn('[package]\nname = "OpenCADStudio"\nversion = "2026.48.0"', updated_toml)
+        self.assertIn('[package]\nname = "ThryvoCADStudio"\nversion = "2026.48.0"', updated_toml)
         self.assertIn('other = { version = "2026.47.0" }', updated_toml)
 
         cargo_lock = textwrap.dedent("""\
@@ -251,12 +251,12 @@ class ReleaseTests(unittest.TestCase):
             version = "2026.47.0"
 
             [[package]]
-            name = "OpenCADStudio"
+            name = "ThryvoCADStudio"
             version = "2026.47.0"
         """)
-        updated_lock = release.update_cargo_lock_version(cargo_lock, "OpenCADStudio", "2026.47.0", "2026.48.0")
+        updated_lock = release.update_cargo_lock_version(cargo_lock, "ThryvoCADStudio", "2026.47.0", "2026.48.0")
         self.assertIn('name = "unrelated"\nversion = "2026.47.0"', updated_lock)
-        self.assertIn('name = "OpenCADStudio"\nversion = "2026.48.0"', updated_lock)
+        self.assertIn('name = "ThryvoCADStudio"\nversion = "2026.48.0"', updated_lock)
 
     def test_sync_homebrew_validation_and_update(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -1,6 +1,6 @@
 //! Review notes: placing a note, its dialog and its commit.
 
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use crate::ui::window::review_note::{EntryView, ReviewNoteMsg, ReviewNoteTarget, State};
 use document::entities::Insert;
 use document::types::Vector3;
@@ -63,7 +63,7 @@ struct NoteChange<'a> {
     status: Option<NoteStatus>,
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Sets the "Hide resolved notes" option, saves it and applies it to
     /// every open drawing. Nothing in a drawing changes.
     pub(in crate::app) fn set_hide_resolved_review_notes(&mut self, hide: bool) {

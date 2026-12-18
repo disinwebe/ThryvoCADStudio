@@ -1,6 +1,6 @@
 use super::*;
 
-fn placed_visibility(app: &OpenCADStudio) -> &document::objects::BlockVisibilityParameter {
+fn placed_visibility(app: &ThryvoCADStudio) -> &document::objects::BlockVisibilityParameter {
     let tab = &app.tabs[app.active_tab];
     let definition = tab
         .scene

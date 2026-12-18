@@ -3,8 +3,8 @@ use super::*;
 use super::*;
 use document::{entities::Solid3D, EntityType};
 
-fn app_with_box(center_z: f64) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_box(center_z: f64) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -48,7 +48,7 @@ fn behind_eye_solid_face_does_not_snap() {
             (1.0 - ndc.y) * 0.5 * bounds.height,
         )
     };
-    let snap = |app: &OpenCADStudio, cursor: Point| {
+    let snap = |app: &ThryvoCADStudio, cursor: Point| {
         app.tabs[app.active_tab]
             .scene
             .solid_face_snaps(cursor, view_rot, eye, bounds, 15.0, None, false, true)

@@ -2,7 +2,7 @@ use super::*;
 use super::super::util::*;
 use crate::ui::messages::WebMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// SAVEFILEPATH: the folder recovery copies go to, `autosave` in the
     /// settings folder unless one was set.
     #[cfg(not(target_arch = "wasm32"))]
@@ -48,7 +48,7 @@ impl OpenCADStudio {
                 // Tab ids start again every session: the session keeps one
                 // session's copy from replacing another's.
                 folder.join(format!(
-                    "OpenCADStudio_{safe}_{}_{}.sv$",
+                    "ThryvoCADStudio_{safe}_{}_{}.sv$",
                     autosave_session(),
                     self.tabs[i].id
                 ))
@@ -113,7 +113,7 @@ impl OpenCADStudio {
                 continue;
             }
             let Some(stem) = name
-                .strip_prefix("OpenCADStudio_")
+                .strip_prefix("ThryvoCADStudio_")
                 .and_then(|rest| rest.strip_suffix(".sv$"))
             else {
                 continue;
@@ -127,7 +127,7 @@ impl OpenCADStudio {
             if session_running(session) {
                 continue;
             }
-            let kept = copy.with_file_name(format!("OpenCADStudio_{stem}.ocs-recovered.sv$"));
+            let kept = copy.with_file_name(format!("ThryvoCADStudio_{stem}.ocs-recovered.sv$"));
             if std::fs::rename(&copy, &kept).is_ok() {
                 moved = true;
                 self.command_line.push_warning(&crate::tr!(

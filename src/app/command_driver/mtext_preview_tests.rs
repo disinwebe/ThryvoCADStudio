@@ -3,8 +3,8 @@ use glam::DVec3;
 use crate::ui::messages::MTextMsg;
 use crate::ui::command_line::CommandLineMsg;
 
-fn mtext_with_corner_preview() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn mtext_with_corner_preview() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.run_command_line("MTEXT");
     let _ = app.feed_command(StepInput::Point(DVec3::ZERO));
@@ -20,7 +20,7 @@ fn mtext_with_corner_preview() -> OpenCADStudio {
     app
 }
 
-fn open_editor(app: &mut OpenCADStudio) {
+fn open_editor(app: &mut ThryvoCADStudio) {
     let _ = app.feed_command(StepInput::Point(DVec3::new(20.0, -10.0, 0.0)));
     assert!(app.tabs[app.active_tab].active_cmd.is_none());
     assert!(app.mtext_editor.is_some());

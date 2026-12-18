@@ -1,7 +1,7 @@
 //! A table can keep a TABLECONTENT copy of its cells; an edit must reach that
 //! copy, or a reader that rebuilds the table from it shows the old one.
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::scene::table_content::table_content_handle;
 use document::entities::Table;
 use document::objects::{Dictionary, ObjectType, XRecord, XRecordEntry};
@@ -31,8 +31,8 @@ fn widths(table: &Table) -> Vec<f64> {
 /// A 3x4 table with columns 20 wide and the TABLECONTENT chain DWG files
 /// carry: TABLE -> extension dictionary -> roundtrip XRECORD -360->
 /// TABLECONTENT.
-fn fixture() -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (ThryvoCADStudio, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut source = Table::new(Vector3::ZERO, 3, 4);
@@ -83,13 +83,13 @@ fn fixture() -> (OpenCADStudio, Handle) {
 
 /// Widen every column to 30 and change one cell, the way a cell or grip edit
 /// does it: drop the picture so the scene redraws the table.
-fn edit(app: &mut OpenCADStudio, handle: Handle) {
+fn edit(app: &mut ThryvoCADStudio, handle: Handle) {
     edit_with(app, handle, false);
 }
 
 /// `delta`: record the edit as an entity delta (`begin_undo`), which restores
 /// only the objects put on record, instead of a snapshot.
-fn edit_with(app: &mut OpenCADStudio, handle: Handle, delta: bool) {
+fn edit_with(app: &mut ThryvoCADStudio, handle: Handle, delta: bool) {
     let i = app.active_tab;
     let pending = if delta {
         app.begin_undo(i, "TABLEEDIT", 1, true)

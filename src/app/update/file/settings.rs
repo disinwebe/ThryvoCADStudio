@@ -2,7 +2,7 @@ use super::*;
 use super::super::util::*;
 use crate::ui::messages::PluginMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn sync_solid_models_for_save(&mut self, i: usize) {
         use document::EntityType;
         let scene = &mut self.tabs[i].scene;

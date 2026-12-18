@@ -1,7 +1,7 @@
 use super::*;
 use crate::command::result::DocumentEdit;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn handle_lengthen_entity(
         &mut self,
         handle: Handle,

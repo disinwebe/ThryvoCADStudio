@@ -8,8 +8,8 @@ use crate::ui::command_line::CommandLineMsg;
 
 /// A new drawing with the given LUNITS (2 decimal, 4 architectural) and
 /// LUPREC.
-fn app_with_units(lunits: i16, luprec: i16) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_units(lunits: i16, luprec: i16) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -18,7 +18,7 @@ fn app_with_units(lunits: i16, luprec: i16) -> OpenCADStudio {
     app
 }
 
-fn open_dialog(app: &mut OpenCADStudio) -> DraftingSettingsState {
+fn open_dialog(app: &mut ThryvoCADStudio) -> DraftingSettingsState {
     let _ = app.update(Message::Drafting(DraftingMsg::OpenDraftingSettings(
         DraftingSettingsTab::SnapAndGrid,
     )));
@@ -28,12 +28,12 @@ fn open_dialog(app: &mut OpenCADStudio) -> DraftingSettingsState {
 }
 
 /// A line typed at the command line and ended with Enter.
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
-fn set_spacings(app: &mut OpenCADStudio, snap: f64, grid: (f64, f64)) {
+fn set_spacings(app: &mut ThryvoCADStudio, snap: f64, grid: (f64, f64)) {
     let spacing = crate::scene::ViewSpacing {
         snap: [snap; 2],
         grid: [grid.0, grid.1],

@@ -9,7 +9,7 @@ use ocs_plugin_api::host::{
 };
 use ocs_plugin_api::shm::{DocumentSnapshotStore, DocumentViewData};
 
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::plugin::v4_support;
 
@@ -17,7 +17,7 @@ use super::dock::PLUGIN_PALLET_MENU_MAX_ROWS;
 
 /// Session adapter: one active document tab, command line, undo.
 pub(crate) struct HostSession<'a> {
-    app: &'a mut OpenCADStudio,
+    app: &'a mut ThryvoCADStudio,
     tab: usize,
     doc_store: Option<DocumentSnapshotStore<DocumentViewData>>,
 }
@@ -100,7 +100,7 @@ use self::validation::resolve_toggle_panel_id;
 mod plugin_host_tests;
 
 impl<'a> HostSession<'a> {
-    pub(crate) fn new(app: &'a mut OpenCADStudio, tab: usize) -> Self {
+    pub(crate) fn new(app: &'a mut ThryvoCADStudio, tab: usize) -> Self {
         Self {
             app,
             tab,
@@ -343,7 +343,7 @@ pub(in crate::app) fn read_plugin_embed_picture(
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Drain queued `SolidOperation::EmbedPicture` reads and spawn each on a
     /// background worker thread.
     pub(in crate::app) fn take_plugin_embed_picture_tasks(

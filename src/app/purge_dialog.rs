@@ -1,7 +1,7 @@
 //! The Purge dialog: lists what PURGE can remove and runs the command on the
 //! ticked items.
 
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use crate::ui::window::purge::{PurgeMsg, State, KINDS};
 use iced::Task;
 use rustc_hash::FxHashSet;
@@ -22,7 +22,7 @@ impl PurgeOnly {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn purge_lists(&self) -> [Vec<String>; KINDS] {
         let i = self.active_tab;
         let open_edits: Vec<document::Handle> = self.tabs[i]

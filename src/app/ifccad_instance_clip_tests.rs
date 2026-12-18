@@ -1,5 +1,5 @@
 //! Existing XCLIP actions must affect geometry/history and native saving together.
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::modules::insert::xclip::XclipAction;
 use document::{
     entities::{Insert, Line},
@@ -7,7 +7,7 @@ use document::{
     EntityType,
 };
 
-fn max_x(app: &OpenCADStudio) -> f32 {
+fn max_x(app: &ThryvoCADStudio) -> f32 {
     let (model, _) = app.tabs[app.active_tab].scene.plot_wire_groups(None);
     model
         .iter()
@@ -19,7 +19,7 @@ fn max_x(app: &OpenCADStudio) -> f32 {
 
 #[test]
 fn clip_action_undo_redo_and_native_save_agree_with_dependent_wires() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.define_block_raw(

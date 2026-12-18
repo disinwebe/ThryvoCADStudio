@@ -32,7 +32,7 @@ fn dynamic_ucs_applies(command: &str) -> bool {
         )
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn reject_locked_edit(&mut self, i: usize, handle: Handle) -> bool {
         if self.tabs[i].scene.native_edit_disabled(handle) {
             self.command_line.push_info(
@@ -3107,7 +3107,7 @@ mod quoted_word_tests {
     fn issue_17_hex_handles_and_underscore_keywords_work_in_script_commands() {
         use document::entities::{EntityType, Line};
 
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::ThryvoCADStudio::new_for_test();
         app.tabs[0].is_start = false;
         app.prefs.script_commands = true;
 

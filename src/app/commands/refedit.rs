@@ -2,7 +2,7 @@
 //! reference or an external reference, with the reference's prompts and
 //! messages. The session itself lives in `DocumentTab::refedit_session`.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::draw::modify::refedit::{
     apply_insert_inverse_transform, apply_insert_transform, level_hits, nesting_chain,
     rename_symbols, ChainLevel, RefCloseCommand, RefEditNames, RefEditOptionsCommand,
@@ -22,7 +22,7 @@ fn already_checked_out(name: &str) -> String {
     .into_owned()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
 
     /// Block references and xrefs of the current space.
     fn refedit_references(&self, i: usize) -> HashSet<Handle> {
@@ -946,7 +946,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_refedit_picked_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_refedit_picked_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.refedit_picked(i, &cmd["REFEDIT_PICKED:".len()..]);
     Some(Task::none())
@@ -957,7 +957,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_refedit_picked_args,
 });
 
-fn start_refedit_begin_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_refedit_begin_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.begin_refedit(i, &cmd["REFEDIT_BEGIN:".len()..]);
     Some(Task::none())
@@ -968,7 +968,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_refedit_begin_args,
 });
 
-fn start_refset_apply_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_refset_apply_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.apply_refset(i, cmd.ends_with("ADD"));
     Some(Task::none())
@@ -979,7 +979,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_refset_apply_args,
 });
 
-fn start_refclose(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_refclose(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].refedit_session.is_none() {
         app.command_line
             .push_error(crate::t!(NOT_CHECKED_OUT).as_ref());
@@ -997,7 +997,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_refclose
 ));
 
-fn start_refclose_save(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_refclose_save(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.close_refedit(i, true);
     Some(Task::none())
 }
@@ -1007,7 +1007,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_refclose_save
 ));
 
-fn start_refclose_discard(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_refclose_discard(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.close_refedit(i, false);
     Some(Task::none())
 }
@@ -1017,7 +1017,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_refclose_discard
 ));
 
-fn start_refset(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_refset(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.tabs[i].refedit_session.is_none() {
         app.command_line
@@ -1051,7 +1051,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_refset
 ));
 
-fn start_refedit_2(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_refedit_2(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     Some(app.start_refedit(i, cmd == "-REFEDIT"))
 }

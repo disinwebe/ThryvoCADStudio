@@ -37,13 +37,13 @@ fn lookup_parameter_asks_for_a_grip_count_after_its_location() {
     begin(&mut app, reference);
     let i = app.active_tab;
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-    let placed = |app: &OpenCADStudio| {
+    let placed = |app: &ThryvoCADStudio| {
         crate::scene::block_lookup::parameters(&app.tabs[i].scene.session.document, definition)
             .into_iter()
             .map(|(handle, parameter)| (handle, parameter.parameter.definition_point))
             .collect::<Vec<_>>()
     };
-    let prompt = |app: &OpenCADStudio| {
+    let prompt = |app: &ThryvoCADStudio| {
         app.tabs[i]
             .active_cmd
             .as_ref()

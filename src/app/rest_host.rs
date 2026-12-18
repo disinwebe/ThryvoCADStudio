@@ -1,24 +1,24 @@
 //! The application as the REST front door serves it.
 
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::rest::RestHost;
 
-impl RestHost for OpenCADStudio {
+impl RestHost for ThryvoCADStudio {
     fn automation_op(&mut self, request: &str) -> serde_json::Value {
-        OpenCADStudio::automation_op(self, request)
+        ThryvoCADStudio::automation_op(self, request)
     }
 
     fn pump_plugin_requests(&mut self) {
-        OpenCADStudio::pump_plugin_requests(self);
+        ThryvoCADStudio::pump_plugin_requests(self);
     }
 }
 
 /// The headless REST channel on loopback (`--http` without files).
 pub fn serve_rest(port: u16, read_only: bool) {
-    crate::rest::serve(OpenCADStudio::new_headless(read_only), port);
+    crate::rest::serve(ThryvoCADStudio::new_headless(read_only), port);
 }
 
-/// Loopback REST channel hosted by the GUI process: `OpenCADStudio.exe
+/// Loopback REST channel hosted by the GUI process: `ThryvoCADStudio.exe
 /// "<file>" --http <port>` boots the editor with a bridge that forwards
 /// requests into the live app (see `app::control::http_bridge`), so a client
 /// can read what the person at the screen selected.

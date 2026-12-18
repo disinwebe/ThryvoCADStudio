@@ -11,7 +11,7 @@ use document::{Document, EntityType, Handle};
 use glam::DVec2;
 use iced::Task;
 
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::ui::window::parcel_dialogs::ParcelTableWindow;
 
 /// The table style offered (measured: the drawing's parcel table style).
@@ -139,7 +139,7 @@ fn metres(doc: &Document) -> f64 {
     if matches!(doc.header.insertion_units, 2 | 21) { 0.3048 } else { 1.0 }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Table Creation with the measured defaults and the drawing's parcel
     /// area label styles, none ticked.
     pub(super) fn open_parcel_table(&mut self) {
@@ -277,7 +277,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_parcel_table(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_parcel_table(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_parcel_table();
     Some(app.finish_dispatch(command_text))
 }
@@ -287,7 +287,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_parcel_table
 ));
 
-fn start_parcel_table_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_parcel_table_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let rest = command_text.split_once(' ').map_or("", |(_, rest)| rest);
     app.parcel_table_picked(rest);
     Some(Task::none())
@@ -298,7 +298,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_parcel_table_picked,
 });
 
-fn start_parcel_table_place(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_parcel_table_place(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let rest = command_text.split_once(' ').map_or("", |(_, rest)| rest);
     app.place_parcel_table(i, rest);
     Some(Task::none())

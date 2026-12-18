@@ -4,7 +4,7 @@
 //! contents, linked data and editing the first picked cell. Each edit is one
 //! undo step.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use document::entities::table::{CellRange, CellStateFlags, TableCell};
 use document::entities::Table;
 use crate::entities::table::{insert_columns_like, insert_rows_like, row_like};
@@ -28,7 +28,7 @@ fn clear_cells(t: &mut Table, (r0, c0, r1, c1): (usize, usize, usize, usize)) {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn dispatch_table_cells(
         &mut self,
         cmd: &str,
@@ -248,7 +248,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The cells a cell property edit goes into: every owner cell of the
     /// picked range, else the panel's current cell.
     pub(in crate::app) fn picked_cell_positions(&self, i: usize) -> Vec<(usize, usize)> {
@@ -566,7 +566,7 @@ const FORMATS: [(&str, &str); 9] = [
     ("Whole Number", "WHOLE"),
 ];
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// One edit of the picked cells' table as one undo step; the picked
     /// range stays picked.
     fn edit_picked_table(&mut self, i: usize, label: &str, edit: impl FnOnce(&mut Table) -> bool) {
@@ -1570,7 +1570,7 @@ pub(crate) fn format_badges(
         .collect()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn open_cell_block(&mut self, i: usize) {
         use crate::ui::window::table_cell_dialog::CellBlockState;
         let Some(cells) = self.tabs[i].scene.session.selection_set.table_cells else {
@@ -1938,8 +1938,8 @@ mod table_cell_ribbon_tests {
     use document::entities::Table;
     use document::types::Vector3;
 
-    fn app_with_cells_picked() -> (OpenCADStudio, usize, document::Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_cells_picked() -> (ThryvoCADStudio, usize, document::Handle) {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let handle = app.tabs[i]
@@ -2014,7 +2014,7 @@ mod tests {
 
     #[test]
     fn delete_with_cells_picked_empties_them_and_keeps_the_table() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let mut t = Table::new(Vector3::ZERO, 3, 3);
         for r in 0..3 {
@@ -2134,7 +2134,7 @@ mod tests {
             cases.push(("_TCELLROWBELOW", (r, 0)));
         }
         for (cmd, pick) in cases {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             let mut style = document::objects::TableStyle::standard();
@@ -2287,7 +2287,7 @@ mod tests {
     fn an_inserted_column_only_adds_its_neighbours_width() {
         use document::entities::table::{CellStylePropertyFlags as P, TableCellContentType};
         for (cmd, pick, source, at) in [("_TCELLCOLLEFT", 2, 2, 2), ("_TCELLCOLRIGHT", 1, 1, 2)] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             let mut style = document::objects::TableStyle::standard();
@@ -2397,7 +2397,7 @@ mod tests {
             cases.push(("_TCELLCOLRIGHT", (4, c)));
         }
         for (cmd, pick) in cases {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             let mut style = document::objects::TableStyle::standard();
@@ -2482,7 +2482,7 @@ mod tests {
     /// #REF!, not "####".
     #[test]
     fn inserted_and_deleted_rows_and_columns_keep_the_formulas_on_their_cells() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut t = Table::new(Vector3::ZERO, 6, 4);
@@ -2499,7 +2499,7 @@ mod tests {
             0
         ));
         let check =
-            |app: &OpenCADStudio, step: &str, code: &str, shown: (&str, &str), typed: &str| {
+            |app: &ThryvoCADStudio, step: &str, code: &str, shown: (&str, &str), typed: &str| {
                 use document::objects::ObjectType;
                 let document = &app.tabs[app.active_tab].scene.session.document;
                 let Some(document::EntityType::Table(t)) = document.get_entity(handle) else {
@@ -2539,7 +2539,7 @@ mod tests {
             ("515", "1001"),
             "=D5+1",
         );
-        let run = |app: &mut OpenCADStudio, cmd: &str, cell: (usize, usize)| {
+        let run = |app: &mut ThryvoCADStudio, cmd: &str, cell: (usize, usize)| {
             app.tabs[i]
                 .scene
                 .select_table_cells(crate::scene::TableCellSelection {

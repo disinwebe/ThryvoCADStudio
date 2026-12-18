@@ -1,4 +1,4 @@
-//! OpenCADStudio model import benchmark suite.
+//! ThryvoCADStudio model import benchmark suite.
 //!
 //! STEP, IGES and SAT imports read and parse the model off the UI thread and
 //! place it when the result arrives. This measures both halves through the
@@ -29,8 +29,8 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use OpenCADStudio::app::ModelImportBenchHarness;
-use OpenCADStudio::io::model_import::{self, ModelFormat};
+use ThryvoCADStudio::app::ModelImportBenchHarness;
+use ThryvoCADStudio::io::model_import::{self, ModelFormat};
 
 #[path = "support/step_fixture.rs"]
 mod step_fixture;

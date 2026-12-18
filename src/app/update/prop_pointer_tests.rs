@@ -2,11 +2,11 @@
 use crate::ui::properties::PropMsg;
 
     use super::Message;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use crate::ui::dock::PanelId;
 
-    fn drawing_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn drawing_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }

@@ -16,7 +16,7 @@ def request_id(prefix: str) -> str:
 
 
 def main() -> None:
-    server = Path(sys.argv[1] if len(sys.argv) > 1 else "target/debug/OpenCADStudio.exe").resolve()
+    server = Path(sys.argv[1] if len(sys.argv) > 1 else "target/debug/ThryvoCADStudio.exe").resolve()
     root = Path(sys.argv[2] if len(sys.argv) > 2 else "target/acceptance").resolve()
     output = root / time.strftime("%Y%m%d-%H%M%S")
     output.mkdir(parents=True, exist_ok=False)

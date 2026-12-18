@@ -1,7 +1,7 @@
 //! Quick Select: the dialog's messages, and read-only object sampling for the selection filter.
 
 use crate::app::{QSelectMode, QSelectScope};
-use crate::app::{OpenCADStudio, QSelectCondition, QSelectState};
+use crate::app::{ThryvoCADStudio, QSelectCondition, QSelectState};
 use crate::command::{CadCommand, CmdResult};
 use document::Handle;
 use glam::DVec3;
@@ -109,7 +109,7 @@ pub(in crate::app) struct QSelectLive {
     by_type: Vec<(String, usize)>,
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn on_qselect_pick_object(&mut self) -> Task<crate::app::Message> {
         // Finish or cancel a condition edit first. Sampling only appends rows.
         if self
@@ -389,7 +389,7 @@ mod tests {
     fn sample_round_trip_keeps_selection_and_dialog_geometry() {
         use document::entities::Line;
         use document::types::Vector3;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let first = app.tabs[i]
@@ -472,10 +472,10 @@ mod tests {
         use crate::app::{Message, QSelectResult};
         use document::entities::{Circle, Line};
         use document::types::Vector3;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
-        let line = |app: &mut OpenCADStudio| {
+        let line = |app: &mut ThryvoCADStudio| {
             app.tabs[i]
                 .scene
                 .add_entity(document::EntityType::Line(Line::from_points(
@@ -542,7 +542,7 @@ mod tests {
 // ── quick_select ──
 // How the application handles `QSelectMsg`, the messages of `crate::app::update::qselect`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_quick_select(&mut self, msg: QSelectMsg) -> Task<Message> {
         use crate::ui::window::quick_select::{edit, QSelectRefresh};
         let msg = match self.dialogs.qselect.as_mut() {

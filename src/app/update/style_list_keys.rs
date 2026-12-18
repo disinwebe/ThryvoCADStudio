@@ -11,7 +11,7 @@ use crate::ui::style::scale_manager::ScaleManagerMsg;
 use crate::ui::style::tablestyle::{TableStyleMsg, TsCellMsg};
 use crate::ui::style::textstyle::TextStyleMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The multiline styles, as their manager lists them.
     pub(in crate::app) fn mline_style_list(&self) -> Vec<String> {
         use document::objects::ObjectType;

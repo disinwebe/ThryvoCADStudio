@@ -2,7 +2,7 @@ use super::*;
 use crate::ui::messages::BlockActionBarMsg;
 use crate::ui::properties::PropMsg;
 
-fn type_into(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+fn type_into(app: &mut ThryvoCADStudio, field: &'static str, value: &str) {
     let _ = app.update(Message::Prop(PropMsg::GeomInput {
         field,
         value: value.into(),
@@ -11,7 +11,7 @@ fn type_into(app: &mut OpenCADStudio, field: &'static str, value: &str) {
 }
 
 /// A millimetre drawing that shows grads.
-fn millimetres_in_grads(app: &mut OpenCADStudio) {
+fn millimetres_in_grads(app: &mut ThryvoCADStudio) {
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
     header.insertion_units = 4;
@@ -30,7 +30,7 @@ fn an_action_reads_its_base_point_as_a_length_and_its_overrides_as_a_factor_and_
     let parameter =
         actions::all_parameters(&app.tabs[i].scene.session.document, definition)[0].handle;
     let targets = members(&app);
-    let create = |app: &mut OpenCADStudio, kind| {
+    let create = |app: &mut ThryvoCADStudio, kind| {
         actions::create(
             &mut app.tabs[i].scene.session.document,
             definition,
@@ -45,7 +45,7 @@ fn an_action_reads_its_base_point_as_a_length_and_its_overrides_as_a_factor_and_
     let action = create(&mut app, Kind::Move);
     let scale = create(&mut app, Kind::Scale);
     let _ = app.update(Message::BlockActionBar(BlockActionBarMsg::Select(action)));
-    let offsets = |app: &OpenCADStudio| {
+    let offsets = |app: &ThryvoCADStudio| {
         actions::options::offsets(&app.tabs[i].scene.session.document, action).unwrap()
     };
 

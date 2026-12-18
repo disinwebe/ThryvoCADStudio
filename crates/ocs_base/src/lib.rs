@@ -1,4 +1,4 @@
-//! Open CAD Studio's foundations: localisation, configuration, platform
+//! ThryvoCAD Studio's foundations: localisation, configuration, platform
 //! glue and small helpers that know nothing about CAD.
 
 // rfd has no Android backend; its stand-in answers to the same name.

@@ -3,10 +3,10 @@
 //! built again until the user asks for it.
 
 use super::TEST_VIEW_PANIC;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::WindowMsg;
 
-fn last_error(app: &OpenCADStudio) -> String {
+fn last_error(app: &ThryvoCADStudio) -> String {
     app.command_line
         .history
         .iter()
@@ -16,8 +16,8 @@ fn last_error(app: &OpenCADStudio) -> String {
         .unwrap_or_default()
 }
 
-fn app_with_a_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_a_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }

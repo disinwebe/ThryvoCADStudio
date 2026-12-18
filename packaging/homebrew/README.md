@@ -40,5 +40,5 @@ for Intel. Paste the version and the two digests (`sha256 arm:` / `intel:`) into
 cask. To compute the digests manually:
 
 ```bash
-shasum -a 256 OpenCADStudio-vX.Y.Z-macos-arm64.dmg OpenCADStudio-vX.Y.Z-macos-x86_64.dmg
+shasum -a 256 ThryvoCADStudio-vX.Y.Z-macos-arm64.dmg ThryvoCADStudio-vX.Y.Z-macos-x86_64.dmg
 ```

@@ -8,7 +8,7 @@ mod thicken_tests {
 
     #[test]
     fn thicken_preserves_sources_and_round_trips_results_with_one_undo() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let body = ocs_solid::model::planar_region(
             Plane::XY,
@@ -100,7 +100,7 @@ mod thicken_tests {
 
     #[test]
     fn thicken_creates_a_solid_from_a_free_form_surface() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let profile = NurbsCurve::interpolate(
             &[[0.0, 0.0], [0.7, 0.15], [1.3, -0.1], [2.0, 0.0]],

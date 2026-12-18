@@ -1,14 +1,14 @@
 //! Centralized path resolution for OpenCAD LISP & IDE plugin data files.
 //!
 //! All plugin-owned state and configuration files live inside the plugin's own
-//! directory (`<config_dir>/OpenCADStudio/plugins/opencad.lisp_and_ide/`):
+//! directory (`<config_dir>/ThryvoCADStudio/plugins/opencad.lisp_and_ide/`):
 //! - `ocide_settings.json`
 //! - `opencad_lisp_startup.json`
 //! - `opencad_lisp_notice.json`
 //! - `ocide_port.txt`
 //! - `interactive_trace.log`
 //!
-//! User-authored scripts (`<config_dir>/OpenCADStudio/scripts/`) intentionally
+//! User-authored scripts (`<config_dir>/ThryvoCADStudio/scripts/`) intentionally
 //! remain outside the plugin folder so uninstalling the plugin never deletes a
 //! user's `.lsp` files.
 
@@ -22,9 +22,9 @@ pub const PLUGIN_ID: &str = "opencad.lisp_and_ide";
 pub(crate) static TEST_ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 /// Returns the OpenCAD Studio configuration directory (matching `plugin::external::plugins_dir`):
-/// - Windows: `%APPDATA%\OpenCADStudio`
-/// - macOS: `~/Library/Application Support/OpenCADStudio`
-/// - Linux: `$XDG_CONFIG_HOME/OpenCADStudio` or `~/.config/OpenCADStudio`
+/// - Windows: `%APPDATA%\ThryvoCADStudio`
+/// - macOS: `~/Library/Application Support/ThryvoCADStudio`
+/// - Linux: `$XDG_CONFIG_HOME/ThryvoCADStudio` or `~/.config/ThryvoCADStudio`
 pub fn ocs_config_dir() -> PathBuf {
     #[cfg(target_os = "macos")]
     {
@@ -32,7 +32,7 @@ pub fn ocs_config_dir() -> PathBuf {
             return PathBuf::from(home)
                 .join("Library")
                 .join("Application Support")
-                .join("OpenCADStudio");
+                .join("ThryvoCADStudio");
         }
         return PathBuf::from(".");
     }
@@ -40,11 +40,11 @@ pub fn ocs_config_dir() -> PathBuf {
     #[cfg(not(target_os = "macos"))]
     {
         if let Some(appdata) = std::env::var_os("APPDATA") {
-            PathBuf::from(appdata).join("OpenCADStudio")
+            PathBuf::from(appdata).join("ThryvoCADStudio")
         } else if let Some(d) = std::env::var_os("XDG_CONFIG_HOME") {
-            PathBuf::from(d).join("OpenCADStudio")
+            PathBuf::from(d).join("ThryvoCADStudio")
         } else if let Some(home) = std::env::var_os("HOME") {
-            PathBuf::from(home).join(".config").join("OpenCADStudio")
+            PathBuf::from(home).join(".config").join("ThryvoCADStudio")
         } else {
             PathBuf::from(".")
         }
@@ -85,7 +85,7 @@ pub fn expand_home(path: &str) -> PathBuf {
     expand_home_with(path, home_dir().as_deref())
 }
 
-/// Returns the plugin's own data directory (`<config_dir>/OpenCADStudio/plugins/opencad.lisp_and_ide`).
+/// Returns the plugin's own data directory (`<config_dir>/ThryvoCADStudio/plugins/opencad.lisp_and_ide`).
 /// Can be overridden via `OCS_LISP_PLUGIN_DIR` for isolated testing.
 pub fn plugin_data_dir() -> PathBuf {
     if let Ok(custom) = std::env::var("OCS_LISP_PLUGIN_DIR") {
@@ -108,7 +108,7 @@ pub fn legacy_config_file(filename: &str) -> PathBuf {
 }
 
 /// If `new_path` does not yet exist but `legacy_path` does, migrate `legacy_path`
-/// into `new_path` (moving it so the legacy OpenCADStudio root stays tidy).
+/// into `new_path` (moving it so the legacy ThryvoCADStudio root stays tidy).
 ///
 /// Returns the path that should be read (`new_path` on success or when neither
 /// exists, or `legacy_path` if migration failed so user data is never lost).

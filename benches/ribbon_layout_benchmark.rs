@@ -8,7 +8,7 @@ use std::time::Instant;
 
 use iced::{Color, Size};
 use iced_test::runtime::user_interface::{Cache, UserInterface};
-use OpenCADStudio::ui::ribbon::{LayerInfo, Ribbon};
+use ThryvoCADStudio::ui::ribbon::{LayerInfo, Ribbon};
 
 fn main() {
     let mut ribbon = Ribbon::new();

@@ -1,6 +1,6 @@
 //! SURFACETIE carried out, at survey coordinates (E 500,000 / N 6,000,000).
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::modules::surface::command::SurfaceRequest;
 use crate::scene::surface_tie::link_of;
 use document::entities::Polyline3D;
@@ -10,8 +10,8 @@ use document::{EntityType, Handle, classes::civil as c3d};
 const E: f64 = 500_000.0;
 const N: f64 = 6_000_000.0;
 
-fn app() -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> (ThryvoCADStudio, usize) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     (app, i)
@@ -20,7 +20,7 @@ fn app() -> (OpenCADStudio, usize) {
 /// A level TIN surface at `z` over local -100..100 m in 10 m squares, the
 /// squares `hole(column, row)` left out (column 10 starts at x = 0).
 fn ground(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     name: &str,
     z: f64,
     hole: impl Fn(usize, usize) -> bool,
@@ -51,7 +51,7 @@ fn ground(
 }
 
 /// A 3D polyline through local points.
-fn string(app: &mut OpenCADStudio, points: &[[f64; 3]]) -> Handle {
+fn string(app: &mut ThryvoCADStudio, points: &[[f64; 3]]) -> Handle {
     let i = app.active_tab;
     let points = points
         .iter()
@@ -63,7 +63,7 @@ fn string(app: &mut OpenCADStudio, points: &[[f64; 3]]) -> Handle {
 }
 
 fn run(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     objects: [Vec<Handle>; 3],
     texts: &[(&'static str, &str)],
 ) -> Result<String, String> {
@@ -81,7 +81,7 @@ fn run(
 }
 
 /// The ties in the drawing: each reference and the 3D polylines of its block.
-fn ties(app: &OpenCADStudio) -> Vec<(Handle, Vec<Polyline3D>)> {
+fn ties(app: &ThryvoCADStudio) -> Vec<(Handle, Vec<Polyline3D>)> {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     doc.entities()
         .filter(|e| link_of(e).is_some())
@@ -107,7 +107,7 @@ fn ties(app: &OpenCADStudio) -> Vec<(Handle, Vec<Polyline3D>)> {
         .collect()
 }
 
-fn tin_surfaces(app: &OpenCADStudio) -> usize {
+fn tin_surfaces(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab]
         .scene
         .session

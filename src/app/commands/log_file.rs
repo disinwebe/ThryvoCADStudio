@@ -3,13 +3,13 @@
 //! sent along with a report without the drawing it was about (#2606). The
 //! mode and the folder are profile settings.
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 pub(crate) use crate::ui::log_file::{
     log_file_folder, log_file_mode, log_file_path, set_log_file_folder,
     set_log_file_mode,
 };
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// LOGFILEON / LOGFILEOFF / LOGFILEMODE [0|1].
     pub(crate) fn log_file_setvar(&mut self, name: &str, value: Option<&str>) {
         let on = match name {
@@ -118,7 +118,7 @@ impl OpenCADStudio {
 mod tests {
     #[test]
     fn the_command_line_reaches_the_log_file() {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let folder = std::env::temp_dir().join(format!("ocs-logfile-{}", std::process::id()));
         app.automation_op(

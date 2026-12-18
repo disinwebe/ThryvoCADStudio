@@ -1,14 +1,14 @@
 use super::*;
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use document::types::Vector3;
 use document::EntityType;
 
 /// A new drawing with a PDF underlay; returns the app and the
 /// underlay's handle.
-fn app_with_underlay(name: &str) -> (OpenCADStudio, document::Handle) {
+fn app_with_underlay(name: &str) -> (ThryvoCADStudio, document::Handle) {
     use printpdf::{Mm, PdfDocument, PdfPage, PdfSaveOptions};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let mut pdf = PdfDocument::new("reseed app");
     pdf.pages.push(PdfPage::new(Mm(25.4), Mm(25.4), Vec::new()));
@@ -31,7 +31,7 @@ fn app_with_underlay(name: &str) -> (OpenCADStudio, document::Handle) {
 }
 
 /// Lets the view of drawing `i` rest on a new zoom step.
-fn rest(app: &mut OpenCADStudio, i: usize) {
+fn rest(app: &mut ThryvoCADStudio, i: usize) {
     let scene = &mut app.tabs[i].scene;
     scene.zoom_to_window(
         glam::Vec3::new(0.0, 0.0, 0.0),
@@ -73,7 +73,7 @@ fn the_worker_rasters_reach_their_drawing_only() {
     );
 }
 
-fn rest_again(app: &mut OpenCADStudio, i: usize) {
+fn rest_again(app: &mut ThryvoCADStudio, i: usize) {
     let scene = &mut app.tabs[i].scene;
     scene.zoom_to_window(
         glam::Vec3::new(0.0, 0.0, 0.0),

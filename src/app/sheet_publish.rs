@@ -10,7 +10,7 @@
 //! go, so memory holds one drawing at a time.
 
 use crate::app::server_prompt::Subject;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::io::dsd::{Sheet, SheetList, Target};
 use iced::Task;
 use std::path::{Path, PathBuf};
@@ -102,7 +102,7 @@ impl SheetPublish {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// `PUBLISH <list.style_dialogs.dsd>`: publish the sheet list at `path`.
     /// Asks first when a drawing of the list is on a server that is not
     /// allowed.
@@ -497,7 +497,7 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use std::path::{Path, PathBuf};
 
     /// A drawing with a line in model space, saved as DXF at `path`.
@@ -602,7 +602,7 @@ mod tests {
             .concat(),
         )
         .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let status = app.run_batch(&format!("-PUBLISH \"{}\"\n", list.display()), &[]);
         assert_eq!(status, 1, "two sheets fail");
         let output: Vec<String> = app
@@ -660,7 +660,7 @@ mod tests {
         std::fs::write(&list, text).unwrap();
         let publish = |answer: ServerMsg| {
             let _ = std::fs::remove_file(&out);
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let task = app.dispatch_command(&format!("-PUBLISH \"{}\"", list.display()));
             app.drive_headless_task(task).unwrap();
@@ -700,7 +700,7 @@ mod tests {
                 sheet("Local", &local, "Model")
             );
             std::fs::write(&list, text).unwrap();
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let task = app.dispatch_command(&format!("-PUBLISH \"{}\"", list.display()));
             app.drive_headless_task(task).unwrap();
@@ -732,7 +732,7 @@ mod tests {
             out.display()
         );
         std::fs::write(&list, text).unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.lifecycle.headless = true;
         let task = app.start_sheet_publish(&list);
@@ -755,7 +755,7 @@ mod tests {
         };
         let local = folder.path().join("local.dxf");
         drawing(&local);
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let sheet = crate::io::dsd::Sheet {
             name: "A".into(),
@@ -792,7 +792,7 @@ mod tests {
             .concat(),
         )
         .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.scripts.script_queue
             .push_back(format!("OPEN \"{}\"", a.display()));
         let task = app.update(crate::app::Message::Script(crate::ui::messages::ScriptMsg::Pump));
@@ -905,7 +905,7 @@ mod tests {
             .concat(),
         )
         .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         assert_eq!(
             app.run_batch(&format!("PUBLISH \"{}\"\n", list.display()), &[]),
             0

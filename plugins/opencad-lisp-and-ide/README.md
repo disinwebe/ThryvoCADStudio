@@ -77,17 +77,17 @@ This compiles:
 ### Installation in OpenCAD Studio
 Copy `plugin.toml` and the compiled library into your OpenCAD Studio user plugins folder:
 - **Windows**:
-  - Copy `plugin.toml` &rarr; `%APPDATA%\OpenCADStudio\plugins\opencad.lisp_and_ide\plugin.toml`
-  - Copy `target\release\opencad_lisp.dll` &rarr; `%APPDATA%\OpenCADStudio\plugins\opencad.lisp_and_ide\opencad.lisp_and_ide.dll`
+  - Copy `plugin.toml` &rarr; `%APPDATA%\ThryvoCADStudio\plugins\opencad.lisp_and_ide\plugin.toml`
+  - Copy `target\release\opencad_lisp.dll` &rarr; `%APPDATA%\ThryvoCADStudio\plugins\opencad.lisp_and_ide\opencad.lisp_and_ide.dll`
 - **Linux**:
-  - Copy `plugin.toml` &rarr; `~/.config/OpenCADStudio/plugins/opencad.lisp_and_ide/plugin.toml`
-  - Copy `target/release/libopencad_lisp.so` &rarr; `~/.config/OpenCADStudio/plugins/opencad.lisp_and_ide/opencad.lisp_and_ide.so`
+  - Copy `plugin.toml` &rarr; `~/.config/ThryvoCADStudio/plugins/opencad.lisp_and_ide/plugin.toml`
+  - Copy `target/release/libopencad_lisp.so` &rarr; `~/.config/ThryvoCADStudio/plugins/opencad.lisp_and_ide/opencad.lisp_and_ide.so`
 
 ---
 
 ## Quick Start in OpenCAD LISP
 
-Save your `.lsp` routines in your scripts directory (e.g. `%APPDATA%\OpenCADStudio\scripts\` on Windows):
+Save your `.lsp` routines in your scripts directory (e.g. `%APPDATA%\ThryvoCADStudio\scripts\` on Windows):
 
 ```lisp
 ;; Define a custom command: DRAW_BOX

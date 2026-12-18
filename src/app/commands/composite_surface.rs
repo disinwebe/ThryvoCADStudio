@@ -13,7 +13,7 @@ use document::types::Color;
 use document::Handle;
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::composite::{parse, Request, NAME};
 use crate::scene::composite_surface::{
     self as composite, Composite, CompositeProperties, Method, Standing,
@@ -135,7 +135,7 @@ fn layers(doc: &document::Document) -> Vec<String> {
 }
 
 fn start_createcompositesurface(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     command_text: &str,
     i: usize,
 ) -> Option<Task<Message>> {
@@ -176,7 +176,7 @@ fn start_createcompositesurface(
     Some(Task::none())
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Makes (or makes again) the composite surface `request` asks for, as
     /// one undo step, and reports it. The palette, when open, then shows it.
     fn composite_surface(&mut self, i: usize, request: &Request) {

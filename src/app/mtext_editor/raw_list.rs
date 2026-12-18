@@ -13,7 +13,7 @@ use super::raw_adapter::{EditError, SourceIndex};
 use super::raw_operations::{apply_patches, TextEdit};
 use super::raw_paragraph_codes::{paragraphs_in_force, rewrite, InForce};
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use document::entities::mtext_format::{ParagraphProperties, TabStop};
 use std::ops::Range;
 pub use crate::ui::messages::ListKind;
@@ -456,7 +456,7 @@ impl MTextEditorState {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Make the selected paragraphs bullets or a list numbered from 1, or
     /// (`None`) plain paragraphs again. One undo step.
     pub(in crate::app) fn mtext_list(&mut self, kind: Option<ListKind>) {

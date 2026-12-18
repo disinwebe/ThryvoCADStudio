@@ -329,7 +329,7 @@ fn intersect_bodies(kind: UnionEntityKind, bodies: Vec<Brep>) -> Result<Intersec
     })
 }
 
-impl super::OpenCADStudio {
+impl super::ThryvoCADStudio {
     /// Add a solid and register its persistent B-rep.
     pub(super) fn add_solid_model(
         &mut self,

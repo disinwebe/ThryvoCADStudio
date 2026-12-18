@@ -1,7 +1,7 @@
 //! Every automation action (`{"op":"action"}`), sent with valid and invalid
 //! arguments to a new drawing with no dialog open. A new action needs a row.
 
-use super::{tests::request, OpenCADStudio};
+use super::{tests::request, ThryvoCADStudio};
 use serde_json::{json, Value};
 
 /// What the action answers.
@@ -24,7 +24,7 @@ struct Row {
     args: &'static str,
     want: Want,
     /// What the action changed, when the reply alone does not show it.
-    then: Option<fn(&mut OpenCADStudio) -> bool>,
+    then: Option<fn(&mut ThryvoCADStudio) -> bool>,
 }
 
 const fn row(name: &'static str, args: &'static str, want: Want) -> Row {
@@ -42,7 +42,7 @@ const fn row_then(
     setup: &'static [&'static str],
     args: &'static str,
     want: Want,
-    then: fn(&mut OpenCADStudio) -> bool,
+    then: fn(&mut ThryvoCADStudio) -> bool,
 ) -> Row {
     Row {
         name,
@@ -53,13 +53,13 @@ const fn row_then(
     }
 }
 
-fn entity_count(app: &mut OpenCADStudio) -> u64 {
+fn entity_count(app: &mut ThryvoCADStudio) -> u64 {
     app.automation_op(r#"{"op":"entities"}"#)["total"]
         .as_u64()
         .unwrap()
 }
 
-fn layer_zero(app: &mut OpenCADStudio) -> Value {
+fn layer_zero(app: &mut ThryvoCADStudio) -> Value {
     let layers = app.automation_op(r#"{"op":"layers"}"#);
     layers["layers"]
         .as_array()
@@ -71,8 +71,8 @@ fn layer_zero(app: &mut OpenCADStudio) -> Value {
 }
 
 /// A new drawing as each row starts from: the toggles compare with it.
-fn fresh() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn fresh() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     request(&mut app, json!({"op":"new"}));
     // Headless, the viewport has no size and every pointer is outside it.
     let i = app.active_tab;
@@ -80,7 +80,7 @@ fn fresh() -> OpenCADStudio {
     app
 }
 
-fn current_layout(app: &mut OpenCADStudio) -> String {
+fn current_layout(app: &mut ThryvoCADStudio) -> String {
     app.tabs[app.active_tab]
         .scene
         .session
@@ -607,7 +607,7 @@ fn every_action_answers_as_its_rows_say() {
 
 #[test]
 fn an_unknown_action_is_refused() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     request(&mut app, json!({"op":"new"}));
     let reply = request(&mut app, json!({"op":"action","name":"no_such_action"}));
     assert_eq!(reply["code"], "unknown_action", "{reply}");

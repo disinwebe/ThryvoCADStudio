@@ -2,7 +2,7 @@
 //!
 //! Renders persistent dockable side panels defined by plugins into native iced
 //! widget trees with title bar, collapse pins, inputs, buttons, collapsible sections,
-//! and data tables, integrated with OpenCADStudio's docking system.
+//! and data tables, integrated with ThryvoCADStudio's docking system.
 
 use iced::widget::{
     Space, button, checkbox, column, container, mouse_area, pick_list, row, scrollable, slider,

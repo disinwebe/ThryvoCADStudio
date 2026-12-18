@@ -20,11 +20,11 @@ fn android_main(app: iced::android::AndroidApp) {
     // One backend only: a GL surface and a Vulkan surface cannot share the
     // window. Options › Graphics picks it; the compatibility renderer switch
     // there applies too.
-    let backend = OpenCADStudio::gpu_backend::resolve_android();
+    let backend = ThryvoCADStudio::gpu_backend::resolve_android();
     // SAFETY: as above.
     unsafe { std::env::set_var("WGPU_BACKEND", backend) };
-    let _ = OpenCADStudio::config::GUI_CONFIG.set(OpenCADStudio::config::GuiConfig {
-        compat_renderer: OpenCADStudio::gpu_backend::load_prefs().compat_renderer,
+    let _ = ThryvoCADStudio::config::GUI_CONFIG.set(ThryvoCADStudio::config::GuiConfig {
+        compat_renderer: ThryvoCADStudio::gpu_backend::load_prefs().compat_renderer,
         ..Default::default()
     });
     // fontdb finds no fonts on Android, and cosmic-text names desktop
@@ -42,7 +42,7 @@ fn android_main(app: iced::android::AndroidApp) {
     // The file picker and links call into the activity.
     rfd_android::set_activity(app.vm_as_ptr(), app.activity_as_ptr());
     iced::android::set_app(app);
-    if let Err(error) = OpenCADStudio::app::run() {
+    if let Err(error) = ThryvoCADStudio::app::run() {
         log::error!("OCS stopped: {error}");
     }
 }

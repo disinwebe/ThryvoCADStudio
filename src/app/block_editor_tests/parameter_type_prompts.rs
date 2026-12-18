@@ -3,7 +3,7 @@
 
 use super::*;
 
-fn active_prompt(app: &OpenCADStudio, i: usize) -> String {
+fn active_prompt(app: &ThryvoCADStudio, i: usize) -> String {
     match app.tabs[i].active_cmd.as_ref() {
         Some(command) => command.prompt().to_string(),
         None => String::new(),
@@ -13,7 +13,7 @@ fn active_prompt(app: &OpenCADStudio, i: usize) -> String {
 /// Open the type chooser and answer it with one entry, returning the prompt the
 /// entry leaves on screen. A fresh session keeps the entries independent: the
 /// parameter each one starts would otherwise be placed by the previous test.
-fn started_by(entry: &str) -> (OpenCADStudio, String) {
+fn started_by(entry: &str) -> (ThryvoCADStudio, String) {
     let (mut app, reference) = fixture();
     begin(&mut app, reference);
     let i = app.active_tab;

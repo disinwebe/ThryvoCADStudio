@@ -1,23 +1,23 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::popup::cycle_popup::SelectionCycleMsg;
 use document::entities::Line;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 
-fn line(app: &mut OpenCADStudio, y: f64) -> Handle {
+fn line(app: &mut ThryvoCADStudio, y: f64) -> Handle {
     let i = app.active_tab;
     app.tabs[i].scene.add_entity(EntityType::Line(Line::from_points(Vector3::new(0.0, y, 0.0), Vector3::new(10.0, y, 0.0))))
 }
 
-fn selected(app: &OpenCADStudio) -> Vec<Handle> {
+fn selected(app: &ThryvoCADStudio) -> Vec<Handle> {
     let mut handles: Vec<Handle> = app.tabs[app.active_tab].scene.session.selection_set.selected.iter().copied().collect();
     handles.sort_unstable_by_key(Handle::value);
     handles
 }
 
 /// The list box of a selection click over `handles`, as the click opens it.
-fn open(app: &mut OpenCADStudio, handles: Vec<Handle>) {
+fn open(app: &mut ThryvoCADStudio, handles: Vec<Handle>) {
     let i = app.active_tab;
     let set = &app.tabs[i].scene.session.selection_set;
     let first = handles[0];
@@ -35,7 +35,7 @@ fn open(app: &mut OpenCADStudio, handles: Vec<Handle>) {
 
 #[test]
 fn a_selection_click_list_picks_the_first_at_once_and_the_hovered_row_after() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.prefs.pick_add = true;
     let (kept, a, b) = (line(&mut app, 50.0), line(&mut app, 0.0), line(&mut app, 0.0));
     let i = app.active_tab;
@@ -54,7 +54,7 @@ fn a_selection_click_list_picks_the_first_at_once_and_the_hovered_row_after() {
 
 #[test]
 fn clicking_outside_the_list_keeps_the_first_candidate() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let (a, b) = (line(&mut app, 0.0), line(&mut app, 0.0));
     open(&mut app, vec![a, b]);
     let _ = app.update_root(Message::SelectionCycle(SelectionCycleMsg::Cancel));

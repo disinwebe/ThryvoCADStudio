@@ -53,7 +53,7 @@ impl DocumentTab {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Whether the lock of the active model view of document `i` is on. It acts
     /// in model space only.
     pub(in crate::app) fn plan_lock_on(&self, i: usize) -> bool {
@@ -265,7 +265,7 @@ impl OpenCADStudio {
 }
 
 fn start_plan_lock_answer(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     command_text: &str,
     i: usize,
 ) -> Option<Task<Message>> {

@@ -4,7 +4,7 @@ use super::*;
 fn plugin_add_layer_with_defaults_and_modify() {
     use ocs_plugin_api::host::LayerConfig;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -87,7 +87,7 @@ fn layer_on(name: &str, linetype: &str) -> ocs_plugin_api::host::LayerConfig {
 #[test]
 fn a_plugin_layer_is_created_on_a_catalog_linetype_the_drawing_lacks() {
     for linetype in LEFT_OUT_OF_A_NEW_DRAWING {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.tabs[0].is_start = false;
         let mut host = HostSession::new(&mut app, 0);
         assert!(
@@ -114,7 +114,7 @@ fn a_plugin_layer_is_created_on_a_catalog_linetype_the_drawing_lacks() {
 
 #[test]
 fn a_plugin_moves_a_layer_to_a_catalog_linetype_the_drawing_lacks() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     host.add_layer(ocs_plugin_api::host::LayerConfig {
@@ -135,7 +135,7 @@ fn a_plugin_moves_a_layer_to_a_catalog_linetype_the_drawing_lacks() {
 #[test]
 fn the_layer_table_route_takes_a_catalog_linetype_the_drawing_lacks() {
     use ocs_plugin_api::host::TableOperation;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -162,7 +162,7 @@ fn the_layer_table_route_takes_a_catalog_linetype_the_drawing_lacks() {
 /// linetypes the drawing lacks stay out of it.
 #[test]
 fn a_plugin_layer_loads_only_the_linetype_it_names() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     for purged in ["DASHED", "CENTER"] {
@@ -186,7 +186,7 @@ fn a_plugin_layer_loads_only_the_linetype_it_names() {
 #[test]
 fn a_plugin_layer_is_refused_a_linetype_nobody_defines() {
     use ocs_plugin_api::host::TableOperation;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let before = host.document().line_types.iter().count();
@@ -212,10 +212,10 @@ fn layer_viewport_color_overrides_many_layers_and_viewports_at_once() {
     use document::types::Color;
     use ocs_plugin_api::host::TableOperation;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut next_id = 2;
-    let mut viewport = |app: &mut OpenCADStudio, layout: &str| {
+    let mut viewport = |app: &mut ThryvoCADStudio, layout: &str| {
         let scene = &mut app.tabs[0].scene;
         if scene.add_layout(layout).is_ok() {
             scene.initialize_layout_page_setup(layout);

@@ -1,7 +1,7 @@
 //! `DCCONVERT` turns a dimension drawn from live geometry into a dimensional
 //! constraint: the dimension itself stays, becomes the constraint's label and
 //! is driven by a new parameter holding the span it measured.
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::command::StepInput;
 use crate::scene::parametric_constraints::{
     ConstraintKind, ParametricScope, DYNAMIC_DIMENSION_LAYER,
@@ -9,8 +9,8 @@ use crate::scene::parametric_constraints::{
 use document::{EntityType, Handle};
 
 /// A line and the associative dimension across it.
-fn fixture() -> (OpenCADStudio, usize, Handle, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (ThryvoCADStudio, usize, Handle, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 40,0"}"#);
     let i = app.active_tab;
@@ -42,7 +42,7 @@ fn horizontal(length: f64) -> EntityType {
     )
 }
 
-fn printed(app: &OpenCADStudio, tab: usize, handle: Handle) -> String {
+fn printed(app: &ThryvoCADStudio, tab: usize, handle: Handle) -> String {
     let entity = app.tabs[tab]
         .scene
         .session.document
@@ -56,7 +56,7 @@ fn printed(app: &OpenCADStudio, tab: usize, handle: Handle) -> String {
         .unwrap_or_default()
 }
 
-fn layer(app: &OpenCADStudio, tab: usize, handle: Handle) -> String {
+fn layer(app: &ThryvoCADStudio, tab: usize, handle: Handle) -> String {
     app.tabs[tab]
         .scene
         .session.document
@@ -249,8 +249,8 @@ fn an_annotational_conversion_leaves_the_dimension_where_it_is() {
 
 /// The two legs of a corner, the angular dimension across it and the two
 /// styles whose angular precisions disagree.
-fn angular_fixture() -> (OpenCADStudio, usize, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn angular_fixture() -> (ThryvoCADStudio, usize, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 50,0"}"#);
     let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 30,30"}"#);

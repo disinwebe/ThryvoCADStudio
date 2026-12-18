@@ -2,14 +2,14 @@
 //! cancelled, its changes are taken back, and the session goes on.
 
 use super::panic_guard::{TestPanicAt, CAUGHT_PANIC_LIMIT, TEST_PANIC};
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::TabMsg;
 use crate::ui::messages::ScriptMsg;
 
 /// An app with one drawing that holds one circle, made by a command, so
 /// the undo stack has one record.
-fn app_with_a_circle() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_a_circle() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.update_root(Message::Script(ScriptMsg::Line("CIRCLE 0,0 5".to_string())));
     assert_eq!(entities(&app), 1, "the circle");
@@ -17,20 +17,20 @@ fn app_with_a_circle() -> OpenCADStudio {
     app
 }
 
-fn entities(app: &OpenCADStudio) -> usize {
+fn entities(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].scene.session.document.entities().count()
 }
 
-fn undo_depth(app: &OpenCADStudio) -> usize {
+fn undo_depth(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].history.undo_stack.len()
 }
 
-fn redo_depth(app: &OpenCADStudio) -> usize {
+fn redo_depth(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].history.redo_stack.len()
 }
 
 /// The handles of the entities, in order: the drawing as the user sees it.
-fn handles(app: &OpenCADStudio) -> Vec<u64> {
+fn handles(app: &ThryvoCADStudio) -> Vec<u64> {
     let mut handles: Vec<u64> = app.tabs[app.active_tab]
         .scene
         .session.document
@@ -41,7 +41,7 @@ fn handles(app: &OpenCADStudio) -> Vec<u64> {
     handles
 }
 
-fn last_error(app: &OpenCADStudio) -> String {
+fn last_error(app: &ThryvoCADStudio) -> String {
     app.command_line
         .history
         .iter()
@@ -53,7 +53,7 @@ fn last_error(app: &OpenCADStudio) -> String {
 
 /// Sends `LINE` with a panic at `at`, and returns the app after it and the
 /// entity handles from before it.
-fn line_with_a_panic(at: TestPanicAt) -> (OpenCADStudio, Vec<u64>) {
+fn line_with_a_panic(at: TestPanicAt) -> (ThryvoCADStudio, Vec<u64>) {
     let mut app = app_with_a_circle();
     let before = handles(&app);
     assert_eq!(before.len(), 1, "the circle's handle");
@@ -169,7 +169,7 @@ fn after_the_limit_a_panic_is_not_caught() {
 }
 
 /// The wires of the display of the active drawing.
-fn wires(app: &OpenCADStudio) -> usize {
+fn wires(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].scene.entity_wires().len()
 }
 

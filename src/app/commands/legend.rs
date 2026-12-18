@@ -8,7 +8,7 @@ use document::types::Vector3;
 use document::EntityType;
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::{PromptAnswers, PromptStep, ScriptPromptCommand};
 
 fn parse_xy(text: &str) -> Option<[f64; 2]> {
@@ -81,7 +81,7 @@ pub(crate) fn legend_contents(doc: &document::Document) -> (Vec<(String, String)
     (linetypes, blocks.into_iter().collect())
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn legend_apply(&mut self, i: usize, at: [f64; 2]) {
         let scene = &self.tabs[i].scene;
         let doc = &scene.session.document;
@@ -155,7 +155,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_legend(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_legend(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let rest = command_text.split_once(' ').map_or("", |(_, rest)| rest).trim();
     if let Some(at) = parse_xy(rest) {
         app.legend_apply(i, at);

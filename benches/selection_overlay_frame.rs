@@ -1,4 +1,4 @@
-//! OpenCADStudio selection overlay frame benchmark suite.
+//! ThryvoCADStudio selection overlay frame benchmark suite.
 //!
 //! Times one static overlay layer two ways over the same fixture: rebuilding
 //! the constraint-glyph pills into a fresh frame every frame (the pre-cache
@@ -12,8 +12,8 @@ use std::time::Instant;
 
 use iced::widget::canvas;
 use iced::{Point, Rectangle, Size, Theme};
-use OpenCADStudio::scene::parametric_constraints::GlyphEntry;
-use OpenCADStudio::ui::overlay::{
+use ThryvoCADStudio::scene::parametric_constraints::GlyphEntry;
+use ThryvoCADStudio::ui::overlay::{
     count_constraint_glyph_pills, draw_constraint_glyph_layer, CachedOverlayLayer, GlyphLayerKey,
 };
 

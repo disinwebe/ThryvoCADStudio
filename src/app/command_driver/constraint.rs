@@ -2,7 +2,7 @@ use super::*;
 use document::EntityType;
 use crate::command::result::DocumentEdit;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn handle_open_auto_constrain_settings(&mut self) {
         self.auto_constrain.auto_constrain_saved = Some(self.prefs.auto_constrain.clone());
         self.auto_constrain.auto_constrain_selected_row = 0;

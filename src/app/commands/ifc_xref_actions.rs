@@ -7,7 +7,7 @@ use crate::ui::window::{
 };
 use document::Handle;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn ifc_row_block(&self, row: &XrefRowId) -> Option<Handle> {
         let panel = &self.xref_ui.xref_manager;
         if panel.source_tab_id != Some(self.tabs[self.active_tab].id) {

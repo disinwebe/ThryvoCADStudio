@@ -548,7 +548,7 @@ the invalidation.
 ## 7. MCP automation (operator/agent parity)
 
 The host exposes the store through the native MCP stdio bridge
-(`OpenCADStudio.exe --mcp`); tools: `ocs_sessions`, `ocs_read`, `ocs_execute`.
+(`ThryvoCADStudio.exe --mcp`); tools: `ocs_sessions`, `ocs_read`, `ocs_execute`.
 `request_id` is mandatory and must be **unique for the whole session**. The
 surface tiers are automation-first: every agent gesture produces the **same**
 event the GUI gesture produces.

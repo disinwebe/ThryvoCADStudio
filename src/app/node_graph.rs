@@ -18,7 +18,7 @@ mod field_tests;
 #[cfg(test)]
 mod open_tests;
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::scene::model::object::PropSection;
 use crate::ui::node_graph::{Drag, GraphMsg, NodeRow, NodeSection, ObjectKind, RowWidget};
 use document::Handle;
@@ -184,7 +184,7 @@ pub(in crate::app) fn parse_graph(
 ) -> Result<crate::ui::node_graph::LoadedGraph, String> {
     crate::ui::node_graph::Graph::from_file(bytes).map(crate::ui::node_graph::LoadedGraph::new)
 }
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The Properties panel's single-object page for `handle`.
     fn graph_panel_sections(&self, i: usize, handle: Handle) -> Vec<PropSection> {
         let tab = &self.tabs[i];
@@ -1099,7 +1099,7 @@ impl OpenCADStudio {
 
 /// The drawing as the graph sees it.
 struct AppHost<'a> {
-    app: &'a mut OpenCADStudio,
+    app: &'a mut ThryvoCADStudio,
     i: usize,
     tasks: Vec<Task<Message>>,
 }
@@ -1209,8 +1209,8 @@ mod typed_unit_tests {
     use crate::ui::node_graph::PaletteItem;
 
     /// A metre drawing that shows grads, with one object node of `kind`.
-    fn node(kind: ObjectKind) -> (OpenCADStudio, usize, NodeId) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn node(kind: ObjectKind) -> (ThryvoCADStudio, usize, NodeId) {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i]
@@ -1228,7 +1228,7 @@ mod typed_unit_tests {
         (app, i, id)
     }
 
-    fn type_into(app: &mut OpenCADStudio, i: usize, id: NodeId, field: &str, text: &str) {
+    fn type_into(app: &mut ThryvoCADStudio, i: usize, id: NodeId, field: &str, text: &str) {
         let port = Port {
             node: id,
             field: field.to_owned(),
@@ -1240,7 +1240,7 @@ mod typed_unit_tests {
         let _ = app.on_graph(GraphMsg::Commit(port));
     }
 
-    fn entity(app: &OpenCADStudio, i: usize, id: NodeId) -> document::EntityType {
+    fn entity(app: &ThryvoCADStudio, i: usize, id: NodeId) -> document::EntityType {
         let handle = app.tabs[i].graph.ui[&id].handles[0];
         app.tabs[i]
             .scene

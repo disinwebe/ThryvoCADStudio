@@ -13,8 +13,8 @@ use crate::ui::style::textstyle::TextStyleMsg;
 /// A drawing with the styles "Notes" (height 2.5, used by two TEXTs, an
 /// MTEXT and an attribute definition in a block), "Spare" (unused) and the
 /// referenced "PLAN|Notes"; the manager open on "Notes".
-fn manager() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn manager() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let doc = &mut app.tabs[app.active_tab].scene.session.document;
     for name in ["Notes", "Spare", "PLAN|Notes"] {
@@ -48,14 +48,14 @@ fn manager() -> OpenCADStudio {
     app
 }
 
-fn add_to_block(app: &mut OpenCADStudio, block: Handle, entity: Handle) {
+fn add_to_block(app: &mut ThryvoCADStudio, block: Handle, entity: Handle) {
     let doc = &mut app.tabs[app.active_tab].scene.session.document;
     if let Some(record) = doc.block_records.iter_mut().find(|r| r.handle == block) {
         record.entity_handles.push(entity);
     }
 }
 
-fn window(app: &OpenCADStudio, width: f32) -> Simulator<'_, Message> {
+fn window(app: &ThryvoCADStudio, width: f32) -> Simulator<'_, Message> {
     Simulator::with_size(
         iced::Settings::default(),
         iced::Size::new(width, 760.0),

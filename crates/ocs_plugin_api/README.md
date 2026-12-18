@@ -1,6 +1,6 @@
 # `ocs_plugin_api`
 
-Versioned, out-of-process plugin API for Open CAD Studio. This crate defines the
+Versioned, out-of-process plugin API for ThryvoCAD Studio. This crate defines the
 contract between the host CAD application and third-party plugins. It is
 designed to stay small and dependency-free in its default configuration so that
 plugin crates and external tooling can depend on the manifest/ribbon surface
@@ -40,7 +40,7 @@ variables return an error rather than silently accepting a value.
 ```mermaid
 flowchart LR
     subgraph HostProcess["Host process"]
-        App[OpenCADStudio]
+        App[ThryvoCADStudio]
         PM[PluginManager]
         PP[PluginProcess]
         HA[HostApi impl]

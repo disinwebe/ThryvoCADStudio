@@ -1,4 +1,4 @@
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::entities::traits::Grippable;
 use crate::scene::model::object::GripMenuAction;
 use document::entities::LwPolyline;
@@ -10,8 +10,8 @@ use crate::ui::messages::HistoryMsg;
 
 /// A selected open polyline (1,2) → (11,3) → (9,14); its first segment is
 /// an arc.
-fn app_with_polyline() -> (OpenCADStudio, usize, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_polyline() -> (ThryvoCADStudio, usize, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut polyline = LwPolyline::from_points(vec![
@@ -30,7 +30,7 @@ fn app_with_polyline() -> (OpenCADStudio, usize, Handle) {
     (app, i, handle)
 }
 
-fn polyline(app: &OpenCADStudio, i: usize, handle: Handle) -> LwPolyline {
+fn polyline(app: &ThryvoCADStudio, i: usize, handle: Handle) -> LwPolyline {
     match app.tabs[i].scene.session.document.get_entity(handle) {
         Some(EntityType::LwPolyline(polyline)) => polyline.clone(),
         other => panic!("expected a polyline, found {other:?}"),
@@ -46,7 +46,7 @@ fn locations(polyline: &LwPolyline) -> Vec<(f64, f64)> {
 }
 
 /// Open the grip menu of `grip_id` and pick Extend Vertex.
-fn pick_extend_vertex(app: &mut OpenCADStudio, i: usize, handle: Handle, grip_id: usize) {
+fn pick_extend_vertex(app: &mut ThryvoCADStudio, i: usize, handle: Handle, grip_id: usize) {
     let items = polyline(app, i, handle).grip_menu(grip_id);
     let index = items
         .iter()
@@ -64,7 +64,7 @@ fn pick_extend_vertex(app: &mut OpenCADStudio, i: usize, handle: Handle, grip_id
 }
 
 /// Click at `world`: the click that places the new vertex.
-fn click(app: &mut OpenCADStudio, world: glam::DVec3) {
+fn click(app: &mut ThryvoCADStudio, world: glam::DVec3) {
     let i = app.active_tab;
     let bounds = iced::Rectangle::with_size(iced::Size::new(800.0, 600.0));
     let p = app.tabs[i]

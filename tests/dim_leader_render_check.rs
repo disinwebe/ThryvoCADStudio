@@ -8,8 +8,8 @@ use document::entities::{Dimension, DimensionAligned, DimensionLinear};
 use document::types::Vector3;
 use document::xdata::XDataValue;
 use document::EntityType;
-use OpenCADStudio::entities::dim_override as ov;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::entities::dim_override as ov;
+use ThryvoCADStudio::scene::Scene;
 
 /// Slightly over half the width of the "60" text at DIMTXT 3.5.
 const TEXT_HALF_WIDTH: f64 = 3.5;
@@ -57,7 +57,7 @@ fn dim_line_never_runs_out_to_moved_text() {
                 ] {
                     ov::set(&mut scene.session.document, handle, code, Some(value));
                 }
-                scene.bump_entities(&[(handle, OpenCADStudio::scene::ChangeKind::Modified)]);
+                scene.bump_entities(&[(handle, ThryvoCADStudio::scene::ChangeKind::Modified)]);
                 let wires = scene.entity_wires();
                 let extension = wires.iter().any(|wire| {
                     (0..wire.points.len().saturating_sub(1)).any(|index| {

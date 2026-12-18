@@ -3,7 +3,7 @@ name = "ocs_render"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open CAD Studio's scene and renderer: tessellation, the render caches, the GPU pipeline, picking and object snaps, on the drawing model and the session, without the commands or the UI."
+description = "ThryvoCAD Studio's scene and renderer: tessellation, the render caches, the GPU pipeline, picking and object snaps, on the drawing model and the session, without the commands or the UI."
 publish = false
 
 [features]

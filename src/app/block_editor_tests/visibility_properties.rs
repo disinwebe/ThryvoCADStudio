@@ -42,7 +42,7 @@ fn batch_visibility_properties_isolate_copies_and_reject_stale_states() {
     app.tabs[i].scene.select_entity(first, true);
     app.tabs[i].scene.select_entity(second, false);
     app.refresh_properties();
-    let row = |app: &OpenCADStudio| {
+    let row = |app: &ThryvoCADStudio| {
         app.tabs[i]
             .properties
             .sections
@@ -59,14 +59,14 @@ fn batch_visibility_properties_isolate_copies_and_reject_stale_states() {
             .unwrap()
     };
     let read = |doc: &document::Document, insert| {
-        let row = OpenCADStudio::visibility_property(doc, insert)
+        let row = ThryvoCADStudio::visibility_property(doc, insert)
             .unwrap_or_else(|| panic!("missing Visibility property for {insert}"));
         let PropValue::ChoiceWithTooltip { selected, .. } = row.value else {
             panic!()
         };
         selected
     };
-    let choose = |app: &mut OpenCADStudio, key, index| {
+    let choose = |app: &mut ThryvoCADStudio, key, index| {
         let _ = app.update(Message::Prop(PropMsg::BlockChoice { key, index }));
     };
     let (key, selected) = row(&app);
@@ -152,7 +152,7 @@ fn block_visibility_reference_description_survives_state_history_and_drawing_rel
         app.tabs[i].selected_handle = Some(insert);
         app.refresh_properties();
         let source_before = app.tabs[source].scene.session.document.clone();
-        let row = OpenCADStudio::visibility_property(&app.tabs[i].scene.session.document, insert).unwrap();
+        let row = ThryvoCADStudio::visibility_property(&app.tabs[i].scene.session.document, insert).unwrap();
         let PropValue::ChoiceWithTooltip {
             selected,
             options,
@@ -170,9 +170,9 @@ fn block_visibility_reference_description_survives_state_history_and_drawing_rel
         }));
         app.finish_pending_history(i);
         app.refresh_properties();
-        let read = |app: &OpenCADStudio| {
+        let read = |app: &ThryvoCADStudio| {
             let row =
-                OpenCADStudio::visibility_property(&app.tabs[i].scene.session.document, insert).unwrap();
+                ThryvoCADStudio::visibility_property(&app.tabs[i].scene.session.document, insert).unwrap();
             let PropValue::ChoiceWithTooltip {
                 selected, tooltip, ..
             } = row.value
@@ -197,7 +197,7 @@ fn block_visibility_reference_description_survives_state_history_and_drawing_rel
             let loaded =
                 crate::io::load_bytes(&format!("visibility-description.{extension}"), bytes)
                     .unwrap();
-            let row = OpenCADStudio::visibility_property(&loaded, insert).unwrap();
+            let row = ThryvoCADStudio::visibility_property(&loaded, insert).unwrap();
             assert!(
                 matches!(&row.value, PropValue::ChoiceWithTooltip { selected, tooltip, .. }
                 if selected == "Alternative" && tooltip == DESCRIPTION),
@@ -240,11 +240,11 @@ fn block_visibility_reference_description_survives_state_history_and_drawing_rel
         )
         .unwrap();
         assert!(
-            matches!(OpenCADStudio::visibility_property(&app.tabs[i].scene.session.document, insert).unwrap().value,
+            matches!(ThryvoCADStudio::visibility_property(&app.tabs[i].scene.session.document, insert).unwrap().value,
             PropValue::ChoiceWithTooltip { tooltip, .. } if tooltip.is_empty())
         );
         metadata::set_visible(&mut app.tabs[i].scene.session.document, def, parameter, false).unwrap();
-        assert!(OpenCADStudio::visibility_property(&app.tabs[i].scene.session.document, insert).is_none());
+        assert!(ThryvoCADStudio::visibility_property(&app.tabs[i].scene.session.document, insert).is_none());
     }
 }
 
@@ -482,7 +482,7 @@ fn synthetic_dynamic_and_static_references_audit_properties_and_grips() {
         app.tabs[i].selected_handle = Some(handle);
         app.refresh_properties();
         let grips = app.tabs[i].selected_grips.clone();
-        let visibility = OpenCADStudio::indexed_visibility_property(&doc, 0, handle);
+        let visibility = ThryvoCADStudio::indexed_visibility_property(&doc, 0, handle);
         for prop in properties::properties(&doc, None, 0, handle)
             .into_iter()
             .chain(visibility)
@@ -523,7 +523,7 @@ fn synthetic_dynamic_and_static_references_audit_properties_and_grips() {
                     for next in (0..options.len()).filter(|&next| next != selected) {
                         controls += 1;
                         let result = if prop.field == "dyn_visibility" {
-                            OpenCADStudio::stage_visibility_property(&doc, key, next)
+                            ThryvoCADStudio::stage_visibility_property(&doc, key, next)
                         } else {
                             properties::evaluate(&doc, None, key, properties::Input::Choice(next))
                         };

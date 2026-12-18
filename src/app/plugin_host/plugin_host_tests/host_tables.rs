@@ -12,7 +12,7 @@ fn editable_coordinates_panel(control_id: &str, grant: &str) -> PanelDef {
 
 /// The `/civil/position` the drawing stores for the point a table's first
 /// row names.
-fn stored_position(app: &OpenCADStudio, panel: &str, table: &str) -> serde_json::Value {
+fn stored_position(app: &ThryvoCADStudio, panel: &str, table: &str) -> serde_json::Value {
     let handle = app
         .host_table_state(panel, table)
         .and_then(|state| state.rows.first().map(|row| row.key.to_owned()))
@@ -34,7 +34,7 @@ fn stored_position(app: &OpenCADStudio, panel: &str, table: &str) -> serde_json:
 /// panel the host does not hold is not served.
 #[test]
 fn a_table_refresh_loads_the_first_page_again() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -84,7 +84,7 @@ fn a_table_refresh_loads_the_first_page_again() {
 /// stored afterwards. An empty cell empties the element it names.
 #[test]
 fn an_edit_of_an_element_column_sets_the_element_of_the_stored_list() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -144,7 +144,7 @@ fn an_edit_of_an_element_column_sets_the_element_of_the_stored_list() {
 /// stored list stays, no undo step opens, and the reason shows in the panel.
 #[test]
 fn an_edit_of_an_element_column_that_is_no_number_writes_nothing() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -185,7 +185,7 @@ fn an_edit_of_an_element_column_that_is_no_number_writes_nothing() {
 /// named.
 #[test]
 fn a_write_rule_on_a_list_field_needs_the_same_read_path_and_an_element() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let grant = acquire_grant(&mut app, "acme.points", 1_000_000, 1_048_576, 3_600_000);
     let column = |read: Option<&str>, index: Option<u32>| HostTableColumn {
@@ -293,7 +293,7 @@ fn points_panel(control_id: &str, with_description: bool, grant: &str) -> PanelD
 
 /// Registers the panel for `owner` and returns nothing; the registration
 /// itself fetches the first page.
-fn register(app: &mut OpenCADStudio, owner: &str, panel: PanelDef) -> bool {
+fn register(app: &mut ThryvoCADStudio, owner: &str, panel: PanelDef) -> bool {
     let mut host = HostSession::new(app, 0);
     host.register_panel_for_plugin(owner, panel)
 }
@@ -302,7 +302,7 @@ fn register(app: &mut OpenCADStudio, owner: &str, panel: PanelDef) -> bool {
 /// op `entity.read_grant@1` rides the same dispatch — and the helper
 /// returns the id the host answered with.
 fn acquire_grant(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     owner: &str,
     rows: u64,
     bytes: u64,
@@ -342,7 +342,7 @@ fn acquire_grant(
 }
 
 /// The description the drawing stores for the point `handle` names.
-fn stored_description(app: &OpenCADStudio, handle: document::Handle) -> Option<String> {
+fn stored_description(app: &ThryvoCADStudio, handle: document::Handle) -> Option<String> {
     let doc = &app.tabs[0].scene.session.document;
     crate::app::civil_values(
         doc,
@@ -358,7 +358,7 @@ fn stored_description(app: &OpenCADStudio, handle: document::Handle) -> Option<S
 /// One commit through the app's real panel message path: the draft is
 /// stored first, then Enter commits.
 fn commit_cell(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     panel: &str,
     table: &str,
     row: usize,
@@ -387,7 +387,7 @@ fn commit_cell(
 /// host-internal page cap.
 #[test]
 fn a_10k_row_table_is_served_in_bounded_pages_and_produces_zero_row_frames() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         // The drawing holds 10,000 real COGO points, created the way the
@@ -513,7 +513,7 @@ fn a_binding_is_checked_at_registration_with_a_reason_per_table() {
         vec![column("ref", "ref", None)],
     );
     assert!(reasons(&over).contains("1 to 200"), "{}", reasons(&over));
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     // The reads are budget reads: the owner acquires its grant first, so
     // the refusal below is the page cap's, not the grant check's.
     let _grant = acquire_grant(&mut app, "acme", 1_000_000, 1_048_576, 3_600_000);
@@ -639,7 +639,7 @@ fn coordinates_panel(control_id: &str, grant: &str) -> PanelDef {
 /// reason names both the kind and the path.
 #[test]
 fn a_read_column_whose_path_the_kind_does_not_list_refuses_the_registration() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     // The reads are budget reads: the owner acquires its grant first, so
     // the refusal below is the catalog's, not the grant check's.
@@ -755,7 +755,7 @@ fn a_page_source_table_refuses_a_column_with_a_read_path() {
 /// one get per page away and show in the columns' `number` format.
 #[test]
 fn a_read_column_serves_the_stored_elements_of_its_list_path() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -798,7 +798,7 @@ fn a_read_column_serves_the_stored_elements_of_its_list_path() {
 /// elevation column stays empty while the easting and northing still show.
 #[test]
 fn a_null_element_of_a_read_path_shows_as_an_empty_cell() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -862,7 +862,7 @@ fn a_null_element_of_a_read_path_shows_as_an_empty_cell() {
 /// the refusal shows in the panel instead.
 #[test]
 fn an_edit_of_a_read_column_writes_nothing_and_delivers_nothing() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -952,7 +952,7 @@ fn an_older_column_payload_decodes_with_both_fields_absent() {
 /// reason — never while a page is served.
 #[test]
 fn a_table_with_more_read_columns_than_the_get_paths_refuses_the_registration() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let _grant = acquire_grant(&mut app, "acme.points", 1_000_000, 1_048_576, 3_600_000);
     let columns: Vec<HostTableColumn> = (0..=ocs_plugin_api::ops::MAX_GET_PATHS as u32)
@@ -1020,7 +1020,7 @@ fn a_table_with_more_read_columns_than_the_get_paths_refuses_the_registration() 
 /// refuses with the op's `Conflict` and the table keeps the rows it holds.
 #[test]
 fn a_page_after_the_drawing_moved_refuses_instead_of_serving_a_mixed_page() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -1105,7 +1105,7 @@ fn a_page_after_the_drawing_moved_refuses_instead_of_serving_a_mixed_page() {
 fn a_direct_edit_and_the_update_op_produce_the_same_result_and_refuse_alike() {
     use ocs_plugin_api::ipc::protocol::{PluginRequest, PluginResponse};
     use ocs_plugin_api::ops::{OpApply, OpItem, OpRequest, OpUndo, OpUndoMode};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let (first, second) = {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -1142,7 +1142,7 @@ fn a_direct_edit_and_the_update_op_produce_the_same_result_and_refuse_alike() {
     ));
     // The served window shows the stored descriptions.
     let view = &app.plugin_panels["survey"].host_tables["points"];
-    let description_cell = |app: &OpenCADStudio| {
+    let description_cell = |app: &ThryvoCADStudio| {
         app.plugin_panels["survey"].host_tables["points"].rows[0].cells[2].clone()
     };
     assert_eq!(
@@ -1379,7 +1379,7 @@ fn a_direct_edit_and_the_update_op_produce_the_same_result_and_refuse_alike() {
 /// was typed, including multi-byte characters.
 #[test]
 fn an_unbound_cell_edit_reaches_the_owner_as_a_table_edit_action() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -1437,7 +1437,7 @@ fn an_unbound_cell_edit_reaches_the_owner_as_a_table_edit_action() {
 fn cell_errors_and_kpis_ride_the_update_panel_payload() {
     use ocs_plugin_api::dialog::{PanelCellError, PanelKpi, UpdatePanelValues};
     use ocs_plugin_api::ipc::protocol::{PluginRequest, PluginResponse};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     // The reads are budget reads: the owner acquires its grant first.
     let grant = acquire_grant(&mut app, "acme.points", 1_000_000, 1_048_576, 3_600_000);
@@ -1519,7 +1519,7 @@ fn cell_errors_and_kpis_ride_the_update_panel_payload() {
 /// object reports nothing.
 #[test]
 fn a_double_clicked_row_activates_to_the_owner_with_ref_and_kind() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let point = {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -1601,7 +1601,7 @@ fn a_double_clicked_row_activates_to_the_owner_with_ref_and_kind() {
 /// order across the two gestures.
 #[test]
 fn a_clicked_row_selects_then_a_double_click_activates_in_order() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let _point = {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -1652,7 +1652,7 @@ fn a_clicked_row_selects_then_a_double_click_activates_in_order() {
 /// a double click on it both leave the owner plugin without an action.
 #[test]
 fn a_row_whose_key_is_no_handle_selects_and_activates_nothing() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let _point = {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -1693,7 +1693,7 @@ fn a_row_whose_key_is_no_handle_selects_and_activates_nothing() {
 /// multi-byte text of the group's name shows whole.
 #[test]
 fn tree_rows_serve_the_expanded_row_s_children_from_the_child_source() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -1768,7 +1768,7 @@ fn tree_rows_serve_the_expanded_row_s_children_from_the_child_source() {
             .expect("the group is a row");
         assert!(group_row.expandable, "the group row can expand");
     }
-    fn group_row(app: &OpenCADStudio, group: &document::Handle) -> usize {
+    fn group_row(app: &ThryvoCADStudio, group: &document::Handle) -> usize {
         app.host_table_state("groups", "tree")
             .unwrap()
             .rows
@@ -1869,7 +1869,7 @@ fn grant_test_panel(grant_id: Option<String>) -> PanelDef {
 
 /// The grant check's own reason for one panel, from the checker the
 /// registration runs.
-fn table_grant_reason(app: &mut OpenCADStudio, owner: &str, panel: &PanelDef) -> String {
+fn table_grant_reason(app: &mut ThryvoCADStudio, owner: &str, panel: &PanelDef) -> String {
     let mut host = HostSession::new(app, 0);
     crate::app::plugin_host::host_tables::table_bindings_name_the_owners_grant(
         &mut host,
@@ -1884,7 +1884,7 @@ fn table_grant_reason(app: &mut OpenCADStudio, owner: &str, panel: &PanelDef) ->
 /// would spend nobody's budget.
 #[test]
 fn a_table_binding_without_a_grant_id_refuses_the_registration() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let panel = grant_test_panel(None);
     assert!(
@@ -1902,7 +1902,7 @@ fn a_table_binding_without_a_grant_id_refuses_the_registration() {
 /// it. The multi-byte owner id rides the same rules.
 #[test]
 fn a_table_binding_naming_another_plugins_grant_refuses_the_registration() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let held = acquire_grant(&mut app, "cl.steerline", 1_000_000, 1_048_576, 3_600_000);
     let panel = grant_test_panel(Some(held));
@@ -1920,7 +1920,7 @@ fn a_table_binding_naming_another_plugins_grant_refuses_the_registration() {
 /// binding spelled it.
 #[test]
 fn a_table_binding_naming_an_unknown_grant_refuses_the_registration() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let panel = grant_test_panel(Some("кредит-抽奖-77".to_owned()));
     assert!(
@@ -1937,7 +1937,7 @@ fn a_table_binding_naming_an_unknown_grant_refuses_the_registration() {
 /// the same way: only an unexpired grant serves a table's reads.
 #[test]
 fn a_table_binding_naming_an_expired_grant_refuses_the_registration() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     // The shortest window a request may ask for, then the test lets it
     // run out before the panel is registered.
@@ -1958,7 +1958,7 @@ fn a_table_binding_naming_an_expired_grant_refuses_the_registration() {
 /// old document generation, and a replaced drawing invalidates it.
 #[test]
 fn a_table_binding_naming_a_grant_of_another_drawing_refuses_the_registration() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let held = acquire_grant(&mut app, "acme.points", 1_000_000, 1_048_576, 3_600_000);
     // A fresh drawing replaces the tab's content in place, the way CLEAR
@@ -1980,7 +1980,7 @@ fn a_table_binding_naming_a_grant_of_another_drawing_refuses_the_registration() 
 /// window holds stay and the table is not marked complete.
 #[test]
 fn an_exhausted_budget_refuses_the_pages_and_shows_a_bounded_refusal_in_the_status() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let doc = &mut app.tabs[0].scene.session.document;

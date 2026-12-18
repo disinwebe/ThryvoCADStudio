@@ -6,7 +6,7 @@ mod trim_extend_history_tests {
     use document::entities::Line;
     use document::types::Vector3;
 
-    fn add_line(app: &mut OpenCADStudio, a: [f64; 2], b: [f64; 2]) -> Handle {
+    fn add_line(app: &mut ThryvoCADStudio, a: [f64; 2], b: [f64; 2]) -> Handle {
         app.tabs[app.active_tab]
             .scene
             .add_entity(document::EntityType::Line(Line::from_points(
@@ -15,7 +15,7 @@ mod trim_extend_history_tests {
             )))
     }
 
-    fn assert_line_exists(app: &OpenCADStudio, a: [f64; 2], b: [f64; 2]) {
+    fn assert_line_exists(app: &ThryvoCADStudio, a: [f64; 2], b: [f64; 2]) {
         assert!(
             app.tabs[app.active_tab]
                 .scene
@@ -36,7 +36,7 @@ mod trim_extend_history_tests {
     fn trim_command_dispatch_includes_fill_only_hatch_targets() {
         use document::entities::{BoundaryEdge, BoundaryPath, Hatch, PolylineEdge};
         use document::types::Vector2;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let mut hatch = Hatch::new();
         hatch.is_solid = true;
@@ -78,7 +78,7 @@ mod trim_extend_history_tests {
 
     #[test]
     fn trim_replacement_survives_undo_and_redo() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let target = add_line(&mut app, [0.0, 0.0], [10.0, 0.0]);
         let _boundary = add_line(&mut app, [6.0, -2.0], [6.0, 2.0]);
@@ -105,7 +105,7 @@ mod trim_extend_history_tests {
 
     #[test]
     fn extend_replacement_survives_undo_and_redo() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let target = add_line(&mut app, [0.0, 0.0], [4.0, 0.0]);
         let _boundary = add_line(&mut app, [8.0, -2.0], [8.0, 2.0]);

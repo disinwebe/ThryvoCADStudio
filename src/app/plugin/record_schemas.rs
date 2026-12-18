@@ -42,7 +42,7 @@ const MAX_CACHED_VALIDATORS: usize = 4_096;
 /// fail-closed), as does a schema outside the bounded limits or a conflict
 /// of two plugins declaring the same app.
 pub(crate) fn check_plugin_record_write(
-    app: &crate::app::OpenCADStudio,
+    app: &crate::app::ThryvoCADStudio,
     caller_plugin_id: &str,
     app_name: &str,
     record_json: &Value,
@@ -543,7 +543,7 @@ mod tests {
     #[test]
     fn the_gate_with_an_empty_registry_lets_every_write_through() {
         crate::plugin::external::with_fresh_installed_manager(|| {
-            let app = crate::app::OpenCADStudio::new_for_test();
+            let app = crate::app::ThryvoCADStudio::new_for_test();
             assert!(
                 check_plugin_record_write(&app, "any.plugin", "DEMO", &json!([1, 2])).is_ok(),
                 "no schema is declared, so nothing is checked"

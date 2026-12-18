@@ -305,7 +305,7 @@ pub(crate) fn validate_command_arguments(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use ocs_plugin_api::ops::{OpApply, OpItem, OpItemOutcome, OP_CATALOG};
 
     fn request(op_id: &str) -> OpRequest {
@@ -325,7 +325,7 @@ mod tests {
     /// over a fresh test document, with the calling plugin authenticated as
     /// `test.reads.plugin`.
     fn invoke(request: &OpRequest) -> Result<OpResponse, String> {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let mut host = HostSession::new(&mut app, 0);
         let mut context = OpContext {
             plugin_id: "test.reads.plugin",
@@ -446,7 +446,7 @@ mod tests {
     #[test]
     fn the_read_grant_op_routes_to_the_grants_module() {
         use crate::app::plugin_host::HostSession;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let mut host = HostSession::new(&mut app, 0);
         let mut context = OpContext {
             plugin_id: "test.reads.plugin",
@@ -533,7 +533,7 @@ mod tests {
     #[test]
     fn the_commands_read_answers_the_caller_with_and_without_commands() {
         let invoke_as = |plugin_id: &str| {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             let mut host = HostSession::new(&mut app, 0);
             let mut context = OpContext {
                 plugin_id,

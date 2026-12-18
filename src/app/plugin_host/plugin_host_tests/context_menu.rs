@@ -20,7 +20,7 @@ thread_local! {
 }
 
 /// The plugin rows of the right-click menu, as (label, action).
-fn plugin_items(app: &OpenCADStudio) -> Vec<(String, MenuAction)> {
+fn plugin_items(app: &ThryvoCADStudio) -> Vec<(String, MenuAction)> {
     app.current_context_menu()
         .rows
         .into_iter()

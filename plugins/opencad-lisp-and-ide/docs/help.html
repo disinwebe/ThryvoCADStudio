@@ -179,7 +179,7 @@
     .d-stack .back { left: 0; top: 0; }
     .d-stack .front { right: 0; top: 4.8rem; z-index: 2; }
     @media (max-width: 900px) { .d-stack .d-win { min-width: 0; } }
-    /* dark dialogs: OpenCADStudio's default dark theme */
+    /* dark dialogs: ThryvoCADStudio's default dark theme */
     .d-win { background: #2b2d31; color: #e3e5e8; border: 1px solid #3c3f45; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); font-size: 0.8rem; }
     .d-title { background: #1d212a; color: #e3e5e8; padding: 0.35rem 0.7rem; }
     .d-title em { color: #c9ccd1; font-size: 0.85rem; }
@@ -254,7 +254,7 @@
     <header class="pagehead">
     <h1>OpenCAD LISP help</h1>
     <p class="lead">Copy a snippet, load it with <code>APPLOAD</code> or <code>(load "...")</code> and type its command name.
-      <b style="color:var(--warn)">OCS</b> notes mark where OpenCADStudio differs from classic CAD LISP.</p>
+      <b style="color:var(--warn)">OCS</b> notes mark where ThryvoCADStudio differs from classic CAD LISP.</p>
     </header>
 
     <div class="tabbar" id="tabbar" role="tablist">
@@ -277,7 +277,7 @@
       <h2><span class="num">I1</span>The window at a glance</h2>
       <p>Open it from the ribbon tab <b>OpenCAD LISP</b> &rarr; <b>OpenCAD LISP IDE</b>, or type <code>OCIDE</code> on the
         command line. Only one IDE window runs at a time; a second <code>OCIDE</code> brings it to the front. Everything you run
-        from it runs <b>in the drawing that is open in OpenCADStudio</b>: drawing commands act on that drawing, and
+        from it runs <b>in the drawing that is open in ThryvoCADStudio</b>: drawing commands act on that drawing, and
         <code>defun</code>s and variables stay in its LISP session. The picture shows a small command,
         <code>BOXNUM</code>, after it was loaded with F5 and two expressions were typed in the LISP&gt; box.</p>
       <figure class="shot">
@@ -315,7 +315,7 @@
         <li><b>Step Into</b> (F11): start a debug run that stops at the first expression.</li>
         <li><b>Restart</b> (Ctrl+Shift+F5): saves and runs the tab again.</li>
         <li><b>New</b> (Ctrl+N): a new empty tab.</li>
-        <li><b>Switch to CAD</b>: brings the OpenCADStudio window to the front (to pick points, then come back).</li>
+        <li><b>Switch to CAD</b>: brings the ThryvoCADStudio window to the front (to pick points, then come back).</li>
         <li><b>Transparency</b>: makes the IDE see-through, so you can watch the drawing behind it. The percentage is set in Settings.</li>
         <li><b>Settings</b>: language, colours, font, theme, scripts folder, formatter options (see I5).</li>
         <li><b>Help</b> &rarr; Tutorials: opens this page.</li>
@@ -368,7 +368,7 @@
           <code>(getvar "CLAYER")</code> were typed in the LISP&gt; box.</figcaption></figure>
       <ul>
         <li><b>A command:</b> write <code>(defun c:MYCMD () ...)</code>, press F5, then type <code>MYCMD</code> in
-          OpenCADStudio (or <code>(c:MYCMD)</code> in the LISP&gt; box).</li>
+          ThryvoCADStudio (or <code>(c:MYCMD)</code> in the LISP&gt; box).</li>
         <li><b>A quick test:</b> select an expression and press F8, or type it in the LISP&gt; box.</li>
         <li>Functions that ask for input (<code>getpoint</code>, <code>entsel</code>, <code>ssget</code>) wait in the drawing:
           press <b>Switch to CAD</b> or click the drawing, answer there, and the result shows in the console.</li>
@@ -1517,7 +1517,7 @@ selected entry: " (vl-princ-to-string pick)))
   table.ref td.ok { color: #6cc070; } table.ref td.ran { color: var(--muted); } table.ref td.warn { color: var(--warn); } table.ref td.bad { color: #e5736d; } table.ref td.nc { color: var(--muted); }
 </style>
 <div class="group">Function reference</div>
-<p class="lead" style="font-size:0.88rem">Status comes from a real run (OpenCADStudio main of 2026-12-12, headless), one expression per function checked against its expected value. <b>works</b>: ran and returned the expected value. <b>runs</b>: ran without error, result not compared. <b>partial</b>: works for some forms, fails for others (the note says which). <b>fails</b> / <b>missing</b>: errors, or the function is not defined. <b>not checked</b>: no test was run.</p>
+<p class="lead" style="font-size:0.88rem">Status comes from a real run (ThryvoCADStudio main of 2026-12-12, headless), one expression per function checked against its expected value. <b>works</b>: ran and returned the expected value. <b>runs</b>: ran without error, result not compared. <b>partial</b>: works for some forms, fails for others (the note says which). <b>fails</b> / <b>missing</b>: errors, or the function is not defined. <b>not checked</b>: no test was run.</p>
 <section class="ex" id="ref-1" data-title="Math">
   <h2><span class="num">R1</span>Math</h2>
   <p>Arithmetic, trigonometry, number conversion.</p>
@@ -1893,7 +1893,7 @@ selected entry: " (vl-princ-to-string pick)))
     <div class="group">Limits and support</div>
 <section class="ex" id="fixed-1212" data-title="Fixed this week">
   <h2><span class="num">+</span>Fixed since the last version of this page</h2>
-  <p>Each one run on OpenCADStudio main of 2026-12-12 and checked against the classic CAD LISP result.</p>
+  <p>Each one run on ThryvoCADStudio main of 2026-12-12 and checked against the classic CAD LISP result.</p>
   <ul>
     <li><code>(open path "r")</code> on a file that does not exist returns <code>nil</code> instead of an error.</li>
     <li><code>entmake</code> of a TEXT keeps the justification (groups 72/73 and the 11 point); <code>entmake</code> of an XLINE or a RAY makes the object.</li>

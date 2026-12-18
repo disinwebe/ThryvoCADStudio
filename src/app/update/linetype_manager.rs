@@ -2,7 +2,7 @@
 //! linetype table. Validation and every change go through
 //! `scene::linetype_service`.
 
-use crate::app::{Message, ModalKind, OpenCADStudio, StyleKind};
+use crate::app::{Message, ModalKind, ThryvoCADStudio, StyleKind};
 use crate::scene::linetype_service as service;
 use crate::ui::messages::ArrowKey;
 use crate::ui::style::linetype::{
@@ -21,7 +21,7 @@ fn is_locked(linetype: &LineType) -> bool {
     service::is_builtin(&linetype.name) || linetype.xref_dependent || linetype.name.contains('|')
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn selected_linetype(&self) -> Option<&LineType> {
         self.tabs[self.active_tab]
             .scene

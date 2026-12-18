@@ -10,7 +10,7 @@ use iced::widget::operation::scroll_to;
 use iced::widget::scrollable::AbsoluteOffset;
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::traverse::Cell;
 use crate::ui::dock::PanelId;
 use crate::ui::list_keys::step;
@@ -34,7 +34,7 @@ const PANELS: [PanelId; 8] = [
     PanelId::DesignCenter,
 ];
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The panel whose list has the keys.
     pub(in crate::app) fn panel_list_with_keys(&self) -> Option<PanelId> {
         PANELS

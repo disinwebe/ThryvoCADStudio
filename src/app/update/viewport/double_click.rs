@@ -2,7 +2,7 @@ use super::*;
 use super::super::util::*;
 use crate::ui::window::attribute_editor::AttrMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// What a double-click on an object opens: a table cell, a constraint
     /// value, a text editor, HATCHEDIT, the attribute editor, or BEDIT /
     /// REFEDIT for a block. `None` when nothing under the cursor has an
@@ -278,7 +278,7 @@ impl OpenCADStudio {
 
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The attribute editor row (editable attributes, in order) whose text
     /// lies nearest `click`: each text is taken as its baseline run from the
     /// insertion point, about 0.7 of a height per character, at mid height.

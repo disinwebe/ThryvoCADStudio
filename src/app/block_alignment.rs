@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, CmdResult};
 use crate::scene::{
     block_alignment::{Alignment, Targets},
@@ -9,7 +9,7 @@ use glam::DVec3;
 use iced::Task;
 use crate::command::result::DocumentEdit;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn alignment_grip_markers(&self, insert: Handle, offset: [f64; 3]) -> Vec<GripDef> {
         self.tabs[self.active_tab]
             .scene

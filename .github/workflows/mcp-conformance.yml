@@ -57,7 +57,7 @@ jobs:
 
       - name: Inspector config
         run: |
-          printf '{"mcpServers":{"ocs":{"command":"%s/target/release/OpenCADStudio","args":["--mcp"]}}}' \
+          printf '{"mcpServers":{"ocs":{"command":"%s/target/release/ThryvoCADStudio","args":["--mcp"]}}}' \
             "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/mcp-inspector.json"
 
       - name: initialize (pure serverInfo, experimental build)
@@ -65,9 +65,9 @@ jobs:
           "$GITHUB_WORKSPACE/.github/mcp-inspector/node_modules/.bin/mcp-inspector" --cli \
             --config "$RUNNER_TEMP/mcp-inspector.json" --server ocs \
             --method initialize --format json 2>/dev/null | jq -e '
-            .result.serverInfo.name == "OpenCADStudio"
+            .result.serverInfo.name == "ThryvoCADStudio"
             and ((.result.serverInfo | keys_unsorted | sort) == ["name","title","version"])
-            and (.result.capabilities.experimental["opencadstudio.build"].build_rev | type == "string")'
+            and (.result.capabilities.experimental["thryvocadstudio.build"].build_rev | type == "string")'
 
       - name: tools/list (core tools present, every tool titled)
         run: |

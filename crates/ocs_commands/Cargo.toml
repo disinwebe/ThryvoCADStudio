@@ -3,7 +3,7 @@ name = "ocs_commands"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open CAD Studio's commands and tools: the command framework, every command module, creating entities, opening a drawing into a scene and the exports that draw through it, without the UI or the application shell."
+description = "ThryvoCAD Studio's commands and tools: the command framework, every command module, creating entities, opening a drawing into a scene and the exports that draw through it, without the UI or the application shell."
 publish = false
 
 [features]

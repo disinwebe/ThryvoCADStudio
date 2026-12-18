@@ -1,17 +1,17 @@
 //! MEASUREMENT is a drawing variable: SETVAR and the typed name set it, and
 //! new hatches and loaded linetypes follow it. (`dispatch_command`, as in `typed_setvar_tests`: a
 //! header variable makes no undo step yet.)
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::command_line::CommandLineMsg;
 use document::EntityType;
 
-fn new_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn measurement(app: &OpenCADStudio) -> i16 {
+fn measurement(app: &ThryvoCADStudio) -> i16 {
     app.tabs[app.active_tab]
         .scene
         .session
@@ -21,7 +21,7 @@ fn measurement(app: &OpenCADStudio) -> i16 {
 }
 
 /// One input typed at the command line and ended with Enter.
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }

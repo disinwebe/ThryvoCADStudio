@@ -17,9 +17,9 @@ Run it with `SCRIPT` (`SCR`), or from the command line:
 
 | Command line | What it does |
 |---|---|
-| `OpenCADStudio --script setup.scr drawing.dwg` | Opens the drawing and runs the script in the editor. |
-| `OpenCADStudio --batch job.scr` | Runs the script with no window and exits; the exit code is 1 if a line failed. |
-| `OpenCADStudio --each job.scr a.dwg b.dwg c.dwg` | Runs the script on each drawing in turn, with no window. What the script does not save is not saved. |
+| `ThryvoCADStudio --script setup.scr drawing.dwg` | Opens the drawing and runs the script in the editor. |
+| `ThryvoCADStudio --batch job.scr` | Runs the script with no window and exits; the exit code is 1 if a line failed. |
+| `ThryvoCADStudio --each job.scr a.dwg b.dwg c.dwg` | Runs the script on each drawing in turn, with no window. What the script does not save is not saved. |
 
 Use the `-` versions of commands (`-LAYER`, `-INSERT`, `-PLOT`) in scripts: they ask at the command line instead of opening a dialog.
 
@@ -28,8 +28,8 @@ Use the `-` versions of commands (`-LAYER`, `-INSERT`, `-PLOT`) in scripts: they
 The desktop program converts drawings without showing a window:
 
 ```bash
-OpenCADStudio --export input.dwg output.dxf
-OpenCADStudio --export input-r12.dxf output.dwg --target-version R14
+ThryvoCADStudio --export input.dwg output.dxf
+ThryvoCADStudio --export input-r12.dxf output.dwg --target-version R14
 ```
 
 The output type follows the file extension; `--target-version` sets the DWG or DXF version.
@@ -40,9 +40,9 @@ The same editing core can be driven by other programs:
 
 | Start with | What you get |
 |---|---|
-| `OpenCADStudio --serve` | A headless automation server that takes one JSON request per line, over standard input and output or a local TCP port (`--port 4242`). |
-| `OpenCADStudio --http <port>` | The same API as a REST server on `http://127.0.0.1:<port>`, for ordinary HTTP clients. |
-| `OpenCADStudio --mcp` | A Model Context Protocol server for AI assistants, connected to the live editor. |
+| `ThryvoCADStudio --serve` | A headless automation server that takes one JSON request per line, over standard input and output or a local TCP port (`--port 4242`). |
+| `ThryvoCADStudio --http <port>` | The same API as a REST server on `http://127.0.0.1:<port>`, for ordinary HTTP clients. |
+| `ThryvoCADStudio --mcp` | A Model Context Protocol server for AI assistants, connected to the live editor. |
 
 Through these you can open and save drawings, read every object and property, create and change objects as one undoable step, run commands, measure, select, and take pictures of the drawing. `audit` and `save_verified` check that a save kept everything before you rely on it.
 

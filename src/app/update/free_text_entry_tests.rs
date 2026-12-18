@@ -7,7 +7,7 @@ use crate::ui::messages::ClipboardMsg;
 // change what Space / Enter / typing mean at the command line. These
 // tests pin the routing through `text_entry_mode` so the three key
 // routes can't drift apart again.
-    use crate::app::{OpenCADStudio, TextEntryMode};
+    use crate::app::{ThryvoCADStudio, TextEntryMode};
     use crate::modules::annotate::table_cmd::TableCellEditCommand;
     use document::entities::Table;
     use document::types::Vector3;
@@ -15,8 +15,8 @@ use crate::ui::messages::ClipboardMsg;
 
     /// A test drawing with a 2×2 table and the cell editor active on [0,0],
     /// seeded with `cell_text`.
-    fn app_with_cell_command(cell_text: &str) -> (OpenCADStudio, Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_cell_command(cell_text: &str) -> (ThryvoCADStudio, Handle) {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let mut table = Table::new(Vector3::new(0.0, 0.0, 0.0), 2, 2);
         table.cell_mut(0, 0).unwrap().set_text(cell_text);
@@ -29,7 +29,7 @@ use crate::ui::messages::ClipboardMsg;
         (app, handle)
     }
 
-    fn cell_text(app: &OpenCADStudio, _handle: Handle) -> String {
+    fn cell_text(app: &ThryvoCADStudio, _handle: Handle) -> String {
         // ReplaceMany commits by erasing the old handle and re-adding the
         // entity under a new one, so look the (single) table up by type.
         app.tabs[0]
@@ -55,7 +55,7 @@ use crate::ui::messages::ClipboardMsg;
 
     #[test]
     fn pasted_spreadsheet_rows_enter_one_point_each() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("PLINE");
         // A column copied from a spreadsheet, then X/Y in two columns.
@@ -148,7 +148,7 @@ use crate::ui::messages::ClipboardMsg;
 
     #[test]
     fn command_input_preserves_case_and_submits_multi_token_lines() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         // Ordinary command entry now retains its typed case…
         let _ = app.update(Message::CommandInput("lin".into()));
@@ -164,7 +164,7 @@ use crate::ui::messages::ClipboardMsg;
 
     #[test]
     fn typed_command_characters_preserve_case() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update(Message::CommandLine(CommandLineMsg::AppendChar("MyPath".into())));
         assert_eq!(app.command_line.input, "MyPath");
@@ -172,7 +172,7 @@ use crate::ui::messages::ClipboardMsg;
 
     #[test]
     fn literal_command_input_preserves_case() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update(Message::CommandInput(">Plugin MixedCase".into()));
         assert_eq!(app.command_line.input, ">Plugin MixedCase");
@@ -180,7 +180,7 @@ use crate::ui::messages::ClipboardMsg;
 
     #[test]
     fn paste_shortcut_leaves_a_focused_field_alone() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.command_line.input = "EXISTING".into();
         app.copied.clipboard = vec![document::EntityType::Line(
@@ -198,7 +198,7 @@ use crate::ui::messages::ClipboardMsg;
     #[test]
     fn paste_shortcut_over_the_command_line_pastes_copied_objects() {
         use crate::app::PasteFocus;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         // Text only: the command line already pasted it natively.
@@ -242,7 +242,7 @@ use crate::ui::messages::ClipboardMsg;
 
     #[test]
     fn leading_paren_allows_literal_spaces_and_preserves_paren_and_case() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         // Focused command-line input starting with `(` keeps spaces instead of auto-submitting.
@@ -288,7 +288,7 @@ use crate::ui::messages::ClipboardMsg;
 
     #[test]
     fn pasted_indented_multiline_lisp_preserves_spaces_tabs_and_case() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         // Leading indentation and tab indentation must stay literal spaces (not
@@ -305,7 +305,7 @@ use crate::ui::messages::ClipboardMsg;
 
     #[test]
     fn dynamic_input_keeps_space_inside_unclosed_paren_and_promotes_lisp_symbol() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.prefs.dyn_input = true;
         let _ = app.run_command_line("LINE");

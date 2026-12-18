@@ -12,7 +12,7 @@ mod viewport_properties_tests {
     /// and the command line says why.
     #[test]
     fn the_custom_scale_and_named_view_rows_leave_the_sheet_viewport_alone() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let sheet = sheet_viewport_picked_alone(&mut app);
         let i = app.active_tab;
         let before = scale_and_view(&app, sheet);
@@ -56,7 +56,7 @@ mod viewport_properties_tests {
     /// The layout's own sheet viewport, picked alone, with its Properties
     /// shown; nothing waits in the undo history and the drawing counts as
     /// saved.
-    fn sheet_viewport_picked_alone(app: &mut OpenCADStudio) -> document::Handle {
+    fn sheet_viewport_picked_alone(app: &mut ThryvoCADStudio) -> document::Handle {
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let sheet = {
@@ -84,7 +84,7 @@ mod viewport_properties_tests {
     }
 
     /// A viewport's custom scale, view height and view target.
-    fn scale_and_view(app: &OpenCADStudio, handle: document::Handle) -> (f64, f64, f64, f64) {
+    fn scale_and_view(app: &ThryvoCADStudio, handle: document::Handle) -> (f64, f64, f64, f64) {
         match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
             Some(EntityType::Viewport(viewport)) => (
                 viewport.custom_scale,
@@ -101,7 +101,7 @@ mod viewport_properties_tests {
     /// unchanged and the command line says why.
     #[test]
     fn the_standard_scale_row_leaves_the_sheet_viewport_alone() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let sheet = sheet_viewport_picked_alone(&mut app);
         let i = app.active_tab;
         let before = scale_and_view(&app, sheet);
@@ -126,7 +126,7 @@ mod viewport_properties_tests {
         );
     }
 
-    fn row(app: &OpenCADStudio, field: &str) -> crate::scene::model::object::Property {
+    fn row(app: &ThryvoCADStudio, field: &str) -> crate::scene::model::object::Property {
         app.tabs[app.active_tab]
             .properties
             .sections
@@ -139,7 +139,7 @@ mod viewport_properties_tests {
 
     #[test]
     fn a_viewport_scale_and_lock_follow_its_properties_rows() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         {

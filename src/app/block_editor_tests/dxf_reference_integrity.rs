@@ -11,7 +11,7 @@ use document::{
 };
 
 struct DimContainerFixture {
-    app: OpenCADStudio,
+    app: ThryvoCADStudio,
     _block_def: Handle,
     param_handle: Handle,
     dim_handles: [Handle; 3],

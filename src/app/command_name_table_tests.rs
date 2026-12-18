@@ -20,7 +20,7 @@ fn registered_names() -> Vec<&'static str> {
     names
 }
 
-fn undo_steps(app: &OpenCADStudio) -> usize {
+fn undo_steps(app: &ThryvoCADStudio) -> usize {
     let tab = app.active_tab;
     app.tabs[tab].history.undo_stack.step_labels(None).len()
 }
@@ -33,7 +33,7 @@ const MOST_ESCAPES: usize = 3;
 
 /// What is wrong with `name` on a new drawing, if anything.
 fn check(name: &str) -> Vec<String> {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let steps_before = undo_steps(&app);
     let start = app.command_line.history.len();
@@ -86,7 +86,7 @@ fn every_registered_name_starts_and_escape_ends_it() {
 #[test]
 fn attmode_commands_set_the_attribute_display() {
     for (name, mode) in [("ATTMODE0", 0), ("ATTMODE1", 1), ("ATTMODE2", 2)] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         let other = (mode + 1) % 3;
@@ -111,7 +111,7 @@ fn attmode_commands_set_the_attribute_display() {
 #[test]
 fn a_visibility_command_outside_the_block_editor_says_why_once() {
     for name in ["BVHIDE", "BVSTATE", "_BVSHOW"] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let start = app.command_line.history.len();
         let _ = app.dispatch_command(name);
@@ -184,7 +184,7 @@ fn the_command_names_are_the_typed_start_names() {
 /// no internal step.
 #[test]
 fn autocomplete_offers_the_typed_commands_and_no_internal_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     for (typed, offered) in [
         ("VPMA", "VPMAX"),
         ("-VPOR", "-VPORTS"),
@@ -208,7 +208,7 @@ fn autocomplete_offers_the_typed_commands_and_no_internal_step() {
 /// registration names, and refuses an internal step.
 #[test]
 fn the_commands_request_knows_the_typed_commands_only() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let found = app
         .control_request(serde_json::json!({"op":"commands","name":"vpmax"}))
         .0;
@@ -220,13 +220,13 @@ fn the_commands_request_knows_the_typed_commands_only() {
 }
 
 /// A line typed at the command line and ended with Enter.
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
 /// Whether the command line answered "Unknown command" after `start`.
-fn refused_since(app: &OpenCADStudio, start: usize) -> bool {
+fn refused_since(app: &ThryvoCADStudio, start: usize) -> bool {
     app.command_line.history[start..]
         .iter()
         .any(|line| line.text.contains("Unknown command"))
@@ -236,7 +236,7 @@ fn refused_since(app: &OpenCADStudio, start: usize) -> bool {
 /// prefixes dispatch takes off, or through an alias; a command does not.
 #[test]
 fn a_typed_line_names_an_internal_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let mut aliases = app.command_aliases.clone();
     aliases.insert("UA".into(), "UNIONAPPLY".into());
     app.set_command_aliases(aliases);
@@ -264,7 +264,7 @@ fn the_command_line_refuses_an_internal_step() {
         "BLOCK_OBJECTS_GATHERED",
         "_ATTDEF_PICKED A 1",
     ] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let start = app.command_line.history.len();
         type_line(&mut app, line);
@@ -276,7 +276,7 @@ fn the_command_line_refuses_an_internal_step() {
 /// The command or button that sends a step still starts it.
 #[test]
 fn a_sent_internal_step_still_starts() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let start = app.command_line.history.len();
     let _ = app.dispatch_command("BLOCK_OBJECTS_GATHERED");
@@ -290,7 +290,7 @@ fn a_sent_internal_step_still_starts() {
 #[test]
 fn a_script_that_names_an_internal_step_does_not_run() {
     let script = "CIRCLE\n0,0\n5\nUNIONAPPLY\n";
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let start = app.command_line.history.len();
     let _ = app.run_script("refused.scr", script);
@@ -298,7 +298,7 @@ fn a_script_that_names_an_internal_step_does_not_run() {
     assert!(app.scripts.script_queue.is_empty());
     #[cfg(not(target_arch = "wasm32"))]
     {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         assert_eq!(app.run_batch(script, &[]), 1);
         let entities = app.tabs[app.active_tab]
             .scene
@@ -308,7 +308,7 @@ fn a_script_that_names_an_internal_step_does_not_run() {
             .count();
         assert_eq!(entities, 0, "the CIRCLE row ran");
         for has_files in [false, true] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             let start = app.command_line.history.len();
             let lines: Vec<String> = script.lines().map(str::to_string).collect();
             let _ = app.startup_script(lines, has_files);
@@ -317,7 +317,7 @@ fn a_script_that_names_an_internal_step_does_not_run() {
             assert!(app.pending.pending_startup_script_lines.is_empty());
         }
     }
-    let app = OpenCADStudio::new_for_test();
+    let app = ThryvoCADStudio::new_for_test();
     let refused = app.check_script_command_allowed("_ATTDEF_PICKED");
     assert!(
         refused
@@ -338,7 +338,7 @@ fn automation_refuses_an_internal_step() {
         serde_json::json!({"op":"command","name":"_SELECT_DONE"}),
         serde_json::json!({"op":"script_run","lines":["CIRCLE","0,0","5","UNIONAPPLY"]}),
     ] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let state = app.control_state();
         let mut request = request;
@@ -371,7 +371,7 @@ fn a_transparent_family_leaves_the_running_command_running() {
         "BCONSTRUCTION SHOW",
         "BCYCLEORDER",
     ] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.dispatch_command("LINE");
         let start = app.command_line.history.len();
@@ -406,7 +406,7 @@ fn the_annotation_scaling_commands_start_as_commands() {
         ("-OBJECTSCALE", "-OBJECTSCALE"),
         ("-SCALELISTEDIT", "-SCALELISTEDIT"),
     ] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.dispatch_command("LINE");
         let _ = app.dispatch_command(line);
@@ -424,7 +424,7 @@ fn the_annotation_scaling_commands_start_as_commands() {
             app.command_line.recent_commands
         );
 
-        let mut start_tab = OpenCADStudio::new_for_test();
+        let mut start_tab = ThryvoCADStudio::new_for_test();
         assert!(start_tab.tabs[start_tab.active_tab].is_start, "{line}");
         let _ = start_tab.dispatch_command(line);
         assert!(

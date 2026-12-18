@@ -4,7 +4,7 @@
 use super::util::*;
 use super::{format_size, VIEWCUBE_HIT_SIZE};
 use crate::app::helpers::{parse_coord, ucs_rotate_vec, ucs_to_wcs, ucs_z_axis, CoordKind};
-use crate::app::{Message, OpenCADStudio, POLY_START_DELAY_MS};
+use crate::app::{Message, ThryvoCADStudio, POLY_START_DELAY_MS};
 use crate::io::plot_style::PlotStyleTableExt as _;
 use crate::modules::ModuleEvent;
 use crate::scene::model::object::GripApply;
@@ -219,7 +219,7 @@ use crate::ui::messages::BackgroundMsg;
 #[cfg(test)]
 mod plot_owner_aci_tests;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     #[cfg(target_arch = "wasm32")]
     pub(super) fn poll_embed_bridge(&mut self) -> Task<Message> {
         use crate::io::host_bridge::{self, HostCommand};
@@ -374,7 +374,7 @@ mod native_save_worker_tests;
 #[cfg(test)]
 mod plot_style_panel_tests;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Web: one warning lists every unresolved xref and the way to fix it —
     /// dropping the files on the page registers their bytes, and reopening
     /// the drawing (or XRELOAD) then resolves them.

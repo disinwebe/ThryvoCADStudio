@@ -3,7 +3,7 @@ use document::objects::{ClassObjectData, ObjectType};
 use document::types::{Color, Handle, Vector3};
 use document::xdata::{ExtendedDataRecord, XDataValue};
 use document::EntityType;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 fn add_slice(scene: &mut Scene) -> Handle {
     let mut common = EntityCommon::new();
@@ -100,10 +100,10 @@ fn section_plane_graph_survives_dxf_and_dwg_roundtrips() {
 
     for extension in ["dxf", "dwg"] {
         let bytes =
-            OpenCADStudio::io::save_to_bytes(&scene.session.document, extension, scene.session.document.version)
+            ThryvoCADStudio::io::save_to_bytes(&scene.session.document, extension, scene.session.document.version)
                 .expect("section document should save");
         let document =
-            OpenCADStudio::io::load_bytes(&format!("section-roundtrip.{extension}"), bytes)
+            ThryvoCADStudio::io::load_bytes(&format!("section-roundtrip.{extension}"), bytes)
                 .expect("section document should reload");
         assert_section_graph(&document, extension);
     }

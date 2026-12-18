@@ -2,7 +2,7 @@ use super::*;
 pub(crate) use crate::entities::doc_edit::define_block_raw_doc;
 pub(crate) use crate::scene::clipboard::kernel::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn handle_copy_to_clipboard(&mut self, handles: Vec<Handle>, base: glam::DVec3) {
         let i = self.active_tab;
         let count = self.copy_entities_to_clipboard(i, &handles, base);
@@ -1074,7 +1074,7 @@ mod paste_entities_kernel_tests {
     }
 
     fn check_pasted_image_owns_reactor(cross_drawing: bool) {
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::ThryvoCADStudio::new_for_test();
         app.tabs
             .push(crate::app::tab_document::DocumentTab::new_drawing(99));
         let source_tab = app.tabs.len() - 1;
@@ -1169,7 +1169,7 @@ mod paste_entities_kernel_tests {
     fn pasting_an_insert_of_an_existing_block_stays_incremental() {
         use document::entities::{Insert, Line};
         use document::types::Vector3;
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::ThryvoCADStudio::new_for_test();
         app.tabs
             .push(crate::app::tab_document::DocumentTab::new_drawing(99));
         let tab = app.tabs.len() - 1;
@@ -1220,7 +1220,7 @@ mod paste_entities_kernel_tests {
         use document::entities::{AttributeDefinition, AttributeEntity, EntityType, Insert, Line};
         use document::types::Vector3;
 
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::ThryvoCADStudio::new_for_test();
         app.tabs
             .push(crate::app::tab_document::DocumentTab::new_drawing(99));
         let source_tab = app.tabs.len() - 1;
@@ -1909,7 +1909,7 @@ mod paste_entities_kernel_tests {
 #[cfg(test)]
 mod headless_reuse_proof_tests {
     // Task 5 reuse proof — headless only. This module constructs NO
-    // `OpenCADStudio` value and touches no UI/scene state: only
+    // `ThryvoCADStudio` value and touches no UI/scene state: only
     // `document::Document`, entities, and the shared kernels
     // (`copy_to_clipboard_kernel`, `paste_entities_kernel`,
     // `match_layer_kernel`, `match_properties_kernel` + `MatchOpts`).
@@ -2278,14 +2278,14 @@ mod paste_viewport_clip_tests {
 
 #[cfg(test)]
 mod paste_assoc_array_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use crate::scene::assoc_array::{array_of_insert, create_from_spec, AssocArraySpec};
     use document::entities::{AttributeEntity, Circle, Insert};
     use document::types::Vector3;
     use document::EntityType;
 
     /// An associative array of attributed block references in drawing `i`.
-    fn attributed_array(app: &mut OpenCADStudio, i: usize) -> document::Handle {
+    fn attributed_array(app: &mut ThryvoCADStudio, i: usize) -> document::Handle {
         let scene = &mut app.tabs[i].scene;
         scene.define_block_raw(
             "PART",
@@ -2312,7 +2312,7 @@ mod paste_assoc_array_tests {
     /// array of its own (counts in Properties, array grips), as COPY does.
     #[test]
     fn a_pasted_array_in_its_own_drawing_is_an_array_of_its_own() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let array = attributed_array(&mut app, i);
@@ -2337,7 +2337,7 @@ mod paste_assoc_array_tests {
     /// source's, so the paste stays a plain reference and nothing breaks.
     #[test]
     fn a_pasted_array_in_another_drawing_stays_a_plain_reference() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let source_tab = app.active_tab;
         let array = attributed_array(&mut app, source_tab);

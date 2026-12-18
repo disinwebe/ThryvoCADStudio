@@ -31,8 +31,8 @@ struct Drawing {
     insert: u64,
 }
 
-fn drawing() -> (OpenCADStudio, Drawing) {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing() -> (ThryvoCADStudio, Drawing) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.automation_op(r#"{"op":"run","cmd":"-LAYER NEW Walls"}"#);
     let tab = app.active_tab;
@@ -85,7 +85,7 @@ fn drawing() -> (OpenCADStudio, Drawing) {
 /// objects during the save; they depend on how far the handle seed has
 /// advanced (handles are not reused after an undo), so they are renamed in
 /// the order they appear. Every handle the document holds is kept as it is.
-fn snapshot(app: &OpenCADStudio) -> String {
+fn snapshot(app: &ThryvoCADStudio) -> String {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     let seed = doc.next_handle();
     let bytes = crate::io::save_to_bytes(doc, "dxf", document::DxfVersion::AC1032).expect("save");
@@ -195,7 +195,7 @@ enum Step {
     /// A command line made from the drawing as it stands, for an object a
     /// setup step made: its handle is known only after that step. It must
     /// complete.
-    RunWith(Box<dyn Fn(&OpenCADStudio) -> String>),
+    RunWith(Box<dyn Fn(&ThryvoCADStudio) -> String>),
     /// A command line that must stop with the named editor open (the
     /// `blocked_by` of the automation reply).
     Open(String, &'static str),
@@ -204,12 +204,12 @@ enum Step {
     /// A message, as a palette, a dialog or an editor sends it.
     Send(Box<Message>),
     /// Work with the pointer in the viewport (a grip drag, for example).
-    Pointer(Box<dyn Fn(&mut OpenCADStudio)>),
+    Pointer(Box<dyn Fn(&mut ThryvoCADStudio)>),
     /// One input to the command in progress, as a pick in the viewport or a
     /// word on the command line gives it. `StepInput` has no `Clone`, so the
     /// step makes it when it runs, from the drawing as it stands then (an
     /// object a setup step made).
-    Feed(Box<dyn Fn(&OpenCADStudio) -> crate::command::StepInput>),
+    Feed(Box<dyn Fn(&ThryvoCADStudio) -> crate::command::StepInput>),
 }
 
 /// A case of more than one action: its name for the report, and its steps.
@@ -447,7 +447,7 @@ fn pick_cases(d: &Drawing) -> Vec<Case> {
 }
 
 /// The newest object that `keep` accepts.
-fn newest_handle(app: &OpenCADStudio, keep: fn(&EntityType) -> bool) -> document::Handle {
+fn newest_handle(app: &ThryvoCADStudio, keep: fn(&EntityType) -> bool) -> document::Handle {
     app.tabs[app.active_tab]
         .scene
         .session
@@ -460,12 +460,12 @@ fn newest_handle(app: &OpenCADStudio, keep: fn(&EntityType) -> bool) -> document
 }
 
 /// The handle of the newest object that `keep` accepts, as typed.
-fn newest(app: &OpenCADStudio, keep: fn(&EntityType) -> bool) -> String {
+fn newest(app: &ThryvoCADStudio, keep: fn(&EntityType) -> bool) -> String {
     format!("{:X}", newest_handle(app, keep).value())
 }
 
 /// The objects that `keep` accepts, the oldest first.
-fn handles_of(app: &OpenCADStudio, keep: fn(&EntityType) -> bool) -> Vec<document::Handle> {
+fn handles_of(app: &ThryvoCADStudio, keep: fn(&EntityType) -> bool) -> Vec<document::Handle> {
     let mut handles: Vec<document::Handle> = app.tabs[app.active_tab]
         .scene
         .session
@@ -515,7 +515,7 @@ fn annotation_cases(d: &Drawing) -> Vec<(Vec<Step>, Case)> {
         with_setup(
             &[DIMENSION],
             name,
-            vec![Step::RunWith(Box::new(move |app: &OpenCADStudio| {
+            vec![Step::RunWith(Box::new(move |app: &ThryvoCADStudio| {
                 line(newest(app, is_dimension))
             }))],
         )
@@ -541,7 +541,7 @@ fn annotation_cases(d: &Drawing) -> Vec<(Vec<Step>, Case)> {
                 Step::Open("DIMEDIT".to_string(), "command"),
                 Step::Feed(Box::new(|_| StepInput::Text("R".to_string()))),
                 Step::Feed(Box::new(|_| StepInput::Text("30".to_string()))),
-                Step::Feed(Box::new(|app: &OpenCADStudio| {
+                Step::Feed(Box::new(|app: &ThryvoCADStudio| {
                     StepInput::SelectionComplete(vec![newest_handle(app, is_dimension)])
                 })),
             ],
@@ -552,7 +552,7 @@ fn annotation_cases(d: &Drawing) -> Vec<(Vec<Step>, Case)> {
             vec![
                 // DIMOVERRIDE changes the objects selected before it starts:
                 // the dimension is picked first, as a click selects it.
-                Step::Pointer(Box::new(|app: &mut OpenCADStudio| {
+                Step::Pointer(Box::new(|app: &mut ThryvoCADStudio| {
                     let dimension = newest_handle(app, is_dimension);
                     let tab = app.active_tab;
                     app.tabs[tab].scene.select_entities(&[dimension]);
@@ -600,7 +600,7 @@ fn draw_and_modify_cases(d: &Drawing) -> Vec<(Vec<Step>, Case)> {
             "-OVERKILL of a duplicate line",
             vec![
                 Step::Open("-OVERKILL".to_string(), "command"),
-                Step::Feed(Box::new(move |app: &OpenCADStudio| {
+                Step::Feed(Box::new(move |app: &ThryvoCADStudio| {
                     StepInput::SelectionComplete(vec![upright, newest_handle(app, is_line)])
                 })),
                 Step::Feed(Box::new(|_| StepInput::Enter)),
@@ -714,11 +714,11 @@ fn draw_group_cases(d: &Drawing) -> Vec<(Vec<Step>, Case)> {
             vec![
                 Step::Open("MLEDIT".to_string(), "command"),
                 Step::Feed(Box::new(|_| StepInput::Text("CC".to_string()))),
-                Step::Feed(Box::new(|app: &OpenCADStudio| {
+                Step::Feed(Box::new(|app: &ThryvoCADStudio| {
                     let across = handles_of(app, is_mline)[0];
                     StepInput::EntityPick(across, DVec3::new(5.0, 130.0, 0.0))
                 })),
-                Step::Feed(Box::new(|app: &OpenCADStudio| {
+                Step::Feed(Box::new(|app: &ThryvoCADStudio| {
                     StepInput::EntityPick(
                         newest_handle(app, is_mline),
                         DVec3::new(10.0, 125.0, 0.0),
@@ -744,7 +744,7 @@ fn group(first: document::Handle, second: document::Handle) -> Vec<Step> {
 
 /// A drag of each grip of each object of the drawing: the grip is taken, the
 /// pointer moves two times, and the button is released.
-fn grip_cases(app: &OpenCADStudio, d: &Drawing) -> Vec<Case> {
+fn grip_cases(app: &ThryvoCADStudio, d: &Drawing) -> Vec<Case> {
     let objects = [
         ("line", d.line),
         ("upright line", d.upright),
@@ -764,7 +764,7 @@ fn grip_cases(app: &OpenCADStudio, d: &Drawing) -> Vec<Case> {
             let (id, is_midpoint, world) = (grip.id, grip.is_midpoint, grip.world);
             cases.push(Case {
                 name: format!("Grip {id} of the {name}"),
-                steps: vec![Step::Pointer(Box::new(move |app: &mut OpenCADStudio| {
+                steps: vec![Step::Pointer(Box::new(move |app: &mut ThryvoCADStudio| {
                     let tab = app.active_tab;
                     app.snapper.snap_enabled = false;
                     app.snapper.grid_snap_on = false;
@@ -793,7 +793,7 @@ fn check(command: &str) -> Vec<String> {
 }
 
 /// Runs `command` as typed; it must complete.
-fn run_to_end(app: &mut OpenCADStudio, name: &str, command: &str) -> Result<(), String> {
+fn run_to_end(app: &mut ThryvoCADStudio, name: &str, command: &str) -> Result<(), String> {
     let result = app.automation_op(&serde_json::json!({"op": "run", "cmd": command}).to_string());
     if result["status"] != "completed" {
         return Err(format!("{name}: {command}: did not complete: {result}"));
@@ -802,7 +802,7 @@ fn run_to_end(app: &mut OpenCADStudio, name: &str, command: &str) -> Result<(), 
 }
 
 /// Does the steps in order; the reason, if one of them cannot be done.
-fn run_steps(app: &mut OpenCADStudio, name: &str, steps: &[Step]) -> Result<(), String> {
+fn run_steps(app: &mut ThryvoCADStudio, name: &str, steps: &[Step]) -> Result<(), String> {
     for step in steps {
         match step {
             Step::Run(command) => run_to_end(app, name, command)?,
@@ -854,7 +854,7 @@ fn check_steps(name: &str, steps: &[Step]) -> Vec<String> {
 
 /// The steps that UNDO can take back on the active tab: all the entries of
 /// one command are one step.
-fn undo_steps(app: &OpenCADStudio) -> usize {
+fn undo_steps(app: &ThryvoCADStudio) -> usize {
     let tab = app.active_tab;
     app.tabs[tab]
         .history

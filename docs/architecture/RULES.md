@@ -22,7 +22,7 @@ The rule of thumb: code that many things depend on sits low and changes rarely; 
 
 ## Crates
 
-Each workspace crate has a layer too. A crate may depend on the crates of a lower layer. It may depend on a crate of its own layer only if the pair is in `MAY_USE`. Its dev-dependencies may also use the pairs in `TEST_MAY_USE`. The root package (`OpenCADStudio`, layer 6) may depend on every crate. Cargo itself only forbids cycles, so `scripts/arch_check.py` checks the rest.
+Each workspace crate has a layer too. A crate may depend on the crates of a lower layer. It may depend on a crate of its own layer only if the pair is in `MAY_USE`. Its dev-dependencies may also use the pairs in `TEST_MAY_USE`. The root package (`ThryvoCADStudio`, layer 6) may depend on every crate. Cargo itself only forbids cycles, so `scripts/arch_check.py` checks the rest.
 
 | Layer | Crates |
 | --- | --- |

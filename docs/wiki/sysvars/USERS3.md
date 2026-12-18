@@ -6,4 +6,4 @@ default: "" (empty)
 related: USERS1, USERS2, USERS4, USERS5, USERI1
 ---
 
-Open CAD Studio does not use the value itself. The text is forgotten when the drawing is closed.
+ThryvoCAD Studio does not use the value itself. The text is forgotten when the drawing is closed.

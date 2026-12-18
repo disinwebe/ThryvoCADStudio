@@ -4,7 +4,7 @@
 use super::util::*;
 use super::{format_size, VIEWCUBE_HIT_SIZE};
 use crate::app::helpers::{parse_coord, ucs_rotate_vec, ucs_to_wcs, ucs_z_axis, CoordKind};
-use crate::app::{Message, OpenCADStudio, POLY_START_DELAY_MS};
+use crate::app::{Message, ThryvoCADStudio, POLY_START_DELAY_MS};
 use crate::modules::ModuleEvent;
 use crate::scene::model::object::GripApply;
 use crate::scene::pick::grip::{find_hit_grip, find_hit_grip_paper, find_hit_grip_rte, GripEdit};
@@ -30,7 +30,7 @@ fn eval_dynamic_length(text: &str) -> Option<f64> {
     crate::entities::common::parse_typed_length(text)
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn active_distance_ray(
         &self,
         i: usize,
@@ -1230,7 +1230,7 @@ impl OpenCADStudio {
 #[cfg(test)]
 mod tests {
     use super::eval_dynamic_angle;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use crate::command::{CadCommand, CmdResult, FromPointCommand};
     use crate::entities::common::{set_unit_context, unit_context};
     use crate::scene::WireModel;
@@ -1241,7 +1241,7 @@ mod tests {
     #[test]
     fn a_typed_distance_tracking_along_z_goes_along_z() {
         use crate::app::tab_document::{DynComponent, DynFieldEntry};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.point_input.last_point = Some(DVec3::new(1.0, 2.0, 3.0));
@@ -1266,7 +1266,7 @@ mod tests {
             ("5,7", DVec3::new(15.0, 17.0, 0.0)),
             ("*5,7", DVec3::new(5.0, 7.0, 0.0)),
         ] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             let _ = app.automation_op(r#"{"op":"new"}"#);
             app.prefs.dyn_input = true;
             let i = app.active_tab;
@@ -1296,7 +1296,7 @@ mod tests {
     fn point_modifiers_keep_move_and_line_previews_at_the_incoming_cursor() {
         for moving in [false, true] {
             for from in [false, true] {
-                let mut app = OpenCADStudio::new_for_test();
+                let mut app = ThryvoCADStudio::new_for_test();
                 let _ = app.automation_op(r#"{"op":"new"}"#);
                 let i = app.active_tab;
                 let source = WireModel::solid_f64(
@@ -1371,7 +1371,7 @@ mod tests {
     /// still follows the cursor.
     #[test]
     fn point_filter_keeps_the_line_preview_at_the_cursor() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut line: Box<dyn CadCommand> =
@@ -1456,7 +1456,7 @@ mod tests {
                 ))]
             }
         }
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].suspended_cmd = Some(Box::new(Parent {
@@ -1506,7 +1506,7 @@ mod tests {
             ("DCRADIUS", "rad1=20"),
             ("DCDIAMETER", "dia1=40"),
         ] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             let _ = app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             let scene = &mut app.tabs[i].scene;
@@ -1522,7 +1522,7 @@ mod tests {
             )));
             let _ = app.run_command_line(command);
             let mut at = DVec3::new(140.0, 25.0, 0.0);
-            let acquire = |app: &mut OpenCADStudio, handle, marker, point| {
+            let acquire = |app: &mut ThryvoCADStudio, handle, marker, point| {
                 let active = app.tabs[i].active_cmd.as_mut().unwrap();
                 active
                     .constraint_pick_mut()
@@ -1593,10 +1593,10 @@ mod tests {
 
     /// A drawing with a circle and two lines from the origin for the
     /// dimensional constraint tests: (app, tab, [circle, line, across]).
-    fn constraint_drawing() -> (OpenCADStudio, usize, [document::Handle; 3]) {
+    fn constraint_drawing() -> (ThryvoCADStudio, usize, [document::Handle; 3]) {
         use document::entities::{Circle, Line};
         use document::EntityType;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let scene = &mut app.tabs[i].scene;
@@ -1616,14 +1616,14 @@ mod tests {
     /// Starts `command` and gives it its points or object, up to the
     /// dimension line location; returns a location for it.
     fn constraint_up_to_location(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         i: usize,
         command: &str,
         [circle, line, across]: [document::Handle; 3],
     ) -> DVec3 {
         use crate::command::StepInput;
         use crate::scene::parametric_constraints::ParametricRef;
-        let acquire = |app: &mut OpenCADStudio, handle, marker, point| {
+        let acquire = |app: &mut ThryvoCADStudio, handle, marker, point| {
             let active = app.tabs[i].active_cmd.as_mut().unwrap();
             active
                 .constraint_pick_mut()
@@ -1662,7 +1662,7 @@ mod tests {
         }
     }
 
-    fn dimensions_in(app: &OpenCADStudio, i: usize) -> usize {
+    fn dimensions_in(app: &ThryvoCADStudio, i: usize) -> usize {
         app.tabs[i]
             .scene
             .session
@@ -1724,7 +1724,7 @@ mod tests {
     #[test]
     fn from_keeps_the_hosts_styled_dimension_preview() {
         use crate::command::StepInput;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let _ = app.run_command_line("DIMLINEAR");
@@ -1749,7 +1749,7 @@ mod tests {
 
     #[test]
     fn from_keeps_stretchs_existing_pale_stationary_shadow() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let handle =

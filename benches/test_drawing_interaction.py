@@ -112,7 +112,7 @@ class InteractionReportTests(unittest.TestCase):
     def test_custom_recovery_path_is_refused_before_launch(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            config = root / "source" / "OpenCADStudio"
+            config = root / "source" / "ThryvoCADStudio"
             config.mkdir(parents=True)
             (config / "settings.json").write_text(json.dumps({"settings": {"save_file_path": "C:/user/recovery"}}))
             with patch.dict(os.environ, {"APPDATA": str(config.parent)}, clear=True):
@@ -122,7 +122,7 @@ class InteractionReportTests(unittest.TestCase):
     def test_blank_recovery_path_keeps_original_settings_bytes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            config = root / "source" / "OpenCADStudio"
+            config = root / "source" / "ThryvoCADStudio"
             config.mkdir(parents=True)
             original = b'{"settings": {"save_file_path": "", "savetime_min": 10}}\n'
             (config / "settings.json").write_bytes(original)

@@ -15,7 +15,7 @@ use crate::ui::style::scale_manager::ScaleManagerMsg;
 // ── text_style ──
 // How the application handles `TextStyleMsg`, the messages of `crate::ui::style::textstyle`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_text_style(&mut self, msg: TextStyleMsg) -> Task<Message> {
         match msg {
             // ── TextStyle Font Browser ────────────────────────────────────────
@@ -189,7 +189,7 @@ impl OpenCADStudio {
 // ── style_rename ──
 // How the application handles `StyleRenameMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_style_rename(&mut self, msg: StyleRenameMsg) -> Task<Message> {
         match msg {
             // ── Shared inline rename (all style managers) ─────────────────
@@ -238,7 +238,7 @@ impl OpenCADStudio {
 // ── style_imports ──
 // How the application handles `StyleImportMsg`, the messages of `crate::ui::style::style_manager`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_style_imports(&mut self, msg: StyleImportMsg) -> Task<Message> {
         match msg {
             StyleImportMsg::Pick(kind) => self.style_import_pick(kind),
@@ -267,7 +267,7 @@ impl OpenCADStudio {
 // ── ml ──
 // How the application handles `MlMsg`, the messages of `crate::ui::style::mlstyle`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_ml(&mut self, msg: MlMsg) -> Task<Message> {
         match msg {
             MlMsg::StyleDialogOpen => self.on_ml_style_dialog_open(),
@@ -383,7 +383,7 @@ impl OpenCADStudio {
 // ── m_leader ──
 // How the application handles `MLeaderMsg`, the messages of `crate::ui::style::mleaderstyle`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_m_leader(&mut self, msg: MLeaderMsg) -> Task<Message> {
         match msg {
             MLeaderMsg::StyleDialogOpen => self.on_mleader_style_dialog_open(),
@@ -423,7 +423,7 @@ impl OpenCADStudio {
 // ── table_style ──
 // How the application handles `TableStyleMsg`, the messages of `crate::ui::style::tablestyle`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_table_style(&mut self, msg: TableStyleMsg) -> Task<Message> {
         let Some(msg) = self.table_style_manager.edit(msg) else {
             return Task::none();
@@ -569,7 +569,7 @@ impl OpenCADStudio {
 // ── point_style ──
 // How the application handles `PointStyleMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_point_style(&mut self, msg: PointStyleMsg) -> Task<Message> {
         match msg {
             PointStyleMsg::SetMode(mode) => {
@@ -604,7 +604,7 @@ impl OpenCADStudio {
 // ── visual_styles ──
 // How the application handles `VisualStylesMsg`, the messages of `crate::ui::window::visual_styles`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_visual_styles(&mut self, msg: VisualStylesMsg) -> Task<Message> {
         match msg {
             VisualStylesMsg::CreaseInput(value) => {
@@ -633,7 +633,7 @@ impl OpenCADStudio {
 // ── scale_rename ──
 // How the application handles `ScaleRenameMsg`, the messages of `crate::ui::style::scale_manager`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_scale_rename(&mut self, msg: ScaleRenameMsg) -> Task<Message> {
         match msg {
             ScaleRenameMsg::Start(name) => {
@@ -756,7 +756,7 @@ impl OpenCADStudio {
 // ── scale_manager ──
 // How the application handles `ScaleManagerMsg`, the messages of `crate::ui::style::scale_manager`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_scale_manager(&mut self, msg: ScaleManagerMsg) -> Task<Message> {
         match msg {
             ScaleManagerMsg::Open => {

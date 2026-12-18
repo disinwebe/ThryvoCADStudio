@@ -2,7 +2,7 @@
 //! Styles), its Borders page (line properties applied to edge sets with
 //! the border buttons) and the Format / Text style "…" windows.
 
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::ui::style::mleaderstyle::{LoadDraft, ReloadAsk};
 use crate::ui::style::tablestyle::{
     cell_style_label, sorted_cell_styles, CreateCell, ManageCells, TsCellMsg,
@@ -54,7 +54,7 @@ fn copy_name(style: &TableStyle, source: &str) -> String {
     name
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn ts_style(&self) -> Option<&TableStyle> {
         use document::objects::ObjectType;
         (self.tabs[self.active_tab]

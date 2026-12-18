@@ -25,10 +25,10 @@
 </p>
 
 <p align="center">
-  <img src="../../assets/logo.svg" width="112" alt="Open CAD Studio logotipi">
+  <img src="../../assets/logo.svg" width="112" alt="ThryvoCAD Studio logotipi">
 </p>
 
-<h1 align="center">Open CAD Studio</h1>
+<h1 align="center">ThryvoCAD Studio</h1>
 
 <p align="center">
   Rust tilida yaratilgan, kompyuter va veb uçun oçiq kodli 2D çizmaçilik va 3D modellaştiriş dasturi.
@@ -50,12 +50,12 @@
 </p>
 
 <p align="center">
-  <img src="../../site/workspace.png" alt="Open CAD Studio işçi maydoni" width="100%">
+  <img src="../../site/workspace.png" alt="ThryvoCAD Studio işçi maydoni" width="100%">
 </p>
 
 ## Umumiy ma’lumot
 
-Open CAD Studio — texnik çizmaçilik, maket tuziş va qattiq jismli modellaştiriş uçun kross-platforma dastur. U DWG va DXF çizmalarini töğridan-töğri öqiydi hamda yozadi; kompyuter va brauzer versiyalari bitta umumiy tahrirlaş yadrosidan foydalanadi.
+ThryvoCAD Studio — texnik çizmaçilik, maket tuziş va qattiq jismli modellaştiriş uçun kross-platforma dastur. U DWG va DXF çizmalarini töğridan-töğri öqiydi hamda yozadi; kompyuter va brauzer versiyalari bitta umumiy tahrirlaş yadrosidan foydalanadi.
 
 Loyiha faol işlab çiqiş bosqiçida. Muhim işlab çiqariş çizmalarining zaxira nusxalarini saqlang va takrorlanadigan muammolar haqida [GitHub Issues](https://github.com/HakanSeven12/OpenCADStudio/issues) orqali xabar bering.
 
@@ -69,7 +69,7 @@ Loyiha faol işlab çiqiş bosqiçida. Muhim işlab çiqariş çizmalarining zax
 - **Kengaytiriluvçan iş jarayonlari** — mahalliy plaginlar, buyruq skriptlari, interfeyssiz konvertatsiya va satrga asoslangan JSON avtomatlaştiriş API si.
 
 <p align="center">
-  <img src="../../site/modeling.png" alt="Open CAD Studio dagi 3D model" width="100%">
+  <img src="../../site/modeling.png" alt="ThryvoCAD Studio dagi 3D model" width="100%">
 </p>
 
 ## Fayllar bilan işlaş
@@ -102,13 +102,13 @@ Kompyuteringiz uçun paketni [yuklab oliş sahifasidan](https://www.opencadstudi
 
 Imzolangan paketlardan birini tanlang (`x86_64` — Intel va AMD protsessorlari uçun, `arm64` — ARM protsessorlari uçun):
 
-- `OpenCADStudio-*-windows-x86_64-installer.msi` / `…-windows-arm64-installer.msi` — Start menyusi yorliqlari, DWG/DXF fayl boğlanmalari va çizma miniatyuralarini öz içiga olgan tavsiya etilgan örnatuvçi.
-- `OpenCADStudio-*-windows-x86_64-portable.exe` / `…-windows-arm64-portable.exe` — mustaqil ilova; örnatiş talab qilinmaydi.
+- `ThryvoCADStudio-*-windows-x86_64-installer.msi` / `…-windows-arm64-installer.msi` — Start menyusi yorliqlari, DWG/DXF fayl boğlanmalari va çizma miniatyuralarini öz içiga olgan tavsiya etilgan örnatuvçi.
+- `ThryvoCADStudio-*-windows-x86_64-portable.exe` / `…-windows-arm64-portable.exe` — mustaqil ilova; örnatiş talab qilinmaydi.
 
 Yoki Windows Package Manager orqali örnating:
 
 ```powershell
-winget install HakanSeven.OpenCADStudio
+winget install Thryvo.ThryvoCADStudio
 ```
 
 ### Linux
@@ -116,42 +116,42 @@ winget install HakanSeven.OpenCADStudio
 AppImage (`linux-x86_64` yoki ARM uçun `linux-aarch64`) faylini yuklab oling, uni bajariluvçi qiling va işga tuşiring:
 
 ```bash
-chmod +x OpenCADStudio-*-linux-x86_64.AppImage
-./OpenCADStudio-*-linux-x86_64.AppImage
+chmod +x ThryvoCADStudio-*-linux-x86_64.AppImage
+./ThryvoCADStudio-*-linux-x86_64.AppImage
 ```
 
-Yoki uni [FlatPark](https://flatpark.org/apps/io.github.HakanSeven12.OpenCadStudio) orqali Flatpak sifatida örnating (rasmiy AppImage ni örnatadi va yangi relizlarni kuzatadi):
+Yoki uni [FlatPark](https://flatpark.org/apps/com.thryvo.ThryvoCADStudio) orqali Flatpak sifatida örnating (rasmiy AppImage ni örnatadi va yangi relizlarni kuzatadi):
 
 ```bash
 flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
-flatpak install flatpark io.github.HakanSeven12.OpenCadStudio
+flatpak install flatpark com.thryvo.ThryvoCADStudio
 ```
 
 Flatpak çizmalarni fayl tanlovçi orqali oçadi va saqlaydi. Boşqa fayllarga körsatadigan taşqi havolalar va tagliklar uçun uy papkasiga kiriş ruxsati kerak:
 
 ```bash
-flatpak override --user --filesystem=home io.github.HakanSeven12.OpenCadStudio
+flatpak override --user --filesystem=home com.thryvo.ThryvoCADStudio
 ```
 
 Har bir relizda snap paketi ham mavjud. U hali Snap Store da yöq, şuning uçun snapd uni faqat `--dangerous` bilan örnatadi va u özini avtomatik yangilamaydi:
 
 ```bash
-sudo snap install --dangerous OpenCADStudio-*-linux-x86_64.snap
+sudo snap install --dangerous ThryvoCADStudio-*-linux-x86_64.snap
 ```
 
 ### macOS
 
 Paketlar Apple Silicon va Intel Mac kompyuterlari uçun çiqariladi:
 
-1. `OpenCADStudio-*-macos-arm64.dmg` (Apple Silicon) yoki `OpenCADStudio-*-macos-x86_64.dmg` (Intel) faylini yuklab oling.
-2. Disk tasvirini oçing va `OpenCADStudio.app` ni **Applications** jildiga suring.
+1. `ThryvoCADStudio-*-macos-arm64.dmg` (Apple Silicon) yoki `ThryvoCADStudio-*-macos-x86_64.dmg` (Intel) faylini yuklab oling.
+2. Disk tasvirini oçing va `ThryvoCADStudio.app` ni **Applications** jildiga suring.
 3. Agar Gatekeeper birinçi işga tuşirişni bloklasa, **System Settings → Privacy & Security** bölimidan ilovaga ruxsat bering.
 
 Ilova ad-hoc tarzda imzolangan, ammo hozirça Apple tomonidan notarial tasdiqlanmagan.
 
 ## Tillar
 
-Open CAD Studio tizim tiliga amal qilişi yoki quyidagi 24 ta interfeys tilidan istalgan birida işlaşi mumkin:
+ThryvoCAD Studio tizim tiliga amal qilişi yoki quyidagi 24 ta interfeys tilidan istalgan birida işlaşi mumkin:
 
 > Arab · Bolgar · Çex · Fin · Fransuz · Golland · Grek · Hind · Ingliz · Ispan · Italyan · Koreys · Laos · Nemis · Özbek · Polyak · Portugal (Braziliya) · Rus · Soddalaştirilgan Xitoy · An’anaviy Xitoy · Turk · Venger · Vyetnam · Yapon
 
@@ -180,11 +180,11 @@ Söngra yiğing va işga tuşiring:
 
 ```bash
 git clone https://github.com/HakanSeven12/OpenCADStudio.git
-cd OpenCADStudio
-cargo build --release --bin OpenCADStudio
+cd ThryvoCADStudio
+cargo build --release --bin ThryvoCADStudio
 ```
 
-Tayyor binar fayl `target/release/OpenCADStudio` (Windows da `OpenCADStudio.exe`) manziliga yoziladi.
+Tayyor binar fayl `target/release/ThryvoCADStudio` (Windows da `ThryvoCADStudio.exe`) manziliga yoziladi.
 
 ### Veb
 
@@ -206,14 +206,14 @@ trunk serve
 Kompyuter binar fayli bir martalik konvertatsiyani, doimiy interfeyssiz serverni va AI ilovalari uçun mijozdan mustaqil MCP nuqtasini qöllab-quvvatlaydi:
 
 ```bash
-OpenCADStudio --export input.dwg output.dxf
-OpenCADStudio --export input-r12.dxf output.dwg --target-version R14
-OpenCADStudio --serve
-OpenCADStudio --serve --port 4242
-OpenCADStudio --mcp
+ThryvoCADStudio --export input.dwg output.dxf
+ThryvoCADStudio --export input-r12.dxf output.dwg --target-version R14
+ThryvoCADStudio --serve
+ThryvoCADStudio --serve --port 4242
+ThryvoCADStudio --mcp
 ```
 
-Avtomatlaştiriş serveri standart kiritiş/çiqariş yoki mahalliy TCP soketi orqali har satrda bitta JSON obyekti almaşadi. Mustaqil MCP nuqtasi jonli kompyuter muharririni ayni vositalar orqali har qanday mos mijozga taqdim etadi. Uning `audit` va `save_verified` amallari aniq DWG/DXF maqsadli versiyasini, yöqotişli yozuvlarni va xom DXF tutqiç havolalarini tekşiradi, natijani qayta oçadi, semantik manifestni taqqoslaydi va SHA-256 xeşini qaytaradi. Mijozni ulaş uçun uni `OpenCADStudio --mcp` ni işga tuşiradigan qilib sozlang. Batafsil ma’lumot uçun [MCP boşqaruv qöllanmasiga](../../docs/automation/README.md) qarang.
+Avtomatlaştiriş serveri standart kiritiş/çiqariş yoki mahalliy TCP soketi orqali har satrda bitta JSON obyekti almaşadi. Mustaqil MCP nuqtasi jonli kompyuter muharririni ayni vositalar orqali har qanday mos mijozga taqdim etadi. Uning `audit` va `save_verified` amallari aniq DWG/DXF maqsadli versiyasini, yöqotişli yozuvlarni va xom DXF tutqiç havolalarini tekşiradi, natijani qayta oçadi, semantik manifestni taqqoslaydi va SHA-256 xeşini qaytaradi. Mijozni ulaş uçun uni `ThryvoCADStudio --mcp` ni işga tuşiradigan qilib sozlang. Batafsil ma’lumot uçun [MCP boşqaruv qöllanmasiga](../../docs/automation/README.md) qarang.
 
 ## Plaginlar
 
@@ -238,7 +238,7 @@ Xato hisobotlari, maqsadli pull request lar, tarjimalar, hujjatlarni yaxşilaş 
 - Savollar va ğoyalar uçun [Muhokamalardan (Discussions)](https://github.com/HakanSeven12/OpenCADStudio/discussions) foydalaning.
 - Zaifliklar haqida [xavfsizlik siyosatiga](../../SECURITY.md) muvofiq maxfiy tarzda xabar bering.
 
-Ilova tarjimalari `locales/*/opencadstudio.ftl` fayllarida saqlanadi; manba yorliqlari `src/locale_catalog.rs` orqali boğlanadi. Tarjimalarni tahrirlagandan söng veb va kompyuter qadoqlaş yorliqlarini yangilaş uçun `python3 scripts/export-locales.py` ni işga tuşiring. `python3 scripts/test_site.py` va `cargo test --lib i18n::tests` bilan tekşiring.
+Ilova tarjimalari `locales/*/thryvocadstudio.ftl` fayllarida saqlanadi; manba yorliqlari `src/locale_catalog.rs` orqali boğlanadi. Tarjimalarni tahrirlagandan söng veb va kompyuter qadoqlaş yorliqlarini yangilaş uçun `python3 scripts/export-locales.py` ni işga tuşiring. `python3 scripts/test_site.py` va `cargo test --lib i18n::tests` bilan tekşiring.
 
 ## Loyiha ösişi
 
@@ -248,7 +248,7 @@ Ilova tarjimalari `locales/*/opencadstudio.ftl` fayllarida saqlanadi; manba yorl
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.opencadstudio.com/star-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.opencadstudio.com/star-history-light.svg">
-    <img alt="Open CAD Studio yulduzçalar tarixi" src="https://www.opencadstudio.com/star-history-light.svg">
+    <img alt="ThryvoCAD Studio yulduzçalar tarixi" src="https://www.opencadstudio.com/star-history-light.svg">
   </picture>
 </a>
 
@@ -258,14 +258,14 @@ Ilova tarjimalari `locales/*/opencadstudio.ftl` fayllarida saqlanadi; manba yorl
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://www.opencadstudio.com/download-history-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://www.opencadstudio.com/download-history-light.svg">
-    <img alt="Open CAD Studio reliz yuklab olişlari tarixi" src="https://www.opencadstudio.com/download-history-light.svg">
+    <img alt="ThryvoCAD Studio reliz yuklab olişlari tarixi" src="https://www.opencadstudio.com/download-history-light.svg">
   </picture>
 </a>
 
 ## Loyihani qöllab-quvvatlaş
 
-Agar Open CAD Studio işingizda yordam bersa, [GitHub Sponsors](https://github.com/sponsors/HakanSeven12) yoki [Patreon](https://www.patreon.com/HakanSeven12) orqali loyiha rivojini qöllab-quvvatlang.
+Agar ThryvoCAD Studio işingizda yordam bersa, [GitHub Sponsors](https://github.com/sponsors/HakanSeven12) yoki [Patreon](https://www.patreon.com/HakanSeven12) orqali loyiha rivojini qöllab-quvvatlang.
 
 ## Litsenziya
 
-Open CAD Studio [GNU General Public License v3.0](../../LICENSE) litsenziyasi ostida tarqatiladi.
+ThryvoCAD Studio [GNU General Public License v3.0](../../LICENSE) litsenziyasi ostida tarqatiladi.

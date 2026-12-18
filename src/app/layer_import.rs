@@ -2,7 +2,7 @@
 //! drawing, tick its layers, choose what a layer of the same name does, and
 //! import them with the linetypes they use, as one undo step.
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use document::tables::{Layer as DocLayer, LineType};
 use document::{Document, Handle};
 use iced::Task;
@@ -153,7 +153,7 @@ pub fn import_layers(document: &mut Document, state: &LayerImportState) -> Impor
     report
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn on_layer_import(&mut self, msg: LayerImportMsg) -> Task<Message> {
         match msg {
             LayerImportMsg::Pick => return pick(),
@@ -745,7 +745,7 @@ mod view {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The import dialog's content in its tool window.
     pub(super) fn layer_import_tool_content<'a>(
         &self,
@@ -853,7 +853,7 @@ mod tests {
 
     #[test]
     fn import_from_the_dialog_is_one_undo_step() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.layer_import_open("standard.dwg".into(), &source());
@@ -883,7 +883,7 @@ mod tests {
     /// new ones; the source's groups come along with their layers.
     #[test]
     fn import_differences_only_new_and_groups() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut from = source();

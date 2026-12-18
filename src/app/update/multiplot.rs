@@ -17,7 +17,7 @@ use ocs_commands::output::multiplot::{
 };
 
 use super::file::plot::{plot_render_mode_override, plot_scene_content};
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::entities::layout_sheet::{window_to_sheet, PlotScale};
 use crate::io::paper_catalog::{self, Orientation, PaperSize, PaperUnits};
 use crate::io::plot_style::{PlotStyleTable, PlotStyleTableExt};
@@ -30,7 +30,7 @@ use crate::ui::window::multiplot::{MultiPlotMsg, STYLE_NONE};
 
 type PreparedMultiPlotPages = (Vec<PdfPageInput>, Vec<String>, Option<PlotStyleTable>);
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_multiplot(&mut self, msg: MultiPlotMsg) -> Task<Message> {
         match msg {
             MultiPlotMsg::Open => self.on_multiplot_open(),
@@ -1044,7 +1044,7 @@ mod tests {
 
     #[test]
     fn multiplot_command_exports_single_multipage_pdf_and_individual_pdfs() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
 
@@ -1153,7 +1153,7 @@ mod tests {
 
     #[test]
     fn pick_from_drawing_and_add_window_update_multiplot_frames() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let tab = app.active_tab;
         let (insert_h, line_h) = {
             let doc = &mut app.tabs[tab].scene.session.document;

@@ -12,8 +12,8 @@ fn panel(title: &str, commands: &[&str]) -> CustomPanel {
 /// works adds the file's panels once Import is pressed.
 #[test]
 fn an_import_adds_the_panels_and_a_bad_one_changes_nothing() {
-    use crate::app::{Message, OpenCADStudio};
-    let mut app = OpenCADStudio::new_for_test();
+    use crate::app::{Message, ThryvoCADStudio};
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.update(Message::Ribbon(RibbonMsg::CustomizeOpen));
     let _ = app.update(Message::RibbonCustomize(Msg::NewPanel));
     let before = app.ribbon.custom_panels().to_vec();

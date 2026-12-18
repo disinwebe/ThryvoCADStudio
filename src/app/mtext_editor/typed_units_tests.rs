@@ -2,7 +2,7 @@
 //! the drawing's unit, factors take arithmetic but no unit name, and the
 //! angle boxes are in degrees whatever the drawing's angle unit.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::MTextMsg;
 use crate::ui::window::mtext_dialogs::{LineMode, MTextDialogMsg as D};
 use document::entities::mtext_format::MTextLineSpacing;
@@ -10,8 +10,8 @@ use document::{EntityType, Handle, MText};
 use glam::DVec3;
 
 /// A text 2.5 high in a drawing in metres that shows angles in grads.
-fn with_text() -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn with_text() -> (ThryvoCADStudio, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -30,11 +30,11 @@ fn with_text() -> (OpenCADStudio, Handle) {
     (app, h)
 }
 
-fn send(app: &mut OpenCADStudio, message: MTextMsg) {
+fn send(app: &mut ThryvoCADStudio, message: MTextMsg) {
     let _ = app.update(Message::MText(message));
 }
 
-fn dialog(app: &mut OpenCADStudio, message: D) {
+fn dialog(app: &mut ThryvoCADStudio, message: D) {
     let _ = app.update(Message::MTextDialog(message));
 }
 
@@ -150,11 +150,11 @@ fn the_height_shows_in_the_drawing_units_and_stays_exact() {
     if let Some(EntityType::MText(mt)) = document.get_entity_mut(h) {
         mt.height = exact;
     }
-    let ribbon_height = |app: &OpenCADStudio| app.text_editor_ribbon_state().unwrap().height;
+    let ribbon_height = |app: &ThryvoCADStudio| app.text_editor_ribbon_state().unwrap().height;
     // The first letter 18 high, the second as high as the text.
     app.open_mtext_editor(DVec3::ZERO, Some(h), r"{\H18;a}b", exact, None);
     send(&mut app, MTextMsg::Width("1".into()));
-    let select = |app: &mut OpenCADStudio, from: usize, to: usize| {
+    let select = |app: &mut ThryvoCADStudio, from: usize, to: usize| {
         let ed = app.mtext_editor.as_mut().unwrap();
         ed.sel = Some((from, to));
         ed.sel_anchor = from;

@@ -4,13 +4,13 @@
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use document::entities::Line;
     use document::types::Vector3;
     use document::{EntityType, Handle};
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -22,7 +22,7 @@ mod tests {
         ))
     }
 
-    fn invisible(app: &OpenCADStudio, handle: Handle) -> bool {
+    fn invisible(app: &ThryvoCADStudio, handle: Handle) -> bool {
         app.tabs[app.active_tab]
             .scene
             .session.document
@@ -32,7 +32,7 @@ mod tests {
             .invisible
     }
 
-    fn set_invisible(app: &mut OpenCADStudio, handle: Handle) {
+    fn set_invisible(app: &mut ThryvoCADStudio, handle: Handle) {
         let i = app.active_tab;
         app.tabs[i]
             .scene
@@ -46,7 +46,7 @@ mod tests {
     /// A model-space line saved invisible, a visible one, and a block whose
     /// only child is invisible (a dynamic-block visibility state, which must
     /// stay untouched).
-    fn drawing() -> (OpenCADStudio, Handle, Handle, Handle) {
+    fn drawing() -> (ThryvoCADStudio, Handle, Handle, Handle) {
         let mut app = fresh_app();
         let i = app.active_tab;
         let hidden = app.tabs[i].scene.add_entity(line(0.0));

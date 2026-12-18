@@ -4,13 +4,13 @@ use super::*;
 const GEO_ORIGIN: [f64; 2] = [-742_925.271_389_167_2, -1_043_020.310_123_933_5];
 const GEO_SIZE: [f64; 2] = [20.0, 10.0];
 
-fn set_epsg(app: &mut OpenCADStudio, code: u16) {
+fn set_epsg(app: &mut ThryvoCADStudio, code: u16) {
     let crs = crate::io::crs::CrsDefinition::from_epsg(code).unwrap();
     crate::io::crs::set_document_crs(&mut app.tabs[app.active_tab].scene.session.document, &crs)
         .unwrap();
 }
 
-fn remove_crs(app: &mut OpenCADStudio) {
+fn remove_crs(app: &mut ThryvoCADStudio) {
     let document = &mut app.tabs[app.active_tab].scene.session.document;
     let handle = crate::io::crs::model_space_geo_data_handle(document).unwrap();
     assert!(document.objects.remove(&handle).is_some());
@@ -27,8 +27,8 @@ fn remove_crs(app: &mut OpenCADStudio) {
     }
 }
 
-fn geopdf_model_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn geopdf_model_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.add_entity(document::EntityType::Line(
@@ -106,7 +106,7 @@ fn geopdf_extents_frame_preserves_original_f64_model_coordinates() {
 
 #[test]
 fn geopdf_missing_crs_or_units_falls_back_but_unsupported_scenes_are_errors() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.plot_ui.plot_dialog.geopdf = true;
     let window = (
@@ -177,7 +177,7 @@ fn geopdf_missing_crs_or_units_falls_back_but_unsupported_scenes_are_errors() {
 
 #[test]
 fn geopdf_opt_in_falls_back_to_plain_pdf_without_crs_or_units() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.tabs[app.active_tab]
         .scene
@@ -241,7 +241,7 @@ fn pdf_destination_controls_geopdf_even_when_svg_was_selected() {
 #[test]
 fn an_export_path_ending_in_dwf_writes_a_dwf() {
     use crate::scene::model::underlay_vector::dwf as reader;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.tabs[app.active_tab]
         .scene
@@ -270,7 +270,7 @@ fn an_export_path_ending_in_dwf_writes_a_dwf() {
 
 #[test]
 fn quick_print_preserves_the_plot_area_instead_of_setting_window_permanently() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let line = app.tabs[app.active_tab]
         .scene
@@ -324,11 +324,11 @@ fn geopdf_flag_cannot_be_toggled_while_its_checkbox_is_hidden() {
 fn svg_only_plot_preferences_are_stored_but_ignored_by_pdf() {
     // Both SVG-only flags follow the same path: stored when SVG is the output,
     // ignored by the PDF options. One app covers both instead of two.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     assert!(!app.plot_ui.plot_dialog.non_scaling_stroke);
     assert!(!app.plot_ui.plot_dialog.text_as_outlines);
-    assert!(!super::OpenCADStudio::pdf_plot_options(&app.plot_ui.plot_dialog).non_scaling_stroke);
-    assert!(!super::OpenCADStudio::pdf_plot_options(&app.plot_ui.plot_dialog).text_as_outlines);
+    assert!(!super::ThryvoCADStudio::pdf_plot_options(&app.plot_ui.plot_dialog).non_scaling_stroke);
+    assert!(!super::ThryvoCADStudio::pdf_plot_options(&app.plot_ui.plot_dialog).text_as_outlines);
 
     let _ = app.on_plot_dlg(PlotDlgMsg::Printer(crate::ui::window::plot::OUT_SVG.into()));
     for flag in [
@@ -339,8 +339,8 @@ fn svg_only_plot_preferences_are_stored_but_ignored_by_pdf() {
     }
     assert!(app.plot_ui.plot_dialog.non_scaling_stroke);
     assert!(app.plot_ui.plot_dialog.text_as_outlines);
-    assert!(super::OpenCADStudio::pdf_plot_options(&app.plot_ui.plot_dialog).non_scaling_stroke);
-    assert!(super::OpenCADStudio::pdf_plot_options(&app.plot_ui.plot_dialog).text_as_outlines);
+    assert!(super::ThryvoCADStudio::pdf_plot_options(&app.plot_ui.plot_dialog).non_scaling_stroke);
+    assert!(super::ThryvoCADStudio::pdf_plot_options(&app.plot_ui.plot_dialog).text_as_outlines);
 
     // PDF ignores the stored SVG preference, and its hidden checkbox cannot
     // be toggled by a synthetic message.

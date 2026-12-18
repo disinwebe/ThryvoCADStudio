@@ -10,7 +10,7 @@
 
 use iced::Task;
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::io::xref_model::wildcard_match;
 
 /// One property a layer must satisfy to be in a filter.
@@ -175,7 +175,7 @@ pub(in crate::app) fn remove_filter(list: &mut Vec<LayerFilter>, name: &str) {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The drawing's layer filters as the session works with them: read from
     /// the drawing, so undo, another drawing and a file just opened are
     /// right (#2610).
@@ -598,12 +598,12 @@ pub(in crate::app) fn expand_layer_list<'a>(
 /// the refresh entry production calls after every message.
 #[doc(hidden)]
 #[cfg(any(test, not(target_arch = "wasm32")))]
-pub struct LayerRefreshBenchHarness(OpenCADStudio);
+pub struct LayerRefreshBenchHarness(ThryvoCADStudio);
 
 #[cfg(any(test, not(target_arch = "wasm32")))]
 impl LayerRefreshBenchHarness {
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new();
         app.apply_config(crate::app::config::AppConfig::default());
         app.lifecycle.last_saved_config = Some(app.current_config());
         app

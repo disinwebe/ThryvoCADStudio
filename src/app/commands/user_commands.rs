@@ -3,7 +3,7 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::ScriptMsg;
 use crate::ui::user_commands::{find, sequence_rows};
 
@@ -24,7 +24,7 @@ pub(in crate::app) enum NameOwner {
     Alias(String),
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// What runs when `name` is typed, other than a command of the user's.
     pub(in crate::app) fn command_name_owner(&self, name: &str) -> Option<NameOwner> {
         let name = name.trim().to_uppercase();
@@ -144,25 +144,25 @@ mod tests {
         }
     }
 
-    fn app_with(commands: &[(&str, &str)]) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with(commands: &[(&str, &str)]) -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app.ribbon
             .set_user_commands(commands.iter().map(|(n, s)| command(n, s)).collect());
         app
     }
 
-    fn run(app: &mut OpenCADStudio, task: Task<Message>) {
+    fn run(app: &mut ThryvoCADStudio, task: Task<Message>) {
         app.drive_headless_task(task).expect("the rows run");
     }
 
-    fn type_line(app: &mut OpenCADStudio, line: &str) {
+    fn type_line(app: &mut ThryvoCADStudio, line: &str) {
         let task = app.run_command_line(line);
         run(app, task);
     }
 
     /// Circles and lines in the drawing.
-    fn drawn(app: &OpenCADStudio) -> (usize, usize) {
+    fn drawn(app: &ThryvoCADStudio) -> (usize, usize) {
         let document = &app.tabs[app.active_tab].scene.session.document;
         let count = |wanted: fn(&document::EntityType) -> bool| {
             document.entities().filter(|entity| wanted(entity)).count()
@@ -173,7 +173,7 @@ mod tests {
         )
     }
 
-    fn last_error(app: &OpenCADStudio) -> Option<String> {
+    fn last_error(app: &ThryvoCADStudio) -> Option<String> {
         app.command_line
             .history
             .iter()

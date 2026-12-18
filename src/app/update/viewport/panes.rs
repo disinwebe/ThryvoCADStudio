@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Convert a pane-local cursor point (from the pane's `mouse_area`) to the
     /// canvas-relative point the viewport handlers expect.
     pub(in crate::app) fn pane_canvas_point(&self, idx: usize, local: Point) -> Point {

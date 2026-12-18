@@ -40,7 +40,7 @@ Key BricsCAD behaviors we replicate (phase 1 unless marked otherwise):
   display options), `QUADDISPLAY` sysvar with flags: *on hover*, *on select*,
   *on right-click*, *suppress hover-quad when a selection exists*. The hover
   variant requires hover highlighting to be active (our `SELECTIONPREVIEW`
-  analogue), which OpenCADStudio already has.
+  analogue), which ThryvoCADStudio already has.
 - **Tab-cycling** of several coincident entities under the cursor, and Ctrl-driven
   subentity targeting (dimension arrow/text, solid edges/faces) — **deferred**
   (phase 4).
@@ -50,7 +50,7 @@ via CUI/workspace customization; we do it via the plugin IPC layer (§4).
 
 ---
 
-## 2. What OpenCADStudio already has (fits naturally)
+## 2. What ThryvoCADStudio already has (fits naturally)
 
 | Need                       | Existing machinery (path)                                                                                     |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -212,7 +212,7 @@ values to be confirmed at implementation time; OCS may store 4 bools and expose
 ### 3.8 i18n
 
 The strategy's `quad-labels` ftl block (`quad-labels = Quad` +
-`-recent`-style children in `locales/*/opencadstudio.ftl`, resolved via
+`-recent`-style children in `locales/*/thryvocadstudio.ftl`, resolved via
 `t!` + regenerated `src/locale_catalog.rs`) was appended to all 23 locale
 dirs and then removed again as dead keys — no `src` code ever consumed
 these keys. The quad's UI strings are the English source strings instead:

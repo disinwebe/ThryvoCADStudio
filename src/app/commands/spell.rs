@@ -10,7 +10,7 @@ use std::cell::RefCell;
 
 use crate::app::control::spellcheck::SystemSpeller;
 use crate::app::control::text_ops::{decode_dxf_escapes, replace_mtext_safe, TextMatcher};
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, CmdResult};
 use crate::ui::window::spell_dialog::{SpellFind, SpellMsg, SpellScope, SpellState};
 use document::{EntityType, Handle};
@@ -282,7 +282,7 @@ impl crate::command::SelectionGathering for SpellSelectCommand {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn dispatch_spell(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let (verb, rest) = cmd.split_once(char::is_whitespace).unwrap_or((cmd, ""));
         match verb

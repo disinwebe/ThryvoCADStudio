@@ -3,7 +3,7 @@
 //! object's size, scales and aspect lock; editing an embedded document in
 //! its own program.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::entities::ole2frame::{self, FrameState};
 use document::{EntityType, Handle};
 use iced::Task;
@@ -16,7 +16,7 @@ use crate::ui::messages::BackgroundMsg;
 inventory::submit!(crate::modules::registry::VariableNames(|| vec!["MSOLESCALE", "OLEFRAME", "OLEHIDE", "OLEQUALITY", "OLESTARTUP"]));
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// A double-clicked OLE object or `OLEOPEN`: asks first, since the
     /// embedded file can be an executable or macro-enabled document and the
     /// drawing may come from anyone. Enter answers No; Yes runs
@@ -209,7 +209,7 @@ fn integer_range(name: &str) -> Option<(i16, i16, &'static str)> {
     })
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn dispatch_ole(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let (verb, rest) = cmd.split_once(char::is_whitespace).unwrap_or((cmd, ""));
         let verb = verb.trim_start_matches(['_', '.']).to_ascii_uppercase();
@@ -1780,7 +1780,7 @@ fn read_spreadsheet_drop_table(
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn offer_spreadsheet_drop(&mut self, path: std::path::PathBuf) -> Task<Message> {
         let tab = &self.tabs[self.active_tab];
         self.dialogs
@@ -2127,7 +2127,7 @@ mod tests {
             .unwrap();
         document::DwgWriter::write_to_file(&dwg_path, &source_doc).unwrap();
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let reopened = document::DwgReader::from_file(&dwg_path)
             .unwrap()
@@ -2217,7 +2217,7 @@ mod tests {
     #[test]
     fn embedded_docx_table_converts_to_cad_table() {
         let docx = minimal_docx_with_table_bytes();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut ole = ole_package_frame(&docx);
@@ -2315,7 +2315,7 @@ mod tests {
     #[test]
     fn empty_selection_ole_commands_prompt_and_cancel_cleanly() {
         for cmd in ["OLETOTABLE", "OLEEXPORT", "OLEOPEN"] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             let _ = app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             let _ = app.dispatch_command(cmd);
@@ -2341,7 +2341,7 @@ mod tests {
         use crate::ui::messages::DocumentFileMsg;
         use std::path::PathBuf;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::Command("LINE".into()));
         assert!(app.tabs[app.active_tab].active_cmd.is_some());
@@ -2395,7 +2395,7 @@ mod tests {
         let xlsx = dir.path().join("schedule.xlsx");
         std::fs::write(&xlsx, minimal_xlsx_bytes()).unwrap();
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -2461,7 +2461,7 @@ mod tests {
         let expected_bytes = minimal_xlsx_bytes();
         std::fs::write(&xlsx, &expected_bytes).unwrap();
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -2521,7 +2521,7 @@ mod tests {
         use crate::ui::command_line::CommandLineMsg;
         use crate::ui::messages::DocumentFileMsg;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         let _ = app.update_root(Message::DocumentFile(DocumentFileMsg::FileDropped(
@@ -2580,7 +2580,7 @@ fn mark_downloaded(path: &std::path::Path) {
             .map_or(0, |d| d.as_secs());
         let _ = std::process::Command::new("xattr")
             .args(["-w", "com.apple.quarantine"])
-            .arg(format!("0081;{secs:x};OpenCADStudio;"))
+            .arg(format!("0081;{secs:x};ThryvoCADStudio;"))
             .arg(path)
             .status();
     }

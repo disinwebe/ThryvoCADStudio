@@ -19,7 +19,7 @@ fn reverting_construction_uses_current_visibility_state_and_history() {
         visibility::set_visible(document, parameter, 1, &[member], !initially_visible);
         visibility::apply_state(document, parameter, 0);
         app.tabs[i].scene.session.visibility.visibility_states.insert(definition, 0);
-        let edit = |app: &mut OpenCADStudio, operation| {
+        let edit = |app: &mut ThryvoCADStudio, operation| {
             let _ = app.set_block_construction(CmdResult::Edit(DocumentEdit::SetBlockConstruction {
                 document: app.tabs[i].id,
                 definition,
@@ -40,7 +40,7 @@ fn reverting_construction_uses_current_visibility_state_and_history() {
         app.tabs[i].scene.session.visibility.visibility_states.insert(definition, 1);
         let depth = app.tabs[i].history.undo_stack.len();
         edit(&mut app, Operation::Revert);
-        let check = |app: &OpenCADStudio, converted, hidden| {
+        let check = |app: &ThryvoCADStudio, converted, hidden| {
             let common = app.tabs[i]
                 .scene
                 .session.document

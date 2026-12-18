@@ -1,4 +1,4 @@
-//! Open CAD Studio's file code: reading and writing drawings (DWG, DXF and
+//! ThryvoCAD Studio's file code: reading and writing drawings (DWG, DXF and
 //! the native format), their external references, imports and exports of
 //! other formats, and the platform file plumbing. It depends on the drawing
 //! model and knows nothing of the scene, the renderer or the UI.

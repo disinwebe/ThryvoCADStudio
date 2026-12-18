@@ -1,4 +1,4 @@
-﻿# OpenCADStudio Performance Benchmarks
+﻿# ThryvoCADStudio Performance Benchmarks
 
 The Rust suite measures CAD subsystems and UI construction using controlled
 fixtures. Separate GUI scripts measure real drawing workloads. Subsystem timing,
@@ -65,9 +65,9 @@ hashes, adapter/driver, viewport dimensions and foreground checks. Use
 `--expected-revision` to reject a stale executable:
 
 ```powershell
-cargo build --locked --release --bin OpenCADStudio
+cargo build --locked --release --bin ThryvoCADStudio
 python -m pip install -r benches/requirements.txt
-python benches/drawing_interaction.py --executable target/release/OpenCADStudio.exe --drawing "C:/drawings/typical.dwg" --runs 1 --session-seconds 900 --expected-revision YOUR_BUILD_REVISION --output benches/local_measurements/interaction-baseline.json
+python benches/drawing_interaction.py --executable target/release/ThryvoCADStudio.exe --drawing "C:/drawings/typical.dwg" --runs 1 --session-seconds 900 --expected-revision YOUR_BUILD_REVISION --output benches/local_measurements/interaction-baseline.json
 ```
 
 This Windows harness starts a new GUI process with saving disabled
@@ -119,7 +119,7 @@ Add [PresentMon's standalone console executable](https://github.com/GameTechDev/
 to collect external frame data without enabling OCS's PERF instrumentation:
 
 ```powershell
-python benches/drawing_interaction.py --executable target/release/OpenCADStudio.exe --drawing "C:/drawings/typical.dwg" --runs 1 --session-seconds 900 --presentmon "C:/tools/PresentMon-2.6.0-x64.exe" --wait-for-foreground-seconds 180 --output benches/local_measurements/interaction-frames.json
+python benches/drawing_interaction.py --executable target/release/ThryvoCADStudio.exe --drawing "C:/drawings/typical.dwg" --runs 1 --session-seconds 900 --presentmon "C:/tools/PresentMon-2.6.0-x64.exe" --wait-for-foreground-seconds 180 --output benches/local_measurements/interaction-frames.json
 ```
 
 Bring the benchmark window to the foreground during that wait and leave it
@@ -184,7 +184,7 @@ session on Windows, macOS, or Linux from the repo root, using a drawing you
 have permission to read:
 
 ```sh
-cargo build --release --locked --bin OpenCADStudio
+cargo build --release --locked --bin ThryvoCADStudio
 python -m pip install -r benches/requirements.txt
 python benches/drawing_startup.py --executable PATH_TO_RELEASE_EXECUTABLE --drawing PATH_TO_DRAWING
 ```

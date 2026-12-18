@@ -19,8 +19,8 @@ fn style(name: &str, font_file: &str, family: &str) -> TextStyle {
 }
 
 /// A clean drawing with these text styles added.
-fn app_with_styles(styles: Vec<TextStyle>) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_styles(styles: Vec<TextStyle>) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let doc = &mut app.tabs[app.active_tab].scene.session.document;
     for mut style in styles {
@@ -30,7 +30,7 @@ fn app_with_styles(styles: Vec<TextStyle>) -> OpenCADStudio {
     app
 }
 
-fn open_on(app: &mut OpenCADStudio, name: &str) {
+fn open_on(app: &mut ThryvoCADStudio, name: &str) {
     let _ = app.update(Message::TextStyle(TextStyleMsg::DialogOpen));
     let _ = app.update(Message::TextStyle(TextStyleMsg::DialogSelect(name.to_string())));
 }
@@ -186,7 +186,7 @@ fn the_open_list_shows_its_sections_in_the_window() {
 
 #[test]
 fn the_mtext_picker_writes_the_shx_file_the_style_would_store() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.open_mtext_editor(glam::DVec3::ZERO, None, "Text", 2.5, None);
     let _ = app.update(Message::MText(MTextMsg::FontPicker(FontPickerEvent::Pick(

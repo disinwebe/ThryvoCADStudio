@@ -3,7 +3,7 @@ use super::super::util::*;
 use crate::ui::messages::ViewportMsg;
 use crate::ui::messages::BackgroundMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn arm_hover_after_navigation(&mut self, i: usize) {
         if i >= self.tabs.len()
             || self.tabs[i]

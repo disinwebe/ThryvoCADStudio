@@ -5,7 +5,7 @@ use crate::ui::messages::FileOpenMsg;
 use crate::ui::messages::SpaceMsg;
 use crate::ui::messages::ScriptMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_open_file(&mut self) -> Task<Message> {
         // Native: pick a path, then load on a worker thread. Web: the
         // browser hands back bytes, so pick + parse in one step and feed

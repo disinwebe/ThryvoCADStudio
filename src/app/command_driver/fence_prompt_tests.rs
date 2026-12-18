@@ -8,8 +8,8 @@ use document::Handle;
 use crate::ui::messages::ViewportMsg;
 use crate::ui::command_line::CommandLineMsg;
 
-fn drawing() -> (OpenCADStudio, Handle, Handle, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing() -> (ThryvoCADStudio, Handle, Handle, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut line = |a: [f64; 2], b: [f64; 2]| {
@@ -33,12 +33,12 @@ fn drawing() -> (OpenCADStudio, Handle, Handle, Handle) {
     (app, inside, crossing, away)
 }
 
-fn feed(app: &mut OpenCADStudio, text: &str) {
+fn feed(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
-fn exists(app: &OpenCADStudio, h: Handle) -> bool {
+fn exists(app: &ThryvoCADStudio, h: Handle) -> bool {
     app.tabs[app.active_tab]
         .scene
         .session.document
@@ -84,19 +84,19 @@ fn erase_fence_takes_what_the_line_cuts() {
 }
 
 /// A left click at a world point, as the mouse gives it.
-fn click(app: &mut OpenCADStudio, x: f64, y: f64) {
+fn click(app: &mut ThryvoCADStudio, x: f64, y: f64) {
     let s = screen(app, x, y);
     let _ = app.update(Message::Viewport(ViewportMsg::LeftPressAt(s)));
     let _ = app.update(Message::Viewport(ViewportMsg::LeftRelease));
 }
 
 /// The cursor moved over a world point.
-fn hover(app: &mut OpenCADStudio, x: f64, y: f64) {
+fn hover(app: &mut ThryvoCADStudio, x: f64, y: f64) {
     let s = screen(app, x, y);
     let _ = app.update(Message::Viewport(ViewportMsg::Move(s)));
 }
 
-fn screen(app: &OpenCADStudio, x: f64, y: f64) -> iced::Point {
+fn screen(app: &ThryvoCADStudio, x: f64, y: f64) -> iced::Point {
     let scene = &app.tabs[app.active_tab].scene;
     let (w, h) = scene.selection.borrow().view.vp_size;
     let b = scene.active_model_tile_bounds(w, h);
@@ -116,7 +116,7 @@ fn screen(app: &OpenCADStudio, x: f64, y: f64) -> iced::Point {
     iced::Point::new(s.x + b.x, s.y + b.y)
 }
 
-fn history(app: &OpenCADStudio) -> String {
+fn history(app: &ThryvoCADStudio) -> String {
     app.command_line
         .history
         .iter()
@@ -125,13 +125,13 @@ fn history(app: &OpenCADStudio) -> String {
         .join("\n")
 }
 
-fn selected(app: &OpenCADStudio, h: Handle) -> bool {
+fn selected(app: &ThryvoCADStudio, h: Handle) -> bool {
     app.tabs[app.active_tab].scene.session.selection_set.selected.contains(&h)
 }
 
 /// Click a box corner in empty space with no command running, type the
 /// keyword, click the other vertices, Enter.
-fn implied_path(keyword: &str) -> (OpenCADStudio, Handle, Handle, Handle) {
+fn implied_path(keyword: &str) -> (ThryvoCADStudio, Handle, Handle, Handle) {
     let (mut app, inside, crossing, away) = drawing();
     click(&mut app, 2.0, 2.0);
     assert!(
@@ -188,7 +188,7 @@ fn a_box_clicked_at_select_objects_turns_into_a_fence() {
     assert!(exists(&app, away));
 }
 
-fn highlighted(app: &OpenCADStudio, h: Handle) -> bool {
+fn highlighted(app: &ThryvoCADStudio, h: Handle) -> bool {
     app.tabs[app.active_tab]
         .scene
         .box_hover_highlights()
@@ -274,7 +274,7 @@ fn escape_drops_a_path_and_its_highlights() {
 
 const BOX_PROMPT: &str = "Specify opposite corner or [Fence/WPolygon/CPolygon]:";
 
-fn option_keywords(app: &OpenCADStudio) -> Vec<String> {
+fn option_keywords(app: &ThryvoCADStudio) -> Vec<String> {
     app.command_line
         .step_options()
         .iter()
@@ -282,7 +282,7 @@ fn option_keywords(app: &OpenCADStudio) -> Vec<String> {
         .collect()
 }
 
-fn pinned_prompt(app: &OpenCADStudio) -> Option<String> {
+fn pinned_prompt(app: &ThryvoCADStudio) -> Option<String> {
     app.command_line
         .history
         .iter()
@@ -293,7 +293,7 @@ fn pinned_prompt(app: &OpenCADStudio) -> Option<String> {
 
 /// Whether the line the command line keeps and hangs the option buttons on
 /// is the box prompt.
-fn box_prompt_pinned(app: &OpenCADStudio) -> bool {
+fn box_prompt_pinned(app: &ThryvoCADStudio) -> bool {
     pinned_prompt(app).is_some_and(|text| text.ends_with(BOX_PROMPT))
 }
 
@@ -372,7 +372,7 @@ fn stretch_cpolygon_wpolygon_fence_box_and_remove_work_end_to_end() {
     feed(&mut app, "3,0");
     assert!(app.tabs[app.active_tab].active_cmd.is_none());
 
-    let line_pts = |app: &OpenCADStudio, h: Handle| {
+    let line_pts = |app: &ThryvoCADStudio, h: Handle| {
         let document::EntityType::Line(l) = app.tabs[app.active_tab]
             .scene.session.document
             .get_entity(h)
@@ -470,7 +470,7 @@ fn stretch_window_and_left_to_right_box_only_move_fully_enclosed_objects() {
             history(&app)
         );
 
-        let line_pts = |app: &OpenCADStudio, h: Handle| {
+        let line_pts = |app: &ThryvoCADStudio, h: Handle| {
             let document::EntityType::Line(l) = app.tabs[app.active_tab]
                 .scene.session.document
                 .get_entity(h)
@@ -511,7 +511,7 @@ fn stretch_remove_then_add_reinstates_the_objects() {
         history(&app)
     );
 
-    let line_pts = |app: &OpenCADStudio, h: Handle| {
+    let line_pts = |app: &ThryvoCADStudio, h: Handle| {
         let document::EntityType::Line(l) = app.tabs[app.active_tab]
             .scene.session.document
             .get_entity(h)
@@ -575,7 +575,7 @@ fn a_window_that_touches_no_vertex_changes_neither_dirty_nor_undo() {
 #[test]
 fn stretch_undo_and_regen_redraw_a_hatch_without_associativity() {
     use document::entities::{BoundaryEdge, BoundaryPath, Hatch, PolylineEdge};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut hatch = Hatch::new();
@@ -591,7 +591,7 @@ fn stretch_undo_and_regen_redraw_a_hatch_without_associativity() {
         .scene
         .add_entity(document::EntityType::Hatch(Box::new(hatch)));
     app.tabs[i].scene.populate_hatches_from_document();
-    let drawn_to = |app: &OpenCADStudio| {
+    let drawn_to = |app: &ThryvoCADStudio| {
         let model = &app.tabs[i].scene.models.hatches[&handle];
         model
             .boundary

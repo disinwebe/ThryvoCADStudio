@@ -5,7 +5,7 @@
 //! closing the window keeps them as one undo step. Modify, New and Override
 //! edit a draft that only OK writes back.
 
-use crate::app::{Message, ModalKind, OpenCADStudio, StyleKind};
+use crate::app::{Message, ModalKind, ThryvoCADStudio, StyleKind};
 use crate::scene::creation_style::{dim_style_extras, set_dim_style_extras, DimStyleExtras};
 use crate::entities::dim_override;
 use crate::tr;
@@ -430,7 +430,7 @@ fn preview_texts(style: &DimStyle) -> PreviewTexts {
     texts
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn ds_style(&self, name: &str) -> Option<&DimStyle> {
         self.tabs[self.active_tab]
             .scene
@@ -1843,13 +1843,13 @@ fn ds_commit_draft(e: &Edit) -> (DimStyle, DimStyleExtras) {
 
 #[cfg(test)]
 mod typed_unit_tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::ui::style::dimstyle::DsMsg;
 
     /// A millimetre drawing that shows grads, with the Modify face of its
     /// current dimension style open.
-    fn modify_face() -> (OpenCADStudio, String) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn modify_face() -> (ThryvoCADStudio, String) {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let header = &mut app.tabs[i].scene.session.document.header;
@@ -1866,11 +1866,11 @@ mod typed_unit_tests {
         (app, name)
     }
 
-    fn typed(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+    fn typed(app: &mut ThryvoCADStudio, field: &'static str, value: &str) {
         let _ = app.update(Message::DimStyleDlg(DsMsg::Text(field, value.into())));
     }
 
-    fn style(app: &OpenCADStudio, name: &str) -> document::tables::DimStyle {
+    fn style(app: &ThryvoCADStudio, name: &str) -> document::tables::DimStyle {
         app.tabs[app.active_tab]
             .scene
             .session

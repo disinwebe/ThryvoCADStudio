@@ -51,7 +51,7 @@ pub(in crate::app) fn serve_headless(read_only: bool) {
             break;
         }
     });
-    let mut app = crate::app::OpenCADStudio::new_headless(read_only);
+    let mut app = crate::app::ThryvoCADStudio::new_headless(read_only);
     let events = stream::select(
         requests.map(HeadlessEvent::Request),
         ticks.map(|()| HeadlessEvent::Tick),
@@ -81,7 +81,7 @@ enum HeadlessEvent {
 /// Answer the events in arrival order, driving the tasks the requests return
 /// between them, until `idle` passes with no request and no task, or the
 /// events end and the tasks finish.
-fn run_headless<S>(app: &mut crate::app::OpenCADStudio, mut events: S, idle: Duration)
+fn run_headless<S>(app: &mut crate::app::ThryvoCADStudio, mut events: S, idle: Duration)
 where
     S: Stream<Item = HeadlessEvent> + Unpin,
 {
@@ -184,7 +184,7 @@ fn action_kind<T>(action: &iced_runtime::Action<T>) -> &'static str {
 
 /// Whether the timer has plugin work for the headless session: the
 /// condition of the editor's drain subscription in `view` (keep them alike).
-fn plugins_want_drain(app: &crate::app::OpenCADStudio) -> bool {
+fn plugins_want_drain(app: &crate::app::ThryvoCADStudio) -> bool {
     crate::plugin::external::with_manager(|manager| !manager.ids().is_empty())
         && (app.plugins.plugin_restart_pending
             || crate::plugin::external::with_manager(|manager| manager.has_legacy_runners())
@@ -367,7 +367,7 @@ mod tests {
 
     #[test]
     fn headless_session_answers_polls_while_an_operation_runs() {
-        let mut app = crate::app::OpenCADStudio::new_headless(false);
+        let mut app = crate::app::ThryvoCADStudio::new_headless(false);
         let _ = app.automation_op(r#"{"protocol":1,"op":"new","request_id":"new-1"}"#);
         let document = app.tabs[app.active_tab].id;
         let (hello, hello_answer) =
@@ -411,7 +411,7 @@ mod tests {
     #[test]
     fn headless_session_ends_when_idle() {
         use iced::futures::StreamExt;
-        let mut app = crate::app::OpenCADStudio::new_headless(false);
+        let mut app = crate::app::ThryvoCADStudio::new_headless(false);
         let (hello, hello_answer) =
             request(serde_json::json!({"protocol":1,"op":"hello","session_id":session_id()}));
         // Ticks never run out here; only the idle limit ends the loop.

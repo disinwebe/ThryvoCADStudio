@@ -21,7 +21,7 @@ web: Not available in the web app; it shows a notice with a link to download the
 
 ## Notes
 - The list of available plugins is loaded from the online plugin catalog. If it cannot be loaded, an error with **Retry** and **Show details** is shown.
-- Plugins bundled with the program are marked **Bundled with Open CAD Studio**.
+- Plugins bundled with the program are marked **Bundled with ThryvoCAD Studio**.
 - A plugin built for an incompatible plugin API is marked **API incompatible**.
 - Some changes take effect after a restart; the card then shows **Restart to load**.
 - You can also open the Plugin Manager from the Options dialog.

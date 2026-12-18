@@ -72,7 +72,7 @@ pub fn build_step(
     let mut metadata = step_export::ExportMetadata::new()
         .with_schema(schema)
         .with_product_name(product)
-        .with_organization("OpenCADStudio");
+        .with_organization("ThryvoCADStudio");
     metadata.body_styles = styles;
     step_export::write_with_metadata(&model, &metadata).map_err(|error| error.message)
 }

@@ -28,4 +28,4 @@ A sheet list is the `.dsd` drawing set description file that the PUBLISH command
 - The drawings are opened one at a time and closed again without saving; they leave no lock file. A drawing that is already open is published as it is and stays open.
 - The PDF is written while the drawings are opened, so a set of thousands of sheets does not have to fit in memory. It replaces the file only when it is complete.
 - Each sheet is reported on the command line with its paper size, or with the reason it could not be published; the other sheets are published all the same.
-- Unattended: `OpenCADStudio --batch publish.scr` with the row `PUBLISH "set.dsd"` needs no open drawing. Plot transparency follows [`PLOTTRANSPARENCYOVERRIDE`](PLOTTRANSPARENCYOVERRIDE-System-Variable).
+- Unattended: `ThryvoCADStudio --batch publish.scr` with the row `PUBLISH "set.dsd"` needs no open drawing. Plot transparency follows [`PLOTTRANSPARENCYOVERRIDE`](PLOTTRANSPARENCYOVERRIDE-System-Variable).

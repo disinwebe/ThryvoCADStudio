@@ -1,4 +1,4 @@
-use super::{ArrowKey, Message, OpenCADStudio, TextEntryMode};
+use super::{ArrowKey, Message, ThryvoCADStudio, TextEntryMode};
 use crate::command::CadCommand;
 use crate::io::plot_style::PlotStyleTableExt as _;
 use crate::scene::VIEWCUBE_DRAW_PX;
@@ -36,7 +36,7 @@ use iced::Task;
 /// keyboard can't reach the main window (command line, F-key toggles, edit
 /// shortcuts) while a dialog is up. `CommandEscape` is handled separately (it
 /// closes the modal); a modal's own text fields emit their own messages, which
-/// are not in this set. See [`OpenCADStudio::update`] and #126. The grid and
+/// are not in this set. See [`ThryvoCADStudio::update`] and #126. The grid and
 /// grid-snap toggles are not in it: F7 and F9 reach them only through
 /// `ShortcutPressed`, so what is left is a click on their controls.
 pub(crate) fn is_modal_blocked_key_msg(msg: &Message) -> bool {
@@ -271,7 +271,7 @@ pub(in crate::app) mod viewport_snap;
 #[cfg(test)]
 mod xref_manager_preview_tests;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn reset_modal_geometry(&mut self) {
         self.modal_frame.modal_offset = iced::Vector::ZERO;
         self.modal_frame.modal_resize = iced::Vector::ZERO;
@@ -1834,7 +1834,7 @@ mod small_dialogs;
 mod styles;
 mod tool_list_keys;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Tell plugins the active tab's command when it changed since they
     /// were last told: after every message, and after a control request,
     /// which a headless instance serves outside `update` (#4659). A
@@ -2279,12 +2279,12 @@ fn mcp_client_setup() -> (String, String) {
     } else {
         let exe = std::env::current_exe()
             .map(|p| p.to_string_lossy().into_owned())
-            .unwrap_or_else(|_| "OpenCADStudio".into());
+            .unwrap_or_else(|_| "ThryvoCADStudio".into());
         (exe, Vec::new())
     };
     args.push("--mcp".into());
     let config = serde_json::json!({
-        "mcpServers": { "opencadstudio": { "command": command, "args": args } }
+        "mcpServers": { "thryvocadstudio": { "command": command, "args": args } }
     });
     let config = serde_json::to_string_pretty(&config).unwrap_or_default();
     let quoted: Vec<String> = std::iter::once(&command)
@@ -2297,7 +2297,7 @@ fn mcp_client_setup() -> (String, String) {
             }
         })
         .collect();
-    let add_line = format!("claude mcp add opencadstudio -- {}", quoted.join(" "));
+    let add_line = format!("claude mcp add thryvocadstudio -- {}", quoted.join(" "));
     (config, add_line)
 }
 

@@ -1,8 +1,8 @@
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::ui::window::drafting_settings::{DraftingSettingsState, DraftingSettingsTab};
 
 /// The Drafting Settings dialog's state, read from the application.
-pub(crate) fn drafting_settings_from_app(app: &OpenCADStudio) -> DraftingSettingsState {
+pub(crate) fn drafting_settings_from_app(app: &ThryvoCADStudio) -> DraftingSettingsState {
     let mut state = DraftingSettingsState {
         active_tab: DraftingSettingsTab::SnapAndGrid,
         snap_on: app.snapper.grid_snap(),
@@ -46,7 +46,7 @@ pub(crate) fn drafting_settings_from_app(app: &OpenCADStudio) -> DraftingSetting
     state
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Turn Dynamic Input on or off with DYNMODE in step: off keeps the mode
     /// negative (temporarily off), on restores it, or 3 when there was none.
     pub(in crate::app) fn set_dyn_input(&mut self, on: bool) {

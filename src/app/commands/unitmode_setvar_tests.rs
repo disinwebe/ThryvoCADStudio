@@ -2,12 +2,12 @@
 //! lengths the app writes follow it. (`dispatch_command`, as in
 //! `typed_setvar_tests`: a header variable makes no undo step yet.)
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::command_line::CommandLineMsg;
 
 /// A new architectural drawing to 1/4" (LUNITS 4, LUPREC 2).
-fn architectural_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn architectural_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -17,7 +17,7 @@ fn architectural_drawing() -> OpenCADStudio {
 }
 
 /// A line typed at the command line and ended with Enter.
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
@@ -26,7 +26,7 @@ fn type_line(app: &mut OpenCADStudio, text: &str) {
 fn unitmode_sets_the_drawing_and_refuses_other_values() {
     let mut app = architectural_drawing();
     let _ = app.dispatch_command("UNITMODE 1");
-    let unit_mode = |app: &OpenCADStudio| {
+    let unit_mode = |app: &ThryvoCADStudio| {
         app.tabs[app.active_tab]
             .scene
             .session

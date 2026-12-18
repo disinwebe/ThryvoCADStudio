@@ -2,7 +2,7 @@
 //!
 //! The native editor writes a `.sv$` copy beside each dirty drawing; the
 //! browser has no writable paths, so the same SAVETIME tick instead serializes
-//! every dirty tab into a dedicated OPFS directory (`opencadstudio-autosave`,
+//! every dirty tab into a dedicated OPFS directory (`thryvocadstudio-autosave`,
 //! separate from the recents cache). Snapshots are keyed by the drawing's
 //! display name — one snapshot per name, overwritten each round — and are
 //! offered for restore at boot when newer than the drawing's last explicit
@@ -27,7 +27,7 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::JsFuture;
 
 #[cfg(target_arch = "wasm32")]
-const AUTOSAVE_DIRECTORY: &str = "opencadstudio-autosave";
+const AUTOSAVE_DIRECTORY: &str = "thryvocadstudio-autosave";
 #[cfg(target_arch = "wasm32")]
 const INDEX_KEY: &str = "index.json";
 

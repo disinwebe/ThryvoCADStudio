@@ -20,7 +20,7 @@ use iced::Task;
 use ocs_survey::mc_export::{self as mc, dxf, landxml};
 
 use super::conform_surface::{civil, safe, today};
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::mc_export::{parse, Layers, Request, NAME};
 
 /// Arcs become chords no farther than 1 mm from them: they end up as
@@ -161,7 +161,7 @@ fn now() -> String {
     format!("{:02}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60)
 }
 
-fn start_mcexport(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_mcexport(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let request = match parse(command_text) {
         Ok(r) => r,
         Err(e) => {
@@ -194,10 +194,10 @@ fn start_mcexport(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Opti
     Some(Task::none())
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Writes the machine-control files `request` asks for.
     pub(in crate::app) fn mc_export(&mut self, i: usize, request: &Request) {
-        let fail = |app: &mut OpenCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
+        let fail = |app: &mut ThryvoCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
         let doc = &self.tabs[i].scene.session.document;
         let Some((units, metres)) = unit(doc.header.insertion_units) else {
             return fail(self, crate::t!("machine control takes metres or feet: set the drawing's units (UNITS).").into_owned());

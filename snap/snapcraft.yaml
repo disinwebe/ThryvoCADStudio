@@ -2,10 +2,10 @@ name: open-cad-studio
 base: core22
 # Overwritten in CI with the release version number (see .github/workflows/release.yml).
 version: '0.0.0'
-title: Open CAD Studio
+title: ThryvoCAD Studio
 summary: 2D drafting and 3D modeling with native DWG/DXF support
 description: |
-  Open CAD Studio (OCS) is a CAD application for 2D drafting and 3D
+  ThryvoCAD Studio (OCS) is a CAD application for 2D drafting and 3D
   modeling, built in Rust. Reads and writes DWG and DXF files natively
   (R13 through R2018).
 
@@ -28,7 +28,7 @@ description: |
     sweep, and 3D array
   - ACIS tessellation for rendering 3DSOLID/REGION/BODY entities
 
-  Open CAD Studio is open source, part of the OpenAEC Foundation family
+  ThryvoCAD Studio is open source, part of the OpenAEC Foundation family
   of applications, and rendered with wgpu for GPU-accelerated 2D/3D
   drawing.
 
@@ -63,8 +63,8 @@ apps:
     command-chain:
       - bin/open-cad-studio-wrapper
       - bin/graphics-core22-wrapper
-    command: usr/bin/OpenCADStudio
-    desktop: usr/share/applications/io.github.HakanSeven12.OpenCadStudio.desktop
+    command: usr/bin/ThryvoCADStudio
+    desktop: usr/share/applications/com.thryvo.ThryvoCADStudio.desktop
     plugs:
       - home            # open/save/export drawings in the home directory
       - removable-media # same, on external drives / USB

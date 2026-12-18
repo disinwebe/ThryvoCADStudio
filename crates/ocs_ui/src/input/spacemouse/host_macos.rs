@@ -173,7 +173,7 @@ impl AxisReader {
         // Take-over mode is the one that sends the axes. The mask leaves the
         // buttons to the driver. The name is a Pascal string.
         // SAFETY: the name is a valid Pascal string for the call.
-        reader.client = unsafe { register(0, b"\x0fOpen CAD Studio".as_ptr(), TAKE_OVER, AXES) };
+        reader.client = unsafe { register(0, b"\x0fThryvoCAD Studio".as_ptr(), TAKE_OVER, AXES) };
         if reader.client == 0 {
             return Err("the driver refused the axis client".to_owned());
         }

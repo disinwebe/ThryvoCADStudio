@@ -801,7 +801,7 @@ where
     }
 
     // 3. If an interactive session is active, the dispatch loop on the main thread
-    // has already yielded control to OpenCADStudio's interactive coordinator.
+    // has already yielded control to ThryvoCADStudio's interactive coordinator.
     // WorkerMsg::HostCall cannot be handled by the main thread while it's in wait_for_step.
     if active_interactive().is_some() {
         if let Some(sender) = get_global_sender() {

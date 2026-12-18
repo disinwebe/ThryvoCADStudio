@@ -1,12 +1,12 @@
 //! The Named Parameters dialog: what Apply, Save and Cancel change.
 
-use super::{ModalKind, OpenCADStudio};
+use super::{ModalKind, ThryvoCADStudio};
 use crate::ui::message::Message;
 use crate::ui::window::named_parameters::{NamedParametersMsg, ParamField};
 
 /// A drawing with `width = 10` and `height = width / 2`, the dialog open on it.
-fn dialog() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn dialog() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.create_parameter(i, "width", "10");
@@ -16,11 +16,11 @@ fn dialog() -> OpenCADStudio {
     app
 }
 
-fn send(app: &mut OpenCADStudio, msg: NamedParametersMsg) {
+fn send(app: &mut ThryvoCADStudio, msg: NamedParametersMsg) {
     let _ = app.update(Message::NamedParameters(msg));
 }
 
-fn type_in(app: &mut OpenCADStudio, idx: usize, field: ParamField, value: &str) {
+fn type_in(app: &mut ThryvoCADStudio, idx: usize, field: ParamField, value: &str) {
     send(
         app,
         NamedParametersMsg::Input {
@@ -32,7 +32,7 @@ fn type_in(app: &mut OpenCADStudio, idx: usize, field: ParamField, value: &str) 
 }
 
 /// Each parameter of the drawing, as `name = formula`.
-fn parameters(app: &OpenCADStudio) -> Vec<String> {
+fn parameters(app: &ThryvoCADStudio) -> Vec<String> {
     app.tabs[app.active_tab]
         .scene
         .named_parameters()

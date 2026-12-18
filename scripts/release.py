@@ -117,14 +117,14 @@ def changelog_page(tag, day):
     body = UNRELEASED.read_text(encoding="utf-8").partition("\n")[2]
     if body.strip() in ("", EMPTY_SUMMARY):
         return None
-    return f"# OpenCADStudio - Release {tag} ({day})\n{body}"
+    return f"# ThryvoCADStudio - Release {tag} ({day})\n{body}"
 
 
 def rotate_changelog(tag, day, page):
     """Keep the release page as changelogs/<tag>.md and start a new unreleased
     page; CHANGELOG.md's index row and summary follow."""
     UNRELEASED.with_name(f"{tag}.md").write_text(page, encoding="utf-8")
-    UNRELEASED.write_text(f"# OpenCADStudio - Unreleased ({day} to Present)\n\n{EMPTY_SUMMARY}\n", encoding="utf-8")
+    UNRELEASED.write_text(f"# ThryvoCADStudio - Unreleased ({day} to Present)\n\n{EMPTY_SUMMARY}\n", encoding="utf-8")
     index = Path("CHANGELOG.md")
     text = index.read_text(encoding="utf-8")
     row = re.search(r"^\| \*\*\[Unreleased\]\(changelogs/unreleased\.md\)\*\* \| [^|]* \| ([^|]*) \|.*$", text, re.M)
@@ -262,7 +262,7 @@ def prepare(publish):
                 cargo_toml_path.read_text(encoding="utf-8"), old, version["cargo"]
             ),
             cargo_lock_path: update_cargo_lock_version(
-                cargo_lock_path.read_text(encoding="utf-8"), "OpenCADStudio", old, version["cargo"]
+                cargo_lock_path.read_text(encoding="utf-8"), "ThryvoCADStudio", old, version["cargo"]
             ),
         }
         for path, content in updates.items():
@@ -290,7 +290,7 @@ def prepare(publish):
 def verify_native(tag):
     release = gh("release", "view", tag, "--json", "assets,body,isDraft")
     expected = {
-        f"OpenCADStudio-{tag}-{suffix}"
+        f"ThryvoCADStudio-{tag}-{suffix}"
         for suffix in ("linux-x86_64.AppImage", "linux-aarch64.AppImage", "linux-x86_64.snap",
                        "windows-x86_64-portable.exe", "windows-x86_64-installer.msi",
                        "windows-arm64-portable.exe", "windows-arm64-installer.msi",

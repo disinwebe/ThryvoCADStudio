@@ -14,7 +14,7 @@ use document::{EntityType, Handle};
 use iced::Task;
 use ocs_survey::conform::{self, surface};
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::conform::{parse, Request, NAME};
 
 /// The name a point is reported by: its name, else its number.
@@ -79,7 +79,7 @@ pub(super) fn today() -> String {
     conform::iso_date((local / 86_400.0).floor() as i64)
 }
 
-fn start_conformsurface(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_conformsurface(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let request = match parse(command_text) {
         Ok(r) => r,
         Err(e) => {
@@ -123,10 +123,10 @@ fn start_conformsurface(app: &mut OpenCADStudio, command_text: &str, i: usize) -
     Some(Task::none())
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Writes the surface conformance report `request` asks for.
     fn conform_surface(&mut self, i: usize, request: &Request) {
-        let fail = |app: &mut OpenCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
+        let fail = |app: &mut ThryvoCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
         let doc = &self.tabs[i].scene.session.document;
         let surfaces = super::surfaces::surfaces(doc);
         let Some(surface_name) = request.surface.clone().or_else(|| (surfaces.len() == 1).then(|| surfaces[0].0.clone())) else {

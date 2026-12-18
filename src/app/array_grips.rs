@@ -7,9 +7,9 @@ use crate::scene::assoc_array;
 use crate::scene::assoc_array_grips::{self as array_grips, Kind};
 use crate::scene::model::object::{GripDef, GripShape};
 
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The array under a lone selected array reference, when its arrows may
     /// be shown and dragged.
     fn editable_array(&self, handle: Handle) -> Option<assoc_array::AssocArray> {
@@ -78,7 +78,7 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::scene::assoc_array::{self, AssocArraySpec};
     use crate::scene::assoc_array_grips::Kind;
     use document::entities::Circle;
@@ -87,7 +87,7 @@ mod tests {
 
     #[test]
     fn dragging_the_column_arrow_adds_columns_in_one_undo_step() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let i = app.active_tab;
         let source = app.tabs[i]
             .scene
@@ -147,7 +147,7 @@ mod tests {
 
     #[test]
     fn locked_arrays_show_no_arrows() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let i = app.active_tab;
         let source = app.tabs[i]
             .scene

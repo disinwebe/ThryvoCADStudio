@@ -6,7 +6,7 @@ use super::*;
 /// manifest declares the gate version receive it). A double click that
 /// starts a command or takes an editor never sends it.
 mod entity_activated_tests {
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::plugin::v4_support::take_test_dispatch_log;
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::messages::ViewportMsg;
@@ -15,8 +15,8 @@ use crate::ui::messages::ViewportMsg;
 /// it. The camera fits a tenth-of-a-unit window, so the default point
 /// style's marker (2.5 mm) spans a pickable number of pixels and the
 /// double-click pick resolves the point the way a click does.
-fn app_with_point() -> (OpenCADStudio, document::Handle, iced::Point) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_point() -> (ThryvoCADStudio, document::Handle, iced::Point) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let handle = {
@@ -55,13 +55,13 @@ fn app_with_point() -> (OpenCADStudio, document::Handle, iced::Point) {
     (app, handle, cursor)
 }
 
-fn click(app: &mut OpenCADStudio, cursor: iced::Point) {
+fn click(app: &mut ThryvoCADStudio, cursor: iced::Point) {
     let _ = app.update(Message::Viewport(ViewportMsg::Move(cursor)));
     let _ = app.update(Message::Viewport(ViewportMsg::LeftPressAt(cursor)));
     let _ = app.update(Message::Viewport(ViewportMsg::LeftRelease));
 }
 
-fn set_double_click_window(app: &mut OpenCADStudio, cursor: iced::Point) {
+fn set_double_click_window(app: &mut ThryvoCADStudio, cursor: iced::Point) {
     // The first click of the pair, 10 ms ago at the same spot.
     app.point_input.last_vp_click_time =
         Some(std::time::Instant::now() - std::time::Duration::from_millis(10));
@@ -146,7 +146,7 @@ fn a_ctrl_c_press_delivers_no_entity_activation_and_cancels_nothing() {
 /// text the registry's lookup leaves empty.
 #[test]
 fn a_double_click_on_an_unregistered_entity_reports_the_unknown_kind() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let handle = app.tabs[i].scene.add_entity(document::EntityType::Line(

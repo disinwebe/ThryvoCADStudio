@@ -1,4 +1,4 @@
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use iced::Task;
 
 inventory::submit!(crate::command::CommandRegistration {
@@ -12,7 +12,7 @@ inventory::submit!(crate::app::commands::AppTransparentFamily {
     },
 });
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn open_block_cycle_order(&mut self) -> Task<Message> {
         let tab = &self.tabs[self.active_tab];
         let Some(session) = tab.active_block_edit_session() else {

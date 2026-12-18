@@ -14,7 +14,7 @@ use crate::ui::messages::ModalMsg;
 use crate::ui::messages::ColorWindowMsg;
 use crate::ui::messages::AttachFileMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn update_inner(&mut self, msg: Message) -> Task<Message> {
         match msg {
             Message::SpaceMouse(msg) => self.update_space_mouse(msg),

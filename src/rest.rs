@@ -1,6 +1,6 @@
 //! REST transport — the automation API over plain localhost HTTP.
 //!
-//! `OpenCADStudio --http 8090` serves the same operation dispatcher as
+//! `ThryvoCADStudio --http 8090` serves the same operation dispatcher as
 //! `--serve` behind resource-oriented JSON endpoints that any HTTP client —
 //! curl, Python `urllib`/`requests`, JS `fetch`, C# `HttpClient` — can call
 //! with no SDK and no AI-specific machinery. The REST layer is a thin
@@ -144,7 +144,7 @@ impl HttpRequest {
 }
 
 /// One request handed from a connection thread to the dispatcher that owns
-/// the private app. `OpenCADStudio` is not `Send` (it holds `Rc`/`RefCell`
+/// the private app. `ThryvoCADStudio` is not `Send` (it holds `Rc`/`RefCell`
 /// scene state), so — exactly like the GUI-hosted bridge queues envelopes
 /// into the editor — connections funnel JSON through this channel and the
 /// dispatcher (the thread that called `listen`) answers on the per-request
@@ -164,7 +164,7 @@ fn listen<H: RestHost>(mut app: H, port: u16, bound_port: Arc<AtomicU16>) {
     };
     let bound = listener.local_addr().map(|a| a.port()).unwrap_or(port);
     bound_port.store(bound, Ordering::SeqCst);
-    eprintln!("OpenCADStudio REST listening on http://127.0.0.1:{bound}/api/v1");
+    eprintln!("ThryvoCADStudio REST listening on http://127.0.0.1:{bound}/api/v1");
     announce_token();
     let (jobs, incoming) = std::sync::mpsc::channel::<Job>();
     // Slow connections occupy independent workers without creating a fresh
@@ -1022,7 +1022,7 @@ pub(crate) fn map_status(response: Value, created: bool) -> u16 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use std::io::{BufRead, BufReader, Write};
     use std::time::Duration;
 
@@ -1200,7 +1200,7 @@ mod tests {
         let bound = Arc::new(AtomicU16::new(0));
         let listen_bound = bound.clone();
         std::thread::spawn(move || {
-            listen(OpenCADStudio::new_for_test(), 0, listen_bound);
+            listen(ThryvoCADStudio::new_for_test(), 0, listen_bound);
         });
         let mut port = 0;
         for _ in 0..50 {
@@ -1312,7 +1312,7 @@ mod tests {
     /// there, and unstamped they died as "unknown op" on the legacy path.
     #[test]
     fn passthrough_reaches_envelope_only_ops() {
-        let mut app = OpenCADStudio::new();
+        let mut app = ThryvoCADStudio::new();
         app.automation_op(r#"{"op":"new"}"#);
         let mut document_id: Option<u64> = None;
         let mut counter: u64 = 0;
@@ -1343,7 +1343,7 @@ mod tests {
 
     #[test]
     fn get_selection_reports_selected_entities_read_only() {
-        let mut app = OpenCADStudio::new();
+        let mut app = ThryvoCADStudio::new();
         let mut document_id: Option<u64> = None;
         let mut counter: u64 = 0;
         let (_, body) = route(
@@ -1401,7 +1401,7 @@ mod tests {
 
     #[test]
     fn rest_surface_round_trips_real_entities() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let mut document_id = None;
         let mut counter = 0;
@@ -1533,7 +1533,7 @@ mod tests {
 
     #[test]
     fn rest_p1_document_surface_routes_end_to_end() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 0,0 1"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 20,0 5"}"#);
@@ -1916,7 +1916,7 @@ mod tests {
 
     #[test]
     fn stopped_automation_blocks_mutating_rest_run_routes() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let mut document_id = None;
         let mut counter = 0;
@@ -2066,7 +2066,7 @@ mod tests {
             _ => panic!("entities_create must route through Plan::Mutate"),
         }
         // Non-envelope ops like `run` must stay on Plan::Run so `state` is preserved.
-        let mut app = OpenCADStudio::new();
+        let mut app = ThryvoCADStudio::new();
         app.automation_op(r#"{"op":"new"}"#);
         let mut doc_id = None;
         let mut seq = 0;

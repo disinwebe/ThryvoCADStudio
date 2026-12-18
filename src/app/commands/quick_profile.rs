@@ -3,7 +3,7 @@
 //! marker at the chainage under the chart's cursor drawn over the plan as
 //! a preview. Nothing is written to the drawing and nothing is undone.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::quick_profile::{object_path, parse_picked, plan_at, section, Picked, PICKED};
 use crate::scene::WireModel;
 use crate::ui::dock::PanelId;
@@ -13,7 +13,7 @@ use iced::Task;
 /// The section line and the marker: yellow, as a temporary graphic.
 const COLOR: [f32; 4] = [1.0, 0.85, 0.0, 1.0];
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Takes the section along what the command picked in tab `i`.
     fn quick_profile_picked(&mut self, i: usize, rest: &str) {
         let doc = &self.tabs[i].scene.session.document;
@@ -89,7 +89,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_quick_profile_picked(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_quick_profile_picked(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.quick_profile_picked(i, &command_text[PICKED.len()..]);
     Some(app.finish_dispatch(command_text))
 }

@@ -1,11 +1,11 @@
 #[cfg(test)]
 mod attedit_dash_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::entities::{AttributeEntity, Insert};
     use document::types::Vector3;
 
-    fn inserts_with_title() -> (OpenCADStudio, Vec<document::Handle>) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn inserts_with_title() -> (ThryvoCADStudio, Vec<document::Handle>) {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let handles = (0..3)
@@ -22,7 +22,7 @@ mod attedit_dash_tests {
         (app, handles)
     }
 
-    fn attribute(app: &OpenCADStudio, handle: document::Handle) -> (String, String) {
+    fn attribute(app: &ThryvoCADStudio, handle: document::Handle) -> (String, String) {
         let entity = app.tabs[app.active_tab]
             .scene
             .session.document
@@ -112,7 +112,7 @@ mod attedit_dash_tests {
         use document::entities::AttributeDefinition;
         use document::EntityType;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let tag_one = || {
@@ -202,7 +202,7 @@ mod attedit_dash_tests {
                 ..AttributeDefinition::new(tag.into(), format!("{tag} prompt"), default.into())
             })
         };
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(
@@ -250,7 +250,7 @@ mod attedit_dash_tests {
         use document::entities::AttributeDefinition;
         use document::EntityType;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let definition = |tag: &str, y: f64| {
@@ -300,7 +300,7 @@ mod attedit_dash_tests {
         use document::entities::AttributeDefinition;
         use document::EntityType;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(
@@ -354,7 +354,7 @@ mod attedit_dash_tests {
         use document::entities::AttributeDefinition;
         use document::EntityType;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let definition = |tag: &str, y: f64| {
@@ -414,7 +414,7 @@ mod attedit_dash_tests {
         use document::entities::AttributeDefinition;
         use document::EntityType;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let definition = |tag: &str, y: f64| {
@@ -464,7 +464,7 @@ mod attedit_dash_tests {
         );
     }
 
-    fn set_values(app: &mut OpenCADStudio, handles: &[document::Handle], values: &[&str]) {
+    fn set_values(app: &mut ThryvoCADStudio, handles: &[document::Handle], values: &[&str]) {
         let i = app.active_tab;
         for (handle, value) in handles.iter().zip(values) {
             let entity = app.tabs[i]
@@ -531,7 +531,7 @@ mod attedit_dash_tests {
         }
     }
 
-    fn add_note_attributes(app: &mut OpenCADStudio, handles: &[document::Handle]) {
+    fn add_note_attributes(app: &mut ThryvoCADStudio, handles: &[document::Handle]) {
         let i = app.active_tab;
         for handle in handles {
             let entity = app.tabs[i]
@@ -549,7 +549,7 @@ mod attedit_dash_tests {
         }
     }
 
-    fn attribute_value(app: &OpenCADStudio, handle: document::Handle, tag: &str) -> String {
+    fn attribute_value(app: &ThryvoCADStudio, handle: document::Handle, tag: &str) -> String {
         let entity = app.tabs[app.active_tab]
             .scene
             .session.document

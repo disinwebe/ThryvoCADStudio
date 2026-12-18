@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use serde_json::json;
 use sha2::{Digest, Sha256};
-use OpenCADStudio::scene::text::{font_face::Face, sysfont, ttf_glyph};
+use ThryvoCADStudio::scene::text::{font_face::Face, sysfont, ttf_glyph};
 
 struct CountingAllocator;
 static LIVE: AtomicUsize = AtomicUsize::new(0);
@@ -116,7 +116,7 @@ fn main() {
         "font must resolve to TrueType"
     );
     let (font_hash, face_index) = sysfont::with_face_data(&font, |bytes, index| {
-        (OpenCADStudio::io::recovery::hex_digest(Sha256::digest(bytes)), index)
+        (ThryvoCADStudio::io::recovery::hex_digest(Sha256::digest(bytes)), index)
     })
     .expect("font data");
     let fixture = workload::select_fixture(&fixture_name);

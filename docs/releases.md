@@ -17,7 +17,7 @@ workflow verifies all five download files. Native update notices require a
 download for the installed platform.
 
 The app shows `2026.35`, Cargo and macOS use `2026.35.0`, and MSI uses `26.35.0`.
-The main window title is `Open CAD Studio 2026.35 - Drawing.dwg`.
+The main window title is `ThryvoCAD Studio 2026.35 - Drawing.dwg`.
 
 Builds that are not a clean checkout of the release tag carry build metadata:
 `2026.35+194.gef189d77` means 194 first-parent commits past `v2026.35` at

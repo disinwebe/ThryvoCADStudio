@@ -37,7 +37,7 @@ fn api16_number_panel() -> ocs_plugin_api::dialog::PanelDef {
 fn api16_panel_registration_is_idempotent_and_owner_authenticated() {
     use ocs_plugin_api::dialog::DialogValue;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let tab_id = app.tabs[0].id;
     let mut host = HostSession::new(&mut app, 0);
@@ -100,7 +100,7 @@ fn api16_panel_registration_is_idempotent_and_owner_authenticated() {
 fn api16_panel_snapshot_uses_the_real_session_tab_without_document_writes() {
     use ocs_plugin_api::dialog::DialogValue;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let first_tab_id = app.tabs[0].id;
     {
@@ -150,7 +150,7 @@ fn api16_panel_snapshot_uses_the_real_session_tab_without_document_writes() {
 fn api16_panel_snapshot_rejects_malformed_and_missing_panels_without_writes() {
     use ocs_plugin_api::dialog::DialogValue;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let document_before = app.tabs[0].scene.session.document.clone();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -195,7 +195,7 @@ fn api17_panel_reset_preserves_owner_and_aliases_remain_authenticated() {
     use crate::app::Message;
     use ocs_plugin_api::dialog::DialogValue;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let mut host = HostSession::new(&mut app, 0);
@@ -243,7 +243,7 @@ fn api17_panel_reset_preserves_owner_and_aliases_remain_authenticated() {
 fn api17_explicit_plugin_panel_reopens_in_clean_screen_without_document_writes() {
     use ocs_plugin_api::dialog::{DialogControl, PanelDef};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app.clean_screen_saved.clean_screen = true;
     let mut host = HostSession::new(&mut app, 0);
@@ -297,7 +297,7 @@ fn api17_explicit_plugin_panel_reopens_in_clean_screen_without_document_writes()
 
 #[test]
 fn plugin_panels_toggle_like_graphic_attributes_including_clean_screen() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app.clean_screen_saved.clean_screen = true;
     let graphic_id = crate::ui::dock::PanelId::GraphicAttributes;
@@ -337,7 +337,7 @@ fn plugin_panels_toggle_like_graphic_attributes_including_clean_screen() {
 fn api17_update_panel_for_plugin_allows_owned_modal_dialog() {
     use ocs_plugin_api::dialog::{DialogControl, DialogDef, DialogValue};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let dlg = DialogDef::new("Test Dialog").with_control(DialogControl::Text {
         id: "field1".into(),
@@ -388,7 +388,7 @@ fn api17_update_panel_for_plugin_allows_owned_modal_dialog() {
 /// started again in another language does) keeps it open.
 #[test]
 fn reregistering_a_changed_panel_keeps_it_open() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     assert!(host.register_panel_for_plugin("OWNER", api16_text_panel()));
@@ -441,11 +441,11 @@ impl ocs_plugin_api::host::InteractiveCommand for AsksThenShowsDialog {
 /// answered prompt is not printed again.
 #[test]
 fn a_dialog_shown_after_a_prompt_opens() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     HostSession::new(&mut app, 0).start_interactive(Box::new(AsksThenShowsDialog::default()));
     assert!(!app.dialog_open(crate::app::ModalKind::PluginDialog));
-    let asked = |app: &OpenCADStudio, prompt: &str| {
+    let asked = |app: &ThryvoCADStudio, prompt: &str| {
         app.command_line.history.iter().filter(|e| e.text.contains(prompt)).count()
     };
     let before = asked(&app, "How many");

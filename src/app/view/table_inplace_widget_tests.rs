@@ -6,7 +6,7 @@ use iced_test::futures::subscription;
 use iced_test::runtime::user_interface::{Cache, UserInterface};
 
 fn focus(
-    app: &OpenCADStudio,
+    app: &ThryvoCADStudio,
     renderer: &mut iced::Renderer,
     cache: &mut Cache,
     task: Task<Message>,
@@ -34,7 +34,7 @@ fn focus(
 }
 
 fn key(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     renderer: &mut iced::Renderer,
     cache: &mut Cache,
     logical: keyboard::Key,

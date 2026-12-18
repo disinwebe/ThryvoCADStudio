@@ -6,14 +6,14 @@ use document::entities::AttributeDefinition;
 use document::{EntityType, Handle};
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::insert::block_cmdline::BlockTable;
 use crate::scene::view::dispatch::{apply_common_prop, apply_geom_prop};
 use crate::ui::window::attman_dialog::{
     self as dialog, AttManBlock, AttManMsg, AttManRow, AttManState, EditTab,
 };
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Open the dialog on the block of the first preselected attributed
     /// reference, else on the first attributed block.
     pub(in crate::app) fn open_attman(

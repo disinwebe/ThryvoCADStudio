@@ -1,4 +1,4 @@
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::ui::messages::{LayerImportMsg, TabMsg};
 use crate::ui::window::block_palette::{BlockPaletteMsg, Item, MenuAction};
 use crate::ui::window::design_center::{DesignCenterMsg, Source};
@@ -9,8 +9,8 @@ use document::types::{Color, Vector3};
 use document::{Document, DxfVersion};
 use std::path::PathBuf;
 
-fn new_drawing_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_drawing_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }

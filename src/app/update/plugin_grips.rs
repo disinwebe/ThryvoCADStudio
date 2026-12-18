@@ -27,7 +27,7 @@ use std::time::Duration;
 use glam::DVec3;
 use iced::{Point, Rectangle, Task};
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::plugin::grip_points::{self, ActivePluginGrip, GripCandidate};
 use ocs_plugin_api::host::Ramp;
 use crate::ui::messages::PluginMsg;
@@ -60,7 +60,7 @@ const SETTLE_STRIKE_WINDOW: Duration = Duration::from_secs(600);
 /// Missed deliveries allowed before the teardown applies.
 const SETTLE_STRIKES_UNTIL_TEARDOWN: usize = 3;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Custom grips of tab `i` that are visible in the current view, with
     /// their tile-relative screen positions. Hover, press and render share
     /// this one query — it goes through the per-tab uniform grid with
@@ -1058,7 +1058,7 @@ impl OpenCADStudio {
     /// patches over). An instance staged without a record linkage matches
     /// stamps that carry the schema version alone.
     fn instance_display_set(
-        app: &OpenCADStudio,
+        app: &ThryvoCADStudio,
         tab: usize,
         binding: &crate::app::plugin_host::PluginClassInstanceBinding,
     ) -> Vec<document::Handle> {
@@ -1095,7 +1095,7 @@ impl OpenCADStudio {
 
     /// One headline per drag for move refusals, then silence (a wild drag
     /// across an illegal band stays quiet while the last good design shows).
-    fn note_descriptor_refusal(this: &mut OpenCADStudio, note: String) {
+    fn note_descriptor_refusal(this: &mut ThryvoCADStudio, note: String) {
         if let Some(drag) = this.plugins.plugin_grip_descriptor_drag.as_mut() {
             if !drag.refusal_noted {
                 drag.refusal_noted = true;

@@ -148,7 +148,7 @@ impl MTextEditorState {
     }
 }
 
-impl crate::app::OpenCADStudio {
+impl crate::app::ThryvoCADStudio {
     /// Open the name field of "New style from selection", or from its own
     /// Cancel go back to the style menu.
     pub(in crate::app) fn mtext_new_style_open(&mut self) -> iced::Task<crate::app::Message> {

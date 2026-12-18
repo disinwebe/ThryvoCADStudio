@@ -13,4 +13,4 @@ default: 2 (Auto)
 | 2 | Automatic. |
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet. Objects always show a preview while you drag them.
+- Stored with the drawing; it does not change anything in ThryvoCAD Studio yet. Objects always show a preview while you drag them.

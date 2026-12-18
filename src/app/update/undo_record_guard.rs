@@ -14,7 +14,7 @@ use std::sync::OnceLock;
 
 use serde_json::Value;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 
 thread_local! {
     /// How many guarded handlers run inside each other on this thread.
@@ -82,7 +82,7 @@ pub(super) fn command_word(debug: &str) -> Option<String> {
 }
 
 /// The command that is active before the handler.
-fn active_command(app: &OpenCADStudio) -> Option<String> {
+fn active_command(app: &ThryvoCADStudio) -> Option<String> {
     app.tabs
         .get(app.active_tab)
         .and_then(|tab| tab.active_cmd.as_ref())
@@ -167,7 +167,7 @@ fn record_open(tab: &crate::app::DocumentTab) -> bool {
     tab.history.pending.is_some() || tab.scene.session.is_recording_undo()
 }
 
-fn begin(app: &OpenCADStudio, name: String) -> Frame {
+fn begin(app: &ThryvoCADStudio, name: String) -> Frame {
     let depth = DEPTH.with(|depth| {
         let now = depth.get();
         depth.set(now + 1);
@@ -192,7 +192,7 @@ fn begin(app: &OpenCADStudio, name: String) -> Frame {
 }
 
 /// Before the handler of a message.
-pub(in crate::app) fn begin_message(app: &OpenCADStudio, message: &Message) -> Frame {
+pub(in crate::app) fn begin_message(app: &ThryvoCADStudio, message: &Message) -> Frame {
     let mut start = Start(String::new());
     let _ = write!(start, "{message:?}");
     let name = full_name(
@@ -204,7 +204,7 @@ pub(in crate::app) fn begin_message(app: &OpenCADStudio, message: &Message) -> F
 }
 
 /// Before the handler of an automation or control request.
-pub(in crate::app) fn begin_request(app: &OpenCADStudio, kind: &str, request: &Value) -> Frame {
+pub(in crate::app) fn begin_request(app: &ThryvoCADStudio, kind: &str, request: &Value) -> Frame {
     begin(
         app,
         full_name(request_name(kind, request), active_command(app), None),
@@ -288,7 +288,7 @@ fn difference(before: &mut document::Document, after: &mut document::Document) -
 
 /// After the handler, and after the message boundary closed its undo
 /// records. Fails the test when a drawing changed with no undo record.
-pub(in crate::app) fn end(app: &mut OpenCADStudio, frame: Frame) {
+pub(in crate::app) fn end(app: &mut ThryvoCADStudio, frame: Frame) {
     if let Some(report) = check(app, frame, known(), list_file().map(PathBuf::as_path)) {
         panic!("{report}");
     }
@@ -298,7 +298,7 @@ pub(in crate::app) fn end(app: &mut OpenCADStudio, frame: Frame) {
 /// change a drawing with no undo record; with `list`, each such name goes to
 /// that file and nothing is reported.
 pub(super) fn check(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     mut frame: Frame,
     known: &HashSet<&'static str>,
     list: Option<&Path>,

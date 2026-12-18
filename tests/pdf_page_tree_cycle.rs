@@ -11,7 +11,7 @@
 #![cfg(not(target_arch = "wasm32"))]
 
 use std::sync::Arc;
-use OpenCADStudio::scene::model::{pdf_raster, pdf_vector};
+use ThryvoCADStudio::scene::model::{pdf_raster, pdf_vector};
 
 const OFFSET: usize = 18_657;
 

@@ -16,7 +16,7 @@ use crate::ui::messages::FileImportMsg;
 // `SETVAR ?` (`modules::registry::VariableNames`).
 inventory::submit!(crate::modules::registry::VariableNames(|| vec!["FILETAB", "LAYOUTTAB"]));
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
 
     /// DATALINK with a typed path: reads the file off the UI thread; the
     /// table's placement starts when the read ends
@@ -212,7 +212,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// LANDXMLIMPORT: reads and parses the file off the UI thread; the
     /// points and surfaces are placed when the read ends
     /// ([`Self::finish_landxml_import`]).
@@ -641,7 +641,7 @@ pub(crate) fn table_to_csv(table: &document::entities::Table) -> String {
         .join("\r\n")
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The ADJUST family's object prompt, keeping only the kinds `mode`
     /// takes (see `xadjust::keeps`).
     fn start_adjust_selection(&mut self, i: usize, name: &str, mode: &str) {
@@ -772,7 +772,7 @@ inventory::submit!(crate::command::CommandStart::new(&["ANNOSCALE"], || {
 
 /// Interactive pan: left-drag pans the view until Esc. The only pan
 /// path when there is no middle mouse button (trackpad / web).
-fn start_pan(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pan(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].pan_mode = true;
     app.clear_navigation_hover(i);
     app.command_line.push_output(
@@ -787,7 +787,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── NAVVCUBE — toggle ViewCube visibility ────────────────────────────
-fn start_navvcube(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_navvcube(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Panels(PanelsMsg::ToggleViewCube)))
 }
 
@@ -797,7 +797,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── PROPERTIES — toggle Properties panel visibility ──────────────────
-fn start_properties(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_properties(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Panels(PanelsMsg::ToggleProperties)))
 }
 
@@ -807,7 +807,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── GRAPHICATTRIBUTES — toggle Graphic Attributes palette ───────────
-fn start_graphicattributes(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_graphicattributes(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Panels(PanelsMsg::ToggleGraphicAttributes)))
 }
 
@@ -817,7 +817,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── FILETAB — toggle file/document tabs ──────────────────────────────
-fn start_filetab(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_filetab(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Panels(PanelsMsg::ToggleFileTabs)))
 }
 
@@ -827,7 +827,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── LAYOUTTAB — toggle layout/paper-space tabs ───────────────────────
-fn start_layouttab(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layouttab(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Panels(PanelsMsg::ToggleLayoutTabs)))
 }
 
@@ -843,7 +843,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// itself clear previews or cancel commands (the normal non-transparent
 /// dispatch teardown, commands/mod.rs:90-96, governs that separately);
 /// it only queues a per-viewport cache invalidation.
-fn start_redraw(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_redraw(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::scene::ViewportRefreshScope;
     app.tabs[i]
         .scene
@@ -859,7 +859,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// REDRAWALL — force re-rasterize of every generated viewport.
-fn start_redrawall(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_redrawall(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::scene::ViewportRefreshScope;
     app.tabs[i]
         .scene
@@ -875,7 +875,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// Rebuild tessellation caches without modifying the document.
-fn start_regen(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_regen(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     // A regen is a field evaluation event (FIELDEVAL bit 16).
     app.tabs[i].scene.update_fields(16, None);
     app.tabs[i].scene.populate_hatches_from_document();
@@ -897,7 +897,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── Drafting aids — same toggles the status-bar pills drive, also
 /// reachable by name from the command line. ─────────────────────────
 /// GRID — show / hide the reference grid.
-fn start_grid(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_grid(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::StatusBar(StatusBarMsg::ToggleGrid)))
 }
 
@@ -907,7 +907,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// SNAP — toggle cursor snapping to the grid.
-fn start_snap(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_snap(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::StatusBar(StatusBarMsg::ToggleGridSnap)))
 }
 
@@ -917,7 +917,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// POLAR — toggle polar tracking.
-fn start_polar(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_polar(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::StatusBar(StatusBarMsg::TogglePolar)))
 }
 
@@ -928,7 +928,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// DSETTINGS / OSNAP — open the drafting-settings popup, which is OCS's
 /// settings surface (the persisted DYN/ORTHO/POLAR/OSNAP prefs).
-fn start_dsettings(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_dsettings(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::StatusBar(StatusBarMsg::ToggleSnapPopup)))
 }
 
@@ -938,7 +938,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// OSNAP opens it on the Object Snap tab.
-fn start_osnap(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_osnap(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::StatusBar(StatusBarMsg::ToggleSnapPopup)).chain(Task::done(
         Message::Drafting(DraftingMsg::SettingsTabChanged(
             crate::ui::window::drafting_settings::DraftingSettingsTab::ObjectSnap,
@@ -954,7 +954,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// UNITS — length and angle formats, plus the insertion unit. The
 /// status-bar button covers the length format alone; everything else
 /// about how this drawing writes numbers is here.
-fn start_units(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_units(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::DrawingUnits(DrawingUnitsMsg::OpenDrawingUnits)))
 }
 
@@ -964,7 +964,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── INTERFACESETTINGS — the Interface Settings popover ──────────────
-fn start_interfacesettings(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_interfacesettings(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.on_interface(crate::ui::interface_settings::InterfaceMsg::Open))
 }
 
@@ -974,7 +974,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── QUICKPROPERTIES — toggle the floating quick-properties readout ───
-fn start_quickproperties(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_quickproperties(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::StatusBar(StatusBarMsg::ToggleQuickProperties)))
 }
 
@@ -983,7 +983,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_quickproperties
 ));
 
-fn start_bparameters(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_bparameters(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let id = crate::ui::dock::PanelId::ParametersManager;
     let open = cmd == "BPARAMETERS" && !app.dock_panel_visible(id);
@@ -995,7 +995,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bparameters
 ));
 
-fn start_bauthorpalette(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_bauthorpalette(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let id = crate::ui::dock::PanelId::AuthoringPalettes;
     let open = cmd == "BAUTHORPALETTE" && !app.dock_panel_visible(id);
@@ -1008,7 +1008,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── TOOLPALETTES / TOOLPALETTESCLOSE — dockable Tool Palettes panel ──
-fn start_toolpalettes(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_toolpalettes(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let open = cmd == "TOOLPALETTES";
     Some(app.set_tool_palettes_open(open))
@@ -1020,7 +1020,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── EXTRUDE ────────────────────────────────────────────────────
-fn start_extrude(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_extrude(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::modules::insert::solid3d_cmds::ExtrudeCommand;
     // A preselection becomes the complete source set; otherwise
@@ -1079,7 +1079,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_extrude
 ));
 
-fn start_thicken(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_thicken(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::insert::solid3d_cmds::ThickenCommand;
     let selected = app.tabs[i]
         .scene
@@ -1098,7 +1098,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_thicken
 ));
 
-fn start_presspull(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_presspull(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::insert::solid3d_cmds::PresspullCommand;
     let color = app.tabs[i].scene.layer_color(&app.tabs[i].active_layer);
     let mut command = PresspullCommand::new(color);
@@ -1117,7 +1117,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── REVOLVE ────────────────────────────────────────────────────
-fn start_revolve(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_revolve(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::insert::solid3d_cmds::RevolveCommand;
     let selected: Vec<_> = app.tabs[i].scene.selected_entities().into_iter().collect();
     let color = app.tabs[i].scene.layer_color(&app.tabs[i].active_layer);
@@ -1149,7 +1149,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── SWEEP ──────────────────────────────────────────────────────
-fn start_sweep(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_sweep(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::insert::solid3d_cmds::SweepCommand;
     let color = app.tabs[i].scene.layer_color(&app.tabs[i].active_layer);
     let isolines = crate::entities::solid3d::clamp_header_isolines(
@@ -1189,7 +1189,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── LOFT ───────────────────────────────────────────────────────
-fn start_loft(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_loft(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::insert::solid3d_cmds::LoftCommand;
     let color = app.tabs[i].scene.layer_color(&app.tabs[i].active_layer);
     let isolines = crate::entities::solid3d::clamp_header_isolines(
@@ -1234,7 +1234,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── OBJ import ───────────────────────────────────────────────
-fn start_importobj(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_importobj(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::ModelExchange(ModelExchangeMsg::ObjImport)))
 }
 
@@ -1244,7 +1244,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── STL export ────────────────────────────────────────────────
-fn start_stlout(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_stlout(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::ModelExchange(ModelExchangeMsg::StlExport)))
 }
 
@@ -1255,7 +1255,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// STLOUT with the file named after it (a script or the automation
 /// server): exports there without a dialog.
-fn start_stlout_file(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_stlout_file(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let rest = command_text.split_once(' ').map_or("", |(_, rest)| rest.trim().trim_matches('"'));
     if rest.is_empty() {
         return start_stlout(app, command_text, i);
@@ -1283,7 +1283,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// FBXEXPORT — export 3D meshes to FBX for visualisation tools. The file
 /// comes from the save dialog, or with FILEDIA 0 from the command line.
-fn start_fbxexport(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_fbxexport(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     if crate::sys::file_dia() {
         return Some(Task::done(Message::ModelExchange(ModelExchangeMsg::FbxExport)));
     }
@@ -1300,7 +1300,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// FBXEXPORT with the file named after it (a script, the automation
 /// server, or the FILEDIA 0 prompt): exports there without a dialog.
-fn start_fbxexport_file(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_fbxexport_file(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let rest = command_text.split_once(' ').map_or("", |(_, rest)| rest.trim().trim_matches('"'));
     if rest.is_empty() {
         return Some(Task::none());
@@ -1327,7 +1327,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── Plot Style Editor GUI ─────────────────────────────────────
-fn start_plotstylepanel(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_plotstylepanel(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Plot(PlotMsg::StylePanelOpen)))
 }
 
@@ -1339,7 +1339,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── Plot / Page Setup ──────────────────────────────────────────
 /// PLOT / PRINT open the full plot dialog (printer, paper, scale,
 /// options); EXPORT / EXPORTPDF stay a direct PDF export.
-fn start_plot(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_plot(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     // DXEVAL: the plot command compares extraction tables
     // before its dialog opens; -PLOT does not.
@@ -1360,7 +1360,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// PNGOUT / JPGOUT / BMPOUT / TIFOUT / SVGOUT / WMFOUT — the selected objects as
 /// an image file.
-fn start_pngout(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pngout(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let handles: Vec<_> = app.tabs[i]
         .scene
@@ -1386,7 +1386,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// EXPORTSVG — the same direct export, but the save dialog
 /// proposes the SVG device's defaults (`stem.svg`).
-fn start_exportsvg(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_exportsvg(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.plot_ui.plot_dialog.to_file = true;
     app.plot_ui.plot_dialog.file_svg = true;
     app.plot_ui.plot_dialog.file_dwf = false;
@@ -1399,7 +1399,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_exportsvg
 ));
 
-fn start_pagesetup(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_pagesetup(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Plot(PlotMsg::DialogOpen)))
 }
 
@@ -1409,7 +1409,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// IMAGEADJUST: chosen images (pickfirst first), then the dialog.
-fn start_imageadjust(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_imageadjust(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let keep = crate::modules::insert::xadjust::keeps("I");
     let chosen: Vec<document::Handle> = app.tabs[i]
         .scene
@@ -1445,7 +1445,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_imageadjust
 ));
 
-fn start_imageadjustsel(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_imageadjustsel(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.open_image_adjust(i);
     Some(app.finish_dispatch("IMAGEADJUST"))
 }
@@ -1460,7 +1460,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 /// UCSICON OFF      — hide UCS icon in all viewports
 /// UCSICON NOORIGIN — show icon but not at origin (show at corner)
 /// UCSICON ORIGIN   — show icon at UCS origin
-fn start_ucsicon_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_ucsicon_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let sub = cmd.split_whitespace().nth(1).unwrap_or("").to_uppercase();
     match sub.as_str() {
@@ -1527,7 +1527,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_ucsicon_args,
 });
 
-fn start_limits_set_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_limits_set_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let tokens: Vec<&str> = cmd["LIMITS SET ".len()..].split_whitespace().collect();
     let values: Result<Vec<f64>, _> =
@@ -1575,7 +1575,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_limits_set_args,
 });
 
-fn start_isoplane_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_isoplane_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let plane = match cmd.trim_start_matches("ISOPLANE").trim() {
         "LEFT" | "L" => Some(crate::app::settings::IsoPlane::Left),
@@ -1596,7 +1596,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_isoplane_args,
 });
 
-fn start_isodraft_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_isodraft_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let requested = match cmd.trim_start_matches("ISODRAFT").trim() {
         "1" | "ON" => Some(true),
@@ -1620,7 +1620,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_isodraft_args,
 });
 
-fn start_xdata_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xdata_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use document::xdata::{ExtendedDataRecord, XDataValue};
     let rest = cmd.trim_start_matches("XDATA").trim();
@@ -1667,7 +1667,7 @@ fn start_xdata_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Op
                 }
             }
             "SET" => {
-                let app_name = parts.get(1).copied().unwrap_or("OpenCADStudio");
+                let app_name = parts.get(1).copied().unwrap_or("ThryvoCADStudio");
                 let val = parts.get(2).copied().unwrap_or("");
                 let editable: Vec<_> = selected_handles
                     .iter()
@@ -1760,7 +1760,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// PRINTERS <name> — what that printer reports about its sheets
 /// and printable area (asks the driver; may take a moment for an
 /// offline network queue).
-fn start_printers_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_printers_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let name = cmd["PRINTERS ".len()..].trim();
     for line in crate::output::print_to_printer::printer_media_report(name) {
@@ -1776,7 +1776,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// EXPORTDWF <file.dwf> [ALL] — the direct form of EXPORTPDF,
 /// writing a DWF with one sheet for each page.
-fn start_exportdwf_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_exportdwf_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd
         .split_once(' ')
@@ -1812,7 +1812,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_exportdwf_args,
 });
 
-fn start_underlay_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_underlay_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let sub = cmd
         .split_once(' ')
@@ -1920,7 +1920,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// The gathered objects: one kind at a time, then the option.
-fn start_adjustsel_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_adjustsel_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let c = command_text;
     use crate::command::CadCommand;
     use crate::modules::insert::xadjust::{self, AdjustCommand};
@@ -1957,7 +1957,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// `_ADJUSTAPPLY <BRIGHTNESS|CONTRAST|FADE|MONOCHROME> <value> <handles…>`
 /// writes the value to every listed image or underlay, one undo step.
-fn start_adjustapply_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_adjustapply_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let c = command_text;
     let mut parts = c.split_whitespace().skip(1);
     let prop = parts.next().unwrap_or("").to_string();
@@ -2022,7 +2022,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_adjustapply_args,
 });
 
-fn start_annoallvisible_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_annoallvisible_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let value = cmd.split_whitespace().nth(1).unwrap_or("");
     match value {
@@ -2046,7 +2046,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_annoallvisible_args,
 });
 
-fn start_annoautoscale_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_annoautoscale_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let value = cmd.split_whitespace().nth(1).unwrap_or("");
     match value.parse::<i8>() {
@@ -2064,7 +2064,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 #[cfg_attr(target_arch = "wasm32", allow(unused_variables))]
-fn start_datalink_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_datalink_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = cmd.trim_start_matches("DATALINK").trim();
     if path.is_empty() {
@@ -2102,7 +2102,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_datalink_args,
 });
 
-fn start_landxmlimport_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_landxmlimport_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = cmd.trim_start_matches("LANDXMLIMPORT").trim().trim_matches('"');
     if path.is_empty() {
@@ -2155,7 +2155,7 @@ fn workspace_key(name: &str) -> String {
         .collect()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Every workspace offered: the built-in ones, then the saved ones.
     pub(in crate::app) fn workspace_names(&self) -> Vec<String> {
         BUILT_IN_WORKSPACES
@@ -2259,7 +2259,7 @@ impl OpenCADStudio {
 /// 3D Basics, 3D Modeling, Classic) or one saved with WSSAVE. Ribbon keeps
 /// the ribbon tabs as they are. Classic shows the Draw, Modify, Layers and
 /// Properties toolbars when no toolbar is shown yet.
-fn start_wscurrent_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_wscurrent_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let value = command_text.trim_start_matches("WSCURRENT").trim();
     if value.is_empty() {
         let current = if !app.prefs.workspace.is_empty() {
@@ -2290,13 +2290,13 @@ fn start_wscurrent_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) 
 }
 
 /// ── WSSAVE — save the current layout and ribbon tabs as a workspace.
-fn start_wssave_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_wssave_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let name = command_text.trim_start_matches("WSSAVE").trim().to_owned();
     app.save_workspace(&name);
     Some(Task::none())
 }
 
-fn start_wssave(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wssave(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let c = crate::command::FreeTextValuePromptCommand::new("WSSAVE", "WSSAVE  Save workspace as:");
     app.command_line.push_info(&c.prompt());
     app.tabs[i].active_cmd = Some(Box::new(c));
@@ -2311,7 +2311,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// Bare WSCURRENT names the current workspace and asks for a new one.
-fn start_wscurrent(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wscurrent(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let _ = start_wscurrent_args(app, command_text, i);
     let c = crate::command::FreeTextValuePromptCommand::new(
         "WSCURRENT",
@@ -2332,7 +2332,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_wscurrent_args,
 });
 
-fn start_exportpdf_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_exportpdf_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd
         .split_once(' ')
@@ -2377,7 +2377,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// PLOTSTYLE — load or clear CTB/STB plot style table
-fn start_plotstyle_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_plotstyle_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let sub = cmd
         .split_once(' ')
@@ -2432,7 +2432,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_plotstyle_args,
 });
 
-fn start_annoscale_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_annoscale_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let arg = cmd
         .split_whitespace()
@@ -2484,7 +2484,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// SCALELISTEDIT ADD Site 1:50  add under a name of its own
 /// SCALELISTEDIT DELETE 1:50  remove (not current, not in use, kept by no viewport)
 /// SCALELISTEDIT DELETE FORCE 1:50  remove, drop its contexts, move its viewports off it
-fn start_scalelistedit_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_scalelistedit_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd
         .trim_start_matches('-')
@@ -2602,7 +2602,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── TABLE structure and cell editing ───────────────────────────────
-fn start_table_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_table_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd.trim_start_matches("TABLE").trim();
     #[derive(Clone)]
@@ -2986,7 +2986,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// PUBLISH <file.pdf> [sheets…] — batch publish without the dialog:
 /// every named layout (or all paper layouts) into one multi-page
 /// PDF, each sheet with its own page setup, with per-sheet status.
-fn start_publish_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_publish_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let line = cmd.trim_start_matches('-');
     let rest = line
@@ -3099,7 +3099,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// -PAGESETUP RENAME <old> <new>
 /// -PAGESETUP LIST
 /// -PAGESETUP DELETE <name>
-fn start_pagesetup_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pagesetup_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd.trim_start_matches("-PAGESETUP").trim();
     let mut words = rest.split_whitespace();
@@ -3258,7 +3258,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// DATALINKUPDATE _RUN <U|W> <ALL|SEL|NAME name> — the end of the
 /// interactive command: update the chosen linked tables from their
 /// sources, or write them back.
-fn start_datalinkupdate_run_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_datalinkupdate_run_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let args = cmd.trim_start_matches("DATALINKUPDATE _RUN").trim();
     if args == "NONE" {
@@ -3416,7 +3416,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── LIMITS — drawing/grid boundary for the active space ─────────────
-fn start_limits(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_limits(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::view::limits::LimitsCommand;
     let (min, max) = app.tabs[i]
         .scene
@@ -3433,7 +3433,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_limits
 ));
 
-fn start_limits_on(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_limits_on(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let enabled = cmd.ends_with("ON");
     if app.tabs[i].scene.session.drawing_limit_check_enabled() != enabled {
@@ -3458,7 +3458,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ISOPLANE — cycle the isometric drafting axis pair (F5).
-fn start_isoplane(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_isoplane(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::StatusBar(StatusBarMsg::CycleIsoPlane)))
 }
 
@@ -3468,7 +3468,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ISODRAFT — enable or disable isometric drafting.
-fn start_isodraft(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_isodraft(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::StatusBar(StatusBarMsg::ToggleIsometricDrafting)))
 }
 
@@ -3478,7 +3478,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── RIBBON / RIBBONCLOSE — show or hide the ribbon ───────────────────
-fn start_ribbon(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_ribbon(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.prefs.ribbon_closed = cmd == "RIBBONCLOSE";
     app.persist_settings_if_changed();
@@ -3495,7 +3495,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// XDATA SET <app> <str>  — append a string xdata value for <app>
 /// XDATA CLEAR            — remove all xdata from selected entities
 /// XDATA CLEAR <app>      — remove xdata for a specific application
-fn start_xdata(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xdata(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::SelectThenKeywordCommand;
     let has_sel = !app.tabs[i].scene.selected_entities().is_empty();
     let c = SelectThenKeywordCommand::new(
@@ -3516,7 +3516,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// PUBLISH: the layouts of the drawing, each with its own page
 /// setup, into one multi-page PDF or to the printer.
-fn start_printall(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_printall(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Print(PrintMsg::AllOpen)))
 }
 
@@ -3526,7 +3526,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// MULTIPLOT: automatically detect Model Space drawing frames and batch export PDFs.
-fn start_multiplot(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_multiplot(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::MultiPlot(MultiPlotMsg::Open)))
 }
 
@@ -3539,7 +3539,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// command line: the default printer, every printer it lists (or
 /// why it could not), and how a plot will reach them. The report
 /// a user pastes into a bug report instead of a screenshot.
-fn start_printers(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_printers(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     for line in crate::output::print_to_printer::printer_report() {
         app.command_line.push_output(&line);
     }
@@ -3551,7 +3551,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_printers
 ));
 
-fn start_exportpdf(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_exportpdf(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.plot_ui.plot_dialog.file_svg = false;
     app.plot_ui.plot_dialog.file_dwf = false;
     app.plot_ui.plot_dialog.file_image = false;
@@ -3565,7 +3565,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// EXPORTDWF — the same direct export, with the save dialog
 /// proposing `stem.dwf`.
-fn start_exportdwf(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_exportdwf(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.plot_ui.plot_dialog.to_file = true;
     Some(Task::done(Message::Plot(PlotMsg::ExportDwf)))
 }
@@ -3577,7 +3577,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// TRANSPARENCY — raster images show transparent pixels (ON) or
 /// draw every pixel in its colour (OFF).
-fn start_transparency(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_transparency(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let c = crate::modules::insert::image_transparency::TransparencyCommand::new();
     app.command_line.push_info(&c.prompt());
     app.tabs[i].active_cmd = Some(Box::new(c));
@@ -3589,7 +3589,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_transparency
 ));
 
-fn start_transparency_mode(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_transparency_mode(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use document::entities::ImageDisplayFlags;
     let images: Vec<(document::Handle, bool)> = app.tabs[i]
@@ -3650,7 +3650,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// UNDERLAY ON | OFF
 /// UNDERLAY CLIP ON | OFF
 /// UNDERLAY MONO ON | OFF
-fn start_underlay(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_underlay(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::SelectThenKeywordCommand;
     let has_sel = !app.tabs[i].scene.selected_entities().is_empty();
     let c = SelectThenKeywordCommand::new(
@@ -3679,7 +3679,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ANNOSCALE / CANNOSCALE <ratio> — set the current annotation scale
 /// (e.g. 1:50, 2:1, or a plain factor). Drives annotative-object size
 /// in model space and is written to the drawing header.
-fn start_annoallvisible(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_annoallvisible(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::ValuePromptCommand;
     let c =
         ValuePromptCommand::new("ANNOALLVISIBLE", "ANNOALLVISIBLE  new value [0/1]:");
@@ -3693,7 +3693,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_annoallvisible
 ));
 
-fn start_annoautoscale(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_annoautoscale(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::ValuePromptCommand;
     let c =
         ValuePromptCommand::new("ANNOAUTOSCALE", "ANNOAUTOSCALE  new value [-4..4]:");
@@ -3708,7 +3708,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// DATALINK <path.csv> — create a persistent linked table.
-fn start_datalink(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_datalink(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_data_link_manager(false);
     Some(app.finish_dispatch(command_text))
 }
@@ -3718,7 +3718,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_datalink
 ));
 
-fn start_datalinkupdate(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_datalinkupdate(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let names =
         crate::app::annotation_data::data_link_entries(&app.tabs[i].scene.session.document)
             .into_iter()
@@ -3737,7 +3737,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// Import from File reads the station/offset file first.
-fn start_createpointimportfromfile(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createpointimportfromfile(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::perform(
         async {
             let handle = crate::sys::file_dialog()
@@ -3757,7 +3757,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// View menu steps: move the view a quarter of its height that way.
-fn start_panleft(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_panleft(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let (vw, vh) = app.tabs[i].scene.selection.borrow().view.vp_size;
     let step = app.tabs[i].scene.active_model_tile_bounds(vw, vh).height * 0.25;
@@ -3778,7 +3778,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── CLEANSCREEN — collapse the surrounding panels for a full canvas ──
-fn start_cleanscreen(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_cleanscreen(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let want = match cmd {
         "CLEANSCREENON" => true,
@@ -3799,7 +3799,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── COMMANDLINE / COMMANDLINEHIDE — show or hide the command line ──
 /// Hidden, it still takes the typing; Dynamic Input shows the
 /// prompt and what is typed at the cursor.
-fn start_commandline(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_commandline(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.prefs.command_line_hidden = match cmd {
         "COMMANDLINE" => false,
@@ -3816,7 +3816,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_commandline
 ));
 
-fn start_export(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_export(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     // An image device left in the Plot dialog is not an export
     // format: EXPORT offers PDF, SVG and DWF (#3901).
     app.plot_ui.plot_dialog.file_image = false;
@@ -3831,7 +3831,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ADJUST / -IMAGEADJUST / PDFADJUST / DWFADJUST / DGNADJUST:
 /// chosen images or underlays (pickfirst first), then the option
 /// and the value.
-fn start_adjust(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_adjust(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let mode = match cmd {
         "-IMAGEADJUST" => "I",
@@ -3869,7 +3869,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_adjust
 ));
 
-fn start_createpointmanual(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_createpointmanual(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::modules::civil::point_manual::{CreatePointManualCommand, Mode};
     let mode = match cmd {
@@ -3900,7 +3900,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// A sheet list PUBLISH's step between two drawings.
 #[cfg(not(target_arch = "wasm32"))]
-fn start_next_step(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_next_step(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.sheet_publish_step())
 }
 
@@ -3910,7 +3910,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_next_step
 ));
 
-fn start_open_command(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_open_command(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.toggle_points_pallet())
 }
 
@@ -3919,7 +3919,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_open_command
 ));
 
-fn start_crop_area_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_crop_area_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.crop_area_picked(&cmd[crate::modules::civil::surface_pick::CROP_AREA_PICKED.len()..]);
     Some(app.finish_dispatch(command_text))
@@ -3930,7 +3930,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_crop_area_picked,
 });
 
-fn start_corridor_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_corridor_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if let Ok(h) = u64::from_str_radix(cmd[crate::modules::civil::point_pick::CORRIDOR_PICKED.len()..].trim(), 16) {
         app.open_corridor_points(document::Handle::new(h));
@@ -3943,7 +3943,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_corridor_picked,
 });
 
-fn start_corridor_range_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_corridor_range_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.corridor_range_picked(&cmd[crate::modules::civil::point_pick::CORRIDOR_RANGE_PICKED.len()..]);
     Some(app.finish_dispatch(command_text))
@@ -3954,7 +3954,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_corridor_range_picked,
 });
 
-fn start_window_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_window_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.point_blocks_window(&cmd[crate::modules::civil::point_pick::WINDOW_PICKED.len()..]);
     Some(app.finish_dispatch(command_text))
@@ -3965,7 +3965,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_window_picked,
 });
 
-fn start_legacy_gathered(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_legacy_gathered(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.legacy_points_gathered();
     Some(app.finish_dispatch(command_text))
 }
@@ -3975,7 +3975,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_legacy_gathered
 ));
 
-fn start_gathered(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_gathered(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let points: Vec<(document::Handle, glam::DVec3)> = app.tabs[i]
         .scene
         .selected_entities()
@@ -4002,7 +4002,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_gathered
 ));
 
-fn start_pick_include(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_pick_include(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.point_group_picked(false);
     Some(app.finish_dispatch(command_text))
 }
@@ -4012,7 +4012,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pick_include
 ));
 
-fn start_pick_exclude(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_pick_exclude(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.point_group_picked(true);
     Some(app.finish_dispatch(command_text))
 }
@@ -4022,7 +4022,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pick_exclude
 ));
 
-fn start_point_object(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_point_object(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let kind = crate::modules::civil::point_object::Kind::of(cmd).unwrap();
     let c = crate::modules::civil::point_object::ObjectPointCommand::new(kind).with_precisions(&app.tabs[i].scene.session.document);
@@ -4036,7 +4036,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_point_object,
 });
 
-fn start_point_slope(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_point_slope(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let kind = crate::modules::civil::point_slope::Kind::of(cmd).unwrap();
     let c = crate::modules::civil::point_slope::SlopePointCommand::new(kind, &app.tabs[i].scene.session.document);
@@ -4050,7 +4050,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_point_slope,
 });
 
-fn start_point_surface(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_point_surface(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let kind = crate::modules::civil::point_surface::Kind::of(cmd).unwrap();
     let c = crate::modules::civil::point_surface::SurfacePointCommand::new(kind, &app.tabs[i].scene.session.document);
@@ -4070,7 +4070,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_point_surface,
 });
 
-fn start_water_drop(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_water_drop(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let c = crate::modules::civil::water_drop::WaterDropCommand::new(&app.tabs[i].scene.session.document);
     if !c.has_surfaces() {
         app.command_line.push_error(&crate::tr!("water-drop", "no-surfaces"));
@@ -4086,7 +4086,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_water_drop,
 });
 
-fn start_point_alignment(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_point_alignment(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let kind = crate::modules::civil::point_alignment::Kind::of(cmd).unwrap();
     let c = crate::modules::civil::point_alignment::AlignmentPointCommand::new(kind);
@@ -4100,7 +4100,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_point_alignment,
 });
 
-fn start_point_interp(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_point_interp(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let kind = crate::modules::civil::point_interp::Kind::of(cmd).unwrap();
     let c = crate::modules::civil::point_interp::InterpolatePointCommand::new(kind, &app.tabs[i].scene.session.document);
@@ -4114,7 +4114,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_point_interp,
 });
 
-fn start_point_intersect(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_point_intersect(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let kind = crate::modules::civil::point_intersect::Kind::of(cmd).unwrap();
     let c = crate::modules::civil::point_intersect::IntersectionPointCommand::new(kind).with_precisions(&app.tabs[i].scene.session.document);
@@ -4128,7 +4128,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_point_intersect,
 });
 
-fn start_pending_points(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_pending_points(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.command_line
         .push_info(crate::tf!("{cmd}: not yet implemented.").as_ref());
@@ -4140,7 +4140,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_pending_points,
 });
 
-fn start_recap(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_recap(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.command_line
         .push_info(crate::tf!("{cmd}: not yet implemented.").as_ref());
@@ -4152,7 +4152,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_recap
 ));
 
-fn start_ulayers(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_ulayers(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.open_underlay_layers_dialog(i);
     Some(app.finish_dispatch(command_text))
 }
@@ -4162,7 +4162,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_ulayers
 ));
 
-fn start_createpointgroup(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createpointgroup(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_point_group_window(None);
     Some(app.finish_dispatch(command_text))
 }
@@ -4172,7 +4172,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_createpointgroup
 ));
 
-fn start_createpointsfromcorridor(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createpointsfromcorridor(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_corridor_points();
     Some(app.finish_dispatch(command_text))
 }
@@ -4182,7 +4182,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_createpointsfromcorridor
 ));
 
-fn start_createsurface(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createsurface(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_create_surface(crate::ui::window::surface_dialogs::Purpose::Create);
     Some(app.finish_dispatch(command_text))
 }
@@ -4192,7 +4192,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_createsurface
 ));
 
-fn start_createdetachedgradingsurf(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createdetachedgradingsurf(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_detached_grading_surface();
     Some(app.finish_dispatch(command_text))
 }
@@ -4202,7 +4202,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_createdetachedgradingsurf
 ));
 
-fn start_corridorextractsurfaces(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_corridorextractsurfaces(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_corridor_extract();
     Some(app.finish_dispatch(command_text))
 }
@@ -4212,7 +4212,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_corridorextractsurfaces
 ));
 
-fn start_createcropsurface(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createcropsurface(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_crop_surface();
     Some(app.finish_dispatch(command_text))
 }
@@ -4222,7 +4222,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_createcropsurface
 ));
 
-fn start_createsurfacefrompointcloud(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createsurfacefrompointcloud(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_cloud_surface();
     Some(app.finish_dispatch(command_text))
 }
@@ -4232,7 +4232,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_createsurfacefrompointcloud
 ));
 
-fn start_cloud_area_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_cloud_area_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.cloud_area_picked(&command_text[crate::modules::civil::cloud_pick::CLOUD_AREA_PICKED.len()..]);
     Some(app.finish_dispatch(command_text))
 }
@@ -4242,7 +4242,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_cloud_area_picked,
 });
 
-fn start_createsurfacegridfromdem(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createsurfacegridfromdem(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.start_dem_surface())
 }
 
@@ -4251,7 +4251,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_createsurfacegridfromdem
 ));
 
-fn start_createblocksfrompoints(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_createblocksfrompoints(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_point_blocks();
     Some(app.finish_dispatch(command_text))
 }
@@ -4261,7 +4261,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_createblocksfrompoints
 ));
 
-fn start_replacelegacypointblocks(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_replacelegacypointblocks(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_legacy_points();
     Some(app.finish_dispatch(command_text))
 }
@@ -4272,7 +4272,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// Needs the drawing's coordinate system (refused without one).
-fn start_createptgeodeticdir(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_createptgeodeticdir(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     match crate::io::crs::document_crs(&app.tabs[i].scene.session.document) {
     Ok(Some(crs)) if !crs.is_geographic() => {
         use crate::modules::civil::point_geodetic::{Formats, GeodeticDirectCommand, LocalGrid};
@@ -4300,7 +4300,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// [Show|Hide|Left|Right|Top|Bottom|Float] shows one over the drawing, docks
 /// it at a window side or puts it back (a bare name toggles it).
 /// They stay while the ribbon is closed.
-fn start_toolbar_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_toolbar_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd
         .trim_start_matches('-')
@@ -4395,7 +4395,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// PREVIEW [path] — render the plot page to SVG through the plot
 /// pipeline, including the plot style, and report its paper size and
 /// scale before committing to paper.
-fn start_preview_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_preview_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd
         .trim_start_matches('-')
@@ -4441,7 +4441,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// no preselection, gather one through the regular selection engine
 /// before applying the action; a bare ADD/DELETE acts on the drawing's
 /// active annotation scale, `ADD|DELETE <scale>` on that named scale.
-fn start_objectscale_add_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_objectscale_add_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let adding = cmd == "OBJECTSCALE ADD" || cmd.starts_with("OBJECTSCALE ADD ");
     let explicit: Option<String> = if adding {
@@ -4581,7 +4581,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// to STEP, exact B-reps where they have one (AP214 by default). With a
 /// file named (a script or the automation server) it writes there without
 /// a dialog.
-fn start_stepout_any_case(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_stepout_any_case(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let rest = command_text.split_once(char::is_whitespace).map_or("", |(_, rest)| rest.trim());
     let (keyword, after) = rest.split_once(char::is_whitespace).unwrap_or((rest, ""));
     let schema = crate::io::step::parse_schema(keyword);
@@ -4626,7 +4626,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_stepout_any_case,
 });
 
-fn start_annoupdate_any_case(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_annoupdate_any_case(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .session.document
@@ -4662,15 +4662,15 @@ fn scale_ratio_side(text: &str) -> Result<f64, crate::entities::entry::EntryErro
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
-    fn active_vport_icon_bits(app: &OpenCADStudio) -> Vec<(bool, bool)> {
+    fn active_vport_icon_bits(app: &ThryvoCADStudio) -> Vec<(bool, bool)> {
         app.tabs[app.active_tab]
             .scene
             .session
@@ -4857,7 +4857,7 @@ mod tests {
 
     #[test]
     fn regen_rebuilds_the_mesh_map_rather_than_only_bumping_the_epoch() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -4881,11 +4881,11 @@ mod tests {
     fn the_isolines_slider_rebuilds_once_on_release_and_not_while_dragging() {
         use crate::app::Message;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
-        let seed = |app: &mut OpenCADStudio, i: usize| {
+        let seed = |app: &mut ThryvoCADStudio, i: usize| {
             let stale = document::Handle::new(0xBEEF);
             app.tabs[i].scene.models.meshes.insert(stale, stale_mesh());
             stale
@@ -4947,10 +4947,10 @@ mod tests {
 
 #[cfg(test)]
 mod datalink_read_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -4963,14 +4963,14 @@ mod datalink_read_tests {
         path.to_string_lossy().replace('\\', "/")
     }
 
-    fn command_name(app: &OpenCADStudio, i: usize) -> Option<&'static str> {
+    fn command_name(app: &ThryvoCADStudio, i: usize) -> Option<&'static str> {
         app.tabs[i]
             .active_cmd
             .as_ref()
             .map(|command| command.name())
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .last()
@@ -5093,11 +5093,11 @@ mod datalink_read_tests {
 
 #[cfg(test)]
 mod printers_command_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
     #[test]
     fn printers_reports_the_default_and_the_list() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let before = app.command_line.history.len();
         let _ = app.run_command_line("PRINTERS");
@@ -5113,10 +5113,10 @@ mod printers_command_tests {
 
 #[cfg(test)]
 mod landxml_read_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -5136,7 +5136,7 @@ mod landxml_read_tests {
         path.to_string_lossy().into_owned()
     }
 
-    fn points(app: &OpenCADStudio, i: usize) -> Vec<[f64; 3]> {
+    fn points(app: &ThryvoCADStudio, i: usize) -> Vec<[f64; 3]> {
         app.tabs[i]
             .scene
             .session.document
@@ -5148,7 +5148,7 @@ mod landxml_read_tests {
             .collect()
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .last()

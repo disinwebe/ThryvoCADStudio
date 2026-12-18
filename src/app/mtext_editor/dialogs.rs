@@ -2,7 +2,7 @@
 //! from, what its controls change and what OK writes into the text.
 
 use super::*;
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::ui::window::mtext_dialogs::{
     Align, ColumnKind, ColumnsDraft, FindDraft, LineMode, MTextDialog, MTextDialogMsg, MaskDraft,
     ParagraphDraft, TabKind,
@@ -26,7 +26,7 @@ fn parse(value: &str) -> Option<f64> {
     crate::ui::window::mtext_dialogs::typed::length(value)
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Open the Paragraph, Column Settings, Background Mask or Find and
     /// Replace window (`PARAGRAPH`, `COLUMNSETTINGS`, `MASK`, `FIND`) on the
     /// open editor.

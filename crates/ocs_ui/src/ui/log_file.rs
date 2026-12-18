@@ -108,7 +108,7 @@ pub fn write_line(text: &str) {
                 .duration_since(std::time::UNIX_EPOCH)
                 .map(|d| d.as_secs())
                 .unwrap_or(0);
-            let path = folder.join(format!("opencadstudio-{stamp}-{}.log", std::process::id()));
+            let path = folder.join(format!("thryvocadstudio-{stamp}-{}.log", std::process::id()));
             let Ok(mut opened) = std::fs::OpenOptions::new()
                 .create(true)
                 .append(true)
@@ -118,7 +118,7 @@ pub fn write_line(text: &str) {
             };
             let _ = writeln!(
                 opened,
-                "Open CAD Studio {} ({} {}), started at Unix time {stamp}",
+                "ThryvoCAD Studio {} ({} {}), started at Unix time {stamp}",
                 env!("CARGO_PKG_VERSION"),
                 std::env::consts::OS,
                 std::env::consts::ARCH,

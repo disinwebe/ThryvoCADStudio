@@ -961,7 +961,7 @@ pub(crate) fn plot_entity_layers(
 }
 
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Paper-space units per selected page unit. Layouts use physical units,
     /// so a model's scale list (e.g. 1000 for metres) must stay out of this.
     fn layout_scale_denominator(&self, ps: &document::objects::PlotSettings) -> f64 {

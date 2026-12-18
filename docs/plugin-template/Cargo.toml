@@ -2,7 +2,7 @@
 name = "my-plugin"
 version = "0.1.0"
 edition = "2021"
-description = "An Open CAD Studio add-on."
+description = "An ThryvoCAD Studio add-on."
 license = "GPL-3.0-only"
 
 [workspace]

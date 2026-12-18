@@ -1,4 +1,4 @@
-//! Open CAD Studio's drawing session: the document being edited and where
+//! ThryvoCAD Studio's drawing session: the document being edited and where
 //! in it the user works (the current layout and the entered viewport). The
 //! scene renders a session and the commands edit one; the session itself
 //! knows nothing of either.

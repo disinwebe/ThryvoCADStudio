@@ -20,7 +20,7 @@ use std::time::Instant;
 use document::entities::{Insert, Line};
 use document::types::Vector3;
 use document::EntityType;
-use OpenCADStudio::scene::{Scene, WireModel};
+use ThryvoCADStudio::scene::{Scene, WireModel};
 
 struct CountingAllocator;
 static LIVE: AtomicUsize = AtomicUsize::new(0);

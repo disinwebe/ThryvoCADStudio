@@ -1,7 +1,7 @@
 //! Up and Down in the lists of the block and attribute dialogs after a click
 //! in them.
 
-use crate::app::{ArrowKey, Message, ModalKind, OpenCADStudio};
+use crate::app::{ArrowKey, Message, ModalKind, ThryvoCADStudio};
 use crate::ui::list_keys::{ListKeys, ListView};
 use crate::ui::messages::{BlockCycleMsg, BlockEditMsg, BlockWindowsMsg};
 use crate::ui::window::attman_dialog::{self, AttManMsg};
@@ -16,17 +16,17 @@ use document::EntityType;
 struct Dialog {
     name: &'static str,
     /// A drawing with the dialog open on a list of this many rows.
-    open: fn(usize) -> OpenCADStudio,
+    open: fn(usize) -> ThryvoCADStudio,
     /// What a click on the row sends.
-    click: fn(&OpenCADStudio, usize) -> Message,
-    selected: fn(&OpenCADStudio) -> Option<usize>,
-    keys: fn(&OpenCADStudio) -> ListKeys,
+    click: fn(&ThryvoCADStudio, usize) -> Message,
+    selected: fn(&ThryvoCADStudio) -> Option<usize>,
+    keys: fn(&ThryvoCADStudio) -> ListKeys,
     /// What typing in each of the dialog's fields sends.
     typing: fn() -> Vec<Message>,
     scrolled: fn(ListView) -> Message,
     id: fn() -> iced::widget::Id,
     /// A text only the row shows.
-    row_text: fn(&OpenCADStudio, usize) -> String,
+    row_text: fn(&ThryvoCADStudio, usize) -> String,
     /// Heading rows that scroll with the list.
     header: usize,
 }
@@ -133,25 +133,25 @@ fn visibility_message(action: Action) -> Message {
     Message::BlockWindows(BlockWindowsMsg::Visibility(action))
 }
 
-fn cycle(app: &OpenCADStudio) -> &block_cycle_order::State {
+fn cycle(app: &ThryvoCADStudio) -> &block_cycle_order::State {
     app.block_dialogs.block_cycle_order.as_ref().unwrap()
 }
 
-fn visibility(app: &OpenCADStudio) -> &block_visibility::State {
+fn visibility(app: &ThryvoCADStudio) -> &block_visibility::State {
     app.block_dialogs.block_visibility.as_ref().unwrap()
 }
 
-fn picker(app: &OpenCADStudio) -> &block_edit_picker::State {
+fn picker(app: &ThryvoCADStudio) -> &block_edit_picker::State {
     app.block_dialogs.block_edit_picker.as_ref().unwrap()
 }
 
-fn drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn open_attman(rows: usize) -> OpenCADStudio {
+fn open_attman(rows: usize) -> ThryvoCADStudio {
     let mut app = drawing();
     let i = app.active_tab;
     let definitions = (0..rows)
@@ -170,7 +170,7 @@ fn open_attman(rows: usize) -> OpenCADStudio {
     app
 }
 
-fn open_attribute_editor(rows: usize) -> OpenCADStudio {
+fn open_attribute_editor(rows: usize) -> ThryvoCADStudio {
     let mut app = drawing();
     let i = app.active_tab;
     let mut insert = Insert::new("TITLED", Vector3::ZERO);
@@ -187,7 +187,7 @@ fn open_attribute_editor(rows: usize) -> OpenCADStudio {
 }
 
 /// The Block Editor open on a block with one line.
-fn block_editor() -> OpenCADStudio {
+fn block_editor() -> ThryvoCADStudio {
     let mut app = drawing();
     let i = app.active_tab;
     let line = Line::from_points(Vector3::ZERO, Vector3::UNIT_X);
@@ -200,7 +200,7 @@ fn block_editor() -> OpenCADStudio {
     app
 }
 
-fn open_cycle_order(rows: usize) -> OpenCADStudio {
+fn open_cycle_order(rows: usize) -> ThryvoCADStudio {
     let mut app = block_editor();
     for n in 0..rows {
         let _ = app.run_command_line(&format!("BPARAMETER POINT {n},4 {n},6"));
@@ -211,7 +211,7 @@ fn open_cycle_order(rows: usize) -> OpenCADStudio {
     app
 }
 
-fn open_visibility(rows: usize) -> OpenCADStudio {
+fn open_visibility(rows: usize) -> ThryvoCADStudio {
     let mut app = block_editor();
     let _ = app.run_command_line("BPARAMETER VISIBILITY 0,0");
     let target = app.block_visibility_context().unwrap().target;
@@ -224,7 +224,7 @@ fn open_visibility(rows: usize) -> OpenCADStudio {
     app
 }
 
-fn open_picker(rows: usize) -> OpenCADStudio {
+fn open_picker(rows: usize) -> ThryvoCADStudio {
     let mut app = drawing();
     let i = app.active_tab;
     for n in 0..rows {
@@ -242,7 +242,7 @@ fn open_picker(rows: usize) -> OpenCADStudio {
     app
 }
 
-fn arrow(app: &mut OpenCADStudio, direction: ArrowKey) {
+fn arrow(app: &mut ThryvoCADStudio, direction: ArrowKey) {
     let _ = app.update(Message::ArrowKeyPressed {
         direction,
         shortcut: String::new(),
@@ -251,7 +251,7 @@ fn arrow(app: &mut OpenCADStudio, direction: ArrowKey) {
 }
 
 impl Dialog {
-    fn click(&self, app: &mut OpenCADStudio, index: usize) {
+    fn click(&self, app: &mut ThryvoCADStudio, index: usize) {
         let message = (self.click)(app, index);
         let _ = app.update(message);
         assert_eq!((self.selected)(app), Some(index), "{}: a click", self.name);
@@ -324,7 +324,7 @@ fn the_list_scrolls_to_the_reached_row() {
             height: 45.0,
             content,
         }));
-        let offset = |app: &OpenCADStudio| (dialog.keys)(app).view.unwrap().offset;
+        let offset = |app: &ThryvoCADStudio| (dialog.keys)(app).view.unwrap().offset;
         for _ in 0..4 {
             arrow(&mut app, ArrowKey::Down);
         }
@@ -398,7 +398,7 @@ fn a_step_in_the_attribute_manager_shows_the_rows_values_and_changes_nothing() {
 #[test]
 fn the_attribute_editor_steps_only_while_it_shows_the_list() {
     let mut app = open_attribute_editor(3);
-    let selected = |app: &OpenCADStudio| app.attribute_editor.attr_editor_selected;
+    let selected = |app: &ThryvoCADStudio| app.attribute_editor.attr_editor_selected;
     let _ = app.update(Message::Attr(AttrMsg::EditorSelect(0)));
     for tab in [AttrTab::TextOptions, AttrTab::Properties] {
         let _ = app.update(Message::Attr(AttrMsg::EditorTab(tab)));

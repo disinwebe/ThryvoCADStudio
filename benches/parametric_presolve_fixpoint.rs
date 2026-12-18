@@ -1,4 +1,4 @@
-//! OpenCADStudio parametric pre-solve fixpoint benchmark.
+//! ThryvoCADStudio parametric pre-solve fixpoint benchmark.
 //!
 //! Measures `Scene::solve_parametric_constraints_preview` — the per-pointer-move
 //! grip-drag re-solve — on a scope whose cost is the pre-solve propagation
@@ -29,10 +29,10 @@ use std::time::Instant;
 
 use document::entities::{EntityType, Line};
 use document::types::{Handle, Vector3};
-use OpenCADStudio::scene::parametric_constraints::{
+use ThryvoCADStudio::scene::parametric_constraints::{
     ConstraintKind, ParametricRef, ParametricScope,
 };
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 const LINES: usize = 300;
 const RUNS: usize = 3;

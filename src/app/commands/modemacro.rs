@@ -2,7 +2,7 @@
 //! end. Session only: not saved, it starts empty. Typed alone it asks for
 //! the string; `SETVAR MODEMACRO $(getvar,clayer)` sets it, `.` clears it.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::Task;
 
 // The system variables answered here, for HELP, the `VAR` badge and
@@ -18,7 +18,7 @@ pub(in crate::app) fn diesel(document: &document::Document, expr: &str) -> Strin
         .unwrap_or_else(|| "$?".to_string())
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn dispatch_modemacro_var(&mut self, cmd: &str) -> Option<Task<Message>> {
         let rest = cmd.trim_start();
         let rest = match rest.get(..7) {

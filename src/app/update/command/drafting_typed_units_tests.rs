@@ -2,7 +2,7 @@
 //! box labelled in degrees, a length in the drawing's unit, a factor or a
 //! whole number.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::{PointStyleMsg, PolarCustomMsg, SnapMsg};
 use crate::ui::window::auto_constrain_settings::AutoConstrainMsg;
 use crate::ui::window::drawing_units::{DrawingUnitsMsg, Field};
@@ -10,8 +10,8 @@ use crate::ui::window::options::OptionsMsg;
 
 /// A new millimetre drawing that shows grads, with this thread's unit
 /// context seeded from it.
-fn millimetres_in_grads() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn millimetres_in_grads() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -71,7 +71,7 @@ fn a_tolerance_is_a_length_or_degrees_and_the_zoom_factor_a_whole_number() {
 #[test]
 fn a_point_size_is_a_length_or_a_percent() {
     let mut app = millimetres_in_grads();
-    let size = |app: &OpenCADStudio| {
+    let size = |app: &ThryvoCADStudio| {
         app.tabs[app.active_tab]
             .scene
             .session

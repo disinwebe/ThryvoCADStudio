@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "OpenCADStudio"
+name = "ThryvoCADStudio"
 version = "2026.51.0"
 dependencies = [
  "aes",
@@ -4849,7 +4849,7 @@ dependencies = [
 name = "ocs-android"
 version = "0.1.0"
 dependencies = [
- "OpenCADStudio",
+ "ThryvoCADStudio",
  "android_logger",
  "iced",
  "log",

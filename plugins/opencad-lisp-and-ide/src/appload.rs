@@ -63,7 +63,7 @@ pub fn load_startup_scripts_from(path: &Path) -> Vec<PathBuf> {
 }
 
 /// Load the remembered Startup Scripts list from the default plugin data location
-/// (automatically migrating from the legacy OpenCADStudio root path if present).
+/// (automatically migrating from the legacy ThryvoCADStudio root path if present).
 pub fn load_startup_scripts_list() -> Vec<PathBuf> {
     let custom_override = std::env::var("OCS_STARTUP_SCRIPTS_FILE")
         .map(|v| !v.trim().is_empty())
@@ -549,7 +549,7 @@ mod tests {
         assert_eq!(dlg.title, "Load/Unload Applications (APPLOAD)");
         assert_eq!(dlg.rows.len(), 2);
 
-        // Simulate OpenCADStudio's PluginDialogState::collect_response(), which nests
+        // Simulate ThryvoCADStudio's PluginDialogState::collect_response(), which nests
         // controls inside DialogValue::Fields under "load_section" and "startup_section".
         let mut load_section = HashMap::new();
         load_section.insert(

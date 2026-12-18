@@ -40,7 +40,7 @@ pub fn parse_obj(src: &str) -> Option<Vec<Mesh>> {
                         (xs.parse::<f64>(), ys.parse::<f64>(), zs.parse::<f64>())
                     {
                         if x.is_finite() && y.is_finite() && z.is_finite() {
-                            // OBJ is Y-up right-handed; OpenCADStudio's world is Z-up.
+                            // OBJ is Y-up right-handed; ThryvoCADStudio's world is Z-up.
                             // Rotate +90° about X so OBJ Y→world Z (up): (x, y, z) → (x, -z, y).
                             positions.push(Vector3::new(x, -z, y));
                         }

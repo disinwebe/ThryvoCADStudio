@@ -1,4 +1,4 @@
-//! Open CAD Studio's commands and tools: the command framework and its
+//! ThryvoCAD Studio's commands and tools: the command framework and its
 //! registry, every command module, creating entities, opening a drawing
 //! into a scene, and the exports that draw through it. It depends on the
 //! scene, the session, the file code and the drawing model, and knows

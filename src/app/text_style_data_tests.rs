@@ -16,8 +16,8 @@ use crate::ui::style::textstyle::TextStyleMsg;
 const CHARSET_PITCH: i32 = 34;
 
 /// A clean drawing with the style "Notes" open in the text style manager.
-fn app_editing(style: TextStyle) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_editing(style: TextStyle) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let doc = &mut app.tabs[i].scene.session.document;

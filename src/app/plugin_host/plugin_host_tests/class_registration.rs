@@ -10,7 +10,7 @@ fn boot_time_declaration_is_attributed_to_the_declared_package_id() {
     // live, authenticated transport: the package's declared id rides the
     // connection before the manifest and the manifest must confirm it,
     // while the empty identity still refuses.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     crate::plugin::external::with_fresh_installed_manager(|| {
@@ -54,7 +54,7 @@ fn boot_time_declaration_is_attributed_to_the_declared_package_id() {
 
 #[test]
 fn plugin_class_registration_is_owned_idempotent_and_refusing() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let not_owner = host
@@ -112,7 +112,7 @@ fn plugin_class_registry_survives_across_request_sessions() {
     // The registry is TAB state, not session state: HostSession lives one
     // request; the class declaration must outlive the dropping session
     // (this is the regression for the per-session-registry defect).
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     {
@@ -139,7 +139,7 @@ fn plugin_class_registry_survives_across_request_sessions() {
 
 #[test]
 fn selectable_custom_instances_are_selectable_but_native_edit_disabled() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let mut host = HostSession::new(&mut app, 0);
@@ -192,7 +192,7 @@ fn selectable_custom_instances_are_selectable_but_native_edit_disabled() {
 
 #[test]
 fn plugin_class_instances_refuse_foreign_owners() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let mut host = HostSession::new(&mut app, 0);
@@ -214,7 +214,7 @@ fn plugin_class_instances_refuse_foreign_owners() {
 
 #[test]
 fn plugin_class_instance_stages_reference_only_with_identity_stamp() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let instance = traverse_instance();
@@ -274,7 +274,7 @@ fn class_stamp_and_display_set_survive_dxf_and_dwg_round_trips() {
     // byte-identical.
     use document::{Dwg, Dxf, Format};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let handles;
@@ -352,7 +352,7 @@ fn class_stamp_and_display_set_survive_dxf_and_dwg_round_trips() {
 
 #[test]
 fn plugin_class_instance_refusals_change_nothing_and_record_no_steps() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let mut host = HostSession::new(&mut app, 0);

@@ -6,13 +6,13 @@ use std::path::PathBuf;
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::dock::PanelId;
 use crate::ui::window::block_palette::Item;
 use crate::ui::window::files_palette::{is_drawing, FileAction, FilesMsg};
 use crate::ui::messages::DocumentFileMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Open or close the palette. Opened, it shows the folder it was left on.
     pub(crate) fn set_files_palette(&mut self, open: bool) {
         self.palettes.files_palette.show = open;
@@ -209,7 +209,7 @@ mod tests {
     use super::*;
 
     /// A folder of its own per test (tests run in parallel), listed.
-    fn app_with_folder(test: &str) -> (OpenCADStudio, PathBuf) {
+    fn app_with_folder(test: &str) -> (ThryvoCADStudio, PathBuf) {
         let dir = std::env::temp_dir().join(format!(
             "ocs-files-palette-{test}-{}",
             std::process::id()
@@ -217,7 +217,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("Sub")).unwrap();
         std::fs::write(dir.join("Plan.dwg"), b"").unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.on_files_palette(FilesMsg::Picked(Ok(dir.clone())));
         (app, dir)
     }
@@ -260,7 +260,7 @@ mod tests {
 
     #[test]
     fn the_commands_open_and_close_the_palette() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("FILESPALETTE");
         assert!(app.palettes.files_palette.show);

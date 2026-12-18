@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, CmdResult};
 use crate::scene::block_authoring::edit::{self, Part};
 use document::Handle;
@@ -76,7 +76,7 @@ impl CadCommand for EditCommand {
         CmdResult::Cancel
     }
 }
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn set_authoring_alignment_type(&mut self, value: &str) -> Task<Message> {
         let i = self.active_tab;
         let Some(definition) = self.tabs[i]

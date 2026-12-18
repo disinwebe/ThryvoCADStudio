@@ -1,4 +1,4 @@
-//! OpenCADStudio post-edit overlay interaction candidate benchmark suite.
+//! ThryvoCADStudio post-edit overlay interaction candidate benchmark suite.
 //!
 //! After any geometry edit, `geometry_epoch` advances while the large
 //! resident interaction index is kept as an immutable base plus a small
@@ -37,8 +37,8 @@ use document::EntityType;
 use glam::{DVec3, Mat4};
 use iced::Rectangle;
 
-use OpenCADStudio::scene::pick::interaction_index::InteractionIndex;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::pick::interaction_index::InteractionIndex;
+use ThryvoCADStudio::scene::Scene;
 
 /// A 67x67 grid: comfortably above the index threshold so every query runs
 /// through the spatial index rather than a full scan.
@@ -79,7 +79,7 @@ fn line_at(index: usize) -> Line {
 /// its point count, sorted before folding so a change in candidate iteration
 /// order alone cannot move the sink.
 fn candidate_digest(
-    candidates: &OpenCADStudio::scene::pick::interaction_index::InteractionCandidates,
+    candidates: &ThryvoCADStudio::scene::pick::interaction_index::InteractionCandidates,
 ) -> u64 {
     let mut digests: Vec<u64> = candidates
         .iter()

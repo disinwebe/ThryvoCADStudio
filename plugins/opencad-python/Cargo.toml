@@ -2,7 +2,7 @@
 name = "opencad-python"
 version = "0.2.0"
 edition = "2021"
-description = "Python scripting for Open CAD Studio (embeds RustPython)."
+description = "Python scripting for ThryvoCAD Studio (embeds RustPython)."
 license = "GPL-3.0-only"
 
 [workspace]

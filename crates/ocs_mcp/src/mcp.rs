@@ -1,6 +1,6 @@
 //! Client-neutral MCP adapter for the live desktop editor.
 //!
-//! `OpenCADStudio --mcp` speaks MCP over stdio. All drawing work is forwarded
+//! `ThryvoCADStudio --mcp` speaks MCP over stdio. All drawing work is forwarded
 //! to the authenticated GUI control bridge; this module contains no geometry.
 //!
 //! This module is the public facade. The implementation lives in the

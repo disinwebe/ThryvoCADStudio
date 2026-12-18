@@ -56,7 +56,7 @@ def probe(command: list[str], timeout: float = float(os.environ.get("OCS_HANDSHA
                 "clientInfo": {"name": "packaged-handshake", "version": "1"},
             })
             assert initialized["protocolVersion"] == "2025-11-25", initialized
-            assert initialized["serverInfo"]["name"] == "OpenCADStudio", initialized
+            assert initialized["serverInfo"]["name"] == "ThryvoCADStudio", initialized
             process.stdin.write(
                 '{"jsonrpc":"2.0","method":"notifications/initialized"}\n'
             )

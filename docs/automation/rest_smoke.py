@@ -11,7 +11,7 @@ to real PDFs, a .dwt template → new-from-template round trip, a cross-document
 copy between two open documents, groups and selection
 sets, and a close-with-discard. Uses only the Python standard library.
 
-    python3 docs/automation/rest_smoke.py target/debug/OpenCADStudio
+    python3 docs/automation/rest_smoke.py target/debug/ThryvoCADStudio
 """
 
 import json
@@ -68,7 +68,7 @@ def expect(condition, message):
 
 
 def main() -> None:
-    exe = Path(sys.argv[1] if len(sys.argv) > 1 else "target/debug/OpenCADStudio").resolve()
+    exe = Path(sys.argv[1] if len(sys.argv) > 1 else "target/debug/ThryvoCADStudio").resolve()
     port = 8091
     out_dir = Path(tempfile.mkdtemp(prefix="ocs_rest_smoke_"))
     process = subprocess.Popen(

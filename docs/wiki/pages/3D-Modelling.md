@@ -1,6 +1,6 @@
 # 3D Modelling
 
-Open CAD Studio builds exact solids (boundary representation): faces, edges and vertices on true planes, cylinders, cones, spheres, tori and spline surfaces. Solids are saved in DWG and DXF as standard 3D solid objects, so they open in other programs that read these formats, and solids from other programs open here.
+ThryvoCAD Studio builds exact solids (boundary representation): faces, edges and vertices on true planes, cylinders, cones, spheres, tori and spline surfaces. Solids are saved in DWG and DXF as standard 3D solid objects, so they open in other programs that read these formats, and solids from other programs open here.
 
 The tools are on the **Model** tab. For orbiting, views and visual styles, see [Navigating the Drawing](Navigating-the-Drawing#orbit-and-3d-views).
 

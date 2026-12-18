@@ -1,6 +1,6 @@
 //! DIMINSPECT (Inspection Dimension window) and -DIMINSPECT.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::entities::dim_inspect::{self as inspect, Inspection, Shape};
 use crate::modules::annotate::dim_inspect::{DimInspectCommand, SEP};
 use crate::ui::window::dim_inspect_dialog::{DimInspectMsg, DimInspectState};
@@ -11,7 +11,7 @@ fn is_dimension(entity: &document::EntityType) -> bool {
     matches!(entity, document::EntityType::Dimension(_))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn dispatch_dim_inspect(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let (name, rest) = cmd.split_once(' ').unwrap_or((cmd, ""));
         match name

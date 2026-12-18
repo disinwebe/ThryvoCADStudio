@@ -157,7 +157,7 @@ Useful focused commands are:
 cargo test -p ocs_ifc --locked
 cargo test -p ocs_io --locked ifc_
 cargo test -p ocs_io --locked compatibility_tests
-cargo test -p OpenCADStudio --lib ifc_ --locked --timings
+cargo test -p ThryvoCADStudio --lib ifc_ --locked --timings
 cargo test -p ocs_ui --lib ifc_xref_ --locked --timings
 ```
 

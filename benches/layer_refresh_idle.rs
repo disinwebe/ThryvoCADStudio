@@ -1,4 +1,4 @@
-//! OpenCADStudio per-message Layer manager refresh benchmark.
+//! ThryvoCADStudio per-message Layer manager refresh benchmark.
 //!
 //! `refresh_layer_counts` runs after EVERY app message while the Layers panel
 //! shows. Its count fold is already gated by `(geometry_epoch, name-hash)`, but
@@ -6,7 +6,7 @@
 //! list and rebuilds the session filters from the drawing on each call — even
 //! when nothing changed (the common hover / timer / redraw case).
 //!
-//! Measures the REAL entry production calls (`OpenCADStudio::refresh_layer_counts`
+//! Measures the REAL entry production calls (`ThryvoCADStudio::refresh_layer_counts`
 //! through the `#[doc(hidden)]` `LayerRefreshBenchHarness` bridge) on a hermetic
 //! app: default config, a fresh drawing tab, the Layers panel floated open.
 //!
@@ -31,7 +31,7 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use OpenCADStudio::app::LayerRefreshBenchHarness;
+use ThryvoCADStudio::app::LayerRefreshBenchHarness;
 
 const LAYERS: usize = 300;
 const ENTITIES: usize = 4000;

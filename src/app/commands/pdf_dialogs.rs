@@ -51,7 +51,7 @@ fn file_stem(path: &str) -> String {
         .unwrap_or_default()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The path an attached file is stored with: full, relative to the saved
     /// drawing (the full path until it is saved), or the file name alone.
     fn pdf_stored_path(&self, path: &str, path_type: Pathtype) -> String {
@@ -1773,13 +1773,13 @@ fn page_size_mm(path: &str, page: &str) -> String {
 mod test_support {
     use super::*;
 
-    pub(super) fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    pub(super) fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
-    pub(super) fn last_line(app: &OpenCADStudio) -> String {
+    pub(super) fn last_line(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .last()
@@ -1863,8 +1863,8 @@ mod import_window_tests {
         let path = two_sizes("pdf-window-sizes.pdf");
         let task = app.open_pdf_import_file(&path);
         app.drive_headless_task(task).expect("the read task");
-        let size = |app: &OpenCADStudio| app.pdf_dialogs.pdf_import_file.as_ref().unwrap().page_size.clone();
-        let page = |app: &OpenCADStudio| {
+        let size = |app: &ThryvoCADStudio| app.pdf_dialogs.pdf_import_file.as_ref().unwrap().page_size.clone();
+        let page = |app: &ThryvoCADStudio| {
             let s = app.pdf_dialogs.pdf_import_file.as_ref().unwrap();
             (s.selected, s.page_text.clone())
         };
@@ -1887,7 +1887,7 @@ mod import_window_tests {
         let path = two_sizes("pdf-window-sharp.pdf");
         let task = app.open_pdf_import_file(&path);
         app.drive_headless_task(task).expect("the read task");
-        let has = |app: &OpenCADStudio, page: usize| {
+        let has = |app: &ThryvoCADStudio, page: usize| {
             app.pdf_dialogs
                 .pdf_import_file
                 .as_ref()
@@ -2483,7 +2483,7 @@ mod underlay_attach_read_tests {
     }
 
     /// The window open on `first.pdf`, with `second.pdf` in its name list.
-    fn window_with_two_files(app: &mut OpenCADStudio, first: &str, second: &str) {
+    fn window_with_two_files(app: &mut ThryvoCADStudio, first: &str, second: &str) {
         for path in [first, second] {
             crate::scene::model::pdf_raster::register_source(path, Arc::new(two_pages()));
         }

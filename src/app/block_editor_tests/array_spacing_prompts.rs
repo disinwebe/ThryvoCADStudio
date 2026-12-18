@@ -1,6 +1,6 @@
 use super::*;
 
-fn prompt_of(app: &OpenCADStudio, i: usize) -> String {
+fn prompt_of(app: &ThryvoCADStudio, i: usize) -> String {
     app.tabs[i]
         .active_cmd
         .as_ref()
@@ -11,7 +11,7 @@ fn prompt_of(app: &OpenCADStudio, i: usize) -> String {
 
 /// Drive a Parameter Sets row through the parameter it places and the object
 /// selection its action asks for, as far as the array's first spacing prompt.
-fn spacing_prompt(label: &str, points: &[&str]) -> (OpenCADStudio, String) {
+fn spacing_prompt(label: &str, points: &[&str]) -> (ThryvoCADStudio, String) {
     let (mut app, reference) = fixture();
     begin(&mut app, reference);
     let i = app.active_tab;

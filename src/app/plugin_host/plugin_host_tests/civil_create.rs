@@ -7,8 +7,8 @@ use ocs_plugin_api::host::{LayerConfig, TableOperation};
 const E: f64 = 500_000.0;
 const N: f64 = 6_900_000.0;
 
-fn app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     host.add_layer(LayerConfig {

@@ -111,7 +111,7 @@ pub fn report(build: &ocs_base::BuildInfo) -> String {
     let sys = system_info();
     #[allow(unused_mut)]
     let mut out = format!(
-        "Open CAD Studio v{}\nRevision: {}\nCommit date: {}\nProfile: {}\nFeatures: {}\n\n\
+        "ThryvoCAD Studio v{}\nRevision: {}\nCommit date: {}\nProfile: {}\nFeatures: {}\n\n\
          [System]\nOS: {} ({} {})\nCPU: {}\nLogical processors: {}\nRAM: {} total, {} available\n",
         build.full_version,
         build.revision,
@@ -198,7 +198,7 @@ pub fn view_window(
         row![
             logo,
             column![
-                text("Open CAD Studio").size(28).style(primary_style),
+                text("ThryvoCAD Studio").size(28).style(primary_style),
                 text(t!("CAD application for Architecture & Engineering"))
                     .size(11)
                     .style(muted_style),

@@ -112,7 +112,7 @@ fn save_clipboard_image(
     Some((path.to_string_lossy().into_owned(), png))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_paste_shortcut(&mut self) -> Task<Message> {
         if self.mtext_editor.is_some() {
             // Web reads via the browser's async Clipboard API (iced's

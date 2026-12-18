@@ -8,8 +8,8 @@ use crate::ui::messages::{PaneMsg, ViewportMsg};
 const WINDOW: iced::Size = iced::Size::new(1280.0, 900.0);
 
 /// A drawing with `typed` at the cursor and its list open.
-fn typing(typed: &str) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn typing(typed: &str) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.prefs.dyn_input = true;
     app.prefs.dyn_prompt = true;
@@ -19,25 +19,25 @@ fn typing(typed: &str) -> OpenCADStudio {
 }
 
 /// Types `text` and lets the pause before the list opens pass.
-fn type_text(app: &mut OpenCADStudio, text: &str) {
+fn type_text(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     app.command_line.typed_at = None;
 }
 
-fn press_and_release(app: &mut OpenCADStudio, at: Point) {
+fn press_and_release(app: &mut ThryvoCADStudio, at: Point) {
     let _ = app.update(Message::Viewport(ViewportMsg::LeftPressAt(at)));
     let _ = app.update(Message::Viewport(ViewportMsg::LeftRelease));
 }
 
 /// Whether a click so far left a press or a selection box behind.
-fn gesture(app: &OpenCADStudio) -> bool {
+fn gesture(app: &ThryvoCADStudio) -> bool {
     let sel = app.tabs[app.active_tab].scene.selection.borrow();
     sel.input.left_down || sel.gesture.box_anchor.is_some()
 }
 
 /// What the window sends for the pointer going through `points` and then,
 /// with `click`, a left click there.
-fn window_messages(app: &OpenCADStudio, points: &[Point], click: bool) -> Vec<Message> {
+fn window_messages(app: &ThryvoCADStudio, points: &[Point], click: bool) -> Vec<Message> {
     use iced::mouse::{Button, Event as Mouse};
     let mut ui =
         iced_test::Simulator::with_size(iced::Settings::default(), WINDOW, app.view_main());

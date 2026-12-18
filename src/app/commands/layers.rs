@@ -19,7 +19,7 @@ fn restore_layiso_layer(
     changed
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// A command turned one layer off (or back on): one undo step, and the
     /// command stays for its next pick.
     pub(in crate::app) fn set_layer_on_from_command(&mut self, i: usize, layer: &str, on: bool) {
@@ -133,7 +133,7 @@ mod layiso_tests {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Translate every layer the two drawings name alike, in one step.
     ///
     /// The common case for a drawing arriving from outside: the names already
@@ -838,7 +838,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn record_layiso_history(
         &mut self,
         i: usize,
@@ -1498,7 +1498,7 @@ pub(super) fn layer_state_from_las(
     }
     Ok(state)
 }
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn handle_merge_layers(&mut self, sources: Vec<String>, target: String) {
         let i = self.active_tab;
         self.merge_layers(i, sources, target);
@@ -1611,7 +1611,7 @@ inventory::submit!(crate::command::CommandStart::new(&["LAYDEL"], || Box::new(
 
 /// The follow-up to the pallet's *Select Objects* button: the pick
 /// relaunches this name once the objects are in hand.
-fn start_laywalk_select(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_laywalk_select(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.walk_picked_objects();
     Some(app.finish_dispatch(command_text))
 }
@@ -1622,7 +1622,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 ));
 
 /// ISOLATEOBJECTS — hide every object except the current selection
-fn start_isolateobjects(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_isolateobjects(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].scene.session.selection_set.selected.is_empty() {
         app.command_line.push_error(
             crate::t!("ISOLATEOBJECTS: select the objects to isolate first.").as_ref(),
@@ -1651,7 +1651,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// HIDEOBJECTS — hide the current selection
-fn start_hideobjects(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_hideobjects(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].scene.session.selection_set.selected.is_empty() {
         app.command_line.push_error(
             crate::t!("HIDEOBJECTS: select the objects to hide first.").as_ref(),
@@ -1678,7 +1678,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// UNISOLATEOBJECTS — bring back everything hidden by Isolate / Hide,
 /// including objects the drawing was saved with as invisible (e.g.
 /// hidden by another CAD program's HIDEOBJECTS).
-fn start_unisolateobjects(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_unisolateobjects(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let session = app.tabs[i].scene.session.is_isolation_active();
     if session {
         let before = app.tabs[i].scene.session.visibility.object_isolation.clone();
@@ -1721,7 +1721,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// Named group editing: rename a group, or add/remove members
 /// without dissolving it. `GROUP` on its own still creates one.
-fn start_group_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_group_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd.strip_prefix("GROUP").unwrap_or("").trim();
     let parts: Vec<&str> = rest.split_whitespace().collect();
@@ -1886,7 +1886,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_group_args,
 });
 
-fn start_graphicattributelayer_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_graphicattributelayer_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let name = cmd.trim_start_matches("GRAPHICATTRIBUTELAYER").trim();
     Some(app.create_graphic_attributes_layer(name))
@@ -1899,7 +1899,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// `DWGUNITS <unit>` asks whether to scale the objects;
 /// `DWGUNITS <unit> Yes|No` answers it.
-fn start_dwgunits_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_dwgunits_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let args: Vec<&str> = cmd["DWGUNITS".len()..].split_whitespace().collect();
     match args.as_slice() {
@@ -1920,7 +1920,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_dwgunits_args,
 });
 
-fn start_laytrans_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_laytrans_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = std::path::PathBuf::from(cmd.trim_start_matches("LAYTRANS").trim());
     Some(app.layer_translate_same(&path))
@@ -1931,7 +1931,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_laytrans_args,
 });
 
-fn start_laydel_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_laydel_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let name = cmd.trim_start_matches("LAYDEL").trim();
     if name.is_empty() {
@@ -1988,7 +1988,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_laydel_args,
 });
 
-fn start_laymrg_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_laymrg_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd.trim_start_matches("LAYMRG").trim();
     let parts: Vec<&str> = rest.split_whitespace().collect();
@@ -2046,7 +2046,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_laymrg_args,
 });
 
-fn start_qlayer_apply_hex_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_qlayer_apply_hex_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::modules::draw::layers::quick_layer::QuickLayerCommand;
 
@@ -2117,7 +2117,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── Layer object commands ──────────────────────────────────────
-fn start_layoff(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layoff(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let selected = app.tabs[i].scene.selected_entities();
     if selected.is_empty() {
         // Gather a selection (picks and windows, as LAYFRZ does); Enter
@@ -2171,7 +2171,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_layoff
 ));
 
-fn start_layfrz(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layfrz(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -2251,7 +2251,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// DWGUNITS — change what one drawing unit measures, and convert the
 /// model to match. The units pill only relabels, which is all the
 /// label is for; this is the one place geometry moves. (#668)
-fn start_dwgunits(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dwgunits(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::KeywordCommand;
     use crate::modules::draw::units;
     // Buttons read as full names; the token behind each is the
@@ -2279,7 +2279,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// Interactive LAYMRG gathers source layers and confirms a target.
 /// LAYMRG <source> <target> keeps the immediate form for scripts.
-fn start_laymrg(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_laymrg(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let selected = app.tabs[i]
         .scene
         .selected_entities()
@@ -2305,7 +2305,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_laymrg
 ));
 
-fn start_laylck(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_laylck(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.set_selected_layer_lock(i, true);
     Some(app.finish_dispatch(command_text))
 }
@@ -2315,7 +2315,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_laylck
 ));
 
-fn start_laymcur(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_laymcur(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let entities = app.tabs[i].scene.selected_entities();
     if entities.is_empty() {
         use crate::modules::draw::select::SelectObjectsCommand;
@@ -2354,7 +2354,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_laymcur
 ));
 
-fn start_layon(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layon(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let names = app.tabs[i]
         .scene
         .session.document
@@ -2394,7 +2394,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_layon
 ));
 
-fn start_laythw(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_laythw(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let names = app.tabs[i]
         .scene
         .session.document
@@ -2428,7 +2428,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_laythw
 ));
 
-fn start_layulk(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layulk(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.set_selected_layer_lock(i, false);
     Some(app.finish_dispatch(command_text))
 }
@@ -2440,7 +2440,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// LAYISO Settings is kept as a command-line subcommand so it is
 /// available both from the selection prompt and from scripts.
-fn start_layiso_settings(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layiso_settings(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::KeywordCommand;
     let command = KeywordCommand::new(
         "LAYISO SETTINGS",
@@ -2458,7 +2458,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_layiso_settings
 ));
 
-fn start_layiso_settings_off(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layiso_settings_off(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].layiso_mode = crate::app::tab_document::LayisoMode::Off;
     app.command_line
         .push_info(crate::t!("LAYISO Settings: Off.").as_ref());
@@ -2471,7 +2471,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_layiso_settings_off
 ));
 
-fn start_layiso_settings_lockandfade(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layiso_settings_lockandfade(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].layiso_mode = crate::app::tab_document::LayisoMode::LockAndFade;
     app.command_line
         .push_info(crate::t!("LAYISO Settings: Lock and Fade.").as_ref());
@@ -2485,7 +2485,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// LAYUNISO — restore the last LAYISO state for this drawing.
-fn start_layuniso(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layuniso(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let Some(state) = app.tabs[i].layiso_state.clone() else {
         app.command_line.push_info(
             crate::t!("LAYUNISO: no layers were isolated by LAYISO.").as_ref(),
@@ -2545,7 +2545,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_layuniso
 ));
 
-fn start_qlayer(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_qlayer(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::layers::quick_layer::{
         QuickLayerCommand, QuickLayerEntry,
     };
@@ -2585,7 +2585,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// LAYCUR: the selected objects move to the current layer.
-fn start_laycur(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_laycur(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -2632,7 +2632,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_laycur
 ));
 
-fn start_laymatch(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_laymatch(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::modules::draw::layers::match_layer::LayMatchCommand;
     let dest: Vec<_> = app.tabs[i]
@@ -2659,7 +2659,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_laymatch
 ));
 
-fn start_matchprop(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_matchprop(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::properties::match_prop::MatchPropCommand;
     // One preselected object is the source. Multiple objects are
     // ambiguous, so keep the explicit source-pick prompt for them.
@@ -2694,7 +2694,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_matchprop
 ));
 
-fn start_groupedit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_groupedit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::groups::groupedit::GroupEditCommand;
     let groups = app.tabs[i]
         .scene
@@ -2718,7 +2718,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_groupedit
 ));
 
-fn start_ungroup(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_ungroup(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -2755,7 +2755,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_ungroup
 ));
 
-fn start_group(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_group(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -2787,7 +2787,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// another drawing. Bare opens the mapping dialog; with a file it
 /// maps every name the two drawings share and translates at once,
 /// which is what most drawings coming from outside need. (#624)
-fn start_laytrans(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_laytrans(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.open_layer_translator(None))
 }
 
@@ -2802,7 +2802,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// DELETE <name> | EXPORT <name> <file.las> | IMPORT <file.las>
 /// The `-LAYERSTATE` spelling is the scriptable one and never opens
 /// the manager dialog.
-fn start_layerstate(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layerstate(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::LayerState(LayerStateMsg::ManagerOpen)))
 }
 
@@ -2814,7 +2814,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// LAYWALK — the non-modal layer walk. The pallet is the whole
 /// command: a second LAYWALK closes the one it just opened, the way
 /// the ribbon button toggles it.
-fn start_laywalk(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_laywalk(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.toggle_layer_walk())
 }
 
@@ -2824,7 +2824,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// LAYISO — isolate the layers used by the selected entities.
-fn start_layiso_2(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layiso_2(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.start_layiso(i);
     Some(app.finish_dispatch(command_text))
 }
@@ -2834,7 +2834,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_layiso_2
 ));
 
-fn start_layerp(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layerp(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.layer_previous(i);
     Some(app.finish_dispatch(command_text))
 }
@@ -2845,7 +2845,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// The Groups panel's Group Selection button.
-fn start_togglegroups(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_togglegroups(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.run_action("TOGGLEGROUPS"))
 }
 
@@ -2861,7 +2861,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// -LAYTRANS SAVE <file> FROM=TO …     write a mapping list
 /// -LAYTRANS LOAD <file> [<standards>] read a list and translate
 /// -LAYTRANS LIST <standards>          show the target layers
-fn start_laytrans_any_case(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_laytrans_any_case(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd
         .trim_start_matches('-')
@@ -2876,7 +2876,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_laytrans_any_case,
 });
 
-fn start_layerstate_any_case(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_layerstate_any_case(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let line = cmd.trim_start_matches('-');
     let rest = line

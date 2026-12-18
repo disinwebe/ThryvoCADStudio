@@ -2,7 +2,7 @@
 //! while the cursor trembles a pixel, instead of blinking off on each move.
 
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::snap::SnapType;
 use crate::ui::messages::ViewportMsg;
 use glam::DVec3;
@@ -14,8 +14,8 @@ const H: f32 = 900.0;
 /// Two lines crossing in plan at the origin, one of them 5 units up: they
 /// meet only apparently. LINE waits for its next point with Intersection and
 /// Apparent Intersection on.
-fn apparent_crossing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn apparent_crossing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     for (a, b) in [
@@ -37,7 +37,7 @@ fn apparent_crossing() -> OpenCADStudio {
     app
 }
 
-fn screen(app: &OpenCADStudio, point: DVec3) -> Point {
+fn screen(app: &ThryvoCADStudio, point: DVec3) -> Point {
     let p = app.tabs[app.active_tab]
         .scene
         .view_state
@@ -49,7 +49,7 @@ fn screen(app: &OpenCADStudio, point: DVec3) -> Point {
 }
 
 /// Moves the cursor to `at` with the live pass due, and returns the marker.
-fn move_to(app: &mut OpenCADStudio, at: Point) -> Option<SnapType> {
+fn move_to(app: &mut ThryvoCADStudio, at: Point) -> Option<SnapType> {
     app.pointer_pulses.move_pass_due = None;
     if let Some(dwell) = app.snap_ui.snap_dwell.as_mut() {
         dwell.last_preview_snap_at = Instant::now() - Duration::from_secs(1);
@@ -59,7 +59,7 @@ fn move_to(app: &mut OpenCADStudio, at: Point) -> Option<SnapType> {
 }
 
 /// Lets the cursor rest, so the settled pass runs, and returns the marker.
-fn rest(app: &mut OpenCADStudio) -> Option<SnapType> {
+fn rest(app: &mut ThryvoCADStudio) -> Option<SnapType> {
     let long_ago = Instant::now() - Duration::from_secs(1);
     if let Some(dwell) = app.snap_ui.snap_dwell.as_mut() {
         dwell.last_move_at = long_ago;
@@ -88,8 +88,8 @@ fn an_apparent_intersection_does_not_blink_while_the_cursor_trembles() {
 
 /// A line (0,0)-(100,0), LINE waiting for its next point, with Endpoint,
 /// Midpoint, Center and Intersection on, as a user had them.
-fn hovered_line() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn hovered_line() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let line = document::entities::Line::from_coords(0.0, 0.0, 0.0, 100.0, 0.0, 0.0);

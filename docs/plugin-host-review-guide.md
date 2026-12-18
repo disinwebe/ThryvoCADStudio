@@ -36,13 +36,13 @@ plugin in `plugins/opencad.python/` next to the executable.
 
 ```bash
 bash plugins/opencad-python/tools/stage-bundled.sh work/plugin --debug
-cargo build --bin OpenCADStudio
+cargo build --bin ThryvoCADStudio
 OCS_TEST_PYTHON_PLUGIN=work/plugin/libopencad_python.so \
-OCS_PLUGIN_RUNNER_EXE=target/debug/OpenCADStudio \
+OCS_PLUGIN_RUNNER_EXE=target/debug/ThryvoCADStudio \
 cargo test --lib -- --test-threads=1 python
 ```
 
-(`opencad_python.dll` and `OpenCADStudio.exe` on Windows.) Expect 60 passed. **Without the two
+(`opencad_python.dll` and `ThryvoCADStudio.exe` on Windows.) Expect 60 passed. **Without the two
 environment variables these tests are skipped and still report success**; `python-host-check.yml` fails
 instead of skipping.
 
@@ -88,7 +88,7 @@ several kinds and features are interleaved, so read by area rather than commit b
 
    | File | Change |
    |---|---|
-   | `src/plugin/external.rs`, `src/ui/window/plugin_manager.rs` | Bundled-plugin discovery (`bundled_plugins_dir`, `OCS_BUNDLED_PLUGINS_DIR`, a "Bundled with Open CAD Studio" label). A per-user plugin with the same id still overrides the bundled one. |
+   | `src/plugin/external.rs`, `src/ui/window/plugin_manager.rs` | Bundled-plugin discovery (`bundled_plugins_dir`, `OCS_BUNDLED_PLUGINS_DIR`, a "Bundled with ThryvoCAD Studio" label). A per-user plugin with the same id still overrides the bundled one. |
    | `src/plugin/v4_support.rs`, `src/app/update/mod.rs`, `src/app/automation.rs` | New `DrawingChanged` and `CommandStateChanged` notifications; a drawing-changed notification after automation ops. |
    | `src/entities/{mline,table,helix,dimension}.rs` | `normalize_scripted_*`: derived state a script must not set (MLine geometry, Table merges, Helix spline, Dimension measurement). Called only from the plugin host. |
    | `src/scene/selection.rs`, `src/scene/entity.rs`, `src/app/layers.rs` | `replace_selection_exact`, preserving storage data on entity replacement, `set_current_layer_name`. |

@@ -55,7 +55,7 @@ pub(in crate::app) fn set_target_caption(
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The Target row of the active tab's Quick Select or FILTER; `None`
     /// when the dialog works for another command or a block dialog, which
     /// take the matches as the selection.

@@ -1,13 +1,13 @@
 //! Ctrl+C, Ctrl+X and Ctrl+V on picked table cells.
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::scene::TableCellSelection;
 use crate::ui::messages::TableMsg;
 use document::entities::Table;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 
-fn fixture() -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (ThryvoCADStudio, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut table = Table::new(Vector3::ZERO, 4, 4);
@@ -27,7 +27,7 @@ fn fixture() -> (OpenCADStudio, Handle) {
     (app, handle)
 }
 
-fn pick(app: &mut OpenCADStudio, table: Handle, anchor: (usize, usize), end: (usize, usize)) {
+fn pick(app: &mut ThryvoCADStudio, table: Handle, anchor: (usize, usize), end: (usize, usize)) {
     let i = app.active_tab;
     app.tabs[i]
         .scene
@@ -54,19 +54,19 @@ fn written(task: iced::Task<super::Message>) -> String {
     text.expect("text on the clipboard")
 }
 
-fn copy(app: &mut OpenCADStudio) -> String {
+fn copy(app: &mut ThryvoCADStudio) -> String {
     let task = app.dispatch_command("COPYCLIP");
     written(task)
 }
 
 /// Windows hands the text back with CRLF.
-fn paste(app: &mut OpenCADStudio, text: &str) {
+fn paste(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(super::Message::Table(TableMsg::CellsPaste(Some(
         text.replace('\n', "\r\n"),
     ))));
 }
 
-fn cell(app: &OpenCADStudio, handle: Handle, row: usize, column: usize) -> String {
+fn cell(app: &ThryvoCADStudio, handle: Handle, row: usize, column: usize) -> String {
     let document = &app.tabs[app.active_tab].scene.session.document;
     let Some(EntityType::Table(table)) = document.get_entity(handle) else {
         panic!("TABLE")
@@ -169,7 +169,7 @@ fn the_markup_of_copied_objects_stays_out_of_the_cells() {
     let base = glam::DVec3::ZERO;
     app.copy_entities_to_clipboard(i, &[handle], base);
     let markup = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg/>";
-    app.copied.system_clipboard_hash = Some(OpenCADStudio::clipboard_text_hash(markup));
+    app.copied.system_clipboard_hash = Some(ThryvoCADStudio::clipboard_text_hash(markup));
     pick(&mut app, handle, (3, 0), (3, 0));
     paste(&mut app, markup);
     assert_eq!(cell(&app, handle, 3, 0), "");

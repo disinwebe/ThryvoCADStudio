@@ -1,5 +1,5 @@
 //! Headless interaction coverage for the cell editor.
-use super::{ArrowKey, Message, OpenCADStudio};
+use super::{ArrowKey, Message, ThryvoCADStudio};
 use document::entities::Table;
 use document::types::Vector3;
 use document::{EntityType, Handle};
@@ -15,8 +15,8 @@ use crate::ui::messages::HistoryMsg;
 use crate::ui::messages::ViewCubeMsg;
 use crate::ui::messages::SelectionEditMsg;
 
-pub(super) fn fixture(raw: &str) -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+pub(super) fn fixture(raw: &str) -> (ThryvoCADStudio, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let mut table = Table::new(Vector3::ZERO, 3, 4);
     for col in &mut table.columns {
@@ -35,7 +35,7 @@ pub(super) fn fixture(raw: &str) -> (OpenCADStudio, Handle) {
     (app, handle)
 }
 
-fn start(app: &mut OpenCADStudio, handle: Handle) {
+fn start(app: &mut ThryvoCADStudio, handle: Handle) {
     let _ = app.dispatch_command("TABLEDIT");
     let _ = app.feed_command(crate::command::StepInput::Point(DVec3::new(
         10.0, -5.0, 0.0,
@@ -47,7 +47,7 @@ fn start(app: &mut OpenCADStudio, handle: Handle) {
     );
 }
 
-fn source(app: &OpenCADStudio, handle: Handle) -> String {
+fn source(app: &ThryvoCADStudio, handle: Handle) -> String {
     let Some(EntityType::Table(table)) = app.tabs[app.active_tab].scene.session.document.get_entity(handle)
     else {
         panic!("table")
@@ -56,7 +56,7 @@ fn source(app: &OpenCADStudio, handle: Handle) -> String {
 }
 
 /// The code of the formula field in cell A1, if the cell holds one.
-fn formula_code(app: &OpenCADStudio, handle: Handle) -> Option<String> {
+fn formula_code(app: &ThryvoCADStudio, handle: Handle) -> Option<String> {
     use document::objects::ObjectType;
     let document = &app.tabs[app.active_tab].scene.session.document;
     let Some(EntityType::Table(table)) = document.get_entity(handle) else {
@@ -77,7 +77,7 @@ fn formula_code(app: &OpenCADStudio, handle: Handle) -> Option<String> {
     }
 }
 
-fn entities(app: &OpenCADStudio) -> Vec<EntityType> {
+fn entities(app: &ThryvoCADStudio) -> Vec<EntityType> {
     app.tabs[app.active_tab]
         .scene
         .session.document
@@ -203,7 +203,7 @@ fn the_caret_of_a_new_line_stands_clear_of_the_text_above() {
         style.property_flags.insert(document::entities::table::CellStylePropertyFlags::ALIGNMENT);
     }
     start(&mut app, handle);
-    let ink = |app: &OpenCADStudio| {
+    let ink = |app: &ThryvoCADStudio| {
         app.mtext_editor
             .as_ref()
             .unwrap()
@@ -404,7 +404,7 @@ fn double_click_entry_preserves_authored_text_geometry() {
 
 #[test]
 fn pictureless_table_preview_and_cancel_never_create_document_entities() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let mut table = Table::new(Vector3::ZERO, 1, 1);
     table.columns[0].width = 20.0;
@@ -585,13 +585,13 @@ fn a_field_in_one_cell_leaves_the_other_cells_editable() {
 /// formulas, an empty cell, a long text that wraps, and a field. The field
 /// goes in last, so typing the other cells never meets a field elsewhere
 /// in the table.
-fn table_of_every_kind() -> (OpenCADStudio, Handle) {
+fn table_of_every_kind() -> (ThryvoCADStudio, Handle) {
     use crate::ui::window::field_dialog::{FieldDialogMsg, CATEGORIES};
     let (mut app, handle) = fixture("10");
     let i = app.active_tab;
     app.tabs[i].scene.session.document.summary_info.custom_properties =
         vec![("Job No".into(), "42".into())];
-    let open = |app: &mut OpenCADStudio, row: usize, column: usize| {
+    let open = |app: &mut ThryvoCADStudio, row: usize, column: usize| {
         let _ = app.dispatch_command("TABLEDIT");
         let _ = app.feed_command(crate::command::StepInput::Point(DVec3::new(
             20.0 * column as f64 + 10.0,
@@ -869,7 +869,7 @@ fn copy_mismatches(
     out
 }
 
-fn tables(app: &OpenCADStudio, tab: usize) -> Vec<Handle> {
+fn tables(app: &ThryvoCADStudio, tab: usize) -> Vec<Handle> {
     app.tabs[tab]
         .scene
         .session.document
@@ -1326,7 +1326,7 @@ fn a_shift_shortcut_types_its_letter_in_the_cell_editor() {
 fn copied_table_formula_follows_the_copys_cells() {
     let (mut app, handle) = fixture("1");
     let i = app.active_tab;
-    let edit = |app: &mut OpenCADStudio, at: DVec3, text: &str| {
+    let edit = |app: &mut ThryvoCADStudio, at: DVec3, text: &str| {
         let _ = app.dispatch_command("TABLEDIT");
         let _ = app.feed_command(crate::command::StepInput::Point(at));
         assert!(app.table_edit_ui.table_cell_editor.is_some(), "editor opens at {at:?}");
@@ -1336,7 +1336,7 @@ fn copied_table_formula_follows_the_copys_cells() {
     };
     edit(&mut app, DVec3::new(30.0, -5.0, 0.0), "2");
     edit(&mut app, DVec3::new(50.0, -5.0, 0.0), "=SUM(A1:B1)");
-    let shown = |app: &OpenCADStudio, h: Handle| -> (String, bool) {
+    let shown = |app: &ThryvoCADStudio, h: Handle| -> (String, bool) {
         let doc = &app.tabs[app.active_tab].scene.session.document;
         let table = table_in(doc, h);
         (
@@ -1376,7 +1376,7 @@ fn copied_table_formula_follows_the_copys_cells() {
 fn exploded_array_tables_keep_their_own_formulas() {
     let (mut app, handle) = fixture("1");
     let i = app.active_tab;
-    let edit = |app: &mut OpenCADStudio, at: DVec3, text: &str| {
+    let edit = |app: &mut ThryvoCADStudio, at: DVec3, text: &str| {
         let _ = app.dispatch_command("TABLEDIT");
         let _ = app.feed_command(crate::command::StepInput::Point(at));
         assert!(app.table_edit_ui.table_cell_editor.is_some(), "editor opens at {at:?}");
@@ -1386,7 +1386,7 @@ fn exploded_array_tables_keep_their_own_formulas() {
     };
     edit(&mut app, DVec3::new(30.0, -5.0, 0.0), "2");
     edit(&mut app, DVec3::new(50.0, -5.0, 0.0), "=SUM(A1:B1)");
-    let top_tables = |app: &OpenCADStudio| -> Vec<Handle> {
+    let top_tables = |app: &ThryvoCADStudio| -> Vec<Handle> {
         let doc = &app.tabs[app.active_tab].scene.session.document;
         doc.entities()
             .filter(|e| matches!(e, EntityType::Table(_)))
@@ -1457,13 +1457,13 @@ fn exploded_array_tables_keep_their_own_formulas() {
     }
     let mut tables = top_tables(&app);
     assert_eq!(tables.len(), 2, "two tables after EXPLODE");
-    let x_of = |app: &OpenCADStudio, h: Handle| {
+    let x_of = |app: &ThryvoCADStudio, h: Handle| {
         table_in(&app.tabs[app.active_tab].scene.session.document, h)
             .insertion_point
             .x
     };
     tables.sort_by(|a, b| x_of(&app, *a).total_cmp(&x_of(&app, *b)));
-    let sum = |app: &OpenCADStudio, h: Handle| {
+    let sum = |app: &ThryvoCADStudio, h: Handle| {
         table_in(&app.tabs[app.active_tab].scene.session.document, h)
             .cell(0, 2)
             .unwrap()
@@ -1539,7 +1539,7 @@ fn the_table_lines_stay_drawn_while_the_view_is_panned_in_a_cell_edit() {
     let (mut app, handle) = fixture("x");
     start(&mut app, handle);
     let i = app.active_tab;
-    let lines = |app: &OpenCADStudio| {
+    let lines = |app: &ThryvoCADStudio| {
         app.tabs[app.active_tab]
             .scene
             .shown_rubber_band()
@@ -1603,7 +1603,7 @@ fn a_formula_cell_holding_a_field_opens_with_its_formula() {
 }
 
 /// A cell A1 holding `=(B2*<power field>)/1000`, the way a saved drawing stores it.
-fn formula_cell_with_a_field(app: &mut OpenCADStudio, handle: Handle) {
+fn formula_cell_with_a_field(app: &mut ThryvoCADStudio, handle: Handle) {
     let i = app.active_tab;
     let document = &mut app.tabs[i].scene.session.document;
     document.summary_info.custom_properties = vec![("Power".into(), "455".into())];
@@ -1625,7 +1625,7 @@ fn formula_cell_with_a_field(app: &mut OpenCADStudio, handle: Handle) {
         .expect("field");
 }
 
-fn cell_field_handle(app: &OpenCADStudio, handle: Handle) -> Option<Handle> {
+fn cell_field_handle(app: &ThryvoCADStudio, handle: Handle) -> Option<Handle> {
     let Some(EntityType::Table(table)) = app.tabs[app.active_tab].scene.session.document.get_entity(handle)
     else {
         panic!("table")
@@ -1894,7 +1894,7 @@ fn first_colour_edit_redraws_named(reload: bool, nameless: bool) {
     ));
     let _ = std::fs::remove_file(&path);
     crate::io::save(&app.tabs[app.active_tab].scene.session.document, &path).unwrap();
-    let mut app = if reload { OpenCADStudio::new_for_test() } else { app };
+    let mut app = if reload { ThryvoCADStudio::new_for_test() } else { app };
     let p = path.to_string_lossy().replace('\\', "\\\\");
     if reload {
         let opened = app.automation_op(&format!(r#"{{"op":"open","path":"{p}"}}"#));
@@ -1944,7 +1944,7 @@ fn first_colour_edit_redraws_named(reload: bool, nameless: bool) {
     app.finish_pending_history(i);
     let _ = std::fs::remove_file(&path);
     let green = crate::display::tess_util::aci_to_rgba(&Color::Index(3));
-    let drawn = |app: &OpenCADStudio| -> Vec<[f32; 4]> {
+    let drawn = |app: &ThryvoCADStudio| -> Vec<[f32; 4]> {
         let name = handle.value().to_string();
         app.tabs[app.active_tab]
             .scene
@@ -1977,7 +1977,7 @@ fn table_wire_colors(wire: &crate::display::wire_model::WireModel) -> Vec<[f32; 
 #[test]
 fn a_table_made_shorter_keeps_its_rows_as_high_as_their_text() {
     let long = "word ".repeat(40);
-    let heights = |app: &OpenCADStudio, handle: Handle| -> Vec<f64> {
+    let heights = |app: &ThryvoCADStudio, handle: Handle| -> Vec<f64> {
         match app.tabs[app.active_tab]
             .scene
             .session

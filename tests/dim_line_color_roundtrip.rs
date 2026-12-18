@@ -9,13 +9,13 @@ use document::tables::BlockRecord;
 use document::types::{Color, Vector3};
 use document::xdata::XDataValue;
 use document::{Document, EntityType, Handle};
-use OpenCADStudio::entities::dim_override as dov;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::entities::dim_override as dov;
+use ThryvoCADStudio::scene::Scene;
 
 fn roundtrip(doc: &Document, ext: &str) -> Document {
-    let bytes = OpenCADStudio::io::save_to_bytes(doc, ext, doc.version)
+    let bytes = ThryvoCADStudio::io::save_to_bytes(doc, ext, doc.version)
         .unwrap_or_else(|e| panic!("save to {ext}: {e}"));
-    OpenCADStudio::io::load_bytes(&format!("rt.{ext}"), bytes)
+    ThryvoCADStudio::io::load_bytes(&format!("rt.{ext}"), bytes)
         .unwrap_or_else(|e| panic!("reload {ext}: {e}"))
 }
 

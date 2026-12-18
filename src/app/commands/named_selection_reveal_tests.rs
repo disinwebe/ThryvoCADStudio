@@ -1,20 +1,20 @@
 //! The Selection Sets palette's "Show hidden and locked": what it reveals,
 //! when the reveal ends, and that it never reaches a plot or the drawing.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::scene::Scene;
 use document::entities::Line;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
 /// `count` lines in the current space; line `n` runs from (0, 5n) to (10, 5n).
-fn add_lines(app: &mut OpenCADStudio, count: usize) -> Vec<Handle> {
+fn add_lines(app: &mut ThryvoCADStudio, count: usize) -> Vec<Handle> {
     let i = app.active_tab;
     (0..count)
         .map(|row| {
@@ -31,7 +31,7 @@ fn add_lines(app: &mut OpenCADStudio, count: usize) -> Vec<Handle> {
 
 /// Put `handles` on a new layer `name` with the flags `flags` sets.
 fn on_layer(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     handles: &[Handle],
     name: &str,
     flags: impl FnOnce(&mut document::tables::Layer),
@@ -54,7 +54,7 @@ fn on_layer(
 }
 
 /// A solid square hatch from (0, 0) to (10, 10) in the current space.
-fn add_hatch(app: &mut OpenCADStudio) -> Handle {
+fn add_hatch(app: &mut ThryvoCADStudio) -> Handle {
     use document::entities::{BoundaryEdge, BoundaryPath, Hatch, LineEdge};
     use document::types::Vector2;
     let mut path = BoundaryPath::new();
@@ -79,7 +79,7 @@ fn add_hatch(app: &mut OpenCADStudio) -> Handle {
 }
 
 /// The handles a plot of the active tab draws: wires, hatch fills and images.
-fn plotted(app: &OpenCADStudio) -> Vec<Handle> {
+fn plotted(app: &ThryvoCADStudio) -> Vec<Handle> {
     let scene = &app.tabs[app.active_tab].scene;
     let content = crate::app::update::file::plot::plot_scene_content(scene, false, None);
     let mut handles: Vec<Handle> = content
@@ -140,7 +140,7 @@ fn a_plot_leaves_out_the_revealed_hidden_members() {
 use crate::ui::window::named_selections::NamedSelectionsMsg as Msg;
 use crate::ui::messages::HistoryMsg;
 
-fn send(app: &mut OpenCADStudio, msg: Msg) {
+fn send(app: &mut ThryvoCADStudio, msg: Msg) {
     let _ = app.update(Message::NamedSelections(msg));
 }
 
@@ -152,11 +152,11 @@ fn hex(handles: &[Handle]) -> String {
         .join(" ")
 }
 
-fn save(app: &mut OpenCADStudio, name: &str, handles: &[Handle]) {
+fn save(app: &mut ThryvoCADStudio, name: &str, handles: &[Handle]) {
     let _ = app.dispatch_command(&format!("NAMEDSEL SAVE {name} {}", hex(handles)));
 }
 
-fn pick(app: &mut OpenCADStudio, name: &str) {
+fn pick(app: &mut ThryvoCADStudio, name: &str) {
     send(
         app,
         Msg::Pick {
@@ -166,7 +166,7 @@ fn pick(app: &mut OpenCADStudio, name: &str) {
     );
 }
 
-fn drawn(app: &OpenCADStudio, handle: Handle) -> bool {
+fn drawn(app: &ThryvoCADStudio, handle: Handle) -> bool {
     app.tabs[app.active_tab]
         .scene
         .entity_wires()
@@ -174,7 +174,7 @@ fn drawn(app: &OpenCADStudio, handle: Handle) -> bool {
         .any(|wire| Scene::handle_from_wire_name(&wire.name) == Some(handle))
 }
 
-fn revealed(app: &OpenCADStudio) -> Vec<Handle> {
+fn revealed(app: &ThryvoCADStudio) -> Vec<Handle> {
     let mut handles: Vec<Handle> = app.tabs[app.active_tab]
         .scene
         .session
@@ -187,7 +187,7 @@ fn revealed(app: &OpenCADStudio) -> Vec<Handle> {
     handles
 }
 
-fn selected(app: &OpenCADStudio) -> Vec<Handle> {
+fn selected(app: &ThryvoCADStudio) -> Vec<Handle> {
     let mut handles: Vec<Handle> = app.tabs[app.active_tab]
         .scene
         .selected_entities()
@@ -200,7 +200,7 @@ fn selected(app: &OpenCADStudio) -> Vec<Handle> {
 
 /// Three lines: 0 on a frozen layer, 1 on a locked layer, 2 plain; set A
 /// holds all three; the palette is open with A picked and the box on.
-fn revealed_set() -> (OpenCADStudio, Vec<Handle>) {
+fn revealed_set() -> (ThryvoCADStudio, Vec<Handle>) {
     let mut app = new_app();
     let lines = add_lines(&mut app, 3);
     on_layer(&mut app, &lines[..1], "FROZEN", |l| l.flags.frozen = true);
@@ -338,7 +338,7 @@ fn erase_removes_a_revealed_member_on_a_locked_layer_and_not_a_non_member() {
     let lines = add_lines(&mut app, 2);
     on_layer(&mut app, &lines, "LOCKED", |l| l.flags.locked = true);
     save(&mut app, "A", &lines[..1]);
-    let erase_both = |app: &mut OpenCADStudio| {
+    let erase_both = |app: &mut ThryvoCADStudio| {
         app.tabs[i].scene.select_entity(lines[0], true);
         app.tabs[i].scene.select_entity(lines[1], false);
         let _ = app.run_command_line("ERASE");
@@ -383,7 +383,7 @@ fn an_edited_member_hides_again_when_the_check_box_is_cleared() {
     let _ = app.feed_command(StepInput::Point(DVec3::ZERO));
     let _ = app.feed_command(StepInput::Point(DVec3::new(100.0, 0.0, 0.0)));
     let start_x =
-        |app: &OpenCADStudio| match app.tabs[i].scene.session.document.get_entity(lines[0]) {
+        |app: &ThryvoCADStudio| match app.tabs[i].scene.session.document.get_entity(lines[0]) {
             Some(EntityType::Line(line)) => line.start.x,
             _ => panic!("a line"),
         };
@@ -460,7 +460,7 @@ fn chrome() -> crate::ui::dock::Chrome {
     }
 }
 
-fn messages_of_a_click(app: &OpenCADStudio, label: &str) -> Vec<Message> {
+fn messages_of_a_click(app: &ThryvoCADStudio, label: &str) -> Vec<Message> {
     let _one = crate::headless_ui_lock();
     let view = crate::ui::window::named_selections::view(&app.palettes.named_selections, 280.0, chrome());
     let mut ui = iced_test::simulator(view);
@@ -468,7 +468,7 @@ fn messages_of_a_click(app: &OpenCADStudio, label: &str) -> Vec<Message> {
     ui.into_messages().collect()
 }
 
-fn shows(app: &OpenCADStudio, text: &str) -> bool {
+fn shows(app: &ThryvoCADStudio, text: &str) -> bool {
     let _one = crate::headless_ui_lock();
     let view = crate::ui::window::named_selections::view(&app.palettes.named_selections, 280.0, chrome());
     let mut ui = iced_test::simulator(view);
@@ -479,7 +479,7 @@ fn shows(app: &OpenCADStudio, text: &str) -> bool {
 fn the_check_box_shows_its_state_and_sends_show_hidden() {
     let mut app = new_app();
     let _ = app.dispatch_command("NAMEDSELOPEN");
-    let toggles = |app: &OpenCADStudio| {
+    let toggles = |app: &ThryvoCADStudio| {
         messages_of_a_click(app, "Show hidden and locked")
             .into_iter()
             .filter_map(|message| match message {
@@ -528,7 +528,7 @@ fn a_plot_leaves_out_the_fills_of_revealed_hidden_block_references() {
     app.tabs[i]
         .scene
         .define_block_raw("FILLED", Vector3::new(0.0, 0.0, 0.0), vec![hatch]);
-    let place = |app: &mut OpenCADStudio, x: f64| {
+    let place = |app: &mut ThryvoCADStudio, x: f64| {
         app.tabs[i].scene.add_entity(EntityType::Insert(Insert::new(
             "FILLED",
             Vector3::new(x, 0.0, 0.0),
@@ -539,7 +539,7 @@ fn a_plot_leaves_out_the_fills_of_revealed_hidden_block_references() {
     on_layer(&mut app, &[frozen], "FROZEN", |l| l.flags.frozen = true);
     app.tabs[i].scene.select_entity(hidden, true);
     app.tabs[i].scene.hide_selected();
-    let plotted_fills = |app: &OpenCADStudio| {
+    let plotted_fills = |app: &ThryvoCADStudio| {
         let scene = &app.tabs[app.active_tab].scene;
         crate::app::update::file::plot::plot_scene_content(scene, false, None)
             .hatches
@@ -628,7 +628,7 @@ fn a_plot_leaves_out_revealed_members_that_hideobjects_hides() {
     app.tabs[i].scene.hide_selected();
     app.tabs[i].scene.set_revealed(&[hatch]);
     let _ = app.update(Message::Noop);
-    let hatches = |app: &OpenCADStudio| {
+    let hatches = |app: &ThryvoCADStudio| {
         let scene = &app.tabs[app.active_tab].scene;
         crate::app::update::file::plot::plot_scene_content(scene, false, None)
             .hatches

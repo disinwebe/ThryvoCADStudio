@@ -1,6 +1,6 @@
 {
-  "name": "Open CAD Studio",
-  "short_name": "Open CAD Studio",
+  "name": "ThryvoCAD Studio",
+  "short_name": "ThryvoCAD Studio",
   "description": "Open-source 2D drafting and 3D modeling for desktop and web.",
   "start_url": "/",
   "scope": "/",

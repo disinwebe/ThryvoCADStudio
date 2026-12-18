@@ -7,9 +7,9 @@
 //! drafting aids then had nothing to measure from. The command can name the
 //! end of its run instead, and the host uses it as the last point.
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Make the drafting base of tab `tab`'s plugin command, if it names one,
     /// the last point. Called when a plugin command starts and after each of
     /// its steps; a command that names none keeps the host's last point.

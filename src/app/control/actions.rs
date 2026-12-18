@@ -51,7 +51,7 @@ pub(crate) fn row_id(p: &crate::scene::model::object::Property) -> String {
 }
 /// One Properties-panel row as the control protocol's JSON (`id`, `label`,
 /// `kind`, `value`, `options`). The node graph moves values in this form too,
-/// so a port's value round-trips through [`OpenCADStudio::set_property_value`].
+/// so a port's value round-trips through [`ThryvoCADStudio::set_property_value`].
 pub(crate) fn property_json(p: &crate::scene::model::object::Property) -> Value {
     let (kind, value, options) = match &p.value {
         PropValue::ReadOnly(v) | PropValue::ReadOnlyWithTooltip { value: v, .. } => {
@@ -283,7 +283,7 @@ fn read_embed_image(path: &str) -> Result<crate::io::ole_embed::EmbeddedImage, S
     crate::io::ole_embed::EmbeddedImage::from_file(std::path::Path::new(path))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// `embed_image` — pack the picture at `path` into an OLE2FRAME or linked RasterImage
     /// placed with its lower-left corner at `at` (default width ≈ pixel_width/100).
     /// Supports automatic reference scaling and calibration via `calibrate`:

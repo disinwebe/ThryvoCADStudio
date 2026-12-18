@@ -1,6 +1,6 @@
 use super::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn handle_edit_dimension_break(
         &mut self,
         dimensions: Vec<Handle>,
@@ -1066,13 +1066,13 @@ fn dimension_auto_spacing(
 
 #[cfg(test)]
 mod dimspace_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
     /// Text placed automatically (a zero text point) stays automatic when
     /// DIMSPACE moves the dimension line, so it follows the line (#4390).
     #[test]
     fn dimspace_keeps_automatic_text_automatic() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("DIMLINEAR 0,0 10,0 5,-5");
         let _ = app.run_command_line("DIMLINEAR 0,0 20,0 10,-8");

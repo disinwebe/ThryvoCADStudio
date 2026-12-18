@@ -2,12 +2,12 @@ use super::*;
 
 // #45: picking a table style in the ribbon must write the document header
 // (like Text/Dim/MLeader), not just the ribbon mirror.
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::modules::StyleKey;
 
 #[test]
 fn tablestyle_ribbon_pick_writes_header_and_dirties() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut extra = document::objects::TableStyle::standard();
@@ -32,7 +32,7 @@ fn tablestyle_ribbon_pick_writes_header_and_dirties() {
 #[test]
 fn tablestyle_pick_flows_into_table_insert() {
     // End-to-end: ribbon pick → header → insert dialog defaults to the pick.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut extra = document::objects::TableStyle::standard();
@@ -52,7 +52,7 @@ fn tablestyle_pick_flows_into_table_insert() {
 
 #[test]
 fn ribbon_style_picks_dirty_tab_and_are_undoable() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
 

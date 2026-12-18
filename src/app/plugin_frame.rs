@@ -19,7 +19,7 @@ use std::collections::VecDeque;
 use iced::futures::channel::oneshot;
 use iced::Task;
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::ui::messages::PluginMsg;
 use crate::ui::messages::ScriptMsg;
 
@@ -67,7 +67,7 @@ fn label(line: &str) -> String {
         .to_ascii_uppercase()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Hold `line` for one frame if it starts an advertised plugin command and
     /// a window will draw it. `Some(task)`: the command waits, the caller
     /// returns `task`; `None`: run it now. Called where the command is handed
@@ -292,9 +292,9 @@ mod tests {
 
     /// An app with a main window, so that plugin commands wait for a frame,
     /// and `verbs` advertised as plugin commands.
-    fn with_window(verbs: &[&str]) -> OpenCADStudio {
+    fn with_window(verbs: &[&str]) -> ThryvoCADStudio {
         TEST_ADVERTISED.with(|t| *t.borrow_mut() = verbs.iter().map(|v| v.to_string()).collect());
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.windows.main_window = Some(iced::window::Id::unique());
         app

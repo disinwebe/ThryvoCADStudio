@@ -8,7 +8,7 @@ use crate::ui::window::plugin_panel::PluginPanelMsg;
 // ── plugin ──
 // How the application handles `PluginMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// What the Plugin Manager shows of the marketplace.
     #[cfg(not(target_arch = "wasm32"))]
     pub(in crate::app) fn plugin_market(
@@ -292,7 +292,7 @@ impl OpenCADStudio {
                 #[cfg(not(target_arch = "wasm32"))]
                 if let Some(error) = &self.plugins.plugin_registry_error {
                     return iced::clipboard::write(format!(
-                        "Open CAD Studio v{}\nOS: {}\nArchitecture: {}\nRegistry: {}\nError: {}",
+                        "ThryvoCAD Studio v{}\nOS: {}\nArchitecture: {}\nRegistry: {}\nError: {}",
                         env!("OCS_FULL_VERSION"),
                         std::env::consts::OS,
                         std::env::consts::ARCH,
@@ -536,7 +536,7 @@ impl OpenCADStudio {
 // ── plugin_dialog ──
 // How the application handles `PluginDialogMsg`, the messages of `crate::ui::window::plugin_dialog`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_plugin_dialog(&mut self, msg: PluginDialogMsg) -> Task<Message> {
         let msg = match self.plugins.plugin_dialog_state.as_mut() {
             Some(state) => match state.edit(msg) {
@@ -836,7 +836,7 @@ impl OpenCADStudio {
 // ── plugin_panel ──
 // How the application handles `PluginPanelMsg`, the messages of `crate::ui::window::plugin_panel`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_plugin_panel(&mut self, msg: PluginPanelMsg) -> Task<Message> {
         let msg = match crate::ui::window::plugin_panel::edit_panels(&mut self.plugin_panels, msg) {
             Ok(Some(event)) => {
@@ -1189,7 +1189,7 @@ fn toggle_row(rows: &mut Vec<usize>, idx: usize) {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// A press on row `row` of the plugin table `table` (API v58), in the
     /// open dialog or, with `panel`, in that dock panel: the owner hears a
     /// `select` action, or `activate` for the second press on the row within

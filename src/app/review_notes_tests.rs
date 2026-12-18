@@ -17,7 +17,7 @@ fn author_falls_back_to_the_system_name() {
     );
 }
 
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::ui::window::review_note::ReviewNoteMsg;
 use document::entities::Insert;
 use document::EntityType;
@@ -25,8 +25,8 @@ use iced::widget::text_editor::{Action, Edit};
 use ocs_session::review_notes as notes;
 
 /// A drawing in a sized view, with a name for the entries.
-fn app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -34,18 +34,18 @@ fn app() -> OpenCADStudio {
     app
 }
 
-fn type_text(app: &mut OpenCADStudio, text: &str) {
+fn type_text(app: &mut ThryvoCADStudio, text: &str) {
     for c in text.chars() {
         let _ = app.on_review_note(ReviewNoteMsg::Reply(Action::Edit(Edit::Insert(c))));
     }
 }
 
-fn start_note(app: &mut OpenCADStudio, x: f64, y: f64) {
+fn start_note(app: &mut ThryvoCADStudio, x: f64, y: f64) {
     let _ = app.dispatch_command("REVIEWNOTE");
     let _ = app.dispatch_command(&format!("REVIEWNOTE_POINT_PICKED {x} {y} 0"));
 }
 
-fn notes_in(app: &OpenCADStudio) -> Vec<Insert> {
+fn notes_in(app: &ThryvoCADStudio) -> Vec<Insert> {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     doc.entities()
         .filter_map(|e| match e {
@@ -55,7 +55,7 @@ fn notes_in(app: &OpenCADStudio) -> Vec<Insert> {
         .collect()
 }
 
-fn undo_count(app: &OpenCADStudio) -> usize {
+fn undo_count(app: &ThryvoCADStudio) -> usize {
     let tab = app.active_tab;
     app.tabs[tab]
         .history
@@ -150,7 +150,7 @@ fn missing_name_is_asked_once_and_saved() {
 fn marker_scale_follows_the_zoom() {
     let mut app = app();
     let i = app.active_tab;
-    let place = |app: &mut OpenCADStudio, size: f64| {
+    let place = |app: &mut ThryvoCADStudio, size: f64| {
         app.tabs[i]
             .scene
             .view_state
@@ -183,7 +183,7 @@ fn sample_path() -> std::path::PathBuf {
         .join("sample.dwg")
 }
 
-fn set_note(app: &mut OpenCADStudio, index: usize, change: impl FnOnce(&mut Insert)) {
+fn set_note(app: &mut ThryvoCADStudio, index: usize, change: impl FnOnce(&mut Insert)) {
     let i = app.active_tab;
     let handle = {
         let doc = &app.tabs[i].scene.session.document;
@@ -295,7 +295,7 @@ fn an_older_dwg_save_lists_the_review_notes() {
 // ── Existing notes: replies, status, raw text, double-click ─────────────
 
 /// Places a note through the dialog and gives its handle.
-fn place(app: &mut OpenCADStudio, x: f64, text: &str) -> document::Handle {
+fn place(app: &mut ThryvoCADStudio, x: f64, text: &str) -> document::Handle {
     start_note(app, x, 0.0);
     type_text(app, text);
     let _ = app.on_review_note(ReviewNoteMsg::Commit);
@@ -313,7 +313,7 @@ fn place(app: &mut OpenCADStudio, x: f64, text: &str) -> document::Handle {
         .unwrap()
 }
 
-fn note_at(app: &OpenCADStudio, handle: document::Handle) -> Insert {
+fn note_at(app: &ThryvoCADStudio, handle: document::Handle) -> Insert {
     match app.tabs[app.active_tab]
         .scene
         .session
@@ -325,14 +325,14 @@ fn note_at(app: &OpenCADStudio, handle: document::Handle) -> Insert {
     }
 }
 
-fn open(app: &mut OpenCADStudio, handle: document::Handle) {
+fn open(app: &mut ThryvoCADStudio, handle: document::Handle) {
     app.open_review_note(crate::ui::window::review_note::ReviewNoteTarget::Existing(
         handle,
     ));
     assert_eq!(app.active_modal, Some(crate::app::ModalKind::ReviewNote));
 }
 
-fn commit(app: &mut OpenCADStudio) {
+fn commit(app: &mut ThryvoCADStudio) {
     let _ = app.on_review_note(ReviewNoteMsg::Commit);
     app.finish_all_pending_history();
 }
@@ -600,7 +600,7 @@ fn hand_edited_comment_is_shown_unchanged() {
     assert!(!state.entries[0].header.contains("Tester"));
 }
 
-fn select_only(app: &mut OpenCADStudio, handle: document::Handle) {
+fn select_only(app: &mut ThryvoCADStudio, handle: document::Handle) {
     let i = app.active_tab;
     app.tabs[i].scene.session.deselect_all();
     app.tabs[i].scene.select_entity(handle, true);
@@ -623,7 +623,7 @@ fn reviewnote_with_one_selected_note_opens_it() {
 
 /// A double-click on the left edge of the marker of `handle`.
 fn double_click_note(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     handle: document::Handle,
 ) -> Option<iced::Task<crate::app::Message>> {
     let i = app.active_tab;
@@ -755,7 +755,7 @@ fn the_card_edit_button_opens_the_dialog() {
 // ── The card folds away on a click outside it ──────────────────────────
 
 /// A press on the canvas at the screen point of `world`.
-fn press_at(app: &mut OpenCADStudio, world: glam::DVec3) {
+fn press_at(app: &mut ThryvoCADStudio, world: glam::DVec3) {
     let i = app.active_tab;
     let (width, height) = app.tabs[i].scene.selection.borrow().view.vp_size;
     let bounds = iced::Rectangle {
@@ -777,7 +777,7 @@ fn press_at(app: &mut OpenCADStudio, world: glam::DVec3) {
 }
 
 /// The middle of the marker of `handle`.
-fn marker_middle(app: &OpenCADStudio, handle: document::Handle) -> glam::DVec3 {
+fn marker_middle(app: &ThryvoCADStudio, handle: document::Handle) -> glam::DVec3 {
     let note = note_at(app, handle);
     glam::DVec3::new(
         note.insert_point.x + 0.5 * note.x_scale(),
@@ -892,7 +892,7 @@ fn selecting_the_note_again_opens_the_card() {
 // ── Resolved notes: dimmed, and hidden on request ──────────────────────
 
 /// The colour the marker of `handle` draws in.
-fn marker_color(app: &OpenCADStudio, handle: document::Handle) -> [f32; 4] {
+fn marker_color(app: &ThryvoCADStudio, handle: document::Handle) -> [f32; 4] {
     let scene = &app.tabs[app.active_tab].scene;
     scene
         .entity_wires()
@@ -902,7 +902,7 @@ fn marker_color(app: &OpenCADStudio, handle: document::Handle) -> [f32; 4] {
         .expect("the marker draws")
 }
 
-fn resolve(app: &mut OpenCADStudio, handle: document::Handle) {
+fn resolve(app: &mut ThryvoCADStudio, handle: document::Handle) {
     open(app, handle);
     let _ = app.on_review_note(ReviewNoteMsg::ToggleStatus);
     commit(app);
@@ -1028,7 +1028,7 @@ fn a_drawing_without_notes_has_no_resolved_set() {
 
 /// The sample drawing opened through the real open path (read and prepared
 /// off the UI thread), with the hide option as given.
-fn open_sample(hide: bool) -> (OpenCADStudio, Vec<document::Handle>) {
+fn open_sample(hide: bool) -> (ThryvoCADStudio, Vec<document::Handle>) {
     let folder = tempfile::tempdir().unwrap();
     let path = folder.path().join("sample.dwg");
     std::fs::copy(sample_path(), &path).unwrap();

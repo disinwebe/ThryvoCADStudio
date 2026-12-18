@@ -4,7 +4,7 @@ use super::*;
 use crate::ui::properties::PropMsg;
 use crate::ui::messages::MTextMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_mtext(&mut self, msg: MTextMsg) -> Task<Message> {
         match msg {
             MTextMsg::Edit(action) => {

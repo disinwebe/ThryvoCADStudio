@@ -2,9 +2,9 @@
 //! its grips — 0 each member's own, 1 one grip at the centre of the group's
 //! extents, 2 that grip and a box round the extents.
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// `GROUPDISPLAYMODE [value]`: a value outside 0–2 is refused and
     /// asked for again. Grips already shown keep their look until the
     /// selection is next made, as in the reference.
@@ -37,7 +37,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// `MATCHMODE [value]`: the properties MATCHPROP transfers, a profile
     /// value. Any whole number from 0 is kept as given; anything else is
     /// refused and asked for again.

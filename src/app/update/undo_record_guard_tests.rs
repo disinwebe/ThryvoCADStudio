@@ -11,11 +11,11 @@ use serde_json::json;
 use super::undo_record_guard::{
     begin_request, check, command_word, end, full_name, message_name, parse_known, request_name,
 };
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::ScriptMsg;
 
-fn app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
@@ -25,13 +25,13 @@ fn names(list: &[&'static str]) -> HashSet<&'static str> {
 }
 
 /// A line from (1, 2, 0) to (7, 5, 0), added with no undo record.
-fn add_line_with_no_record(app: &mut OpenCADStudio) {
+fn add_line_with_no_record(app: &mut ThryvoCADStudio) {
     let i = app.active_tab;
     let line = Line::from_points(Vector3::new(1.0, 2.0, 0.0), Vector3::new(7.0, 5.0, 0.0));
     app.tabs[i].scene.add_entity(EntityType::Line(line));
 }
 
-fn undo_depth(app: &OpenCADStudio) -> usize {
+fn undo_depth(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].history.undo_stack.len()
 }
 

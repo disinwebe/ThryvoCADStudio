@@ -5,7 +5,7 @@
 //! Quick Select conditions as groups.
 
 use super::{
-    Message, OpenCADStudio, QSelectPropertyChoice, QSelectResult, QSelectScope, QSelectTarget,
+    Message, ThryvoCADStudio, QSelectPropertyChoice, QSelectResult, QSelectScope, QSelectTarget,
 };
 pub use crate::filter::dialog_state::{FilterBucket, FilterDialogState, FilterRow, FilterSeed};
 use crate::filter::{Condition, Filter, Group, Item, Match, Op};
@@ -323,7 +323,7 @@ impl crate::command::EntityPickOptions for FilterSampleCommand {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn on_filter_message(&mut self, msg: FilterMsg) -> Task<Message> {
         match msg {
             FilterMsg::PickObject => return self.filter_pick_object(),
@@ -1635,8 +1635,8 @@ mod tests {
     use document::entities::{Circle, Line};
     use document::types::Vector3;
 
-    fn app_with_objects() -> (OpenCADStudio, Vec<Handle>) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_objects() -> (ThryvoCADStudio, Vec<Handle>) {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         for name in ["FAL-KULSO", "AJTO"] {
@@ -1662,7 +1662,7 @@ mod tests {
         (app, handles)
     }
 
-    fn filter(app: &mut OpenCADStudio, msg: FilterMsg) {
+    fn filter(app: &mut ThryvoCADStudio, msg: FilterMsg) {
         let _ = app.update(Message::FilterDialog(msg));
     }
 
@@ -1774,7 +1774,7 @@ mod tests {
         let (mut app, handles) = app_with_objects();
         let i = app.active_tab;
         filter(&mut app, FilterMsg::Open(None));
-        let pick = |app: &mut OpenCADStudio, handle| {
+        let pick = |app: &mut ThryvoCADStudio, handle| {
             filter(app, FilterMsg::PickObject);
             assert!(app.dialogs.filter_dialog.is_none(), "the dialog steps aside");
             let result = app.tabs[i]
@@ -1835,10 +1835,10 @@ mod tests {
             .expect("picking")
             .on_entity_pick(handles[0], glam::DVec3::ZERO);
         let _ = app.apply_cmd_result(result);
-        let count = |app: &OpenCADStudio| {
+        let count = |app: &ThryvoCADStudio| {
             app.dialogs.filter_dialog.as_ref().unwrap().filter.items.len()
         };
-        let ticked_rows = |app: &OpenCADStudio| {
+        let ticked_rows = |app: &ThryvoCADStudio| {
             let sample = app.dialogs.filter_dialog.as_ref().unwrap().sample.as_ref().unwrap();
             sample.rows.iter().filter(|(_, t)| *t).count()
         };
@@ -1861,7 +1861,7 @@ mod tests {
         let (mut app, handles) = app_with_objects();
         let i = app.active_tab;
         filter(&mut app, FilterMsg::Open(None));
-        let pick = |app: &mut OpenCADStudio, handle| {
+        let pick = |app: &mut ThryvoCADStudio, handle| {
             filter(app, FilterMsg::PickObject);
             let result = app.tabs[i]
                 .active_cmd
@@ -1870,7 +1870,7 @@ mod tests {
                 .on_entity_pick(handle, glam::DVec3::ZERO);
             let _ = app.apply_cmd_result(result);
         };
-        let state = |app: &OpenCADStudio| app.dialogs.filter_dialog.as_ref().unwrap().filter.clone();
+        let state = |app: &ThryvoCADStudio| app.dialogs.filter_dialog.as_ref().unwrap().filter.clone();
         pick(&mut app, handles[0]);
         filter(&mut app, FilterMsg::Root(Match::Any));
         filter(&mut app, FilterMsg::SampleToggle(1));
@@ -1908,7 +1908,7 @@ mod tests {
         filter(&mut app, FilterMsg::Open(None));
         // From the top of the Live result panel to the footer buttons: the
         // dialog's height, whatever the screen position it is centred at.
-        let height = |app: &OpenCADStudio| {
+        let height = |app: &ThryvoCADStudio| {
             let mut ui = iced_test::Simulator::with_size(
                 iced::Settings::default(),
                 iced::Size::new(1600.0, 900.0),
@@ -2106,7 +2106,7 @@ mod tests {
     fn window_scope_in_quick_select_and_filter() {
         let (mut app, handles) = app_with_objects();
         let i = app.active_tab;
-        let pick = |app: &mut OpenCADStudio, picked: &[Handle]| {
+        let pick = |app: &mut ThryvoCADStudio, picked: &[Handle]| {
             for h in picked {
                 app.tabs[i].scene.select_entity(*h, false);
             }
@@ -3361,7 +3361,7 @@ mod view {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The FILTER dialog's content in its tool window (it floats: the
     /// drawing and the Layer Manager stay usable behind it).
     pub(super) fn filter_tool_content<'a>(

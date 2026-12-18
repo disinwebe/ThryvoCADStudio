@@ -7,9 +7,9 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Whether the in-place editor shows its floating toolbar now.
     pub(in crate::app) fn mtext_toolbar_shown(&self) -> bool {
         match self.prefs.mtext_toolbar {

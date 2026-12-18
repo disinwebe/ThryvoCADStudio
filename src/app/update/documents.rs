@@ -26,7 +26,7 @@ use crate::ui::window::xref_manager::XrefMsg;
 // ── file_open ──
 // How the application handles `FileOpenMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_file_open(&mut self, msg: FileOpenMsg) -> Task<Message> {
         match msg {
             FileOpenMsg::OpenFile => self.on_open_file(),
@@ -241,7 +241,7 @@ impl OpenCADStudio {
 // ── file_import ──
 // How the application handles `FileImportMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_file_import(&mut self, msg: FileImportMsg) -> Task<Message> {
         match msg {
             FileImportMsg::InsertObjectResult(Ok(image)) => {
@@ -412,7 +412,7 @@ impl OpenCADStudio {
 // ── document_file ──
 // How the application handles `DocumentFileMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_document_file(&mut self, msg: DocumentFileMsg) -> Task<Message> {
         match msg {
             #[cfg(not(target_arch = "wasm32"))]
@@ -668,7 +668,7 @@ impl OpenCADStudio {
 // ── save ──
 // How the application handles `SaveMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_save(&mut self, msg: SaveMsg) -> Task<Message> {
         match msg {
             SaveMsg::File => self.on_save_file(),
@@ -732,7 +732,7 @@ impl OpenCADStudio {
 // ── save_warning ──
 // How the application handles `SaveWarningMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_save_warning(&mut self, msg: SaveWarningMsg) -> Task<Message> {
         match msg {
             SaveWarningMsg::AecDropSameVersion => self.on_aec_drop_same_version(),
@@ -756,7 +756,7 @@ impl OpenCADStudio {
 // ── recovery ──
 // How the application handles `RecoveryMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_recovery(&mut self, msg: RecoveryMsg) -> Task<Message> {
         match msg {
             RecoveryMsg::Close => {
@@ -956,7 +956,7 @@ impl OpenCADStudio {
 // ── unsaved_dialog ──
 // How the application handles `UnsavedDialogMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_unsaved_dialog(&mut self, msg: UnsavedDialogMsg) -> Task<Message> {
         match msg {
             // ── Unsaved-changes dialog ────────────────────────────────────
@@ -974,7 +974,7 @@ impl OpenCADStudio {
 // ── external_change ──
 // How the application handles `ExternalChangeMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_external_change(&mut self, msg: ExternalChangeMsg) -> Task<Message> {
         match msg {
             #[cfg(not(target_arch = "wasm32"))]
@@ -995,7 +995,7 @@ impl OpenCADStudio {
 // ── file_association ──
 // How the application handles `FileAssociationMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_file_association(&mut self, msg: FileAssociationMsg) -> Task<Message> {
         match msg {
             FileAssociationMsg::Yes => {
@@ -1030,7 +1030,7 @@ impl OpenCADStudio {
 // ── recent ──
 // How the application handles `RecentMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_recent(&mut self, msg: RecentMsg) -> Task<Message> {
         match msg {
             RecentMsg::Remove(path) => {
@@ -1063,7 +1063,7 @@ impl OpenCADStudio {
 // ── thumbnail_capture ──
 // How the application handles `ThumbnailCaptureMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_thumbnail_capture(&mut self, msg: ThumbnailCaptureMsg) -> Task<Message> {
         match msg {
             ThumbnailCaptureMsg::Frame => self.on_thumbnail_capture_frame(),
@@ -1078,7 +1078,7 @@ impl OpenCADStudio {
 // ── model_exchange ──
 // How the application handles `ModelExchangeMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_model_exchange(&mut self, msg: ModelExchangeMsg) -> Task<Message> {
         match msg {
             ModelExchangeMsg::StlExport => {
@@ -1326,7 +1326,7 @@ impl OpenCADStudio {
 // ── script ──
 // How the application handles `ScriptMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_script(&mut self, msg: ScriptMsg) -> Task<Message> {
         match msg {
             ScriptMsg::Line(line) => self.feed_script_line(&line),
@@ -1344,7 +1344,7 @@ impl OpenCADStudio {
 // ── history ──
 // How the application handles `HistoryMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_history(&mut self, msg: HistoryMsg) -> Task<Message> {
         match msg {
             HistoryMsg::Undo => {
@@ -1413,7 +1413,7 @@ fn read_embedded_image_file(
     crate::io::ole_embed::EmbeddedImage::from_file(path)
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn start_image_attach_command(
         &mut self,
         i: usize,
@@ -1651,7 +1651,7 @@ impl OpenCADStudio {
 // ── pdf ──
 // How the application handles `PdfMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_pdf(&mut self, msg: PdfMsg) -> Task<Message> {
         match msg {
             PdfMsg::AttachPick => Task::perform(
@@ -1725,7 +1725,7 @@ impl OpenCADStudio {
 // ── xref ──
 // How the application handles `XrefMsg`, the messages of `crate::ui::window::xref_manager`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_xref(&mut self, msg: XrefMsg) -> Task<Message> {
         let Some(msg) = self.xref_ui.edit(msg) else {
             return Task::none();

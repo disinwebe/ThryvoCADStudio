@@ -76,7 +76,7 @@ fn xy_parameter_prompts_for_grip_count_and_places_an_automatic_label() {
     begin(&mut app, reference);
     let i = app.active_tab;
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-    let parameters = |app: &OpenCADStudio| -> Vec<Handle> {
+    let parameters = |app: &ThryvoCADStudio| -> Vec<Handle> {
         crate::scene::block_distance_parameter::parameters(&app.tabs[i].scene.session.document, definition)
             .into_iter()
             .map(|parameter| parameter.handle)
@@ -155,7 +155,7 @@ fn xy_parameter_stores_endpoint_distances_and_reads_typed_points_absolutely() {
     begin(&mut app, reference);
     let i = app.active_tab;
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-    let values = |app: &OpenCADStudio| -> ([f64; 2], Vector3, Vector3) {
+    let values = |app: &ThryvoCADStudio| -> ([f64; 2], Vector3, Vector3) {
         let parameters = crate::scene::block_distance_parameter::parameters(
             &app.tabs[i].scene.session.document,
             definition,
@@ -332,7 +332,7 @@ fn point_parameter_options_reach_the_placed_parameter() {
     let (mut app, reference) = fixture();
     begin(&mut app, reference);
     let i = app.active_tab;
-    let prompt = |app: &OpenCADStudio| app.tabs[i].active_cmd.as_ref().unwrap().prompt();
+    let prompt = |app: &ThryvoCADStudio| app.tabs[i].active_cmd.as_ref().unwrap().prompt();
     let _ = app.dispatch_command("BPARAMETER POINT");
     assert_eq!(
         prompt(&app),

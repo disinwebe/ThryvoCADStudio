@@ -1,5 +1,5 @@
 //! Named-parameter table editor using buffered `(name, formula)` rows.
-//! edited in a working buffer (`OpenCADStudio::named_parameter_editor_rows`)
+//! edited in a working buffer (`ThryvoCADStudio::named_parameter_editor_rows`)
 //! and committed to `Scene::named_parameters` only on Apply or Save — matching
 //! the alias editor's "closing discards unapplied edits" convention, which
 //! suits a formula table even better: `ParameterTable::set` validates (and

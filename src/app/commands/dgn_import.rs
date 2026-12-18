@@ -167,7 +167,7 @@ fn route(path: &str, format: Option<usize>) -> Result<Route, String> {
     Err(not_dgn)
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// IMPORT, DGNIMPORT and -DGNIMPORT; `None` defers to the other
     /// families.
     pub(super) fn dispatch_import(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
@@ -1389,7 +1389,7 @@ pub(in crate::app) fn read_reference_drawings(
 }
 
 /// An import into a new drawing, built where the caller runs it (a worker,
-/// see [`OpenCADStudio::build_dgn_import`]): the converted objects placed
+/// see [`ThryvoCADStudio::build_dgn_import`]): the converted objects placed
 /// into `base`, the document the new drawing starts with, as they are
 /// placed on the UI thread; then the scene caches and the first Model view
 /// on `background` prepared as an open prepares them.
@@ -1705,7 +1705,7 @@ mod dgn_dialog_tests {
             existing_reference: crate::modules::insert::dgn_import::ExistingReference::Prompt,
             code_page: Some(1250),
         });
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.dialogs.import_dialogs.dgn = Some(stub_dialog());
 
         let _ = app.update_import_dialog(ImportDialogMsg::DgnCodePage(
@@ -1721,7 +1721,7 @@ mod dgn_dialog_tests {
         let _ = app.update_import_dialog(ImportDialogMsg::DgnOk);
         assert_eq!(dgn_import::settings().code_page, None);
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.dialogs.import_dialogs.dgn = Some(stub_dialog());
         let _ = app.update_import_dialog(ImportDialogMsg::DgnCodePage(
             crate::modules::insert::dgn_import::code_page_label(Some(1250)),
@@ -1747,8 +1747,8 @@ mod dgn_worker_tests {
     use super::*;
     use crate::modules::insert::dgn_import::{test_files, ExistingReference, PreparedImport};
 
-    fn app_with_new_drawing() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_new_drawing() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -1786,7 +1786,7 @@ mod dgn_worker_tests {
         }
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .last()
@@ -1794,7 +1794,7 @@ mod dgn_worker_tests {
             .unwrap_or_default()
     }
 
-    fn lines(app: &OpenCADStudio, i: usize) -> usize {
+    fn lines(app: &ThryvoCADStudio, i: usize) -> usize {
         app.tabs[i]
             .scene
             .session.document
@@ -2110,7 +2110,7 @@ mod dgn_worker_tests {
 
     /// The read of an import into a new drawing, ended: the drawing it goes
     /// into, and the task that builds it.
-    fn read_into_a_new_drawing(app: &mut OpenCADStudio, name: &str) -> (usize, Task<Message>) {
+    fn read_into_a_new_drawing(app: &mut ThryvoCADStudio, name: &str) -> (usize, Task<Message>) {
         let path = v7_file(name);
         let request = request(&path, false);
         let prepared = dgn_import::prepare_import(&request).expect("read");
@@ -2199,7 +2199,7 @@ mod dgn_worker_tests {
         assert_eq!(lines(&app, app.active_tab), 1);
     }
 
-    fn window(app: &mut OpenCADStudio, path: &str) {
+    fn window(app: &mut ThryvoCADStudio, path: &str) {
         let task = app.read_dgn_for_dialog(path, DgnReadFrom::DgnImport);
         app.drive_headless_task(task).expect("the read task");
         assert!(app.dialogs.import_dialogs.dgn.is_some());
@@ -2326,7 +2326,7 @@ mod dgn_worker_tests {
     }
 
     /// The layers that a reference brought into the drawing.
-    fn reference_layers(app: &OpenCADStudio, i: usize) -> usize {
+    fn reference_layers(app: &ThryvoCADStudio, i: usize) -> usize {
         app.tabs[i]
             .scene
             .session.document
@@ -2349,7 +2349,7 @@ mod dgn_worker_tests {
         let mut translate = request(&v7_file("written"), true);
         translate.references = ReferenceMode::Translate;
         let task = app.run_dgn_import_with(i, translate, with_a_reference);
-        let message = OpenCADStudio::first_task_message(task);
+        let message = ThryvoCADStudio::first_task_message(task);
         let written = folder.join("site-Default.dwg");
         let on_worker = written.is_file();
         let _ = std::fs::remove_dir_all(&folder);
@@ -2402,8 +2402,8 @@ mod dgn_prompt_read_tests {
     use crate::command::StepInput;
     use crate::modules::insert::dgn_import::test_files;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -2421,7 +2421,7 @@ mod dgn_prompt_read_tests {
         path
     }
 
-    fn prompt(app: &OpenCADStudio, i: usize) -> String {
+    fn prompt(app: &ThryvoCADStudio, i: usize) -> String {
         app.tabs[i]
             .active_cmd
             .as_ref()
@@ -2429,7 +2429,7 @@ mod dgn_prompt_read_tests {
             .unwrap_or_default()
     }
 
-    fn history(app: &OpenCADStudio) -> String {
+    fn history(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .iter()
@@ -2438,7 +2438,7 @@ mod dgn_prompt_read_tests {
             .join("\n")
     }
 
-    fn at_file_name(app: &mut OpenCADStudio) {
+    fn at_file_name(app: &mut ThryvoCADStudio) {
         let _ = app.update(Message::Command("-DGNIMPORT".to_string()));
         assert_eq!(
             prompt(app, app.active_tab),

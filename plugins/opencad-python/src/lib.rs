@@ -1,4 +1,4 @@
-//! Python scripting plugin for Open CAD Studio.
+//! Python scripting plugin for ThryvoCAD Studio.
 //!
 //! Phase 1.2 of `ROADMAP.md`: a read-only `ocs` module (`ocs.selection()`,
 //! `ocs.get(handle)`) plus `PY_EVAL <expr>` to evaluate one inline Python
@@ -27,7 +27,7 @@ static MANIFEST: PluginManifest = PluginManifest {
     id: PLUGIN_ID,
     name: "Python Scripting",
     version: env!("CARGO_PKG_VERSION"),
-    description: "Embedded Python scripting (RustPython) for Open CAD Studio.",
+    description: "Embedded Python scripting (RustPython) for ThryvoCAD Studio.",
     api_version: ApiVersion::CURRENT,
     ribbon_order: 60,
     xdata_apps: &[],

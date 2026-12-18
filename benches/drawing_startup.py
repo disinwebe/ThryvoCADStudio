@@ -40,10 +40,10 @@ def graphics_settings_path(env: dict[str, str], system: str) -> Path:
     if "OCS_GPU_SENTINEL_DIR" in env:
         return Path(env["OCS_GPU_SENTINEL_DIR"]) / "graphics.json"
     if system == "Windows":
-        return Path(env["APPDATA"]) / "OpenCADStudio" / "graphics.json"
+        return Path(env["APPDATA"]) / "ThryvoCADStudio" / "graphics.json"
     if system == "Darwin":
-        return Path.home() / "Library" / "Application Support" / "OpenCADStudio" / "graphics.json"
-    return Path(env.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "OpenCADStudio" / "graphics.json"
+        return Path.home() / "Library" / "Application Support" / "ThryvoCADStudio" / "graphics.json"
+    return Path(env.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "ThryvoCADStudio" / "graphics.json"
 
 
 def sha256(path: Path) -> str:

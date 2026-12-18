@@ -1,7 +1,7 @@
 use super::*;
 
 use super::background_task;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::futures::StreamExt;
 use iced::Task;
 use crate::ui::messages::BackgroundMsg;
@@ -38,7 +38,7 @@ fn worker_panic_becomes_a_failure_message() {
 
 #[test]
 fn worker_panic_is_reported_on_the_command_line() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let task = background_task(
         "STL export",
         || panic!("worker exploded"),
@@ -89,7 +89,7 @@ fn a_running_job_is_listed_until_its_result_is_processed() {
     assert!(crate::app::background_jobs::global().any_running());
 
     release.send(()).unwrap();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.drive_headless_task(task)
         .expect("task drives headlessly");
     assert!(
@@ -103,7 +103,7 @@ fn a_panicking_job_is_not_left_listed() {
     let label = "HEADLESS_JOB_PANIC";
     let task = background_task(label, || panic!("worker exploded"), |()| Message::Noop);
     assert!(listed(label, crate::app::background_jobs::SHOW_AFTER));
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.drive_headless_task(task)
         .expect("task drives headlessly");
     assert!(!listed(label, std::time::Duration::from_secs(60)));

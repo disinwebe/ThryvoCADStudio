@@ -19,7 +19,7 @@ use crate::scene::model::object::{
     BlockParameterComponent, BlockParameterKey, GripDef, GripShape, PropValue, Property,
 };
 
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 
 /// Sentinel grip id for the visibility (lookup) grip, distinct from any
 /// entity's own grip ids so the click handler routes it to the dropdown.
@@ -143,7 +143,7 @@ fn visibility_label(parameter: &BlockVisibilityParameter) -> String {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn apply_table_row(&mut self, insert: Handle, row: usize) {
         let i = self.active_tab;
         if self.reject_locked_edit(i, insert) {

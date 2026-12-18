@@ -2,7 +2,7 @@
 //! constraint: after the sides and the dimension line location, the host
 //! offers the corner or span it measured and takes the typed number — which
 //! is what actually moves the geometry.
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::command::StepInput;
 use crate::scene::parametric_constraints::{
     ConstraintKind, ParametricScope, DYNAMIC_DIMENSION_LAYER,
@@ -13,7 +13,7 @@ use glam::DVec3;
 /// Whole degrees for the corner's own label: the current dimension style's
 /// angular precision is what a dynamic angle prints through, so the fixtures
 /// pin it instead of trusting the default.
-fn pin_whole_degrees(app: &mut OpenCADStudio, tab: usize) {
+fn pin_whole_degrees(app: &mut ThryvoCADStudio, tab: usize) {
     let current = app.tabs[tab]
         .scene
         .session.document
@@ -36,8 +36,8 @@ fn pin_whole_degrees(app: &mut OpenCADStudio, tab: usize) {
 }
 
 /// Two lines out of the origin, the second at 45° to the first.
-fn two_lines() -> (OpenCADStudio, usize, Handle, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn two_lines() -> (ThryvoCADStudio, usize, Handle, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 50,0"}"#);
     let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 30,30"}"#);
@@ -59,8 +59,8 @@ fn two_lines() -> (OpenCADStudio, usize, Handle, Handle) {
 }
 
 /// Circles at the given centres, each with the given radius.
-fn circles(at: &[&str], radius: &str) -> (OpenCADStudio, usize, Vec<Handle>) {
-    let mut app = OpenCADStudio::new_for_test();
+fn circles(at: &[&str], radius: &str) -> (ThryvoCADStudio, usize, Vec<Handle>) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     for centre in at {
         let _ = app.automation_op(&format!(
@@ -83,12 +83,12 @@ fn circles(at: &[&str], radius: &str) -> (OpenCADStudio, usize, Vec<Handle>) {
 }
 
 /// One circle at `centre` with `radius`.
-fn circle_at(centre: &str, radius: &str) -> (OpenCADStudio, usize, Handle) {
+fn circle_at(centre: &str, radius: &str) -> (ThryvoCADStudio, usize, Handle) {
     let (app, i, drawn) = circles(&[centre], radius);
     (app, i, drawn[0])
 }
 
-fn prompt(app: &OpenCADStudio, tab: usize) -> String {
+fn prompt(app: &ThryvoCADStudio, tab: usize) -> String {
     app.tabs[tab]
         .active_cmd
         .as_ref()
@@ -96,7 +96,7 @@ fn prompt(app: &OpenCADStudio, tab: usize) -> String {
         .expect("the command is still asking")
 }
 
-fn line_ends(app: &OpenCADStudio, tab: usize, handle: Handle) -> (DVec3, DVec3) {
+fn line_ends(app: &ThryvoCADStudio, tab: usize, handle: Handle) -> (DVec3, DVec3) {
     match app.tabs[tab].scene.session.document.get_entity(handle) {
         Some(EntityType::Line(line)) => (
             DVec3::new(line.start.x, line.start.y, line.start.z),
@@ -106,7 +106,7 @@ fn line_ends(app: &OpenCADStudio, tab: usize, handle: Handle) -> (DVec3, DVec3) 
     }
 }
 
-fn circle_state(app: &OpenCADStudio, tab: usize, handle: Handle) -> (DVec3, f64) {
+fn circle_state(app: &ThryvoCADStudio, tab: usize, handle: Handle) -> (DVec3, f64) {
     match app.tabs[tab].scene.session.document.get_entity(handle) {
         Some(EntityType::Circle(circle)) => (
             DVec3::new(circle.center.x, circle.center.y, circle.center.z),
@@ -134,14 +134,14 @@ fn corner_is(actual: f64, expected: f64) -> bool {
 }
 
 /// The distance between a line's ends.
-fn length(app: &OpenCADStudio, tab: usize, handle: Handle) -> f64 {
+fn length(app: &ThryvoCADStudio, tab: usize, handle: Handle) -> f64 {
     let (start, end) = line_ends(app, tab, handle);
     (end - start).length()
 }
 
 /// What a dynamic dimension shows: its text, its layer and its colour.
 fn label(
-    app: &OpenCADStudio,
+    app: &ThryvoCADStudio,
     tab: usize,
     handle: Handle,
 ) -> (Option<String>, String, document::types::Color) {
@@ -158,7 +158,7 @@ fn label(
     )
 }
 
-fn constraints(app: &OpenCADStudio, tab: usize) -> Vec<(ConstraintKind, String)> {
+fn constraints(app: &ThryvoCADStudio, tab: usize) -> Vec<(ConstraintKind, String)> {
     app.tabs[tab]
         .scene
         .parametric_constraint_set(ParametricScope::ModelSpace)
@@ -191,7 +191,7 @@ fn signed_angle(first: (DVec3, DVec3), second: (DVec3, DVec3)) -> f64 {
 }
 
 /// Both sides and the dimension line location, up to the value prompt.
-fn walk_to_the_angular_prompt(app: &mut OpenCADStudio, first: Handle, second: Handle) {
+fn walk_to_the_angular_prompt(app: &mut ThryvoCADStudio, first: Handle, second: Handle) {
     let _ = app.dispatch_command("DCANGULAR");
     let _ = app.feed_command(StepInput::EntityPick(first, DVec3::new(25.0, 0.0, 0.0)));
     let _ = app.feed_command(StepInput::EntityPick(second, DVec3::new(15.0, 15.0, 0.0)));
@@ -393,7 +393,7 @@ fn a_solve_mode_of_zero_edits_the_corner_by_resizing_it() {
 /// moment it exists, not only once a save bakes one, and prints the value it
 /// was created with.
 fn assert_created_label_is_a_complete_record(
-    app: &OpenCADStudio,
+    app: &ThryvoCADStudio,
     tab: usize,
     dimension: Handle,
     value: f64,
@@ -433,7 +433,7 @@ fn assert_created_label_is_a_complete_record(
     );
 }
 
-fn created_label(app: &OpenCADStudio, tab: usize) -> Handle {
+fn created_label(app: &ThryvoCADStudio, tab: usize) -> Handle {
     let dimensions = &app.tabs[tab]
         .scene
         .parametric_constraint_set(ParametricScope::ModelSpace)

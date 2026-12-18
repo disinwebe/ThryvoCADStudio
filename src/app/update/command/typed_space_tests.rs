@@ -1,4 +1,4 @@
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::entities::entry::{set_entry_conventions, EntryConventions};
 use crate::ui::command_line::CommandLineMsg;
 use document::EntityType;
@@ -15,8 +15,8 @@ fn space_types_a_space(on: bool) {
 
 /// LINE in a drawing in millimetres, after its first point at the origin,
 /// the cursor along +X, dynamic input off.
-fn line_after_first_point(space_typed: bool) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn line_after_first_point(space_typed: bool) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     // After the app is made: making it applies the default settings.
     space_types_a_space(space_typed);
     let _ = app.automation_op(r#"{"op":"new"}"#);
@@ -34,7 +34,7 @@ fn line_after_first_point(space_typed: bool) -> OpenCADStudio {
 
 /// Type `text` into the focused command line one key at a time: the field
 /// reports its whole text after each key.
-fn type_keys(app: &mut OpenCADStudio, text: &str) {
+fn type_keys(app: &mut ThryvoCADStudio, text: &str) {
     let mut typed = String::new();
     for c in text.chars() {
         typed.push(c);
@@ -42,11 +42,11 @@ fn type_keys(app: &mut OpenCADStudio, text: &str) {
     }
 }
 
-fn submit(app: &mut OpenCADStudio) {
+fn submit(app: &mut ThryvoCADStudio) {
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
-fn line_ends(app: &OpenCADStudio) -> Vec<DVec3> {
+fn line_ends(app: &ThryvoCADStudio) -> Vec<DVec3> {
     let i = app.active_tab;
     app.tabs[i]
         .scene

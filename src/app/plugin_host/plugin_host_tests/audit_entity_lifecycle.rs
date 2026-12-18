@@ -823,7 +823,7 @@ fn audit_python_insert_creation_rules_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let mut records = std::collections::BTreeMap::new();

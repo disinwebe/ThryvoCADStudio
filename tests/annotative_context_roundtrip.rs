@@ -14,7 +14,7 @@ mod common;
 
 use crate::common::read_optional_env_fixture;
 use document::objects::ObjectType;
-use OpenCADStudio::io;
+use ThryvoCADStudio::io;
 
 const GOLDEN_ENV: &str = "OCS_GOLDEN_DWG";
 const GOLDEN_WHAT: &str = "the annotative DWG golden (0718-mbmdmc.dwg)";

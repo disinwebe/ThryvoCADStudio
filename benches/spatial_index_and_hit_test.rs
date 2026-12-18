@@ -16,13 +16,13 @@ use document::{EntityType, Handle};
 use glam::{DVec3, EulerRot, Mat4, Quat};
 use iced::{Point as ScreenPoint, Rectangle};
 
-use OpenCADStudio::modules::draw::modify::entity_index::ModifyEntityIndex;
-use OpenCADStudio::modules::draw::modify::trim::TrimAabbIndex;
-use OpenCADStudio::scene::model::wire_model::{SnapHint, WireExtras, WireGeom, WireModel};
-use OpenCADStudio::scene::pick::interaction_index::InteractionIndex;
-use OpenCADStudio::scene::pick::quadtree::QuadTree;
-use OpenCADStudio::scene::view::camera::{Camera, Projection};
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::modules::draw::modify::entity_index::ModifyEntityIndex;
+use ThryvoCADStudio::modules::draw::modify::trim::TrimAabbIndex;
+use ThryvoCADStudio::scene::model::wire_model::{SnapHint, WireExtras, WireGeom, WireModel};
+use ThryvoCADStudio::scene::pick::interaction_index::InteractionIndex;
+use ThryvoCADStudio::scene::pick::quadtree::QuadTree;
+use ThryvoCADStudio::scene::view::camera::{Camera, Projection};
+use ThryvoCADStudio::scene::Scene;
 
 #[path = "support/harness.rs"]
 mod harness;
@@ -260,7 +260,7 @@ fn build_3d_solid_scene_fixture() -> (Scene, Mat4, DVec3, Rectangle, Vec<ScreenP
 
 fn main() {
     let mut runner = BenchmarkRunner::new(
-        "OpenCADStudio 2D/3D Spatial Indexing & Hit-Testing Benchmark",
+        "ThryvoCADStudio 2D/3D Spatial Indexing & Hit-Testing Benchmark",
         "spatial_index_metrics.json",
     );
 

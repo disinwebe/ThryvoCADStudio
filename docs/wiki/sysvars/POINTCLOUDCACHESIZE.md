@@ -10,4 +10,4 @@ related: POINTCLOUDPOINTMAX
 Accepted values are whole numbers from 0 to 32000. A value outside the range ends the command.
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet.
+- Stored with the drawing; it does not change anything in ThryvoCAD Studio yet.

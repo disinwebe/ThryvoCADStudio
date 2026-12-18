@@ -10,10 +10,10 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::window::anno_scale_prompt::{AnnoScaleMsg, AnnoScalePrompt};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The command just started makes an annotative object with the current
     /// style: ask for the annotation scale, once per session.
     pub(super) fn ask_annotation_scale_if_first(&mut self) {

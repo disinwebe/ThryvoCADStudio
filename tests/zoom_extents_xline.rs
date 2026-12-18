@@ -3,7 +3,7 @@
 use document::entities::{Line, XLine};
 use document::types::Vector3;
 use document::EntityType;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 fn add_rect(scene: &mut Scene) {
     let corners = [

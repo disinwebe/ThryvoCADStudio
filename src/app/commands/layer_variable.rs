@@ -3,7 +3,7 @@
 //! viewports go on. Kept in the drawing's variable dictionary; "." (or
 //! empty) means the current layer.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::Task;
 
 // The system variables answered here, for HELP, the `VAR` badge and
@@ -30,7 +30,7 @@ pub(crate) fn command_layer_variable(command: &str) -> Option<&'static str> {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The layer variable `name` of drawing `i`, `None` for the current layer.
     pub(crate) fn layer_variable(&self, i: usize, name: &str) -> Option<String> {
         crate::io::drawing_variable(&self.tabs[i].scene.session.document, name)
@@ -98,11 +98,11 @@ inventory::submit!(crate::app::commands::AppCommandFamily {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
     #[test]
     fn hatchlayer_with_an_illegal_name_uses_the_current_layer() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let i = app.active_tab;
         let _ = app.dispatch_layer_variable("HATCHLAYER bad/name", i);
         let current = app.tabs[i].active_layer.clone();
@@ -116,7 +116,7 @@ mod tests {
 
     #[test]
     fn hatchlayer_change_is_undoable() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let i = app.active_tab;
         let _ = app.dispatch_layer_variable("HATCHLAYER Walls", i);
         assert_eq!(

@@ -13,4 +13,4 @@ related: DIMASSOC
 | 1 | On |
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet. Use [`DIMASSOC`](DIMASSOC-System-Variable) to control dimension associativity.
+- Stored with the drawing; it does not change anything in ThryvoCAD Studio yet. Use [`DIMASSOC`](DIMASSOC-System-Variable) to control dimension associativity.

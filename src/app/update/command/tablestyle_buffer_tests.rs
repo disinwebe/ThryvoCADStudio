@@ -2,11 +2,11 @@ use super::*;
 
 // #53: New/Copy/Delete must reload Table/MLine buffers (no stale edits
 // into the fresh style), and cell text-style typos must not persist.
-use crate::app::{OpenCADStudio, StyleKind};
+use crate::app::{ThryvoCADStudio, StyleKind};
 
 #[test]
 fn table_new_reloads_cell_buffers() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.table_style_dialog.ts_cell_height = "STALE_SENTINEL".to_string();
     let _ = app.style_new(StyleKind::Table);
@@ -17,7 +17,7 @@ fn table_new_reloads_cell_buffers() {
 }
 
 /// The names of the drawing's table and multiline styles.
-fn table_and_mline_style_names(app: &OpenCADStudio) -> Vec<String> {
+fn table_and_mline_style_names(app: &ThryvoCADStudio) -> Vec<String> {
     use document::objects::ObjectType;
     let mut names: Vec<String> = app.tabs[app.active_tab]
         .scene
@@ -39,7 +39,7 @@ fn table_and_mline_style_names(app: &OpenCADStudio) -> Vec<String> {
 #[test]
 fn new_and_copied_table_and_mline_styles_survive_save_and_open() {
     for extension in ["dxf", "dwg"] {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_command_line("TABLESTYLE NEW LEDGER");
         let _ = app.run_command_line("MLSTYLE NEW RAILS");
@@ -58,7 +58,7 @@ fn new_and_copied_table_and_mline_styles_survive_save_and_open() {
         let path = path.to_string_lossy().to_string();
         let saved = app.automation_op(&serde_json::json!({"op":"save","path":path}).to_string());
         assert_eq!(saved["ok"], true, "{extension}: the save reported success: {saved}");
-        let mut reopened = OpenCADStudio::new_for_test();
+        let mut reopened = ThryvoCADStudio::new_for_test();
         let opened = reopened.automation_op(&serde_json::json!({"op":"open","path":path}).to_string());
         assert_eq!(opened["ok"], true, "{extension}: the open reported success: {opened}");
 

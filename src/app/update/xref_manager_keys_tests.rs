@@ -1,6 +1,6 @@
 //! Up and Down in the External References list after a click in it.
 
-use crate::app::{ArrowKey, Message, OpenCADStudio};
+use crate::app::{ArrowKey, Message, ThryvoCADStudio};
 use crate::ui::list_keys::ListView;
 use crate::ui::messages::ViewportMsg;
 use crate::ui::window::xref_manager::{XrefMsg, XrefRowId};
@@ -9,9 +9,9 @@ use document::Handle;
 /// A drawing with the images `a.png`, `b.png` and `c.png`, and the External
 /// References palette open, sorted by name (the scan does not keep the
 /// drawing's order); the image entity of each.
-fn app_with_images() -> (OpenCADStudio, Vec<Handle>) {
+fn app_with_images() -> (ThryvoCADStudio, Vec<Handle>) {
     use document::objects::{ImageDefinition, ObjectType};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let mut images = Vec::new();
     for name in ["a.png", "b.png", "c.png"] {
@@ -36,7 +36,7 @@ fn app_with_images() -> (OpenCADStudio, Vec<Handle>) {
     (app, images)
 }
 
-fn row(app: &OpenCADStudio, saved_path: &str) -> XrefRowId {
+fn row(app: &ThryvoCADStudio, saved_path: &str) -> XrefRowId {
     let entry = app
         .xref_ui
         .xref_manager
@@ -47,7 +47,7 @@ fn row(app: &OpenCADStudio, saved_path: &str) -> XrefRowId {
     XrefRowId::of(entry.key, &entry.saved_path)
 }
 
-fn click(app: &mut OpenCADStudio, saved_path: &str) {
+fn click(app: &mut ThryvoCADStudio, saved_path: &str) {
     let row = row(app, saved_path);
     let _ = app.update(Message::Xref(XrefMsg::ManagerSelect(row)));
 }
@@ -61,7 +61,7 @@ fn arrow(direction: ArrowKey) -> Message {
 }
 
 /// The saved paths of the selected rows.
-fn selected(app: &OpenCADStudio) -> Vec<&str> {
+fn selected(app: &ThryvoCADStudio) -> Vec<&str> {
     let panel = &app.xref_ui.xref_manager;
     let mut paths: Vec<&str> = panel
         .selected
@@ -72,7 +72,7 @@ fn selected(app: &OpenCADStudio) -> Vec<&str> {
     paths
 }
 
-fn highlighted(app: &OpenCADStudio) -> Vec<Handle> {
+fn highlighted(app: &ThryvoCADStudio) -> Vec<Handle> {
     app.tabs[app.active_tab]
         .scene
         .box_hover_highlights()
@@ -148,7 +148,7 @@ fn the_list_scrolls_to_keep_the_reached_reference_in_view() {
         height: 40.0,
         content: 80.0,
     })));
-    let offset = |app: &OpenCADStudio| app.xref_ui.xref_manager.list_view.unwrap().offset;
+    let offset = |app: &ThryvoCADStudio| app.xref_ui.xref_manager.list_view.unwrap().offset;
     let _ = app.update(arrow(ArrowKey::Down));
     assert!(
         offset(&app) > 0.0,

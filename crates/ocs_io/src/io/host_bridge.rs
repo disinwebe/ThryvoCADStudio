@@ -211,7 +211,7 @@ mod web {
                         return;
                     }
                     let data = event.data();
-                    if str_prop(&data, "source").as_deref() != Some("opencadstudio-host") {
+                    if str_prop(&data, "source").as_deref() != Some("thryvocadstudio-host") {
                         return;
                     }
                     let Some(msg_type) = str_prop(&data, "type") else {
@@ -405,7 +405,7 @@ mod web {
             return;
         }
         let obj = js_sys::Object::new();
-        let _ = js_sys::Reflect::set(&obj, &"source".into(), &"opencadstudio-embed".into());
+        let _ = js_sys::Reflect::set(&obj, &"source".into(), &"thryvocadstudio-embed".into());
         let _ = js_sys::Reflect::set(&obj, &"type".into(), &msg_type.into());
         for (key, value) in fields {
             let _ = js_sys::Reflect::set(&obj, &(*key).into(), value);

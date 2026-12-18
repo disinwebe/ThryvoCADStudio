@@ -3,7 +3,7 @@ name = "ocs_model"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open CAD Studio's drawing model: entities and their geometry, display styles, text and fonts, parametrics, filters, the calculator, catalogs and media pages."
+description = "ThryvoCAD Studio's drawing model: entities and their geometry, display styles, text and fonts, parametrics, filters, the calculator, catalogs and media pages."
 publish = false
 
 [features]

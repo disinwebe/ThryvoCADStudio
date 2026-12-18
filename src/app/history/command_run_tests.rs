@@ -2,23 +2,23 @@
 //! runs is one undo step, and U inside the command still takes back one
 //! change at a time.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::messages::HistoryMsg;
 use document::EntityType;
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
-fn lines(app: &OpenCADStudio) -> usize {
+fn lines(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab]
         .scene
         .session
@@ -28,12 +28,12 @@ fn lines(app: &OpenCADStudio) -> usize {
         .count()
 }
 
-fn running(app: &OpenCADStudio) -> bool {
+fn running(app: &ThryvoCADStudio) -> bool {
     app.tabs[app.active_tab].active_cmd.is_some()
 }
 
 /// LINE through `points`, then Enter to end it.
-fn draw_lines(app: &mut OpenCADStudio, points: &[&str]) {
+fn draw_lines(app: &mut ThryvoCADStudio, points: &[&str]) {
     type_line(app, "LINE");
     for point in points {
         type_line(app, point);
@@ -42,11 +42,11 @@ fn draw_lines(app: &mut OpenCADStudio, points: &[&str]) {
     assert!(!running(app), "Enter ends LINE");
 }
 
-fn undo(app: &mut OpenCADStudio) {
+fn undo(app: &mut ThryvoCADStudio) {
     let _ = app.update(Message::History(HistoryMsg::Undo));
 }
 
-fn redo(app: &mut OpenCADStudio) {
+fn redo(app: &mut ThryvoCADStudio) {
     let _ = app.update(Message::History(HistoryMsg::Redo));
 }
 

@@ -4,13 +4,13 @@ use super::*;
 /// message produced from one view snapshot before rebuilding it, so a second
 /// `TabClose` (or a `PendingClose::Tab` stashed while the unsaved dialog is
 /// open) can carry an index the first removal already invalidated.
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::TabMsg;
 use crate::ui::messages::UnsavedDialogMsg;
 
 /// `[Start, Drawing A, Drawing B]` — three clean tabs.
-fn three_tabs() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn three_tabs() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.push_test_document();
     app.push_test_document();
     assert_eq!(app.tabs.len(), 3, "start page plus two drawings");
@@ -209,7 +209,7 @@ fn double_close_from_one_snapshot_closes_only_the_clicked_tab() {
 /// must still discard the tab the dialog was opened for.
 #[test]
 fn unsaved_dialog_discard_closes_the_tab_it_was_opened_for() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.push_test_document(); // A
     app.push_test_document(); // B
     app.push_test_document(); // C

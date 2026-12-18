@@ -1,21 +1,21 @@
 //! The Node Graph window's Open parses its file on a worker.
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::node_graph::{GraphMsg, PaletteItem};
 use crate::ui::messages::BackgroundMsg;
 
-fn fresh_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn fresh_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let response = app.automation_op(r#"{"op":"new"}"#);
     assert_eq!(response["ok"], true, "{response}");
     app
 }
 
-fn nodes(app: &OpenCADStudio) -> usize {
+fn nodes(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].graph.engine.nodes.len()
 }
 
 /// The bytes of a graph file with one node; the graph is cleared after.
-fn graph_bytes(app: &mut OpenCADStudio) -> Vec<u8> {
+fn graph_bytes(app: &mut ThryvoCADStudio) -> Vec<u8> {
     let i = app.active_tab;
     let spec = super::ops::resolve("Read CSV").expect("node type");
     app.tabs[i]
@@ -34,7 +34,7 @@ fn an_open_parses_its_file_on_a_worker() {
     let bytes = graph_bytes(&mut app);
     let task = app.on_graph(GraphMsg::Loaded(Some(bytes)));
     assert_eq!(nodes(&app), 0, "nothing is loaded during the parse");
-    let message = OpenCADStudio::first_task_message(task);
+    let message = ThryvoCADStudio::first_task_message(task);
     assert!(
         matches!(message, Message::Graph(GraphMsg::Parsed(_, _, Ok(_)))),
         "{message:?}"
@@ -51,7 +51,7 @@ fn a_parse_for_a_replaced_drawing_is_dropped() {
     let task = app.on_graph(GraphMsg::Loaded(Some(bytes)));
     let i = app.active_tab;
     app.tabs[i].document_generation += 1;
-    let _ = app.update(OpenCADStudio::first_task_message(task));
+    let _ = app.update(ThryvoCADStudio::first_task_message(task));
     assert_eq!(nodes(&app), 0);
 }
 
@@ -61,7 +61,7 @@ fn a_file_that_is_no_graph_is_reported() {
     let mut app = fresh_drawing();
     let errors = app.command_line.error_revision;
     let task = app.on_graph(GraphMsg::Loaded(Some(b"not a graph".to_vec())));
-    let _ = app.update(OpenCADStudio::first_task_message(task));
+    let _ = app.update(ThryvoCADStudio::first_task_message(task));
     assert!(
         app.command_line.error_revision > errors,
         "the error is shown"
@@ -76,7 +76,7 @@ fn a_parser_panic_keeps_the_app() {
     let mut app = fresh_drawing();
     let i = app.active_tab;
     let task = app.graph_parse_with(i, Vec::new(), |_| panic!("a parser bug"));
-    let message = OpenCADStudio::first_task_message(task);
+    let message = ThryvoCADStudio::first_task_message(task);
     assert!(
         matches!(message, Message::Background(BackgroundMsg::BackgroundTaskFailed { .. })),
         "{message:?}"

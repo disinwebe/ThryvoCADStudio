@@ -5,22 +5,22 @@ use document::entities::{Insert, Viewport, Wipeout};
 use document::types::{Vector2, Vector3};
 use document::EntityType;
 use std::sync::Arc;
-use OpenCADStudio::output::pdf_export::{
+use ThryvoCADStudio::output::pdf_export::{
     export_pdf, export_pdf_pages, PdfPageInput, PdfPlotOptions, PlotContent, PlotGroupSplits,
     PlotImage, PlotWire,
 };
-use OpenCADStudio::scene::model::image_model::{ImageModel, ImageQuadVertex};
-use OpenCADStudio::scene::{Scene, WireModel};
+use ThryvoCADStudio::scene::model::image_model::{ImageModel, ImageQuadVertex};
+use ThryvoCADStudio::scene::{Scene, WireModel};
 
 fn embedded_scene() -> Scene {
     let mut scene = Scene::new();
-    scene.session.document = OpenCADStudio::io::load_bytes(
+    scene.session.document = ThryvoCADStudio::io::load_bytes(
         "embedded-image-print.dxf",
         include_bytes!("fixtures/embedded-image-print.dxf").to_vec(),
     )
     .expect("synthetic embedded bitmap DXF");
     scene.models.images =
-        OpenCADStudio::scene::build_derived_caches_with_progress(&scene.session.document, &|_| {}, None)
+        ThryvoCADStudio::scene::build_derived_caches_with_progress(&scene.session.document, &|_| {}, None)
             .images;
     scene.set_current_layout("Layout1".into());
     scene
@@ -159,7 +159,7 @@ fn image() -> PlotImage {
 
 #[test]
 fn a_region_decoded_plot_reads_pixels_for_the_visible_crop_at_plot_resolution() {
-    OpenCADStudio::media::region_decoder::PatternDecoder::install();
+    ThryvoCADStudio::media::region_decoder::PatternDecoder::install();
     let path = "plot-crop-1000x1000.pattern";
     let mut plot = image();
     plot.image.file_path = path.into();
@@ -188,7 +188,7 @@ fn a_region_decoded_plot_reads_pixels_for_the_visible_crop_at_plot_resolution() 
 /// tiles the image's own clip does not reach.
 #[test]
 fn a_region_decoded_plot_is_read_in_tiles_inside_the_clip_only() {
-    OpenCADStudio::media::region_decoder::PatternDecoder::install();
+    ThryvoCADStudio::media::region_decoder::PatternDecoder::install();
     let mut plot = image();
     plot.image.file_path = "plot-tiles-10000x10000.pattern".into();
     plot.region_adjustments = Some([50, 50]);
@@ -234,7 +234,7 @@ fn pdf_image_count(bytes: &[u8]) -> usize {
 /// leaves out the tiles it does not reach, though its box covers them all.
 #[test]
 fn a_region_decoded_plot_leaves_out_tiles_outside_a_diagonal_plot_clip() {
-    OpenCADStudio::media::region_decoder::PatternDecoder::install();
+    ThryvoCADStudio::media::region_decoder::PatternDecoder::install();
     let mut plot = image();
     plot.image.file_path = "plot-strip-10000x10000.pattern".into();
     plot.region_adjustments = Some([50, 50]);
@@ -259,7 +259,7 @@ fn a_region_decoded_plot_leaves_out_tiles_outside_a_diagonal_plot_clip() {
 #[test]
 fn raster_corners_keep_submetre_precision_in_utm_millimetres() {
     use document::entities::RasterImage;
-    OpenCADStudio::media::region_decoder::PatternDecoder::install();
+    ThryvoCADStudio::media::region_decoder::PatternDecoder::install();
     let path = "utm-corners-12x8.pattern";
     let origin = Vector3::new(796_286_750.25, 9_312_750_250.25, 0.0);
     let mut raster = RasterImage::new(path, origin, 12.0, 8.0);

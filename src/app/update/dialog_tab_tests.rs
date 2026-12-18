@@ -2,7 +2,7 @@
 //! dialog that has the keyboard, and never into another open dialog.
 
 use super::Message;
-use crate::app::{ModalKind, OpenCADStudio};
+use crate::app::{ModalKind, ThryvoCADStudio};
 use crate::ui::messages::ViewportMsg;
 use crate::ui::window::shortcuts::ShortcutMsg;
 use iced::advanced::widget::operation::{Operation, Outcome};
@@ -66,7 +66,7 @@ impl Fields {
 
 /// Send `key` to the app and run the widget operations it gives back on
 /// `fields`.
-fn press(app: &mut OpenCADStudio, key: &str, fields: &mut Fields) {
+fn press(app: &mut ThryvoCADStudio, key: &str, fields: &mut Fields) {
     let task = app.update_root(Message::Shortcut(ShortcutMsg::Pressed(key.into())));
     run(task, fields);
 }
@@ -91,8 +91,8 @@ fn run(task: iced::Task<Message>, fields: &mut Fields) {
 
 /// An app with the Dimension Style Manager open: it parks as a tool dialog
 /// and has the keyboard, as a dialog that just opened does.
-fn with_dialog_open() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn with_dialog_open() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.active_modal = Some(ModalKind::DimStyle);
     let _ = app.update_root(Message::Noop);
     assert_eq!(app.windows.keyboard_tool, Some(ModalKind::DimStyle));
@@ -128,7 +128,7 @@ fn tab_with_no_field_focused_goes_to_the_first_field() {
 #[test]
 fn tab_without_a_dialog_is_not_a_dialog_step() {
     // With no dialog open, Tab stays the dynamic input key.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let mut fields = Fields::new();
     fields.first.focus();
     press(&mut app, "TAB", &mut fields);
@@ -148,7 +148,7 @@ fn tab_after_a_click_on_the_drawing_is_not_a_dialog_step() {
 
 /// Whether the main window, as it is drawn now, has the focus id of the
 /// Dimension Style Manager.
-fn draws_focus_id(app: &OpenCADStudio) -> bool {
+fn draws_focus_id(app: &ThryvoCADStudio) -> bool {
     let mut ui = iced_test::Simulator::with_size(
         iced::Settings::default(),
         iced::Size::new(1280.0, 800.0),
@@ -160,7 +160,7 @@ fn draws_focus_id(app: &OpenCADStudio) -> bool {
 
 #[test]
 fn an_open_dialog_carries_its_focus_id() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     assert!(!draws_focus_id(&app), "no dialog is open");
     app = with_dialog_open();
     assert!(draws_focus_id(&app), "the open dialog has its focus id");
@@ -211,7 +211,7 @@ fn a_dialog_window_passes_tab_to_its_dialog() {
 #[test]
 fn tab_in_a_dialog_window_steps_through_its_fields() {
     use crate::ui::messages::{ModalMsg, OsWindowMsg};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.windows.main_window = Some(iced::window::Id::unique());
     app.active_modal = Some(ModalKind::DimStyle);

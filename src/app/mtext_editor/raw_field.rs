@@ -396,7 +396,7 @@ impl MTextEditorState {
     }
 }
 
-impl crate::app::OpenCADStudio {
+impl crate::app::ThryvoCADStudio {
     pub(in crate::app) fn mtext_table_cell_fields(
         &mut self,
         table: Handle,

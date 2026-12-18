@@ -2,7 +2,7 @@
 //! canvas and CPU SVG/`resvg` vector rasterizer) for named layouts and `aspect_fit`
 //! bounding boxes without freezing the UI thread or mutating live state.
 
-use super::{failure, sheets, string, vision, OpenCADStudio};
+use super::{failure, sheets, string, vision, ThryvoCADStudio};
 use crate::app::Message;
 use crate::output::pdf_export::{PdfPageInput, PdfPlotOptions, PlotContent, PlotQuality, PlotWire};
 use crate::scene::model::hatch_model::HatchPattern;
@@ -716,7 +716,7 @@ fn make_top_down_camera(
     cam
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Settles an async off-screen capture worker result on the active pending operation.
     pub(in crate::app) fn control_offscreen_capture_done(&mut self, result: Result<Value, Value>) {
         self.control.capture_cancel = None;
@@ -1224,7 +1224,7 @@ mod tests {
         if renderer == "gpu" && !super::super::offscreen_gpu::gpu_available() {
             return;
         }
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         assert_eq!(request(&mut app, json!({"op": "new"}))["ok"], true);
 
         // Write a tiny 8x8 solid bright-red PNG and embed it as an Ole2Frame in Model.
@@ -1508,7 +1508,7 @@ mod tests {
 
     #[test]
     fn offscreen_framing_geometry_and_validation_matrix() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let err_start = TempFile::new("start", "png");
         let start_res = app.control_request(json!({
             "protocol": 1,
@@ -1676,7 +1676,7 @@ mod tests {
 
     #[test]
     fn offscreen_async_cancel_command_busy_and_inactive_tab() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         assert_eq!(request(&mut app, json!({"op": "new"}))["ok"], true);
         let tab1_id = app.tabs[app.active_tab].id;
         let created = request(

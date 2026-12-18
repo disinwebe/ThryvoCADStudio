@@ -9,7 +9,7 @@ use std::time::Instant;
 use document::entities::{Insert, Line};
 use document::types::Vector3;
 use document::EntityType;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 const MODEL_LINES: usize = 200_000;
 const BLOCK_DEFS: usize = 50;

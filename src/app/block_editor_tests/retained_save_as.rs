@@ -6,7 +6,7 @@ use document::objects::{
     AssociativeObject, ObjectType,
 };
 
-fn retained_fixture() -> (OpenCADStudio, Handle, Handle, Handle) {
+fn retained_fixture() -> (ThryvoCADStudio, Handle, Handle, Handle) {
     let (mut app, reference) = fixture();
     let i = app.active_tab;
     let owner = app.tabs[i]

@@ -1,11 +1,11 @@
 use super::grip_mtp_tests::{click, hot_line_end, line_end, submit};
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use glam::DVec3;
 
 /// The end grip of the line (0,0)-(100,0) is hot, and typed input goes to the
 /// command line (Dynamic Input off).
-fn hot_end_typed_at_the_command_line() -> (OpenCADStudio, Handle) {
+fn hot_end_typed_at_the_command_line() -> (ThryvoCADStudio, Handle) {
     let (mut app, handle) = hot_line_end();
     app.prefs.dyn_input = false;
     app.sync_dyn_fields();
@@ -77,7 +77,7 @@ fn cancelling_the_grip_drops_a_typed_angle() {
 
 #[test]
 fn a_typed_point_moves_a_circle_by_its_centre_grip() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -107,8 +107,8 @@ fn a_typed_point_moves_a_circle_by_its_centre_grip() {
 
 /// The end grip of the line (0,0)-(100,0) is hot under a UCS at (10,20)
 /// turned 90°, and typed input goes to the command line.
-fn hot_end_in_a_turned_ucs() -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn hot_end_in_a_turned_ucs() -> (ThryvoCADStudio, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -156,7 +156,7 @@ fn a_relative_offset_turns_with_the_ucs() {
 
 #[test]
 fn a_typed_point_places_the_corner_of_a_rectangle_being_resized() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut rectangle = document::entities::LwPolyline::new();
@@ -206,7 +206,7 @@ fn a_typed_point_places_the_corner_of_a_rectangle_being_resized() {
 }
 
 /// A second line (0,50)-(60,50) for the hot grip to snap to.
-fn hot_end_with_a_second_line() -> (OpenCADStudio, Handle) {
+fn hot_end_with_a_second_line() -> (ThryvoCADStudio, Handle) {
     let (mut app, handle) = hot_end_typed_at_the_command_line();
     let i = app.active_tab;
     let other = document::entities::Line::from_coords(0.0, 50.0, 0.0, 60.0, 50.0, 0.0);

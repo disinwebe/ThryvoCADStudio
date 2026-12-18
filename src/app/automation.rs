@@ -1,4 +1,4 @@
-//! Headless automation server (`OpenCADStudio --serve`).
+//! Headless automation server (`ThryvoCADStudio --serve`).
 //!
 //! Drives the app without a GUI over a line-based JSON protocol: one request
 //! object per line on stdin, one response object per line on stdout. State (the
@@ -42,7 +42,7 @@ use iced::Task;
 use sha2::{Digest, Sha256};
 
 use super::Message;
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use super::control::{layout_listing, page_setup_read};
 use crate::ui::messages::HistoryMsg;
 #[cfg(not(target_arch = "wasm32"))]
@@ -54,7 +54,7 @@ use crate::ui::messages::PlatformMsg;
 /// request carries `"token"` (see `rest::api_token`).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn serve(read_only: bool) {
-    let mut app = OpenCADStudio::new_headless(read_only);
+    let mut app = ThryvoCADStudio::new_headless(read_only);
     match port_arg() {
         Some(port) => serve_socket(
             &mut app,
@@ -133,7 +133,7 @@ pub fn export_headless(
 #[cfg(not(target_arch = "wasm32"))]
 pub fn run_batch(script: &std::path::Path, files: &[PathBuf], read_only: bool) -> i32 {
     match std::fs::read_to_string(script) {
-        Ok(text) => OpenCADStudio::new_headless(read_only).run_batch(&text, files),
+        Ok(text) => ThryvoCADStudio::new_headless(read_only).run_batch(&text, files),
         Err(e) => {
             eprintln!("batch: cannot read {}: {e}", script.display());
             2
@@ -164,7 +164,7 @@ fn ready() -> Value {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn serve_stdio(app: &mut OpenCADStudio) {
+fn serve_stdio(app: &mut ThryvoCADStudio) {
     let stdin = std::io::stdin();
     let stdout = std::io::stdout();
     {
@@ -197,7 +197,7 @@ const SERVE_IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(1
 /// every later client. The document session survives reconnects.
 #[cfg(not(target_arch = "wasm32"))]
 fn serve_socket(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     port: u16,
     bound_port: &std::sync::Arc<std::sync::atomic::AtomicU16>,
 ) {
@@ -208,7 +208,7 @@ fn serve_socket(
 /// production traffic uses [`SERVE_IDLE_TIMEOUT`]).
 #[cfg(not(target_arch = "wasm32"))]
 fn serve_socket_with_idle(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     port: u16,
     bound_port: &std::sync::Arc<std::sync::atomic::AtomicU16>,
     idle: std::time::Duration,
@@ -229,7 +229,7 @@ fn serve_socket_with_idle(
     };
     let bound = listener.local_addr().map(|a| a.port()).unwrap_or(port);
     bound_port.store(bound, std::sync::atomic::Ordering::SeqCst);
-    eprintln!("OpenCADStudio --serve listening on 127.0.0.1:{bound}");
+    eprintln!("ThryvoCADStudio --serve listening on 127.0.0.1:{bound}");
     crate::rest::announce_token();
     let workers = match crate::io::connection_workers::ConnectionWorkers::new(
         "ocs-serve",
@@ -1051,7 +1051,7 @@ fn audit_ascii_dxf_references(path: &std::path::Path) -> Result<Value, String> {
     }))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// A headless session. `read_only` is the `--read-only` launch flag,
     /// which the GUI takes from its startup config instead. (#1928)
     #[cfg(not(target_arch = "wasm32"))]
@@ -2435,7 +2435,7 @@ impl OpenCADStudio {
     }
 
     /// Run a command line headlessly. Thin wrapper over the shared
-    /// [`OpenCADStudio::run_one_command_line`] (see `cmd_result.rs`), which the
+    /// [`ThryvoCADStudio::run_one_command_line`] (see `cmd_result.rs`), which the
     /// GUI command line shares so both process `UCS Z 90` / `LINE 0,0 10,10` /
     /// `PDMODE 3` identically. A caller sends one command per call, so words
     /// the command did not ask for stay unconsumed rather than starting the
@@ -3242,7 +3242,7 @@ mod tests {
         ));
         std::fs::write(&path, bytes).expect("write");
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let request = serde_json::json!({"op": "open", "path": path}).to_string();
         let opened = app.automation_op(&request);
         let _ = std::fs::remove_file(&path);
@@ -3255,7 +3255,7 @@ mod tests {
 
     #[test]
     fn ifc_xref_timestamps_belong_to_one_automation_drawing() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         let path = std::env::temp_dir().join(format!(
             "ocs_xref_drawing_swap_{}.dxf",
             std::process::id()
@@ -3282,7 +3282,7 @@ mod tests {
 
     #[test]
     fn clayer_command_sets_layer_used_by_new_geometry() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LAYER NEW Annotations"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CLAYER Annotations"}"#);
@@ -3293,7 +3293,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn built_in_edits_advance_plugin_document_fingerprint_once() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let before = app.plugin_ui.last_plugin_document.expect("new drawing published");
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
@@ -3311,7 +3311,7 @@ mod tests {
         use document::EntityType;
         use document::entities::Point;
 
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         let mut host = super::super::plugin_host::HostSession::new(&mut app, tab);
@@ -3341,7 +3341,7 @@ mod tests {
     // both routes run through the one PanelEventRouter and the one
     // owner-targeted delivery, and the recorded dispatch log proves it.
 
-    fn register_widget_panel(app: &mut super::OpenCADStudio, panel_id: &str) {
+    fn register_widget_panel(app: &mut super::ThryvoCADStudio, panel_id: &str) {
         // The reaper keeps surfaces only for VISIBLE owners; an in-process
         // test sink makes "acme.widgetpack" visible without a process.
         crate::plugin::grip_points::install_in_process_sink("acme.widgetpack", |_host, _event| {
@@ -3370,7 +3370,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn mcp_panel_action_routes_the_same_event_as_the_gui_gesture() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         register_widget_panel(&mut app, "acme:tree");
 
@@ -3435,7 +3435,7 @@ mod tests {
     /// with the kind-catalog fingerprint (S03a).
     #[test]
     fn plugin_ops_lists_the_host_operation_catalog() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let listed = app.automation_op(r#"{"op":"plugin_ops"}"#);
         assert_eq!(listed["ok"], true);
@@ -3507,7 +3507,7 @@ mod tests {
 
     #[test]
     fn plugin_panels_overview_and_paged_rows_stay_bounded() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         register_widget_panel(&mut app, "acme:tree");
 
@@ -3549,7 +3549,7 @@ mod tests {
 
     #[test]
     fn plugin_panels_pages_a_10k_row_surface_without_materializing_it() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         // Same visibility law as the helper: an in-process test sink keeps
         // the owner's surface alive across the pump's reaper sweep.
@@ -3628,7 +3628,7 @@ mod tests {
         use document::EntityType;
         use document::entities::Point;
 
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = plugin_dispatch_log();
         let tab = app.active_tab;
@@ -3663,7 +3663,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_selection_change_dispatches_selection_changed() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         let _ = plugin_dispatch_log();
@@ -3696,7 +3696,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_document_open_dispatches_document_opened_once() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         let _ = plugin_dispatch_log();
 
         app.automation_op(r#"{"op":"new"}"#);
@@ -3728,7 +3728,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn switching_the_tab_announces_the_tab_in_front_once() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         let _ = plugin_dispatch_log();
         // The first drawing opened is in front: the boundary announces it.
         app.automation_op(r#"{"op":"new"}"#);
@@ -3760,7 +3760,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_file_open_dispatches_document_opened_through_the_message_flow() {
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let path =
             std::env::temp_dir().join(format!("ocs_opened_dispatch_{}.dxf", std::process::id(),));
@@ -3824,7 +3824,7 @@ mod tests {
         // through, but because a re-mark of already-designated geometry is a
         // documented no-op — no epoch bump, no undo step, no publish — the
         // notification loop terminates instead of feeding itself.
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = plugin_dispatch_log();
         let tab = app.active_tab;
@@ -3865,7 +3865,7 @@ mod tests {
 
         // Undo/redo replay never publishes: the notification boundary is the
         // only channel, so replaying history steps in isolation is silent.
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = plugin_dispatch_log();
         let tab = app.active_tab;
@@ -3899,7 +3899,7 @@ mod tests {
     fn dispatching_without_loaded_plugins_leaves_the_app_state_untouched() {
         // The default `on_notification` is a no-op; with no plugin processes
         // loaded, a full boundary pass must not disturb the host.
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let epoch = app.tabs[i].scene.epochs.geometry_epoch;
@@ -3926,12 +3926,12 @@ mod tests {
             "a start-tab-free app does not announce spurious opens: {log:?}"
         );
     }
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use serde_json::{Value, json};
 
     #[test]
     fn audit_rejects_an_undeclared_entity_layer() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         assert_eq!(
             app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#)["ok"],
@@ -3954,7 +3954,7 @@ mod tests {
 
     #[test]
     fn save_verified_writes_reopens_hashes_and_matches_manifest() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         assert_eq!(
             app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#)["ok"],
@@ -4024,7 +4024,7 @@ mod tests {
         use document::entities::{Dimension, DimensionLinear, EntityType};
         use document::types::Vector3;
 
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let mut dimension =
             DimensionLinear::new(Vector3::new(0.0, 0.0, 0.0), Vector3::new(10.0, 0.0, 0.0));
@@ -4063,7 +4063,7 @@ mod tests {
         use document::entities::{Dimension, DimensionLinear, EntityType};
         use document::types::Vector3;
 
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let mut dimension =
             DimensionLinear::new(Vector3::new(0.0, 0.0, 0.0), Vector3::new(10.0, 0.0, 0.0));
@@ -4117,7 +4117,7 @@ mod tests {
         use document::entities::{Dimension, DimensionLinear};
         use document::{EntityType, Vector3};
 
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut d = DimensionLinear::new(Vector3::new(0.0, 0.0, 0.0), Vector3::new(10.0, 0.0, 0.0));
@@ -4208,7 +4208,7 @@ DEAD
     /// object saves as DXF, as it already did as DWG.
     #[test]
     fn save_verified_dxf_tolerates_a_dangling_entity_reactor() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         {
@@ -4286,7 +4286,7 @@ DEAD
 
     #[test]
     fn layout_notice_skips_grid_camera_and_scene_builds() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         assert_eq!(app.automation_op(r#"{"op":"new"}"#)["ok"], true);
         assert_eq!(
             app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,10"}"#)["ok"],
@@ -4319,7 +4319,7 @@ DEAD
 
     #[test]
     fn batch_text_line_creates_text_and_consumes_every_token() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         // Regression: the content token used to be dropped once the in-place
@@ -4338,7 +4338,7 @@ DEAD
 
     #[test]
     fn multi_word_text_keeps_the_spaces() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         let r = app.automation_op(r#"{"op":"run","cmd":"TEXT 0,0 5 0 hello world"}"#);
@@ -4356,7 +4356,7 @@ DEAD
 
     #[test]
     fn zoom_extents_includes_sdf_text_outside_other_geometry() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -4382,7 +4382,7 @@ DEAD
 
     #[test]
     fn a_stray_editor_is_not_hijacked_by_the_next_line() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         // Line 1 stops at the content step and leaves the editor open.
@@ -4408,7 +4408,7 @@ DEAD
 
     #[test]
     fn run_keeps_a_commands_argument_out_of_the_command_table() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         // `BEDIT` takes no inline argument — it opens the picker. The word after
@@ -4432,7 +4432,7 @@ DEAD
 
     #[test]
     fn a_standalone_option_letter_is_consumed_by_the_menu_command() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         // `F` is the Form option of the menu: it has to reach that command on
@@ -4447,7 +4447,7 @@ DEAD
 
     #[test]
     fn run_reports_leftover_tokens_instead_of_dropping_them() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         // The radius step ends the command, so the extra token is never asked for.
@@ -4462,7 +4462,7 @@ DEAD
 
     #[test]
     fn text_without_content_reports_the_open_editor() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         let r = app.automation_op(r#"{"op":"run","cmd":"TEXT 0,0 5 0"}"#);
@@ -4480,7 +4480,7 @@ DEAD
 
     #[test]
     fn a_command_still_waiting_is_named_as_the_blocker() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
 
         let r = app.automation_op(r#"{"op":"run","cmd":"LINE"}"#);
@@ -4489,7 +4489,7 @@ DEAD
     }
 
     /// The text of the single `Text` entity in the drawing (panics otherwise).
-    fn assert_one_text(app: &OpenCADStudio) -> String {
+    fn assert_one_text(app: &ThryvoCADStudio) -> String {
         let i = app.active_tab;
         let texts: Vec<String> = app.tabs[i]
             .scene
@@ -4510,7 +4510,7 @@ DEAD
 
     #[test]
     fn automation_ops_round_trip() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
 
         let r = app.automation_op(r#"{"op":"new"}"#);
         assert_eq!(r["ok"], true);
@@ -4565,7 +4565,7 @@ DEAD
 
     #[test]
     fn select_clear_starts_empty_and_still_applies_the_filter() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,5 10,5"}"#);
@@ -4594,7 +4594,7 @@ DEAD
     /// box, the containing one included.
     #[test]
     fn select_window_takes_what_it_contains_and_crossing_what_it_touches() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"CIRCLE 0,0 5"}"#);
         let i = app.active_tab;
@@ -4618,7 +4618,7 @@ DEAD
         use document::entities::{EntityType, Insert, Line};
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(
@@ -4657,7 +4657,7 @@ DEAD
         use document::entities::{EntityType, Insert, Line};
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(
@@ -4700,7 +4700,7 @@ DEAD
         use document::entities::{AttributeEntity, EntityType, Insert};
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut insert = Insert::new("A_CPT", Vector3::new(12.0, 34.0, 5.0));
@@ -4746,7 +4746,7 @@ DEAD
         use document::entities::{AttributeDefinition, EntityType, Line};
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.session.document.header.attribute_dialog = true;
@@ -4819,7 +4819,7 @@ DEAD
         // The --serve path never hands out a descriptor, so its clients send
         // envelope requests with no session_id; only a *wrong* one is refused.
         // Mutations still address the active document explicitly.
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
         let doc = state["document_id"].as_u64().unwrap();
@@ -4840,7 +4840,7 @@ DEAD
 
     #[test]
     fn wblock_op_writes_selected_handles_to_a_new_drawing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,10"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 3"}"#);
@@ -4880,7 +4880,7 @@ DEAD
 
     #[test]
     fn open_op_keeps_orthomode_through_save() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.session.document.header.ortho_mode = true;
@@ -4890,7 +4890,7 @@ DEAD
         // Written straight from the document, not through save's stamping.
         crate::io::save(&app.tabs[i].scene.session.document, &path).unwrap();
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let opened = app.automation_op(&format!(r#"{{"op":"open","path":"{p}"}}"#));
         assert_eq!(opened["ok"], true, "{}", opened["error"]);
         let saved = app.automation_op(&format!(r#"{{"op":"save","path":"{p}"}}"#));
@@ -4910,7 +4910,7 @@ DEAD
 
     #[test]
     fn wblock_op_exports_a_block_definition() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut line = document::entities::Line::new();
@@ -4951,7 +4951,7 @@ DEAD
 
     #[test]
     fn wblock_op_rejects_bad_requests_without_touching_files() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
         let doc = state["document_id"].as_u64().unwrap();
@@ -4969,7 +4969,7 @@ DEAD
 
     #[test]
     fn plot_op_writes_a_pdf_of_model_space() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 100,80"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 50,40 20"}"#);
@@ -4990,7 +4990,7 @@ DEAD
 
     #[test]
     fn plot_op_validates_layout_and_window_arguments() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
         let doc = state["document_id"].as_u64().unwrap();
@@ -5012,7 +5012,7 @@ DEAD
 
     #[test]
     fn query_rejects_a_field_no_matched_entity_carries() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
 
@@ -5041,7 +5041,7 @@ DEAD
 
     #[test]
     fn query_where_resolves_summary_and_full_record_paths() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let created = mutate(
             &mut app,
@@ -5086,7 +5086,7 @@ DEAD
 
     #[test]
     fn text_entities_expose_plain_text_and_usable_bounds() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mtext = document::MText::with_value(
@@ -5112,20 +5112,20 @@ DEAD
 
     /// Envelope mutation against the active document: fills `{doc}` with the
     /// document_id read from state, like every external client must.
-    fn mutate(app: &mut OpenCADStudio, request: &str) -> Value {
+    fn mutate(app: &mut ThryvoCADStudio, request: &str) -> Value {
         let state = app.automation_op(r#"{"protocol":1,"op":"state"}"#);
         let doc = state["document_id"].as_u64().unwrap();
         app.automation_op(&request.replacen("{doc}", &doc.to_string(), 1))
     }
 
-    fn count_type(app: &mut OpenCADStudio, kind: &str) -> u64 {
+    fn count_type(app: &mut ThryvoCADStudio, kind: &str) -> u64 {
         let q = app.automation_op(&format!(
             r#"{{"op":"query","type":"{kind}","detail":"summary"}}"#
         ));
         q["count"].as_u64().unwrap()
     }
 
-    fn entities_set_core(app: &mut OpenCADStudio, request: Value) -> Value {
+    fn entities_set_core(app: &mut ThryvoCADStudio, request: Value) -> Value {
         match app.entities_set_for_test(&request) {
             Ok(result) => json!({"ok":true,"result":result}),
             Err(error) => error,
@@ -5133,7 +5133,7 @@ DEAD
     }
 
     fn add_common_test_line(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         color: document::types::Color,
     ) -> document::Handle {
         let mut entity = document::EntityType::Line(document::entities::Line::from_points(
@@ -5145,7 +5145,7 @@ DEAD
         app.tabs[i].scene.add_entity(entity)
     }
 
-    fn add_test_layer(app: &mut OpenCADStudio, name: &str) -> document::Handle {
+    fn add_test_layer(app: &mut ThryvoCADStudio, name: &str) -> document::Handle {
         let i = app.active_tab;
         let document = &mut app.tabs[i].scene.session.document;
         let mut layer = document::tables::Layer::new(name);
@@ -5155,7 +5155,7 @@ DEAD
         handle
     }
 
-    fn add_test_linetype(app: &mut OpenCADStudio, name: &str) -> document::Handle {
+    fn add_test_linetype(app: &mut ThryvoCADStudio, name: &str) -> document::Handle {
         let i = app.active_tab;
         let document = &mut app.tabs[i].scene.session.document;
         if let Some(existing) = document.line_types.get(name) {
@@ -5174,7 +5174,7 @@ DEAD
 
     #[cfg(not(target_arch = "wasm32"))]
     fn add_bulk_test_lines(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         count: usize,
         mut color: impl FnMut(usize) -> document::types::Color,
     ) -> Vec<document::Handle> {
@@ -5195,7 +5195,7 @@ DEAD
 
     #[test]
     fn entities_create_builds_a_typed_batch_atomically() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let r = mutate(
             &mut app,
@@ -5246,7 +5246,7 @@ DEAD
 
     #[test]
     fn entities_create_rejects_bad_definitions_without_committing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let r = mutate(
             &mut app,
@@ -5271,7 +5271,7 @@ DEAD
 
     #[test]
     fn entities_create_rejects_unknown_fields_and_degenerate_arcs() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         let old_field = mutate(
@@ -5302,7 +5302,7 @@ DEAD
 
     #[test]
     fn entities_create_validates_solid_corners_and_mtext_styles() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         let malformed = mutate(
@@ -5338,7 +5338,7 @@ DEAD
 
     #[test]
     fn entities_create_mtext_accepts_existing_style() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         {
             let doc = &mut app.tabs[app.active_tab].scene.session.document;
@@ -5355,7 +5355,7 @@ DEAD
 
     #[test]
     fn entities_set_applies_mixed_fields_and_all_color_forms() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let wall_handle = add_test_layer(&mut app, "Walls");
         let dash_handle = add_test_linetype(&mut app, "DASHED");
@@ -5522,7 +5522,7 @@ DEAD
 
     #[test]
     fn entities_set_rejects_bad_handle_unknown_field_and_locked_layer_atomically() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         add_test_layer(&mut app, "Walls");
         let locked_handle = add_test_layer(&mut app, "Locked");
@@ -5608,7 +5608,7 @@ DEAD
 
     #[test]
     fn entities_set_strictly_validates_values_without_writing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let handle = add_common_test_line(&mut app, document::types::Color::ByLayer);
         let i = app.active_tab;
@@ -5687,7 +5687,7 @@ DEAD
 
     #[test]
     fn entities_set_all_noop_and_repeated_request_leave_no_history_or_dirty_state() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let handle = add_common_test_line(&mut app, document::types::Color::ByLayer);
         let i = app.active_tab;
@@ -5731,7 +5731,7 @@ DEAD
 
     #[test]
     fn entities_set_is_one_custom_labelled_undo_and_redo_step() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let handle = add_common_test_line(&mut app, document::types::Color::ByLayer);
         let i = app.active_tab;
@@ -5783,7 +5783,7 @@ DEAD
 
     #[test]
     fn entities_set_protocol_envelope_replays_without_a_second_write() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let handle = add_common_test_line(&mut app, document::types::Color::ByLayer);
         let i = app.active_tab;
@@ -5841,7 +5841,7 @@ DEAD
 
     #[test]
     fn entities_set_preserves_construction_styling_and_refuses_plugin_owned_writes() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         add_test_layer(&mut app, "Walls");
         add_test_linetype(&mut app, "DASHED");
@@ -5942,7 +5942,7 @@ DEAD
 
     #[test]
     fn entities_set_invalidates_an_arbitrary_block_member() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let line = add_common_test_line(&mut app, document::types::Color::ByLayer);
         let defined = mutate(
@@ -6019,7 +6019,7 @@ DEAD
         use document::entities::{Dimension, DimensionLinear};
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let mut linear =
             DimensionLinear::new(Vector3::new(0.0, 0.0, 0.0), Vector3::new(10.0, 0.0, 0.0));
@@ -6078,7 +6078,7 @@ DEAD
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn entities_set_moves_four_thousand_entities_in_one_call_and_one_undo() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let target_handle = add_test_layer(&mut app, "Bulk Target");
         let handles = add_bulk_test_lines(&mut app, 4_000, |_| document::types::Color::ByLayer);
@@ -6127,7 +6127,7 @@ DEAD
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn entities_set_resets_ten_thousand_colors_in_one_call_and_one_undo() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let handles = add_bulk_test_lines(&mut app, 10_000, |index| match index % 3 {
             0 => document::types::Color::Index(1),
@@ -6187,7 +6187,7 @@ DEAD
 
     #[test]
     fn entities_delete_erases_by_handle_and_validates() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,10"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 3"}"#);
@@ -6223,7 +6223,7 @@ DEAD
 
     #[test]
     fn entities_delete_counts_what_is_gone_and_lists_what_stays() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,10"}"#);
         let q = app.automation_op(r#"{"op":"query","type":"Line","detail":"summary"}"#);
@@ -6276,7 +6276,7 @@ DEAD
 
     #[test]
     fn entities_transform_moves_and_copies() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         let handle =
@@ -6328,7 +6328,7 @@ DEAD
     /// 90° counter-clockwise turn makes it `x -26..0, y 0..40`.
     #[test]
     fn a_transformed_reference_reads_the_box_it_draws() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 20,0"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 0,13"}"#);
@@ -6388,7 +6388,7 @@ DEAD
 
     #[test]
     fn entities_transform_rotates_scales_and_mirrors() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 10,0 20,0"}"#);
         let handle =
@@ -6453,7 +6453,7 @@ DEAD
 
     #[test]
     fn entities_transform_arrays_a_grid_of_copies() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 0,0 1"}"#);
         let handle =
@@ -6489,7 +6489,7 @@ DEAD
 
     #[test]
     fn xdata_round_trips_with_implicit_regapp() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 2"}"#);
         let handle =
@@ -6553,7 +6553,7 @@ DEAD
 
     #[test]
     fn query_names_the_space_each_entity_is_drawn_in() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 20,0 30,0"}"#);
@@ -6618,7 +6618,7 @@ DEAD
             ConstraintKind, ParametricRef, ParametricScope,
         };
 
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,5 10,5"}"#);
@@ -6741,7 +6741,7 @@ DEAD
             ConstraintKind, ParametricRef, ParametricScope,
         };
 
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,3"}"#);
         let i = app.active_tab;
@@ -6811,7 +6811,7 @@ DEAD
 
     #[test]
     fn block_define_creates_a_definition_with_an_insert() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,0 2"}"#);
@@ -6866,7 +6866,7 @@ DEAD
 
     #[test]
     fn view_focus_requires_the_editor_window() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 5,5 2"}"#);
         let handle =
@@ -6890,7 +6890,7 @@ DEAD
     fn ucs_interactive_inline_args() {
         // `UCS Z 90` must drive the interactive UCS command step-by-step (option
         // "Z" then value "90") and rotate the active UCS 90° about Z. (#169)
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"UCS Z 90"}"#);
         let i = app.active_tab;
@@ -6909,7 +6909,7 @@ DEAD
 
     #[test]
     fn translated_and_rotated_ucs_resolves_absolute_relative_and_polar_input() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"UCS ORIGIN 100,200,300"}"#);
         app.automation_op(r#"{"op":"run","cmd":"UCS Z 90"}"#);
@@ -6935,7 +6935,7 @@ DEAD
 
     #[test]
     fn tilted_ucs_places_planar_entities_with_the_plane_normal() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"UCS 3POINT 0,0,0 1,0,0 0,0,1"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 2,3 1"}"#);
@@ -6961,7 +6961,7 @@ DEAD
 
     #[test]
     fn msltscale_command_reads_and_writes_the_drawing_variable() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         assert!(app.tabs[i].scene.model_linetype_scaling());
@@ -6990,7 +6990,7 @@ DEAD
         // A single-value setting command entered with its value on one line
         // drives the interactive front-end (start + value step) and applies via
         // the inline handler. (F4)
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"PDMODE 3"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LTSCALE 2.5"}"#);
@@ -7015,7 +7015,7 @@ DEAD
         // rotate the selection (the reference point is optional, as the prompt
         // says). Before the fix this did nothing and the command cancelled, so
         // the objects never rotated. Regression for #159.
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         app.automation_op(r#"{"op":"select","type":"Line"}"#);
@@ -7041,7 +7041,7 @@ DEAD
         use crate::ui::command_line::EntryKind;
 
         // Fresh app = welcome tab, no drawing.
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         assert!(
             app.tabs[app.active_tab].is_start,
             "test needs the welcome tab"
@@ -7125,7 +7125,7 @@ DEAD
     fn lasso_press_drag_selects() {
         use crate::app::Message;
         for (add, rect) in [(true, false), (true, true), (false, false), (false, true)] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             app.prefs.pick_add = add;
@@ -7218,7 +7218,7 @@ DEAD
     fn click_only_mode_arms_a_box_at_the_actual_press_location() {
         use crate::app::Message;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.pick_drag_mode = 0;
@@ -7245,7 +7245,7 @@ DEAD
 
     #[test]
     fn pickadd_command_flips_flag() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         // The Start tab blocks drawing commands — open a drawing first.
         app.automation_op(r#"{"op":"new"}"#);
         // The boot path may have restored a persisted value — normalize.
@@ -7268,7 +7268,7 @@ DEAD
         use document::{EntityType, entities::Line, types::Vector3};
 
         for command in ["MA", "MATCHPROP"] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             let handles: Vec<_> = (0..3)
@@ -7374,7 +7374,7 @@ DEAD
         use document::{EntityType, entities::Line};
 
         for preselect in [false, true] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let i = app.active_tab;
             let handles: Vec<_> = [2.5, 4.0, 1.0]
@@ -7430,7 +7430,7 @@ DEAD
         use crate::command::StepInput;
         use document::{EntityType, MText, Text};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -7496,7 +7496,7 @@ DEAD
         use document::types::Vector3;
         use document::{EntityType, MText, Text};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -7531,7 +7531,7 @@ DEAD
 
         // The box the glyphs occupy (JUSTIFYTEXT's own measure): its top
         // left and bottom right corners in the drawing.
-        let drawn = |app: &mut OpenCADStudio, h| {
+        let drawn = |app: &mut ThryvoCADStudio, h| {
             use crate::modules::annotate::text_edit::{Justify, TextFrame};
             let doc = &app.tabs[i].scene.session.document;
             let frame = TextFrame::of(doc.get_entity(h).expect("text"), doc).expect("frame");
@@ -7591,7 +7591,7 @@ DEAD
         use crate::command::StepInput;
         use document::{EntityType, entities::Line, types::Vector3};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
 
@@ -7636,7 +7636,7 @@ DEAD
         // Double-clicking a drawing that is already open should land on the tab
         // showing it, not load a second copy of the same file.
         use crate::app::Message;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         let path = std::env::temp_dir().join("ocs_already_open.dwg");
@@ -7686,12 +7686,12 @@ DEAD
         // drawing, and leaving that drawing closed every open tool of its
         // kind, the fresh one included.
         use crate::app::Message;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let dir = std::env::temp_dir();
         let (a, b) = (dir.join("ocs_mf_a.dwg"), dir.join("ocs_mf_b.dwg"));
         std::fs::write(&a, b"x").unwrap();
         std::fs::write(&b, b"x").unwrap();
-        let finish = |app: &mut OpenCADStudio, path: &std::path::Path| {
+        let finish = |app: &mut ThryvoCADStudio, path: &std::path::Path| {
             let id = app
                 .file_jobs.opening
                 .as_ref()
@@ -7709,7 +7709,7 @@ DEAD
                 Ok(Box::new(("x".into(), path.to_path_buf(), doc, caches, None))),
             )))
         };
-        let prompt_open = |app: &OpenCADStudio| {
+        let prompt_open = |app: &ThryvoCADStudio| {
             app.active_modal == Some(crate::app::ModalKind::MissingFonts)
                 || app.tool_open(crate::app::ModalKind::MissingFonts)
         };
@@ -7742,7 +7742,7 @@ DEAD
         // process each, all arriving together) would leave one tab and silently
         // lose the rest.
         use crate::app::Message;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         // Any existing file will do: OpenRecent only stats it, and the actual
@@ -7802,7 +7802,7 @@ DEAD
                 std::fs::write(&path, b"a previous drawing").unwrap();
             }
 
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             app.automation_op(r#"{"op":"new"}"#);
             let p = path.to_string_lossy().replace('\\', "\\\\");
             let saved = app.automation_op(&format!(r#"{{"op":"save","path":"{p}"}}"#));
@@ -7826,7 +7826,7 @@ DEAD
 
     #[test]
     fn save_then_open_round_trips() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let path =
             std::env::temp_dir().join(format!("ocs_automation_test_{}.dxf", std::process::id()));
         let _ = std::fs::remove_file(&path);
@@ -7851,7 +7851,7 @@ DEAD
 
     #[test]
     fn open_finalizes_like_the_ui_open_path() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let stale = document::Handle::from(9999);
         app.tabs[app.active_tab].scene.models.solid_models.insert(
             stale,
@@ -7902,7 +7902,7 @@ DEAD
     #[test]
     fn mtp_in_line_command() {
         use crate::app::Message;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         {
             app.tabs[0].scene.selection.borrow_mut().view.vp_size = (1920.0, 1080.0);
@@ -7958,7 +7958,7 @@ DEAD
     #[test]
     fn mtp_snap_override_starts_the_existing_modifier() {
         use crate::app::Message;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         let _ = app.update(Message::CommandInput("LINE".to_string()));
@@ -7978,7 +7978,7 @@ DEAD
     #[test]
     fn mtp_escape_restores_parent() {
         use crate::app::Message;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
 
         // Start LINE
@@ -8014,7 +8014,7 @@ DEAD
     #[test]
     fn mtp_typing_routing_with_dyn_input() {
         use crate::app::Message;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.prefs.dyn_input = true;
 
@@ -8244,7 +8244,7 @@ DEAD
     /// At a prompt that reads a name, `.X` is the name, not a filter.
     #[test]
     fn point_filter_is_text_at_a_name_prompt() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         for token in ["-LAYOUT", "N", ".X"] {
             from_submit(&mut app, token);
@@ -8252,13 +8252,13 @@ DEAD
         assert!(app.tabs[0].scene.layout_names().contains(&".X".to_string()));
     }
 
-    fn from_submit(app: &mut OpenCADStudio, token: &str) {
+    fn from_submit(app: &mut ThryvoCADStudio, token: &str) {
         let _ = app.update(Message::CommandInput(token.to_string()));
         let _ = app.update(Message::CommandLine(crate::ui::command_line::CommandLineMsg::Submit));
     }
 
-    fn from_line_test_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn from_line_test_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.tabs[0].scene.selection.borrow_mut().view.vp_size = (1920.0, 1080.0);
         app.tabs[0].scene.sync_tiles_from_panes(1920.0, 1080.0);
@@ -8269,7 +8269,7 @@ DEAD
     #[test]
     fn snap_override_typed_in_line_command() {
         use crate::app::Message;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         {
             app.tabs[0].scene.selection.borrow_mut().view.vp_size = (1920.0, 1080.0);
@@ -8332,7 +8332,7 @@ DEAD
     #[test]
     fn snap_override_feed_token() {
         use crate::app::Message;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update(Message::CommandInput("LINE".to_string()));
         let _ = app.update(Message::CommandLine(crate::ui::command_line::CommandLineMsg::Submit));
@@ -8364,7 +8364,7 @@ DEAD
         let bound = Arc::new(AtomicU16::new(0));
         let listen_bound = bound.clone();
         std::thread::spawn(move || {
-            let mut app = super::OpenCADStudio::new_for_test();
+            let mut app = super::ThryvoCADStudio::new_for_test();
             super::serve_socket(&mut app, 0, &listen_bound);
         });
         let mut port = 0;
@@ -8432,7 +8432,7 @@ DEAD
         let bound = Arc::new(AtomicU16::new(0));
         let listen_bound = bound.clone();
         std::thread::spawn(move || {
-            let mut app = super::OpenCADStudio::new_for_test();
+            let mut app = super::ThryvoCADStudio::new_for_test();
             super::serve_socket_with_idle(&mut app, 0, &listen_bound, Duration::from_millis(300));
         });
         let mut port = 0;
@@ -8487,7 +8487,7 @@ DEAD
         let bound = Arc::new(AtomicU16::new(0));
         let listen_bound = bound.clone();
         std::thread::spawn(move || {
-            let mut app = super::OpenCADStudio::new_for_test();
+            let mut app = super::ThryvoCADStudio::new_for_test();
             super::serve_socket_with_idle(&mut app, 0, &listen_bound, Duration::from_millis(250));
         });
         let mut port = 0;
@@ -8575,7 +8575,7 @@ DEAD
         // with a plugin class identity keeps the native display while no
         // declaring plugin is loaded (labels activate only through the live
         // plugin manager, which the test harness does not populate).
-        let mut app = super::OpenCADStudio::new_for_test();
+        let mut app = super::ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut entity = document::EntityType::Point(document::entities::Point::new());
@@ -8606,7 +8606,7 @@ pub(super) fn source_format(path: Option<&std::path::Path>, source_is_dxf: bool)
 
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod mtext_loss_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::{DxfVersion, EntityType};
     use serde_json::json;
 
@@ -8614,8 +8614,8 @@ mod mtext_loss_tests {
         "MTEXT data (columns on 1 MTEXT object(s), box_height on 1 MTEXT object(s))";
 
     /// A tab holding one MTEXT with columns and a defined box height.
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.tabs
             .push(crate::app::tab_document::DocumentTab::new_drawing(1));
         app.active_tab = 1;

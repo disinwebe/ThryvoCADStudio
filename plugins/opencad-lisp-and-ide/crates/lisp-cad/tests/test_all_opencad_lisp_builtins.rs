@@ -176,7 +176,7 @@ fn test_all_opencad_lisp_builtins_suite() {
 
     // ── 3. String & Character Operations ────────────────────────────────────
     check(&mut results, "String", "strcat", "Concatenate strings", |env| {
-        eval_str("(strcat \"Open\" \"CAD\" \"Studio\")", env).map(|v| v == Value::Str("OpenCADStudio".into())).map_err(|e| format!("{:?}", e))
+        eval_str("(strcat \"Open\" \"CAD\" \"Studio\")", env).map(|v| v == Value::Str("ThryvoCADStudio".into())).map_err(|e| format!("{:?}", e))
     });
     check(&mut results, "String", "strlen", "String character length", |env| {
         eval_str("(strlen \"OpenCADLISP\")", env).map(|v| v == Value::Int(11)).map_err(|e| format!("{:?}", e))
@@ -406,7 +406,7 @@ fn test_all_opencad_lisp_builtins_suite() {
         eval_str("(= (vl-string-trim \" \" \"  test  \") \"test\")", env).map(|v| v != Value::Nil).map_err(|e| format!("{:?}", e))
     });
     check(&mut results, "VL", "vl-string-search", "Sub-string index search", |env| {
-        eval_str("(= (vl-string-search \"CAD\" \"OpenCADStudio\") 4)", env).map(|v| v != Value::Nil).map_err(|e| format!("{:?}", e))
+        eval_str("(= (vl-string-search \"CAD\" \"ThryvoCADStudio\") 4)", env).map(|v| v != Value::Nil).map_err(|e| format!("{:?}", e))
     });
     check(&mut results, "VL", "vl-catch-all-apply", "Safely catch errors without abortion", |env| {
         let code = "(setq err (vl-catch-all-apply '/ '(1 0))) (vl-catch-all-error-p err)";

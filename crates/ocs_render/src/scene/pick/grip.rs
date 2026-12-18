@@ -1,4 +1,4 @@
-//! OpenCADStudio-style grip editing.
+//! ThryvoCADStudio-style grip editing.
 
 use document::Handle;
 use glam::{DVec3, Mat4, Vec2};
@@ -102,7 +102,7 @@ fn marker_distance(shape: GripShape, screen: Vec2, dir: Option<[f32; 2]>, cursor
 
 // ── Active drag state ─────────────────────────────────────────────────────
 
-/// Stored on `OpenCADStudio` while a grip is being dragged.
+/// Stored on `ThryvoCADStudio` while a grip is being dragged.
 #[derive(Clone, Debug)]
 pub struct GripEdit {
     /// Handle of the entity being edited.

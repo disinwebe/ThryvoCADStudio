@@ -13,7 +13,7 @@ use crate::ui::messages::ViewportMsg;
 const BASE: &str = "  Ouvert — مفتوح — 1 + 2  ";
 const FLIPPED: &str = "Fermé — 關閉 \\ literal";
 
-fn setup() -> (OpenCADStudio, Handle, Handle, Handle) {
+fn setup() -> (ThryvoCADStudio, Handle, Handle, Handle) {
     let (mut app, insert) = fixture();
     begin(&mut app, insert);
     let i = app.active_tab;
@@ -45,7 +45,7 @@ fn setup() -> (OpenCADStudio, Handle, Handle, Handle) {
     (app, insert, def, parameter)
 }
 
-fn edit(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+fn edit(app: &mut ThryvoCADStudio, field: &'static str, value: &str) {
     let _ = app.update(Message::Prop(PropMsg::GeomInput {
         field,
         value: value.into(),
@@ -68,7 +68,7 @@ fn labels(doc: &document::Document, def: Handle, parameter: Handle) -> Vec<Strin
         .collect()
 }
 
-fn choice(app: &OpenCADStudio) -> (BlockParameterKey, usize, Vec<String>) {
+fn choice(app: &ThryvoCADStudio) -> (BlockParameterKey, usize, Vec<String>) {
     app.tabs[app.active_tab]
         .properties
         .sections
@@ -128,7 +128,7 @@ fn batch_reference_properties_edit_common_numeric_and_state_rows() {
     let parameters = actions::all_parameters(doc, def);
     let distance = parameters.iter().find(|p| p.handle == linear).unwrap();
     let flip = parameters.iter().find(|p| p.handle == flip).unwrap();
-    let select = |app: &mut OpenCADStudio, second, refresh| {
+    let select = |app: &mut ThryvoCADStudio, second, refresh| {
         app.tabs[i].scene.session.deselect_all();
         app.tabs[i].scene.select_entity(first, true);
         app.tabs[i].scene.select_entity(second, false);
@@ -137,7 +137,7 @@ fn batch_reference_properties_edit_common_numeric_and_state_rows() {
         }
     };
     select(&mut app, second, true);
-    let number = |app: &OpenCADStudio| {
+    let number = |app: &ThryvoCADStudio| {
         app.tabs[i]
             .properties
             .sections
@@ -160,7 +160,7 @@ fn batch_reference_properties_edit_common_numeric_and_state_rows() {
     assert_eq!(selected, crate::ui::properties::MIXED_BLOCK_CHOICE);
     let before = app.tabs[i].scene.session.document.clone();
     let depth = app.tabs[i].history.undo_stack.len();
-    let submit = |app: &mut OpenCADStudio, key, value: &str| {
+    let submit = |app: &mut ThryvoCADStudio, key, value: &str| {
         let _ = app.update(Message::Prop(PropMsg::BlockInput {
             key,
             value: value.into(),
@@ -269,7 +269,7 @@ fn block_flip_grip_toggles_directly_and_reverses_the_arrow() {
         .expect("the reference draws the Flip arrow");
     assert_eq!(flip.shape, crate::scene::model::object::GripShape::Arrow);
     assert_eq!(choice(&app).2, [BASE, FLIPPED]);
-    let click = |app: &mut OpenCADStudio, world: glam::DVec3| {
+    let click = |app: &mut ThryvoCADStudio, world: glam::DVec3| {
         let scene = &app.tabs[app.active_tab].scene;
         let (w, h) = scene.selection.borrow().view.vp_size;
         let tile = scene.active_model_tile_bounds(w, h);
@@ -292,7 +292,7 @@ fn block_flip_grip_toggles_directly_and_reverses_the_arrow() {
         ))));
         let _ = app.update(Message::Viewport(ViewportMsg::LeftRelease));
     };
-    let member_end = |app: &OpenCADStudio| {
+    let member_end = |app: &ThryvoCADStudio| {
         let doc = &app.tabs[app.active_tab].scene.session.document;
         let EntityType::Insert(ins) = doc.get_entity(reference).unwrap() else {
             panic!()

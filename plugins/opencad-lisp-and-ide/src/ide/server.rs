@@ -836,7 +836,7 @@ fn handle_client(stream: TcpStream) {
                         send_to_stream(
                             &stream_clone,
                             &PluginToIde::ConsoleOutput {
-                                text: format!("\n[IDE] Restarted command '{cmd_to_dispatch}' in OpenCADStudio.\n"),
+                                text: format!("\n[IDE] Restarted command '{cmd_to_dispatch}' in ThryvoCADStudio.\n"),
                                 is_error: false,
                             },
                         );
@@ -874,7 +874,7 @@ fn handle_client(stream: TcpStream) {
 
 pub fn automation_dir() -> std::path::PathBuf {
     if let Some(appdata) = std::env::var_os("APPDATA") {
-        std::path::PathBuf::from(appdata).join("OpenCADStudio").join("automation")
+        std::path::PathBuf::from(appdata).join("ThryvoCADStudio").join("automation")
     } else if let Some(home) = std::env::var_os("HOME") {
         let mut p = std::path::PathBuf::from(home);
         #[cfg(target_os = "macos")]
@@ -890,7 +890,7 @@ pub fn automation_dir() -> std::path::PathBuf {
                 p.push(".config");
             }
         }
-        p.join("OpenCADStudio").join("automation")
+        p.join("ThryvoCADStudio").join("automation")
     } else {
         std::path::PathBuf::from("automation")
     }
@@ -1107,7 +1107,7 @@ pub fn force_foreground_cad() {
             let len = GetWindowTextW(hwnd, buf.as_mut_ptr(), 256);
             if len > 0 {
                 let title = String::from_utf16_lossy(&buf[..len as usize]);
-                let is_cad = (title.contains("Open CAD Studio") || title.contains("OpenCAD"))
+                let is_cad = (title.contains("ThryvoCAD Studio") || title.contains("OpenCAD"))
                     && !title.contains("(OCIDE)");
                 if is_cad {
                     let fg = GetForegroundWindow();
@@ -1132,18 +1132,18 @@ pub fn force_foreground_cad() {
 #[cfg(target_os = "macos")]
 pub fn force_foreground_cad() {
     let _ = std::process::Command::new("osascript")
-        .args(["-e", "tell application \"OpenCADStudio\" to activate"])
+        .args(["-e", "tell application \"ThryvoCADStudio\" to activate"])
         .spawn();
 }
 
 #[cfg(target_os = "linux")]
 pub fn force_foreground_cad() {
     let _ = std::process::Command::new("wmctrl")
-        .args(["-a", "Open CAD Studio"])
+        .args(["-a", "ThryvoCAD Studio"])
         .spawn()
         .or_else(|_| {
             std::process::Command::new("xdotool")
-                .args(["search", "--name", "Open CAD Studio", "windowactivate"])
+                .args(["search", "--name", "ThryvoCAD Studio", "windowactivate"])
                 .spawn()
         });
 }

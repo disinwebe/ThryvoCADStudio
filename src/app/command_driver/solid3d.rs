@@ -2,7 +2,7 @@ use super::*;
 use crate::command::result::HostRequest;
 use crate::command::result::DocumentEdit;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn handle_extrude_entities(&mut self, result: CmdResult) -> Option<Task<Message>> {
         let i = self.active_tab;
         let CmdResult::Edit(DocumentEdit::ExtrudeEntities {

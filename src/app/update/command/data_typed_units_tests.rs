@@ -1,13 +1,13 @@
 //! Insert Table and the scale list read typed values as what they are:
 //! counts, a length and factors.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::TableMsg;
 use crate::ui::window::annotation_data::TableInsertField;
 
 /// A new millimetre drawing, with this thread's unit context seeded from it.
-fn millimetres() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn millimetres() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = 4;
@@ -18,7 +18,7 @@ fn millimetres() -> OpenCADStudio {
 #[test]
 fn insert_table_reads_counts_and_a_column_width() {
     let mut app = millimetres();
-    let field = |app: &mut OpenCADStudio, value: TableInsertField| {
+    let field = |app: &mut ThryvoCADStudio, value: TableInsertField| {
         let _ = app.update(Message::Table(TableMsg::InsertField(value)));
     };
     field(&mut app, TableInsertField::Columns("=2*3".into()));

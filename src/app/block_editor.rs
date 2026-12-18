@@ -2,7 +2,7 @@ use super::tab_document::{
     DeltaSnapshot, HistorySnapshot, HistoryState, ParametricConstraintsEntryDelta,
     StructureSnapshot,
 };
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use document::{Document, EntityType};
 use iced::Task;
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -88,7 +88,7 @@ pub(super) fn normalize_allocation(document: &mut Document, next: u64) {
     document.header.handle_seed = next;
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn reconcile_block_edit_membership(&mut self, i: usize) {
         let Some(session) = self.tabs[i].active_block_edit_session() else {
             return;

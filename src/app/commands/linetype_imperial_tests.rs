@@ -2,13 +2,13 @@
 //! a drawing with MEASUREMENT 0 (imperial), millimetres in a new drawing.
 use super::*;
 
-fn new_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn dashes(app: &OpenCADStudio, name: &str) -> Vec<f64> {
+fn dashes(app: &ThryvoCADStudio, name: &str) -> Vec<f64> {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     let lt = doc
         .line_types

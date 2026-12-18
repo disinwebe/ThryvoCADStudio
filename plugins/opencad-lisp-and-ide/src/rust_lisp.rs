@@ -2387,7 +2387,7 @@ fn default_sysvars() -> HashMap<String, DxfValue> {
     m.insert("DYNPROMPT".into(), DxfValue::Int(1));
     m.insert("TEMPPREFIX".into(), DxfValue::Str(folder_prefix(&std::env::temp_dir())));
     let local = std::env::var_os("LOCALAPPDATA")
-        .map(|d| std::path::PathBuf::from(d).join("OpenCADStudio"))
+        .map(|d| std::path::PathBuf::from(d).join("ThryvoCADStudio"))
         .unwrap_or_else(crate::paths::ocs_config_dir);
     m.insert("ROAMABLEROOTPREFIX".into(), DxfValue::Str(folder_prefix(&crate::paths::ocs_config_dir())));
     m.insert("LOCALROOTPREFIX".into(), DxfValue::Str(folder_prefix(&local)));
@@ -12537,7 +12537,7 @@ mod tests {
         let pauseline_cmd = executed.iter().find(|cmd| cmd.contains("testpauseline") || cmd.contains("_.LINE 10.0000,10.0000,0.0000"));
         assert!(pauseline_cmd.is_some(), "Should have recorded executed command: {:?}", executed);
         let cmd_str = pauseline_cmd.unwrap();
-        assert!(cmd_str.ends_with("ENTER"), "Command must end with explicit ENTER token for OpenCADStudio to finish pause, got: {}", cmd_str);
+        assert!(cmd_str.ends_with("ENTER"), "Command must end with explicit ENTER token for ThryvoCADStudio to finish pause, got: {}", cmd_str);
     }
 
     #[test]

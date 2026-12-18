@@ -297,7 +297,7 @@ fn fresh_common(source: &EntityCommon) -> EntityCommon {
     common
 }
 
-impl super::OpenCADStudio {
+impl super::ThryvoCADStudio {
     /// Outline the faces the active solid edit has picked so far (they stay
     /// shown after the click, until the command ends). Rebuilt only when
     /// the picks change.
@@ -816,7 +816,7 @@ fn polyline_distance(p: DVec3, points: &[DVec3]) -> f64 {
         .fold(f64::INFINITY, f64::min)
 }
 
-impl super::OpenCADStudio {
+impl super::ThryvoCADStudio {
     /// The curves where the surfaces and solids `handles` meet one another: each edge imprinting
     /// one on another adds, drawn in the first one's layer and colour.
     pub(super) fn extract_intersections(&mut self, i: usize, handles: &[Handle]) -> Result<String, String> {

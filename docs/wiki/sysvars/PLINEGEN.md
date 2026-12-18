@@ -13,5 +13,5 @@ related: PEDIT, PLINE
 | 1 | The linetype pattern runs on through the vertices of the whole polyline. |
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet. New polylines do not take their setting from it.
+- Stored with the drawing; it does not change anything in ThryvoCAD Studio yet. New polylines do not take their setting from it.
 - To change a polyline, use the Linetype generation property in [`PROPERTIES`](PROPERTIES-Command) or the Ltype gen option of [`PEDIT`](PEDIT-Command).

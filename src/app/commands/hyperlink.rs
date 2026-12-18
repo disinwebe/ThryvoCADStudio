@@ -1,7 +1,7 @@
 //! HYPERLINK (the Insert / Edit Hyperlink window), -HYPERLINK,
 //! HYPERLINKOPTIONS and HYPERLINKBASE.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::modules::insert::hyperlink_cmd::{
     clipboard_hyperlink, DashHyperlinkCommand, HyperlinkOptionsCommand, HyperlinkRemovePick,
@@ -26,7 +26,7 @@ fn parse_handles(text: &str) -> Vec<Handle> {
         .collect()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn dispatch_hyperlink(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let (verb, rest) = cmd.split_once(char::is_whitespace).unwrap_or((cmd, ""));
         let rest = rest.trim();
@@ -562,14 +562,14 @@ fn relative_address(url: &str, base: &str) -> String {
 
 #[cfg(test)]
 mod paste_as_hyperlink_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use crate::scene::hyperlink::Link;
     use document::entities::Line;
     use document::types::Vector3;
     use document::{EntityType, Handle};
 
-    fn app_with_line() -> (OpenCADStudio, Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_line() -> (ThryvoCADStudio, Handle) {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let line = app.tabs[i]
@@ -581,7 +581,7 @@ mod paste_as_hyperlink_tests {
         (app, line)
     }
 
-    fn url_of(app: &OpenCADStudio, handle: Handle) -> Option<String> {
+    fn url_of(app: &ThryvoCADStudio, handle: Handle) -> Option<String> {
         let entity = app.tabs[app.active_tab].scene.session.document.get_entity(handle)?;
         Link::of(entity).map(|link| link.url)
     }

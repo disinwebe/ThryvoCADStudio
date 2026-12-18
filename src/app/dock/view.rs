@@ -2,7 +2,7 @@
 //! the + menu and the drag preview.
 
 use crate::app::tab_document::DocumentTab;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::t;
 use crate::ui::dock::{DOCK_DIVIDER_W, DOCK_FLOAT_BAR_W, RAIL_ICON};
 use iced::widget::{Space, button, canvas, column, container, mouse_area, row, stack, text};
@@ -41,7 +41,7 @@ impl MenuPanel {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Everything the dock draws over the workspace (the row of edges and
     /// viewport): floating pallets, an open + menu, the drag preview, and
     /// the pointer capture that feeds drags.

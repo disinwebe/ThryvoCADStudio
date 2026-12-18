@@ -1,5 +1,5 @@
 ---
-summary: Opens the web version of Open CAD Studio in your browser.
+summary: Opens the web version of ThryvoCAD Studio in your browser.
 related: HELP
 ---
 

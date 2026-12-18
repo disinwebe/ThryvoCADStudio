@@ -5,7 +5,7 @@ use crate::ui::style::linetype::LinetypeMsg;
 // `SETVAR ?` (`modules::registry::VariableNames`).
 inventory::submit!(crate::modules::registry::VariableNames(|| vec!["CDIMSTY", "CECOLOR", "FILEASSOC", "FRAMES0", "FRAMES1", "FRAMES2", "FRAMES3", "ISAVEBAK", "LWDISPLAY", "SAVETIME", "SETBYLAYERMODE", "UOSNAP0", "UOSNAP1"]));
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Read or set the dimension variable `name` for new dimensions. The
     /// value goes in as an override of the current dimension style; the
     /// style's own value clears it.
@@ -493,7 +493,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Rename a named object of `type_str` (LAYER BLOCK STYLE DIMSTYLE
     /// LINETYPE UCS VIEW) as one undo step, reporting on the command line.
     pub(crate) fn rename_named_object(
@@ -754,7 +754,7 @@ inventory::submit!(crate::command::CommandStart::new(&["LWEIGHT"], || {
         ))
 }));
 
-fn start_setbylayer(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_setbylayer(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     // Dash form: the current mask, the ByBlock and nested-block
     // defaults the interactive path asks for, no prompts.
     app.apply_bylayer(i, crate::modules::draw::modify::setbylayer::mode(), false, false);
@@ -768,7 +768,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// OVERKILL gathers objects, exposes cleanup settings (dialog, or the
 /// command line for -OVERKILL), then applies one undo group.
-fn start_overkill(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_overkill(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::modules::draw::modify::overkill;
     let handles: Vec<_> = app.tabs[i]
@@ -800,7 +800,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── SNAPANG — bare form asks for a number or two points ─────
 /// The picked direction becomes the angle; `SNAPANG <value>` and
 /// SETVAR still set it through the variable arm below.
-fn start_snapang(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_snapang(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::view::snapang_cmd::SnapAngCommand;
     let c = SnapAngCommand::new(app.prefs.snap_angle_deg);
     app.command_line.push_info(&c.prompt());
@@ -813,7 +813,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_snapang
 ));
 
-fn start_cetransparency_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_cetransparency_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.dispatch_system_variable(&format!("SETVAR {cmd}"), i)
 }
@@ -823,7 +823,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_cetransparency_args,
 });
 
-fn start_chprop_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_chprop_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     // Usage: CHPROP <property> <value>
     // Applies to currently selected entities.
@@ -945,7 +945,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// ── SETBYLAYER — clear color/linetype/lineweight overrides ────
 /// Resets the selected entities' direct property overrides back to
 /// ByLayer so they follow their layer again.
-fn start_setbylayermode_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_setbylayermode_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let value = command_text;
     if let Ok(mode) = value
         .trim_start_matches("SETBYLAYERMODE ")
@@ -965,7 +965,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_setbylayermode_args,
 });
 
-fn start_setbylayer_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_setbylayer_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     // One-line script form: `-SETBYLAYER [COLOR] [LTYPE]`...
     // `-SETBYLAYER BYBLOCK BLOCKS` sets every property with ByBlock
@@ -1010,7 +1010,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_setbylayer_args,
 });
 
-fn start_setbylayer_apply_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_setbylayer_apply_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let flags: Vec<_> = cmd.split_whitespace().skip(1).collect();
     if flags.len() != 2 || flags.iter().any(|flag| !matches!(*flag, "0" | "1")) {
@@ -1026,7 +1026,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_setbylayer_apply_args,
 });
 
-fn start_compare_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_compare_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = std::path::PathBuf::from(cmd.trim_start_matches("COMPARE").trim());
     match crate::io::load_file(&path) {
@@ -1083,7 +1083,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// AUDIT runs the codec's audit; `AUDIT Yes` also applies its
 /// repair, undoable as one step.
-fn start_audit_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_audit_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     // Report as other CAD auditors do: "N objects audited" and
     // "Total errors found X fixed Y".
@@ -1128,7 +1128,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_audit_args,
 });
 
-fn start_rename_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_rename_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     // Usage: RENAME <type> <old_name> <new_name>
     // Types: LAYER BLOCK STYLE DIMSTYLE LINETYPE UCS VIEW
@@ -1153,7 +1153,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_rename_args,
 });
 
-fn start_clayer_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_clayer_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let name_arg = cmd.trim_start_matches("CLAYER").trim();
     if name_arg.is_empty() {
@@ -1186,7 +1186,7 @@ fn whole_number(text: &str) -> Option<i64> {
         .map(|v| v as i64)
 }
 
-fn start_ltscale_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_ltscale_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let val_str = cmd.trim_start_matches("LTSCALE").trim();
     if val_str.is_empty() {
@@ -1220,7 +1220,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_ltscale_args,
 });
 
-fn start_pdmode_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdmode_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let val_str = cmd.trim_start_matches("PDMODE").trim();
     if val_str.is_empty() {
@@ -1248,7 +1248,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_pdmode_args,
 });
 
-fn start_texteditmode_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_texteditmode_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let val_str = cmd.trim_start_matches("TEXTEDITMODE").trim().to_lowercase();
     if val_str.is_empty() {
@@ -1275,7 +1275,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_texteditmode_args,
 });
 
-fn start_isavebak_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_isavebak_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     match cmd.trim_start_matches("ISAVEBAK").trim() {
         "" => {
@@ -1307,7 +1307,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_isavebak_args,
 });
 
-fn start_fileassoc_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_fileassoc_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     match cmd.trim_start_matches("FILEASSOC").trim() {
         "" => {
@@ -1355,7 +1355,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_fileassoc_args,
 });
 
-fn start_savetime_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_savetime_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let arg = cmd.trim_start_matches("SAVETIME").trim();
     if arg.is_empty() {
@@ -1386,7 +1386,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_savetime_args,
 });
 
-fn start_pdsize_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdsize_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let val_str = cmd.trim_start_matches("PDSIZE").trim();
     if val_str.is_empty() {
@@ -1415,7 +1415,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_pdsize_args,
 });
 
-fn start_lwdisplay_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_lwdisplay_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let val_str = cmd.trim_start_matches("LWDISPLAY").trim();
     let parsed: Result<Option<bool>, ()> = match val_str.to_ascii_uppercase().as_str() {
@@ -1452,7 +1452,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_lwdisplay_args,
 });
 
-fn start_lweight_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_lweight_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::ui::window::attman_dialog::{lineweight_label, parse_lineweight};
     let value = cmd.trim_start_matches("LWEIGHT").trim();
@@ -1483,7 +1483,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_lweight_args,
 });
 
-fn start_celtscale_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_celtscale_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let val_str = cmd.trim_start_matches("CELTSCALE").trim();
     if val_str.is_empty() {
@@ -1523,7 +1523,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_celtscale_args,
 });
 
-fn start_cdimsty_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_cdimsty_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let name_arg = cmd.split_whitespace().skip(1).collect::<Vec<_>>().join(" ");
     if name_arg.is_empty() {
@@ -1569,7 +1569,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_cdimsty_args,
 });
 
-fn start_scriptcommands_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_scriptcommands_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     // A user setting, deliberately outside the script's reach: it is refused by
     // the script command runner, so only the command line can change it.
@@ -1605,7 +1605,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_scriptcommands_args,
 });
 
-fn start_purge_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_purge_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use super::purge::{self as pk, KINDS};
     let sub = cmd
@@ -1841,7 +1841,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// exports), with everything they own. Only dictionaries the audit reports
 /// with a dangling owner start a removal, so data still attached to a live
 /// object, a table record or a table control stays.
-fn purge_orphaned(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Task<Message> {
+fn purge_orphaned(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Task<Message> {
     use document::objects::ObjectType;
     use document::{AuditIssueCode, AuditLocation, Handle};
     let doc = &app.tabs[i].scene.session.document;
@@ -1908,7 +1908,7 @@ fn purge_orphaned(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Task
     app.finish_dispatch(command_text)
 }
 
-fn start_overkill_apply_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_overkill_apply_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let value = command_text;
     let cmd = command_text;
     use document::objects::ObjectType;
@@ -1995,7 +1995,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// COLOR <ByLayer|ByBlock|1-255|name> — the colour applied to new
 /// objects (CECOLOR). Bare COLOR reports the current value.
-fn start_color(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_color(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::ValuePromptCommand;
     let c = ValuePromptCommand::new(
         "COLOR",
@@ -2012,7 +2012,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// A bare LINETYPE in a script keeps its prompts.
-fn start_linetype_prompt(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_linetype_prompt(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::KeywordCommand;
     let c = KeywordCommand::new(
         "LINETYPE",
@@ -2038,7 +2038,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── CHPROP — change entity properties from command line ───────
-fn start_chprop(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_chprop(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::SelectThenKeywordCommand;
     let has_sel = !app.tabs[i].scene.selected_entities().is_empty();
     let c = SelectThenKeywordCommand::new(
@@ -2071,7 +2071,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_chprop
 ));
 
-fn start_setbylayer_2(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_setbylayer_2(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let command = crate::modules::draw::modify::setbylayer::SetByLayerCommand::new(
         app.tabs[i].scene.session.selection_set.selected.iter().copied().collect(),
     );
@@ -2089,7 +2089,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// Every named item PURGE would not offer, by kind, so it is clear
 /// why PURGE leaves them behind. Read-only; PURGE's own pass
 /// decides, so the two always agree.
-fn start_findnonpurgeable(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_findnonpurgeable(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use super::purge::{self as pk, KINDS};
     let doc = &app.tabs[i].scene.session.document;
     let open_edits: Vec<document::Handle> = app.tabs[i]
@@ -2179,7 +2179,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// not auto-repair (so it can never make the drawing worse).
 /// COMPARE — overlay what differs from another drawing. Bare picks
 /// the drawing; with a path it compares at once.
-fn start_compare(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_compare(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::perform(
         async {
             crate::sys::file_dialog()
@@ -2206,7 +2206,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// TEXTSTYLE [name] — already handled above under STYLE SET
 /// DIMSTYLE [name]  — get or set active dim style
 /// LTSCALE [val]    — global linetype scale
-fn start_clayer(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_clayer(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::ValuePromptCommand;
     let c = ValuePromptCommand::new("CLAYER", "CLAYER  new current layer name:");
     app.command_line.push_info(&c.prompt());
@@ -2219,7 +2219,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_clayer
 ));
 
-fn start_ltscale(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_ltscale(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::ValuePromptCommand;
 
     let current = app.tabs[i].scene.session.document.header.linetype_scale;
@@ -2239,7 +2239,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_ltscale
 ));
 
-fn start_pdmode(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdmode(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::ValuePromptCommand;
     let c = ValuePromptCommand::new(
         "PDMODE",
@@ -2257,7 +2257,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_pdmode
 ));
 
-fn start_linetype_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_linetype_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let raw_rest = cmd.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
     let parts = dash::split_quoted(raw_rest);
@@ -2358,7 +2358,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── LINETYPE management ───────────────────────────────────────
-fn start_linetype(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_linetype(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(
         app.on_linetype_message(crate::ui::style::linetype::LinetypeMsg::Open),
     )
@@ -2369,7 +2369,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_linetype
 ));
 
-fn start_cetransparency(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_cetransparency(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_system_variable("SETVAR CETRANSPARENCY", i)
 }
 
@@ -2378,7 +2378,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_cetransparency
 ));
 
-fn start_frames0(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_frames0(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_system_variable("SETVAR FRAME 0", i)
 }
 
@@ -2387,7 +2387,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_frames0
 ));
 
-fn start_frames1(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_frames1(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_system_variable("SETVAR FRAME 1", i)
 }
 
@@ -2396,7 +2396,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_frames1
 ));
 
-fn start_frames2(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_frames2(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_system_variable("SETVAR FRAME 2", i)
 }
 
@@ -2406,7 +2406,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// The mixed state is shown, never chosen.
-fn start_frames3(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_frames3(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::none())
 }
 
@@ -2415,7 +2415,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_frames3
 ));
 
-fn start_uosnap0(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_uosnap0(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_system_variable("SETVAR UOSNAP 0", i)
 }
 
@@ -2424,7 +2424,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_uosnap0
 ));
 
-fn start_uosnap1(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_uosnap1(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_system_variable("SETVAR UOSNAP 1", i)
 }
 
@@ -2436,7 +2436,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── PURGE unused definitions ──────────────────────────────────
 /// Bare PURGE opens the Purge dialog (-PURGE asks on the command
 /// line); PURGE <sub> (typed or scripted) runs directly.
-fn start_purge(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_purge(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_purge_dialog();
     Some(app.finish_dispatch(command_text))
 }
@@ -2450,7 +2450,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// Bare RENAME prompts step by step (type → old → new); the argument
 /// form below both handles a fully-typed line and is the target the
 /// stepped front-end dispatches to.
-fn start_rename(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_rename(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_rename_dialog();
     Some(app.finish_dispatch(command_text))
 }
@@ -2462,7 +2462,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// BYLAYER is an immediate shortcut (sets ByLayer without prompting);
 /// the `<name> <value>` forms and the bare-Enter getter route here too.
-fn start_color_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_color_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use document::types::Color;
     let describe = |c: &Color| match c {
@@ -2534,7 +2534,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_color_args,
 });
 
-fn start_ddptype_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_ddptype_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.begin_point_style_dialog();
     Some(app.finish_dispatch(command_text))
 }
@@ -2554,16 +2554,16 @@ mod tests {
     use crate::ui::messages::StatusBarMsg;
     use crate::ui::messages::GripMsg;
     use crate::ui::messages::SelectionMsg;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
     /// Through the messages the command line sends when the user presses Enter.
-    fn typed(app: &mut OpenCADStudio, line: &str) {
+    fn typed(app: &mut ThryvoCADStudio, line: &str) {
         let _ = app.update(crate::app::Message::CommandInput(line.to_string()));
         let _ = app.update(crate::app::Message::CommandLine(crate::ui::command_line::CommandLineMsg::Submit));
     }
@@ -3049,7 +3049,7 @@ mod tests {
 
 #[cfg(test)]
 mod scale_validation_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
     /// A linetype scale of zero or less degenerates every dash pattern in the
     /// drawing, which is why the standalone commands reject it. Reaching the
@@ -3059,7 +3059,7 @@ mod scale_validation_tests {
     fn both_doors_to_ltscale_refuse_a_non_positive_value() {
         for name in ["LTSCALE", "CELTSCALE"] {
             for entry in [format!("{name} -5"), format!("SETVAR {name} -5")] {
-                let mut app = OpenCADStudio::new_for_test();
+                let mut app = ThryvoCADStudio::new_for_test();
                 app.automation_op(r#"{"op":"new"}"#);
                 let i = app.active_tab;
                 let before = if name == "LTSCALE" {
@@ -3087,7 +3087,7 @@ mod scale_validation_tests {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// SETBYLAYER's shared workhorse: reset every selected entity's
     /// hard-set colour, linetype, lineweight, transparency, material and
     /// plot style back to ByLayer/ByBlock, honouring the flags and nesting
@@ -3213,7 +3213,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Reads or sets one user register. Integers and reals are saved with
     /// the drawing (header USERI/USERR); strings stay with the open tab.
     pub(crate) fn user_register_setvar(&mut self, i: usize, kind: char, slot: usize, value: Option<&str>) {
@@ -3330,7 +3330,7 @@ inventory::submit!(crate::command::CommandStart::new(&["SAVETIME"], || {
     ))
 }));
 
-fn start_pdsize(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdsize(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let c = crate::command::ValuePromptCommand::new(
         "PDSIZE",
         "PDSIZE  new point size (0 = 5% of viewport, >0 = absolute, <0 = viewport percentage):",
@@ -3363,12 +3363,12 @@ inventory::submit!(crate::command::CommandStart::new(&["CELTSCALE"], || {
 
 #[cfg(test)]
 mod typed_unit_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use crate::entities::dim_override as ov;
     use document::xdata::XDataValue;
 
     /// The override SETVAR left for `code`, if any.
-    fn overridden(app: &OpenCADStudio, code: i16) -> Option<XDataValue> {
+    fn overridden(app: &ThryvoCADStudio, code: i16) -> Option<XDataValue> {
         let scene = &app.tabs[app.active_tab].scene;
         let (_, values) = scene.annotation_edits.dim_overrides.as_ref()?;
         values
@@ -3379,7 +3379,7 @@ mod typed_unit_tests {
 
     #[test]
     fn a_dimension_variable_reads_a_size_a_factor_or_a_whole_number() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.session.document.header.insertion_units = 4;

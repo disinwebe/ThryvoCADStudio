@@ -28,8 +28,8 @@ const N: f64 = 6_000_000.0;
 /// Pits: 101 at (0, 0) level 11.000 with 201 at (0.03, -0.04) level
 /// 11.008 (50 mm, +8: OK); 102 at (20, 0) level 10.800 with 202 at
 /// (20.1, 0) level 10.800 (100 mm: OFF); 203 at (40, 0): NO DESIGN.
-fn app() -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> (ThryvoCADStudio, usize) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let doc = &mut app.tabs[i].scene.session.document;
@@ -65,7 +65,7 @@ fn app() -> (OpenCADStudio, usize) {
     (app, i)
 }
 
-fn log(app: &OpenCADStudio) -> String {
+fn log(app: &ThryvoCADStudio) -> String {
     app.command_line.history.iter().map(|e| format!("{}\n", e.text)).collect()
 }
 
@@ -76,7 +76,7 @@ fn folder(name: &str) -> std::path::PathBuf {
 }
 
 /// What the drawing holds, to show the command leaves it alone.
-fn drawing(app: &OpenCADStudio, i: usize) -> (Vec<String>, usize, bool) {
+fn drawing(app: &ThryvoCADStudio, i: usize) -> (Vec<String>, usize, bool) {
     let tab = &app.tabs[i];
     (tab.scene.session.document.entities().map(|e| format!("{e:?}")).collect(), tab.history.undo_stack.len(), tab.dirty)
 }
@@ -193,7 +193,7 @@ fn pits_by_layer() {
 }
 
 /// The handle (hex) of the `k`th entity on layer STW.
-fn pipe_hex(app: &OpenCADStudio, i: usize, k: usize) -> String {
+fn pipe_hex(app: &ThryvoCADStudio, i: usize, k: usize) -> String {
     let doc = &app.tabs[i].scene.session.document;
     let e = doc.entities().filter(|e| e.common().layer == "STW").nth(k).unwrap();
     format!("{:X}", e.common().handle.value())

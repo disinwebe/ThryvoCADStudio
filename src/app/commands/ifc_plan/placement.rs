@@ -7,11 +7,11 @@ use document::{types::Vector3, EntityType};
 mod tests {
     use super::*;
     use crate::ifc_plan::layers::LayerMode;
-    fn start() -> (OpenCADStudio, tempfile::TempDir) {
+    fn start() -> (ThryvoCADStudio, tempfile::TempDir) {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("two-walls.ifc");
         std::fs::write(&path, ifc_plan::TWO_WALLS_FIXTURE).unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].current_path = Some(dir.path().join("host.dwg"));
@@ -20,7 +20,7 @@ mod tests {
         app.drive_headless_task(t).unwrap();
         (app, dir)
     }
-    fn run(app: &mut OpenCADStudio) {
+    fn run(app: &mut ThryvoCADStudio) {
         let t = app.update_ifc_plan(IfcPlanMsg::Import);
         app.drive_headless_task(t).unwrap();
     }
@@ -280,7 +280,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: finish_point,
 });
 
-fn finish_point(app: &mut OpenCADStudio, line: &str, i: usize) -> Option<Task<Message>> {
+fn finish_point(app: &mut ThryvoCADStudio, line: &str, i: usize) -> Option<Task<Message>> {
     let Some(state) = app.dialogs.import_dialogs.ifc_plan.as_mut().filter(|s| {
         s.awaiting_point
             && s.target
@@ -307,7 +307,7 @@ fn finish_point(app: &mut OpenCADStudio, line: &str, i: usize) -> Option<Task<Me
     Some(app.update_ifc_plan(IfcPlanMsg::Import))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app::commands) fn finish_ifc_dialog(&mut self) {
         if self.active_modal == Some(crate::app::ModalKind::IfcPlan) {
             self.close_active_modal();

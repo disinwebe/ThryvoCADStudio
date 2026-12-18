@@ -5,7 +5,7 @@ edition = "2021"
 license = "GPL-3.0-or-later"
 publish = false
 
-# OpenCADStudio on Solidcore: its records read from and written to ACIS (SAT/SAB),
+# ThryvoCADStudio on Solidcore: its records read from and written to ACIS (SAT/SAB),
 # solids rebuilt from their history, and what the app asks of Solidcore beside.
 
 [lints]

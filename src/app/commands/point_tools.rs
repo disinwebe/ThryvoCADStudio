@@ -9,7 +9,7 @@ use document::objects::ObjectType;
 use document::Handle;
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::point_group_query::{self as pq, Bad, Point};
 use crate::ui::window::point_group::{GroupRow, PgTab, PointGroupMsg, PointGroupWindow};
 use crate::ui::window::point_tools::{CorridorPointsWindow, DuplicatePointWindow, PointBlocksWindow, PointToolMsg, Resolution, Spatial};
@@ -127,7 +127,7 @@ fn point_group_handle(doc: &document::Document, name: &str) -> Option<Handle> {
     })
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The Create Points pallet's gear: the drawing's point creation
     /// settings in their window.
     pub(crate) fn open_point_settings(&mut self) {
@@ -879,7 +879,7 @@ pub struct BlockJob {
     pub answer: Option<bool>,
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The next "Point Group - (n)" of the drawing in tab `i` holding
     /// `groups` point groups (the counter runs on through cancelled
     /// windows: measured).

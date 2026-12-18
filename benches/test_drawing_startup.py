@@ -70,14 +70,14 @@ class DrawingStartupTests(unittest.TestCase):
         self.assertEqual(bench.graphics_settings_path({"OCS_GPU_SENTINEL_DIR": "custom"}, "Windows"),
                          Path("custom") / "graphics.json")
         self.assertEqual(bench.graphics_settings_path({"APPDATA": "config"}, "Windows"),
-                         Path("config") / "OpenCADStudio" / "graphics.json")
+                         Path("config") / "ThryvoCADStudio" / "graphics.json")
         with patch.object(bench.Path, "home", return_value=Path("home")):
             self.assertEqual(bench.graphics_settings_path({}, "Darwin"),
-                             Path("home") / "Library" / "Application Support" / "OpenCADStudio" / "graphics.json")
+                             Path("home") / "Library" / "Application Support" / "ThryvoCADStudio" / "graphics.json")
             self.assertEqual(bench.graphics_settings_path({}, "Linux"),
-                             Path("home") / ".config" / "OpenCADStudio" / "graphics.json")
+                             Path("home") / ".config" / "ThryvoCADStudio" / "graphics.json")
         self.assertEqual(bench.graphics_settings_path({"XDG_CONFIG_HOME": "config"}, "Linux"),
-                         Path("config") / "OpenCADStudio" / "graphics.json")
+                         Path("config") / "ThryvoCADStudio" / "graphics.json")
 
     def test_measures_and_reaps_child_after_open_event(self):
         child = ("import sys,time; "

@@ -1,4 +1,4 @@
-//! OpenCADStudio parametric constraint preview-solve benchmark suite.
+//! ThryvoCADStudio parametric constraint preview-solve benchmark suite.
 //!
 //! Measures the REAL per-pointer-move production entry point:
 //! `Scene::solve_parametric_constraints_preview` — the function
@@ -35,10 +35,10 @@ use std::time::Instant;
 
 use document::entities::{EntityType, Line};
 use document::types::{Handle, Vector3};
-use OpenCADStudio::scene::parametric_constraints::{
+use ThryvoCADStudio::scene::parametric_constraints::{
     ConstraintKind, ParametricRef, ParametricScope,
 };
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 const LINES: usize = 150;
 const SEGMENT: f64 = 10.0;

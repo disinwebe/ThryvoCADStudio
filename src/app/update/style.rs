@@ -4,7 +4,7 @@
 use super::util::*;
 use super::{format_size, VIEWCUBE_HIT_SIZE};
 use crate::app::helpers::{parse_coord, ucs_rotate_vec, ucs_to_wcs, ucs_z_axis, CoordKind};
-use crate::app::{Message, OpenCADStudio, POLY_START_DELAY_MS};
+use crate::app::{Message, ThryvoCADStudio, POLY_START_DELAY_MS};
 use crate::modules::ModuleEvent;
 use crate::scene::model::object::GripApply;
 use crate::scene::pick::grip::{find_hit_grip, find_hit_grip_paper, find_hit_grip_rte, GripEdit};
@@ -27,7 +27,7 @@ use crate::ui::style::mleaderstyle::MLeaderMsg;
 use crate::ui::messages::MTextMsg;
 use crate::ui::messages::SnapMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn mlstyle_mut(
         &mut self,
         tab: usize,

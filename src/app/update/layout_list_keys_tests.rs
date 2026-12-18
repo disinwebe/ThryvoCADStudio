@@ -3,7 +3,7 @@
 
 use iced::Task;
 
-use crate::app::{ArrowKey, Message, ModalKind, OpenCADStudio};
+use crate::app::{ArrowKey, Message, ModalKind, ThryvoCADStudio};
 use crate::ui::list_keys::ListView;
 use crate::ui::modal::ModalSizing;
 use crate::ui::window::layer_state_manager::{self, LayerStateMsg};
@@ -12,13 +12,13 @@ use crate::ui::window::rename::{self, RenameMsg, KINDS};
 
 use ArrowKey::{Down, Up};
 
-fn new_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn press(app: &mut OpenCADStudio, direction: ArrowKey) -> Task<Message> {
+fn press(app: &mut ThryvoCADStudio, direction: ArrowKey) -> Task<Message> {
     app.update(Message::ArrowKeyPressed {
         direction,
         shortcut: String::new(),
@@ -46,7 +46,7 @@ fn click_on(view: iced::Element<'_, Message>, label: &str) -> Vec<Message> {
 
 /// The manager open on the states `Alpha`, `Beta`, `Gamma` and `Delta`, in
 /// the order the list shows them.
-fn with_layer_states() -> (OpenCADStudio, Vec<String>) {
+fn with_layer_states() -> (ThryvoCADStudio, Vec<String>) {
     let mut app = new_drawing();
     for name in ["Alpha", "Beta", "Gamma", "Delta"] {
         let _ = app.dispatch_command(&format!("LAYERSTATE SAVE {name}"));
@@ -58,13 +58,13 @@ fn with_layer_states() -> (OpenCADStudio, Vec<String>) {
     (app, rows)
 }
 
-fn click_state(app: &mut OpenCADStudio, name: &str) {
+fn click_state(app: &mut ThryvoCADStudio, name: &str) {
     let _ = app.update(Message::LayerState(LayerStateMsg::ManagerSelect(
         name.to_string(),
     )));
 }
 
-fn state(app: &OpenCADStudio) -> Option<&str> {
+fn state(app: &ThryvoCADStudio) -> Option<&str> {
     app.layer_manager.layer_state.selected.as_deref()
 }
 
@@ -133,7 +133,7 @@ fn layer_states_scroll_to_the_reached_row() {
     click_state(&mut app, &rows[0]);
     let view = LayerStateMsg::ManagerListScrolled(two_rows_of(4));
     let _ = app.update(Message::LayerState(view));
-    let offset = |app: &OpenCADStudio| app.layer_manager.layer_state.list_keys.view.unwrap().offset;
+    let offset = |app: &ThryvoCADStudio| app.layer_manager.layer_state.list_keys.view.unwrap().offset;
     assert_eq!(
         press(&mut app, Down).units(),
         0,
@@ -174,7 +174,7 @@ fn a_click_on_a_layer_state_turns_the_keys_on() {
 // ── Layout Manager ──
 
 /// The manager open on Model and at least three paper layouts.
-fn with_layouts() -> (OpenCADStudio, Vec<String>) {
+fn with_layouts() -> (ThryvoCADStudio, Vec<String>) {
     let mut app = new_drawing();
     let _ = app.update(Message::LayoutManager(LayoutManagerMsg::Open));
     assert_eq!(app.active_modal, Some(ModalKind::LayoutManager));
@@ -187,13 +187,13 @@ fn with_layouts() -> (OpenCADStudio, Vec<String>) {
     (app, rows)
 }
 
-fn click_layout(app: &mut OpenCADStudio, name: &str) {
+fn click_layout(app: &mut ThryvoCADStudio, name: &str) {
     let _ = app.update(Message::LayoutManager(LayoutManagerMsg::Select(
         name.to_string(),
     )));
 }
 
-fn layout(app: &OpenCADStudio) -> &str {
+fn layout(app: &ThryvoCADStudio) -> &str {
     &app.layout_ui.layout_manager_selected
 }
 
@@ -286,7 +286,7 @@ fn a_click_on_a_layout_turns_the_keys_on() {
 // ── Rename ──
 
 /// The dialog open on the layers `A`, `B`, `C` and `D`.
-fn with_rename() -> OpenCADStudio {
+fn with_rename() -> ThryvoCADStudio {
     let mut app = new_drawing();
     for name in ["C", "A", "D", "B"] {
         let layer = document::tables::Layer::new(name);
@@ -303,15 +303,15 @@ fn with_rename() -> OpenCADStudio {
     app
 }
 
-fn rename_state(app: &OpenCADStudio) -> &rename::State {
+fn rename_state(app: &ThryvoCADStudio) -> &rename::State {
     app.dialogs.rename_dialog.as_ref().unwrap()
 }
 
-fn rename_msg(app: &mut OpenCADStudio, msg: RenameMsg) {
+fn rename_msg(app: &mut ThryvoCADStudio, msg: RenameMsg) {
     let _ = app.update(Message::Rename(msg));
 }
 
-fn item(app: &OpenCADStudio) -> Option<&str> {
+fn item(app: &ThryvoCADStudio) -> Option<&str> {
     rename_state(app).item.as_deref()
 }
 
@@ -376,7 +376,7 @@ fn rename_lists_scroll_each_to_its_own_row() {
         RenameMsg::KindListScrolled(two_rows_of(KINDS.len())),
     );
     rename_msg(&mut app, RenameMsg::ItemListScrolled(two_rows_of(4)));
-    let offsets = |app: &OpenCADStudio| {
+    let offsets = |app: &ThryvoCADStudio| {
         let state = rename_state(app);
         (
             state.kind_keys.view.unwrap().offset,

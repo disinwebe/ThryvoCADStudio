@@ -1,7 +1,7 @@
 //! REVCLOUDLAYER, TABLELAYER and VIEWPORTLAYER: the commands they govern
 //! put new objects on their layers; other objects keep their own.
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::command::StepInput;
 use document::{EntityType, Handle};
 use glam::DVec3;
@@ -9,8 +9,8 @@ use std::collections::HashSet;
 
 /// A new drawing whose current layer is `Current`, so that a fault cannot
 /// hide behind layer "0".
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.ensure_layer("Current");
@@ -18,7 +18,7 @@ fn new_app() -> OpenCADStudio {
     app
 }
 
-fn handles(app: &OpenCADStudio) -> HashSet<Handle> {
+fn handles(app: &ThryvoCADStudio) -> HashSet<Handle> {
     let i = app.active_tab;
     app.tabs[i]
         .scene
@@ -29,7 +29,7 @@ fn handles(app: &OpenCADStudio) -> HashSet<Handle> {
 }
 
 /// The handles of the objects added after `before`, in drawing order.
-fn new_handles(app: &OpenCADStudio, before: &HashSet<Handle>) -> Vec<Handle> {
+fn new_handles(app: &ThryvoCADStudio, before: &HashSet<Handle>) -> Vec<Handle> {
     let i = app.active_tab;
     app.tabs[i]
         .scene
@@ -40,7 +40,7 @@ fn new_handles(app: &OpenCADStudio, before: &HashSet<Handle>) -> Vec<Handle> {
         .collect()
 }
 
-fn entity(app: &OpenCADStudio, handle: Handle) -> EntityType {
+fn entity(app: &ThryvoCADStudio, handle: Handle) -> EntityType {
     let i = app.active_tab;
     app.tabs[i]
         .scene
@@ -51,24 +51,24 @@ fn entity(app: &OpenCADStudio, handle: Handle) -> EntityType {
 }
 
 /// The new tables after `before`.
-fn new_tables(app: &OpenCADStudio, before: &HashSet<Handle>) -> Vec<Handle> {
+fn new_tables(app: &ThryvoCADStudio, before: &HashSet<Handle>) -> Vec<Handle> {
     new_handles(app, before)
         .into_iter()
         .filter(|handle| matches!(entity(app, *handle), EntityType::Table(_)))
         .collect()
 }
 
-fn layer_of(app: &OpenCADStudio, handle: Handle) -> String {
+fn layer_of(app: &ThryvoCADStudio, handle: Handle) -> String {
     entity(app, handle).as_entity().layer().to_string()
 }
 
-fn has_layer(app: &OpenCADStudio, name: &str) -> bool {
+fn has_layer(app: &ThryvoCADStudio, name: &str) -> bool {
     let i = app.active_tab;
     app.tabs[i].scene.session.document.layers.contains(name)
 }
 
 /// A closed 10 x 10 square on `layer`.
-fn square_on(app: &mut OpenCADStudio, layer: &str) -> Handle {
+fn square_on(app: &mut ThryvoCADStudio, layer: &str) -> Handle {
     let i = app.active_tab;
     app.tabs[i].scene.ensure_layer(layer);
     let mut polyline = document::entities::LwPolyline::new();
@@ -211,7 +211,7 @@ fn other_commands_keep_the_current_layer() {
     assert_eq!(layer_of(&app, added[0]), "Current");
 }
 
-fn enter_layout(app: &mut OpenCADStudio) {
+fn enter_layout(app: &mut ThryvoCADStudio) {
     let i = app.active_tab;
     let name = app.tabs[i]
         .scene
@@ -224,7 +224,7 @@ fn enter_layout(app: &mut OpenCADStudio) {
 }
 
 /// The user viewports of the current layout.
-fn layout_viewports(app: &OpenCADStudio) -> Vec<document::entities::Viewport> {
+fn layout_viewports(app: &ThryvoCADStudio) -> Vec<document::entities::Viewport> {
     let i = app.active_tab;
     let layout_block = app.tabs[i].scene.current_layout_block_handle_pub();
     app.tabs[i]
@@ -242,7 +242,7 @@ fn layout_viewports(app: &OpenCADStudio) -> Vec<document::entities::Viewport> {
         .collect()
 }
 
-fn viewport_layers(app: &OpenCADStudio) -> Vec<String> {
+fn viewport_layers(app: &ThryvoCADStudio) -> Vec<String> {
     layout_viewports(app)
         .iter()
         .map(|viewport| viewport.common.layer.clone())

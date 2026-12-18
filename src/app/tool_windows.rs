@@ -12,7 +12,7 @@
 //! update is over it is parked again (`settle_tool_windows`). A tool that is
 //! no longer the active modal after its message was closed or replaced.
 
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 #[cfg(not(target_arch = "wasm32"))]
 use iced::widget::{container, row};
 use iced::widget::{mouse_area, Space};
@@ -59,7 +59,7 @@ pub(crate) struct ToolWindow {
     #[cfg(not(target_arch = "wasm32"))]
     pub opener: Option<iced::window::Id>,
     /// Desktop: the size its window of its own had before a page shown over
-    /// the dialog grew it (see [`OpenCADStudio::fit_tool_window_page`]).
+    /// the dialog grew it (see [`ThryvoCADStudio::fit_tool_window_page`]).
     pub page_restore: Option<Size>,
 }
 
@@ -198,7 +198,7 @@ pub(crate) fn main_window_frames() -> iced::Subscription<iced::time::Instant> {
     iced::window::frames()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Size tool `kind`'s window of its own for the page shown in it: a page
     /// over the dialog that needs more room (`Some`, its content size)
     /// grows the window and keeps the size it had; the dialog's own page
@@ -836,7 +836,7 @@ pub(crate) fn focus_scope<'a>(
 // ── Windows of their own (desktop) ──────────────────────────────────────────
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The window of its own a dialog opening now was opened from. The main
     /// window counts as none: nothing can come between it and its dialog.
     fn dialog_opener(&self) -> Option<iced::window::Id> {
@@ -1507,7 +1507,7 @@ impl OpenCADStudio {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// A pallet's window takes the pointer while one of its column dividers
     /// (the Layer Manager's, Layer Walk's, the External References') is
     /// dragged, as the main window's workspace does for a docked pallet.
@@ -2008,7 +2008,7 @@ pub(in crate::app) mod tests {
 
     /// Press the button labelled `label` in the open tool frames and run
     /// what it sends, as iced does.
-    fn press_in_tools(app: &mut OpenCADStudio, label: &'static str) {
+    fn press_in_tools(app: &mut ThryvoCADStudio, label: &'static str) {
         let sent = press_text(app.with_tool_windows(Space::new().into()), label);
         assert!(!sent.is_empty(), "{label} sent nothing");
         for msg in sent {
@@ -2018,7 +2018,7 @@ pub(in crate::app) mod tests {
 
     /// A real key press, through the app's own event listener.
     #[cfg(not(target_arch = "wasm32"))]
-    fn key(app: &mut OpenCADStudio, key: iced::keyboard::Key, text: &str) {
+    fn key(app: &mut ThryvoCADStudio, key: iced::keyboard::Key, text: &str) {
         use iced::keyboard::{key::NativeCode, key::Physical, Event, Location, Modifiers};
         let main = MAIN_WINDOW
             .lock()
@@ -2047,7 +2047,7 @@ pub(in crate::app) mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn filter_and_quick_select_open_as_floating_tool_windows() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"FILTER"}"#);
         let _ = app.update_root(Message::Noop);
@@ -2068,7 +2068,7 @@ pub(in crate::app) mod tests {
     #[test]
     fn keys_go_to_the_dialog_that_has_the_keyboard() {
         use iced::keyboard::{key::Named, Key};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"BLOCK"}"#);
         let _ = app.update_root(Message::Noop);
@@ -2164,7 +2164,7 @@ pub(in crate::app) mod tests {
     fn the_point_style_grid_in_its_own_window_takes_left_and_right() {
         use iced::event::Status;
         use iced::keyboard::{key::Named, Modifiers};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let main = iced::window::Id::unique();
         app.windows.main_window = Some(main);
         app.tabs[app.active_tab]
@@ -2178,7 +2178,7 @@ pub(in crate::app) mod tests {
         // the modal and a new tool is measured afresh.
         let _ = app.update_root(Message::Noop);
         let window = dialog_window(&mut app, ModalKind::PointStyle);
-        let press = |app: &mut OpenCADStudio, named| {
+        let press = |app: &mut ThryvoCADStudio, named| {
             let event = arrow_event(named, Modifiers::empty());
             if let Some(message) = crate::app::view::window_event_with_context(
                 event,
@@ -2207,7 +2207,7 @@ pub(in crate::app) mod tests {
 
         for native in [false, true] {
           for queued in [false, true] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             let first = app.push_test_document();
             let second = app.push_test_document();
             for tab in &mut app.tabs {
@@ -2233,7 +2233,7 @@ pub(in crate::app) mod tests {
             } else {
                 main
             };
-            let send_n = |app: &mut OpenCADStudio| {
+            let send_n = |app: &mut ThryvoCADStudio| {
                 let key = Key::Character("n".into());
                 let event = iced::Event::Keyboard(Event::KeyPressed {
                     key: key.clone(), modified_key: key,
@@ -2290,7 +2290,7 @@ pub(in crate::app) mod tests {
         use iced::keyboard::{key::NativeCode, key::Physical, Event, Key, Location, Modifiers};
 
         fn send(
-            app: &mut OpenCADStudio,
+            app: &mut ThryvoCADStudio,
             id: iced::window::Id,
             main: iced::window::Id,
             ch: &str,
@@ -2315,7 +2315,7 @@ pub(in crate::app) mod tests {
         }
         for native in [false, true] {
             for letter in ["c", "N", "s"] {
-                let mut app = OpenCADStudio::new_for_test();
+                let mut app = ThryvoCADStudio::new_for_test();
                 let id = app.push_test_document();
                 let index = app.tabs.len() - 1;
                 app.active_tab = index;
@@ -2397,7 +2397,7 @@ pub(in crate::app) mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_dialog_that_picks_on_the_drawing_comes_back_with_the_pick() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.add_entity(document::EntityType::Line(
@@ -2435,7 +2435,7 @@ pub(in crate::app) mod tests {
 
     #[test]
     fn a_dialog_opened_from_a_dialog_replaces_it_and_gives_it_back() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         // Plot › Edit… (plot style).
         let _ = app.update_root(Message::Plot(PlotMsg::DialogOpen));
@@ -2466,7 +2466,7 @@ pub(in crate::app) mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_dialog_opens_in_a_window_of_its_own() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.windows.main_window = Some(iced::window::Id::unique());
         let measured = Message::ToolWindow(
@@ -2553,7 +2553,7 @@ pub(in crate::app) mod tests {
     fn a_manager_floats_over_the_drawing_when_called_like_a_dialog() {
         use crate::app::config::DockSide;
         use crate::ui::dock::{DockMsg, PanelId};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.dock_ui.dock.dock(PanelId::Layers, DockSide::Right, usize::MAX);
         app.float_pallet_centred(PanelId::Layers);
@@ -2597,15 +2597,15 @@ pub(in crate::app) mod tests {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn focus(app: &mut OpenCADStudio, id: iced::window::Id) {
+    fn focus(app: &mut ThryvoCADStudio, id: iced::window::Id) {
         let _ = app.update_root(Message::SpaceMouse(SpaceMouseMsg::Focus(id, true)));
     }
 
     /// An app with the Layer manager open in a window of its own, focused.
     #[cfg(not(target_arch = "wasm32"))]
-    fn app_with_layer_manager_window() -> (OpenCADStudio, iced::window::Id) {
+    fn app_with_layer_manager_window() -> (ThryvoCADStudio, iced::window::Id) {
         use crate::ui::dock::PanelId;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.windows.main_window = Some(iced::window::Id::unique());
         let _ = app.dispatch_command("LAYERS");
@@ -2623,7 +2623,7 @@ pub(in crate::app) mod tests {
 
     /// Dialog `kind` got its size and with it its window, which has the focus.
     #[cfg(not(target_arch = "wasm32"))]
-    fn dialog_window(app: &mut OpenCADStudio, kind: ModalKind) -> OsWindow {
+    fn dialog_window(app: &mut ThryvoCADStudio, kind: ModalKind) -> OsWindow {
         let _ = app.update_root(Message::ToolWindow(
             kind,
             Box::new(Message::Modal(ModalMsg::ContentResized(Size::new(400.0, 300.0)))),
@@ -2639,7 +2639,7 @@ pub(in crate::app) mod tests {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn open_layer_states_from_manager(app: &mut OpenCADStudio) -> Vec<iced::window::Id> {
+    fn open_layer_states_from_manager(app: &mut ThryvoCADStudio) -> Vec<iced::window::Id> {
         let (mut targets, messages) = drain(app.update_root(Message::Layer(LayerMsg::MoreRun(Box::new(
             Message::Command("LAYERSTATE".into()),
         )))));
@@ -2655,7 +2655,7 @@ pub(in crate::app) mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_dialog_from_the_layer_manager_returns_to_it() {
-        type Close = fn(&mut OpenCADStudio, iced::window::Id) -> Task<Message>;
+        type Close = fn(&mut ThryvoCADStudio, iced::window::Id) -> Task<Message>;
         let closes: [Close; 3] = [
             // The dialog's own Close button.
             |app, _| {
@@ -2799,7 +2799,7 @@ pub(in crate::app) mod tests {
     #[test]
     fn a_docked_layer_manager_changes_no_focus() {
         use crate::ui::dock::PanelId;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let main = iced::window::Id::unique();
         app.windows.main_window = Some(main);
@@ -2821,10 +2821,10 @@ pub(in crate::app) mod tests {
     fn the_layer_manager_opens_where_it_was_left() {
         use crate::app::config::DockSide;
         use crate::ui::dock::{DockMsg, PanelId};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.windows.main_window = Some(iced::window::Id::unique());
-        let in_window = |app: &OpenCADStudio| {
+        let in_window = |app: &ThryvoCADStudio| {
             app.windows.os_windows
                 .iter()
                 .any(|window| window.content == Detached::Panel(PanelId::Layers))
@@ -2868,7 +2868,7 @@ pub(in crate::app) mod tests {
     fn a_manager_called_as_a_dialog_opens_where_it_was_last() {
         use crate::app::config::DockSide;
         use crate::ui::dock::{DockMsg, PanelId};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.windows.main_window = Some(iced::window::Id::unique());
         let id = PanelId::QuickCalc;
@@ -2894,7 +2894,7 @@ pub(in crate::app) mod tests {
     #[test]
     fn a_pallet_moves_into_its_own_window_hides_and_comes_back() {
         use crate::ui::dock::{DockMsg, PanelId};
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.windows.main_window = Some(iced::window::Id::unique());
         let _ = app.dock_set_open(PanelId::QuickCalc, true);
@@ -2945,7 +2945,7 @@ pub(in crate::app) mod tests {
 
     #[test]
     fn plot_commit_from_its_window_closes_the_plot_tool() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::Plot(PlotMsg::DialogOpen));
         assert!(app.tool_open(ModalKind::Plot));
@@ -2959,7 +2959,7 @@ pub(in crate::app) mod tests {
 
     #[test]
     fn plot_with_a_missing_style_table_goes_on_and_says_so() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::Plot(PlotMsg::DialogOpen));
         app.plot_ui.plot_dialog.to_file = true;
@@ -2982,7 +2982,7 @@ pub(in crate::app) mod tests {
 
     #[test]
     fn plot_stays_open_beside_the_drawing() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update_root(Message::Plot(PlotMsg::DialogOpen));
         assert_eq!(app.active_modal, None);
@@ -2991,7 +2991,7 @@ pub(in crate::app) mod tests {
 
     #[test]
     fn tool_dialogs_park_beside_the_drawing_and_close_through_their_frame() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         // A tool opens the way a modal does, then parks: the drawing is free.
         app.active_modal = Some(ModalKind::About);
@@ -3003,7 +3003,7 @@ pub(in crate::app) mod tests {
         assert!(app.tool_open(ModalKind::About) && app.tool_open(ModalKind::DraftingSettings));
         // A message for one (its layout measuring it) keeps the stacking
         // order; opening it again brings it to the front.
-        let front = |app: &OpenCADStudio| app.tool_ui.tool_windows.last().map(|tool| tool.kind);
+        let front = |app: &ThryvoCADStudio| app.tool_ui.tool_windows.last().map(|tool| tool.kind);
         let _ = app.update_root(Message::ToolWindow(
             ModalKind::About,
             Box::new(Message::Modal(ModalMsg::ContentResized(Size::new(300.0, 200.0)))),

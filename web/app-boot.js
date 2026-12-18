@@ -35,7 +35,7 @@
     .then((labels) => {
       let saved;
       try {
-        saved = JSON.parse(localStorage.getItem("opencadstudio.settings"))?.settings?.language;
+        saved = JSON.parse(localStorage.getItem("thryvocadstudio.settings"))?.settings?.language;
       } catch {}
       const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
       const requested = typeof saved === "string" && saved !== "system" ? [saved, ...preferred] : preferred;

@@ -20,8 +20,8 @@ mod offset_appearance_tests {
         document::EntityType::Line(line)
     }
 
-    fn app_with_offset(layer_current: bool) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_offset(layer_current: bool) -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let mut cmd = OffsetCommand::new(vec![]);
         if layer_current {
@@ -32,7 +32,7 @@ mod offset_appearance_tests {
         app
     }
 
-    fn committed(app: &OpenCADStudio) -> Vec<document::EntityType> {
+    fn committed(app: &ThryvoCADStudio) -> Vec<document::EntityType> {
         app.tabs[app.active_tab]
             .scene
             .session

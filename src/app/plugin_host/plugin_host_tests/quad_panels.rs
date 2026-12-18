@@ -20,7 +20,7 @@ fn quad_panel(id: &str, controls: &[&str]) -> ocs_plugin_api::dialog::QuadPanelD
 
 #[test]
 fn quad_panels_register_replace_per_owner_and_reject_foreign() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     // The sink marks the plugin loaded+alive for the visibility predicate
     // (the class-owner tests' idiom; thread-local).
@@ -141,7 +141,7 @@ fn quad_feed_has_no_v14_auto_tab_per_plugin() {
     // with plain commands contributes no quad panel at all — only
     // explicitly registered quad panels do (its commands stay reachable
     // through the command line / auto-complete).
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     // The sink marks the plugin loaded+alive for the visibility predicate
     // (the register tests' idiom): with the removed synthesis this is

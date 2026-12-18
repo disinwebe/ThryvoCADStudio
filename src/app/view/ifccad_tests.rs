@@ -17,7 +17,7 @@ fn ifccad_format_label_prefers_ifccad_and_keeps_legacy_selection() {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn save(app: &mut OpenCADStudio, tab: usize, ext: &str, purpose: SavePurpose) -> Task<Message> {
+fn save(app: &mut ThryvoCADStudio, tab: usize, ext: &str, purpose: SavePurpose) -> Task<Message> {
     let path = std::env::temp_dir().join(format!(
         "ocs-ifccad-alpha-{}-{}.{ext}",
         std::process::id(),
@@ -35,7 +35,7 @@ fn save(app: &mut OpenCADStudio, tab: usize, ext: &str, purpose: SavePurpose) ->
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn ask_alpha(app: &mut OpenCADStudio, tab: usize, purpose: SavePurpose) -> Task<Message> {
+fn ask_alpha(app: &mut ThryvoCADStudio, tab: usize, purpose: SavePurpose) -> Task<Message> {
     let task = save(app, tab, "ifccad", purpose);
     if app.active_modal == Some(crate::app::ModalKind::ConversionLoss) {
         // OCS's initial scene can contain separately diagnosed converter losses.
@@ -48,7 +48,7 @@ fn ask_alpha(app: &mut OpenCADStudio, tab: usize, purpose: SavePurpose) -> Task<
 #[test]
 #[cfg(not(target_arch = "wasm32"))]
 fn ifccad_first_interactive_save_waits_for_alpha_consent() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.windows.main_window = Some(iced::window::Id::unique());
     let _ = ask_alpha(&mut app, 0, SavePurpose::Manual);
     assert!(
@@ -65,7 +65,7 @@ fn ifccad_first_interactive_save_waits_for_alpha_consent() {
 #[test]
 #[cfg(not(target_arch = "wasm32"))]
 fn ifccad_alpha_cancel_does_not_acknowledge_the_warning() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.windows.main_window = Some(iced::window::Id::unique());
     let _ = ask_alpha(&mut app, 0, SavePurpose::SaveAs);
     let _ = app.update(Message::CloseModal);
@@ -82,7 +82,7 @@ fn ifccad_alpha_cancel_does_not_acknowledge_the_warning() {
 #[cfg(not(target_arch = "wasm32"))]
 fn ifccad_consent_belongs_to_the_saved_tab_and_includes_conversion_losses() {
     use crate::app::ModalKind;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.windows.main_window = Some(iced::window::Id::unique());
     let _ = ask_alpha(&mut app, 0, SavePurpose::Manual);
     assert_eq!(app.active_modal, Some(ModalKind::IfccadAlphaWarning));
@@ -131,20 +131,20 @@ fn ifccad_consent_belongs_to_the_saved_tab_and_includes_conversion_losses() {
 #[test]
 #[cfg(not(target_arch = "wasm32"))]
 fn ifccad_alpha_does_not_interrupt_headless_autosave_or_dwg() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = save(&mut app, 0, "ifcx", SavePurpose::Manual);
     assert_ne!(
         app.active_modal,
         Some(crate::app::ModalKind::IfccadAlphaWarning)
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.windows.main_window = Some(iced::window::Id::unique());
     let _ = save(&mut app, 0, "ifcx", SavePurpose::Autosave);
     assert_ne!(
         app.active_modal,
         Some(crate::app::ModalKind::IfccadAlphaWarning)
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.windows.main_window = Some(iced::window::Id::unique());
     let _ = save(&mut app, 0, "dwg", SavePurpose::Manual);
     assert_ne!(
@@ -160,7 +160,7 @@ fn ifccad_alpha_buttons_are_visible_and_emit_separate_actions() {
         .stack_size(32 * 1024 * 1024)
         .spawn(|| {
             for with_losses in [false, true] {
-                let mut app = OpenCADStudio::new_for_test();
+                let mut app = ThryvoCADStudio::new_for_test();
                 app.active_modal = Some(crate::app::ModalKind::IfccadAlphaWarning);
                 if with_losses {
                     app.save_warnings.conversion_losses = vec!["One unsupported entity".into(); 4];

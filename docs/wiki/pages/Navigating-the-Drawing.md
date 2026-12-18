@@ -91,7 +91,7 @@ On a paper sheet, and in model space while the 2D lock is on, the cap works in 2
 
 The SpaceMouse menu in the status bar shows what the cap does now. If you picked 3D and the view cannot turn, it gives the reason: **2D (paper)** or **2D (locked)**.
 
-On Windows and macOS, assign the buttons in the 3Dconnexion settings, which that menu opens. The axis settings there apply to 3D views and, on macOS, to panning and zooming too. On macOS, add the app itself (`OpenCADStudio.app`) to these settings, not a file inside it.
+On Windows and macOS, assign the buttons in the 3Dconnexion settings, which that menu opens. The axis settings there apply to 3D views and, on macOS, to panning and zooming too. On macOS, add the app itself (`ThryvoCADStudio.app`) to these settings, not a file inside it.
 
 ## 2D lock
 

@@ -5,7 +5,7 @@ use super::*;
 #[cfg(test)]
 use super::plugin_host_tests::double_click::{TEST_DOUBLE_CLICKS, TEST_DOUBLE_CLICK_OWNER};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Offer a double-click on `handle` at world `point` to the plugins
     /// whose manifest `xdata_apps` name an application of the entity's
     /// XDATA, in load order, each call in one undo step. `true` once one of

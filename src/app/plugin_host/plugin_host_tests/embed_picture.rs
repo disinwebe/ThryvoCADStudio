@@ -3,14 +3,14 @@ use ocs_plugin_api::host::SolidOperation;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 
-fn new_drawing_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_drawing_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app
 }
 
 fn ole_frame(
-    app: &OpenCADStudio,
+    app: &ThryvoCADStudio,
     tab: usize,
     handle: Handle,
 ) -> Option<&document::entities::Ole2Frame> {
@@ -27,7 +27,7 @@ fn temp_file(tag: &str, ext: &str) -> std::path::PathBuf {
     ))
 }
 
-fn drain_embed_tasks(app: &mut OpenCADStudio) {
+fn drain_embed_tasks(app: &mut ThryvoCADStudio) {
     let task = app.take_plugin_embed_picture_tasks();
     app.drive_headless_task(task)
         .expect("plugin embed picture background task");

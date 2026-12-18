@@ -1,4 +1,4 @@
-//! Open CAD Studio's user interface: the views, windows, panels, ribbon and
+//! ThryvoCAD Studio's user interface: the views, windows, panels, ribbon and
 //! status bar, input handling, and the message they send (`ui::message`).
 //! It depends on the commands, the scene, the session, the file code and the
 //! drawing model, and knows nothing of the application shell that handles

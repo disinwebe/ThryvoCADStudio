@@ -2,14 +2,14 @@
 //! typed values as what they are: a length in the drawing's unit and a
 //! factor.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::ribbon::RibbonMsg;
 use crate::ui::window::graphic_attributes::GraphicAttributesMsg;
 use document::entities::{EntityType, Line};
 
 /// A new drawing in metres, with this thread's unit context seeded from it.
-fn metres() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn metres() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = 6;
@@ -20,7 +20,7 @@ fn metres() -> OpenCADStudio {
 #[test]
 fn the_ribbon_text_height_is_a_length() {
     let mut app = metres();
-    let height = |app: &OpenCADStudio| {
+    let height = |app: &ThryvoCADStudio| {
         app.tabs[app.active_tab]
             .scene
             .session
@@ -28,7 +28,7 @@ fn the_ribbon_text_height_is_a_length() {
             .header
             .text_height
     };
-    let submit = |app: &mut OpenCADStudio, typed: &str| {
+    let submit = |app: &mut ThryvoCADStudio, typed: &str| {
         let _ = app.update(Message::Ribbon(RibbonMsg::TextHeight(typed.into())));
         let _ = app.update(Message::Ribbon(RibbonMsg::TextHeightSubmit));
     };
@@ -48,7 +48,7 @@ fn the_graphic_attributes_linetype_scale_is_a_factor() {
     let line = app.tabs[i].scene.add_entity(EntityType::Line(Line::new()));
     app.tabs[i].scene.session.deselect_all();
     app.tabs[i].scene.select_entity(line, false);
-    let scale = |app: &OpenCADStudio| {
+    let scale = |app: &ThryvoCADStudio| {
         app.tabs[app.active_tab]
             .scene
             .session
@@ -58,7 +58,7 @@ fn the_graphic_attributes_linetype_scale_is_a_factor() {
             .common()
             .linetype_scale
     };
-    let submit = |app: &mut OpenCADStudio, typed: &str| {
+    let submit = |app: &mut ThryvoCADStudio, typed: &str| {
         let _ = app.update(Message::GraphicAttributes(
             GraphicAttributesMsg::LineLinetypeScaleInput(typed.into()),
         ));
@@ -75,8 +75,8 @@ fn the_graphic_attributes_linetype_scale_is_a_factor() {
 
 /// A new architectural drawing to 1/16" (LUNITS 4, LUPREC 4) with TEXTSIZE
 /// `height`, and the ribbon as it shows it.
-fn architectural(height: f64) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn architectural(height: f64) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -88,7 +88,7 @@ fn architectural(height: f64) -> OpenCADStudio {
 }
 
 /// An update that changes nothing but what the ribbon shows.
-fn refresh(app: &mut OpenCADStudio) {
+fn refresh(app: &mut ThryvoCADStudio) {
     let _ = app.update(Message::CommandInput(String::new()));
 }
 
@@ -127,7 +127,7 @@ fn the_ribbon_text_height_shows_in_the_units_of_the_tab_on_show() {
 fn enter_on_the_ribbon_text_height_keeps_the_exact_height() {
     let exact = 1.0 / 18.0;
     let mut app = architectural(exact);
-    let height = |app: &OpenCADStudio| {
+    let height = |app: &ThryvoCADStudio| {
         app.tabs[app.active_tab]
             .scene
             .session

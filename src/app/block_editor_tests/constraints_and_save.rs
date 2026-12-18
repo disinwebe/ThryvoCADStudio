@@ -16,7 +16,7 @@ fn block_editor_save_redraws_only_the_saved_blocks_palette_preview() {
         ))],
     );
     app.panels_shown.show_block_palette = true;
-    let preview = |app: &OpenCADStudio, name: &str| {
+    let preview = |app: &ThryvoCADStudio, name: &str| {
         std::rc::Rc::clone(&app.block_dialogs.block_palette.current_entry(name).unwrap().preview)
     };
     begin(&mut app, reference);
@@ -129,7 +129,7 @@ fn block_constraint_status_properties_are_scope_local_read_only_and_refresh_afte
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
     let handle = members(&app)[0];
     app.tabs[i].scene.select_entity(handle, true);
-    let value = |app: &OpenCADStudio| {
+    let value = |app: &ThryvoCADStudio| {
         app.tabs[i]
             .properties
             .sections
@@ -218,7 +218,7 @@ fn block_construction_command_history_display_cancel_and_stale_session() {
             .common()
     ));
     assert_eq!(app.tabs[i].history.undo_stack.len(), depth + 1);
-    let assert_history_label = |app: &OpenCADStudio, redo: bool| {
+    let assert_history_label = |app: &ThryvoCADStudio, redo: bool| {
         let history = &app.tabs[app.active_tab].history;
         let stack = if redo {
             &history.redo_stack

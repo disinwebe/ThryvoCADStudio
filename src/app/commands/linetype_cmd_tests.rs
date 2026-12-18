@@ -14,33 +14,33 @@ use std::collections::HashSet;
 /// Asymmetric on purpose: every element differs, and a dot sits mid-pattern.
 const CREATE_FENCE: &str = r#"-LINETYPE CREATE FENCE "Fence line" 1.5,-0.25,0,-0.75"#;
 
-fn fresh() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn fresh() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn with_fence() -> OpenCADStudio {
+fn with_fence() -> ThryvoCADStudio {
     let mut app = fresh();
     run(&mut app, CREATE_FENCE);
     assert!(doc(&app).line_types.contains("FENCE"), "{}", output(&app));
     app
 }
 
-fn run(app: &mut OpenCADStudio, line: &str) {
+fn run(app: &mut ThryvoCADStudio, line: &str) {
     let _ = app.run_command_line(line);
 }
 
-fn doc(app: &OpenCADStudio) -> &Document {
+fn doc(app: &ThryvoCADStudio) -> &Document {
     &app.tabs[app.active_tab].scene.session.document
 }
 
-fn doc_mut(app: &mut OpenCADStudio) -> &mut Document {
+fn doc_mut(app: &mut ThryvoCADStudio) -> &mut Document {
     let i = app.active_tab;
     &mut app.tabs[i].scene.session.document
 }
 
-fn output(app: &OpenCADStudio) -> String {
+fn output(app: &ThryvoCADStudio) -> String {
     app.command_line
         .history
         .iter()
@@ -49,7 +49,7 @@ fn output(app: &OpenCADStudio) -> String {
         .join("\n")
 }
 
-fn lengths(app: &OpenCADStudio, name: &str) -> Vec<f64> {
+fn lengths(app: &ThryvoCADStudio, name: &str) -> Vec<f64> {
     doc(app)
         .line_types
         .get(name)
@@ -60,17 +60,17 @@ fn lengths(app: &OpenCADStudio, name: &str) -> Vec<f64> {
         .collect()
 }
 
-fn undo_depth(app: &OpenCADStudio) -> usize {
+fn undo_depth(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].history.undo_stack.len()
 }
 
-fn add_line(app: &mut OpenCADStudio, linetype: &str) -> Handle {
+fn add_line(app: &mut ThryvoCADStudio, linetype: &str) -> Handle {
     let mut line = Line::from_points(Vector3::ZERO, Vector3::new(10.0, 4.0, 0.0));
     line.common.linetype = linetype.to_string();
     doc_mut(app).add_entity(EntityType::Line(line)).unwrap()
 }
 
-fn add_layer(app: &mut OpenCADStudio, name: &str, linetype: &str) {
+fn add_layer(app: &mut ThryvoCADStudio, name: &str, linetype: &str) {
     let mut layer = Layer::new(name);
     layer.handle = doc_mut(app).allocate_handle();
     layer.line_type = linetype.to_string();
@@ -78,7 +78,7 @@ fn add_layer(app: &mut OpenCADStudio, name: &str, linetype: &str) {
 }
 
 /// A block definition whose only content is a line in `linetype`.
-fn add_block_content(app: &mut OpenCADStudio, linetype: &str) -> Handle {
+fn add_block_content(app: &mut ThryvoCADStudio, linetype: &str) -> Handle {
     let owner = doc_mut(app).allocate_handle();
     let mut block = BlockRecord::new("HOLDER");
     block.handle = owner;
@@ -90,7 +90,7 @@ fn add_block_content(app: &mut OpenCADStudio, linetype: &str) -> Handle {
 }
 
 /// An insert whose attribute is the only thing in `linetype`.
-fn add_attribute(app: &mut OpenCADStudio, linetype: &str) -> Handle {
+fn add_attribute(app: &mut ThryvoCADStudio, linetype: &str) -> Handle {
     let mut attribute = AttributeEntity::new("TAG".into(), "VALUE".into());
     attribute.common.linetype = linetype.to_string();
     let mut insert = Insert::new("HOLDER", Vector3::ZERO);
@@ -98,14 +98,14 @@ fn add_attribute(app: &mut OpenCADStudio, linetype: &str) -> Handle {
     doc_mut(app).add_entity(EntityType::Insert(insert)).unwrap()
 }
 
-fn attribute_linetype(app: &OpenCADStudio, handle: Handle) -> String {
+fn attribute_linetype(app: &ThryvoCADStudio, handle: Handle) -> String {
     match doc(app).get_entity(handle) {
         Some(EntityType::Insert(insert)) => insert.attributes[0].common.linetype.clone(),
         other => panic!("not an insert: {other:?}"),
     }
 }
 
-fn add_mline_style(app: &mut OpenCADStudio, linetype: &str) -> Handle {
+fn add_mline_style(app: &mut ThryvoCADStudio, linetype: &str) -> Handle {
     let handle = doc_mut(app).allocate_handle();
     let mut style = MLineStyle::new("TWIN");
     style.handle = handle;
@@ -118,14 +118,14 @@ fn add_mline_style(app: &mut OpenCADStudio, linetype: &str) -> Handle {
     handle
 }
 
-fn mline_style_linetype(app: &OpenCADStudio, handle: Handle) -> String {
+fn mline_style_linetype(app: &ThryvoCADStudio, handle: Handle) -> String {
     match doc(app).objects.get(&handle) {
         Some(ObjectType::MLineStyle(style)) => style.elements[0].linetype.clone(),
         other => panic!("not a multiline style: {other:?}"),
     }
 }
 
-fn entity_linetype(app: &OpenCADStudio, handle: Handle) -> String {
+fn entity_linetype(app: &ThryvoCADStudio, handle: Handle) -> String {
     doc(app)
         .get_entity(handle)
         .expect("entity")
@@ -134,11 +134,11 @@ fn entity_linetype(app: &OpenCADStudio, handle: Handle) -> String {
         .clone()
 }
 
-fn fence_handle(app: &OpenCADStudio) -> Handle {
+fn fence_handle(app: &ThryvoCADStudio) -> Handle {
     doc(app).line_types.get("FENCE").unwrap().handle
 }
 
-fn purgeable(app: &OpenCADStudio) -> Vec<String> {
+fn purgeable(app: &ThryvoCADStudio) -> Vec<String> {
     let mut wanted = [false; KINDS];
     wanted[LINETYPES] = true;
     purge_pass(doc(app), &[], wanted, "")[LINETYPES].clone()
@@ -465,7 +465,7 @@ fn stepped_rename_accepts_a_name_with_spaces() {
 
 // ── Delete ───────────────────────────────────────────────────────────────
 
-fn assert_delete_refused(app: &mut OpenCADStudio, label: &str) {
+fn assert_delete_refused(app: &mut ThryvoCADStudio, label: &str) {
     let depth = undo_depth(app);
     run(app, "-LINETYPE DELETE FENCE");
     assert!(doc(app).line_types.contains("FENCE"), "{label}");
@@ -479,7 +479,7 @@ fn assert_delete_refused(app: &mut OpenCADStudio, label: &str) {
 
 #[test]
 fn delete_refuses_each_kind_of_use() {
-    type Setup = fn(&mut OpenCADStudio);
+    type Setup = fn(&mut ThryvoCADStudio);
     let uses: [(&str, Setup); 12] = [
         ("entity", |app| {
             add_line(app, "FENCE");
@@ -646,12 +646,12 @@ fn delete_undoes_in_one_step() {
 // ── New objects ──────────────────────────────────────────────────────────
 
 /// Through the messages the command line sends when the user presses Enter.
-fn typed(app: &mut OpenCADStudio, line: &str) {
+fn typed(app: &mut ThryvoCADStudio, line: &str) {
     let _ = app.update(Message::CommandInput(line.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
-fn drawn_after(app: &mut OpenCADStudio, known: usize) -> String {
+fn drawn_after(app: &mut ThryvoCADStudio, known: usize) -> String {
     typed(app, "LINE");
     typed(app, "0,0");
     typed(app, "@20<30");
@@ -691,7 +691,7 @@ fn renaming_the_current_linetype_keeps_new_lines_on_it() {
 
 // ── Scripts and the existing options ─────────────────────────────────────
 
-fn script(app: &mut OpenCADStudio, line: &str) {
+fn script(app: &mut ThryvoCADStudio, line: &str) {
     let _ = app.update(Message::Script(ScriptMsg::Line(line.into())));
 }
 

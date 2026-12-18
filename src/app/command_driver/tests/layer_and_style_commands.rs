@@ -1,18 +1,18 @@
 #[cfg(test)]
 mod layer_and_style_commands {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn out_text(app: &OpenCADStudio) -> String {
+    fn out_text(app: &ThryvoCADStudio) -> String {
         app.command_line.history_plain_text().trim().to_string()
     }
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
-    fn add_layer(app: &mut OpenCADStudio, name: &str, color: document::types::Color) -> document::Handle {
+    fn add_layer(app: &mut ThryvoCADStudio, name: &str, color: document::types::Color) -> document::Handle {
         let i = app.active_tab;
         let doc = &mut app.tabs[i].scene.session.document;
         let mut layer = document::tables::Layer::new(name);
@@ -25,7 +25,7 @@ mod layer_and_style_commands {
 
     /// Add a layout (with its page setup) and a viewport to it; call again
     /// with the same name to add another viewport to that layout.
-    fn add_viewport(app: &mut OpenCADStudio, layout: &str) -> document::Handle {
+    fn add_viewport(app: &mut ThryvoCADStudio, layout: &str) -> document::Handle {
         let i = app.active_tab;
         if app.tabs[i].scene.add_layout(layout).is_ok() {
             app.tabs[i].scene.initialize_layout_page_setup(layout);
@@ -155,7 +155,7 @@ mod layer_and_style_commands {
             .get("WALLS")
             .expect("the layer exists");
         assert!(!global.flags.frozen, "the layer itself must stay thawed");
-        let frozen_of = |app: &OpenCADStudio, handle: document::Handle| match app.tabs[i].scene.session.document.get_entity(handle) {
+        let frozen_of = |app: &ThryvoCADStudio, handle: document::Handle| match app.tabs[i].scene.session.document.get_entity(handle) {
             Some(document::EntityType::Viewport(vp)) => vp.frozen_layers.clone(),
             other => panic!("expected a viewport, got {other:?}"),
         };
@@ -186,11 +186,11 @@ mod layer_and_style_commands {
         let names = ["ZONE A", "ZONE B", "PIPES", "WALLS"];
         let layers = names.map(|name| add_layer(&mut app, name, red));
         let viewport = add_viewport(&mut app, "Sheet4");
-        let frozen = |app: &OpenCADStudio| match app.tabs[i].scene.session.document.get_entity(viewport) {
+        let frozen = |app: &ThryvoCADStudio| match app.tabs[i].scene.session.document.get_entity(viewport) {
             Some(document::EntityType::Viewport(vp)) => layers.map(|layer| vp.frozen_layers.contains(&layer)),
             other => panic!("expected a viewport, got {other:?}"),
         };
-        let run = |app: &mut OpenCADStudio, line: &str| {
+        let run = |app: &mut ThryvoCADStudio, line: &str| {
             use crate::command::{result::DocumentEdit, CadCommand, CmdResult};
             let step = crate::modules::layout::vplayer::VplayerCommand::new(viewport).on_text_input(line);
             match step {

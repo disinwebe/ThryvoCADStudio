@@ -1,4 +1,4 @@
-//! OpenCADStudio snap intersection sweep benchmark suite.
+//! ThryvoCADStudio snap intersection sweep benchmark suite.
 //!
 //! Drives the production snap evaluation entry (`Snapper::snap`) with
 //! Intersection and ApparentIntersection snapping over indexed wire
@@ -25,10 +25,10 @@ use document::EntityType;
 use glam::{DVec3, Mat4, Vec3};
 use iced::{Point, Rectangle};
 
-use OpenCADStudio::scene::pick::interaction_index::InteractionIndex;
-use OpenCADStudio::scene::view::camera::Camera;
-use OpenCADStudio::scene::Scene;
-use OpenCADStudio::snap::{SnapType, Snapper};
+use ThryvoCADStudio::scene::pick::interaction_index::InteractionIndex;
+use ThryvoCADStudio::scene::view::camera::Camera;
+use ThryvoCADStudio::scene::Scene;
+use ThryvoCADStudio::snap::{SnapType, Snapper};
 
 #[path = "support/harness.rs"]
 mod harness;
@@ -73,7 +73,7 @@ fn cursor_at(step: usize, eye: DVec3, bounds: Rectangle) -> (DVec3, Point) {
 
 fn main() {
     let mut runner = BenchmarkRunner::new(
-        "OpenCADStudio Snap Intersection Sweep Benchmark",
+        "ThryvoCADStudio Snap Intersection Sweep Benchmark",
         "snap_sweep_metrics.json",
     );
     if !runner.should_run(BENCH_METRIC) {

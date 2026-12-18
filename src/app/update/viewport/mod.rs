@@ -7,7 +7,7 @@ use crate::app::helpers::{
     axis_lock_apply, axis_lock_capture, drafting_axes, drafting_constrain, parse_coord,
     polar_constrain_if_near, ucs_rotate_vec, ucs_to_wcs, ucs_z_axis, CoordKind,
 };
-use crate::app::{Message, ModalKind, OpenCADStudio, POLY_START_DELAY_MS};
+use crate::app::{Message, ModalKind, ThryvoCADStudio, POLY_START_DELAY_MS};
 use crate::modules::ModuleEvent;
 use crate::scene::model::object::GripApply;
 use crate::scene::pick::grip::{
@@ -24,7 +24,7 @@ use iced::time::Instant;
 use iced::{mouse, Point, Task};
 use std::sync::Arc;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn with_entered_viewport_snap_clip(
         &mut self,
         pick: impl FnOnce(&mut Self) -> Task<Message>,
@@ -537,7 +537,7 @@ pub(in crate::app) struct BoxSelectTiming {
 #[cfg(test)]
 mod navigation_style_tests;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// OSNAPZ: object snaps land on the current UCS at the current
     /// elevation while it is on.
     pub(in crate::app) fn sync_osnap_z_plane(&mut self, i: usize) {

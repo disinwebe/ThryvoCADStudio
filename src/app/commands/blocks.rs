@@ -5,7 +5,7 @@ use crate::ui::messages::FileOpenMsg;
 use crate::command::result::DocumentEdit;
 use crate::ui::messages::AttachFileMsg;
 
-// App methods are emitted with OpenCADStudio's codegen unit. On Wasm, a
+// App methods are emitted with ThryvoCADStudio's codegen unit. On Wasm, a
 // library archive can otherwise omit this separate unit's inventory records
 // and the private handlers they retain. Keep the unit linked, without changing
 // dispatch tables, profiles or constructor invocation.
@@ -56,7 +56,7 @@ fn xbind_kind(word: &str) -> Option<crate::io::xref::XbindKind> {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Shared per-reference status reporting for XRELOAD and XREF Reload.
     /// Extracted verbatim from the XRELOAD arm — no behavior change.
     pub(in crate::app) fn report_xref_status(&mut self, info: &crate::io::xref::XrefInfo) {
@@ -1107,7 +1107,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_copyclip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_copyclip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     // MText editor open: Ctrl+C copies its selected text, not the
     // drawing's entities.
     if app.mtext_editor.as_ref().is_some_and(|e| e.show_preview) {
@@ -1156,7 +1156,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// COPYBASE — copy the selection to the clipboard with a picked base
 /// point (vs COPYCLIP, which uses the selection's lower-left corner).
-fn start_copybase(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_copybase(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -1182,7 +1182,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_copybase
 ));
 
-fn start_cutclip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_cutclip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if let Some(task) = app.cut_table_cells(i) {
         return Some(task);
     }
@@ -1212,7 +1212,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// ARRAYEDIT — edit an associative array; a preselected one skips
 /// the pick.
-fn start_arrayedit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_arrayedit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::draw::modify::arrayedit::ArrayEditCommand;
     let selected = app.tabs[i].scene.selected_handles_in_order();
     let array = match selected.as_slice() {
@@ -1235,7 +1235,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// text and picture join the formats once read
 /// (|v0, v1, v2| Message::Clipboard(ClipboardMsg::PasteSpecial(v0, v1, v2))), and the prompt that lists them is
 /// shown then.
-fn start_pastespec(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pastespec(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     let command = crate::modules::draw::clipboard::pastespec::PasteSpecCommand::reading(
         !app.copied.clipboard.is_empty(),
     );
@@ -1254,7 +1254,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// PASTEORIG — paste at the entities' original coordinates (no pick).
-fn start_pasteorig(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pasteorig(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.copied.clipboard.is_empty() {
         app.command_line
             .push_error(crate::t!("PASTEORIG: clipboard is empty.").as_ref());
@@ -1284,7 +1284,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// PASTEBLOCK — wrap the clipboard contents in a new block definition
 /// and place one insert of it at the clipboard's original location.
-fn start_pasteblock(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pasteblock(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.copied.clipboard.is_empty() {
         app.command_line
             .push_error(crate::t!("PASTEBLOCK: clipboard is empty.").as_ref());
@@ -1375,7 +1375,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_pasteblock
 ));
 
-fn start_block_point_cancelled(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_block_point_cancelled(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].active_cmd = None;
     app.active_modal = Some(crate::app::ModalKind::BlockDefinition);
     Some(app.finish_dispatch(command_text))
@@ -1386,7 +1386,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_block_point_cancelled
 ));
 
-fn start_block_objects_gathered(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_block_objects_gathered(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -1407,7 +1407,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_block_objects_gathered
 ));
 
-fn start_wblock_point_cancelled(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wblock_point_cancelled(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].active_cmd = None;
     app.active_modal = Some(crate::app::ModalKind::WriteBlock);
     Some(app.finish_dispatch(command_text))
@@ -1418,7 +1418,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_wblock_point_cancelled
 ));
 
-fn start_wblock_objects_gathered(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wblock_objects_gathered(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -1440,7 +1440,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 
 /// INSERT opens the Blocks palette on the drawing's blocks;
 /// -INSERT runs on the command line.
-fn start_insert_2(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_insert_2(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.command_line
         .push_output("*Insert a block from the Blocks palette");
     let task = app.open_blocks_palette(Some(crate::ui::window::block_palette::Tab::Current));
@@ -1452,7 +1452,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_insert_2
 ));
 
-fn start_insert(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_insert(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     use crate::modules::insert::insert_block::InsertBlockCommand;
     let blocks = app.tabs[i].scene.custom_block_names();
@@ -1487,7 +1487,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_insert
 ));
 
-fn start_minsert(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_minsert(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let blocks = app.tabs[i].scene.custom_block_names();
     if blocks.is_empty() {
         app.command_line.push_error(
@@ -1515,7 +1515,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_minsert
 ));
 
-fn start_blockspaletteclose(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_blockspaletteclose(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.panels_shown.show_block_palette = false;
     app.block_dialogs.block_palette.placing = None;
     Some(app.finish_dispatch(command_text))
@@ -1526,7 +1526,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_blockspaletteclose
 ));
 
-fn start_pdfimport(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdfimport(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::command::CadCommand;
     use crate::modules::insert::pdf_import::PdfImportCommand;
@@ -1545,7 +1545,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_pdfimport
 ));
 
-fn start_pointcloudcrop(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pointcloudcrop(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::command::CadCommand;
     use crate::modules::insert::pc_crop::PointCloudCropCommand;
@@ -1566,7 +1566,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// XCLIP takes block references chosen beforehand; others are
 /// left out.
-fn start_xclip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xclip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     use crate::modules::insert::xclip::XclipCommand;
     let inserts: Vec<document::Handle> = app.tabs[i]
@@ -1595,7 +1595,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_xclip
 ));
 
-fn start_xattach(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_xattach(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     // Launch the file picker; XAttachPickResult will start the command.
     Some(Task::done(Message::AttachFile(AttachFileMsg::XAttachPick)))
 }
@@ -1605,7 +1605,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_xattach
 ));
 
-fn start_wblock(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wblock(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.lifecycle.read_only {
         app.command_line.push_error(
             crate::t!("Read-only session (--read-only): saving is disabled.").as_ref(),
@@ -1652,7 +1652,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// (an open one stays open); EXTERNALREFERENCESCLOSE closes it.
 /// (XREFMAN was a provisional name and is not kept, not even as an
 /// alias.) The XREF command below is untouched.
-pub(super) fn start_externalreferences(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+pub(super) fn start_externalreferences(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.float_on_first_open(crate::ui::dock::PanelId::ExternalReferences);
     app.panels_shown.show_external_references = true;
     // Always open expanded so the panel is immediately usable;
@@ -1670,7 +1670,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// XOPEN — open the source file of the selected external reference in
 /// a new tab (reuses the existence-checked OpenRecent path). With
 /// nothing selected it asks to pick one under the point.
-fn start_xopen(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xopen(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let base_dir = app.tabs[i]
         .current_path
@@ -1740,7 +1740,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_xopen
 ));
 
-fn start_ncopy(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_ncopy(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let command = crate::modules::draw::modify::ncopy::NcopyCommand::new(
         &app.tabs[i].scene.session.document,
         app.prefs.ncopy_bind,
@@ -1757,7 +1757,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// ARRAYEDIT Source: edit the objects the array repeats in the
 /// Block Editor; every item follows when it is saved.
-fn start_arrayedit_source_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_arrayedit_source_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let handle =
         document::Handle::new(cmd["ARRAYEDIT_SOURCE:".len()..].parse().unwrap_or(0));
@@ -1791,7 +1791,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// ARRAYEDIT's single-item edits: ARRAYEDIT_ITEM:<array>:<op>[:x,y,z…]
 /// with E (erase the item at a point), M (move the item at a
 /// point by an offset) or R (reset every item).
-fn start_arrayedit_item_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_arrayedit_item_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::scene::assoc_array::{self, ItemEdit};
     let mut parts = cmd["ARRAYEDIT_ITEM:".len()..].split(':');
@@ -1843,7 +1843,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_arrayedit_item_args,
 });
 
-fn start_block_point_picked_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_block_point_picked_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let parts: Vec<f64> = cmd["BLOCK_POINT_PICKED ".len()..]
         .split_whitespace()
@@ -1864,7 +1864,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_block_point_picked_args,
 });
 
-fn start_wblock_point_picked_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wblock_point_picked_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let parts: Vec<f64> = cmd["WBLOCK_POINT_PICKED ".len()..]
         .split_whitespace()
@@ -1887,7 +1887,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// A drawing named at -INSERT's block prompt: brought in as a
 /// block, then placed.
-fn start_insertfile_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_insertfile_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::command::CadCommand;
     use crate::modules::insert::insert_block::InsertBlockCommand;
@@ -1924,7 +1924,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ATTSYNC <block>: the named block, without prompts.
-fn start_attsync_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attsync_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let arg = cmd.trim_start_matches("ATTSYNC").trim().to_string();
     let document = &app.tabs[i].scene.session.document;
@@ -1955,7 +1955,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// A block picked in the ribbon gallery.
-fn start_blockinsert_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_blockinsert_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let name = cmd["_BLOCKINSERT ".len()..].trim().to_string();
     Some(
@@ -1971,7 +1971,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_blockinsert_args,
 });
 
-fn start_blockspalette_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_blockspalette_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::ui::window::block_palette::Tab;
     let tab = match cmd["_BLOCKSPALETTE ".len()..].trim() {
@@ -1990,7 +1990,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// A file named after it skips the picker.
-fn start_pdfimportfile_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_pdfimportfile_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = cmd["_PDFIMPORTFILE ".len()..]
         .trim()
@@ -2010,7 +2010,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_pdfimportfile_args,
 });
 
-fn start_xopen_pick_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xopen_pick_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let value = cmd.trim_start_matches("XOPEN_PICK:").trim();
     let handle = document::Handle::new(
@@ -2060,7 +2060,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// ── BASE — drawing insertion base point ───────────────────────
 /// Bare BASE picks a point interactively; BASE <x> <y> [z] sets it
 /// directly. The base point is stored per active space (model/paper).
-fn start_base_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_base_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd.strip_prefix("BASE").unwrap_or("").trim();
     if rest.is_empty() {
@@ -2118,7 +2118,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// Internal: the base point picked by COPYBASE or CUTBASE — perform
 /// the copy, or the cut.
-fn start_copybase_at_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_copybase_at_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let cut = cmd.starts_with("CUTBASE_AT ");
     let coords: Vec<f64> = cmd
@@ -2175,7 +2175,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_copybase_at_args,
 });
 
-fn start_block(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_block(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<_> = app.tabs[i]
         .scene
         .selected_entities()
@@ -2204,7 +2204,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_block
 ));
 
-fn start_pdfimportfile(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_pdfimportfile(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Pdf(PdfMsg::ImportPick)))
 }
 
@@ -2213,7 +2213,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pdfimportfile
 ));
 
-fn start_clip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_clip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     let command = crate::modules::insert::xclip::ClipCommand::new();
     app.command_line.push_info(&command.prompt());
@@ -2226,7 +2226,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_clip
 ));
 
-fn start_xreload(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xreload(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.check_servers_again(i);
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(task) = app.start_ifc_reload(None, Vec::new()) {
@@ -2352,7 +2352,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_xreload
 ));
 
-fn start_paste(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_paste(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.copied.clipboard.is_empty() {
         // Paste from a menu or the ribbon goes into the picked cells too.
         if app.tabs[i].scene.session.selection_set.table_cells.is_some() {
@@ -2381,7 +2381,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_paste
 ));
 
-fn start_pdfclip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdfclip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::command::CadCommand;
     let kind = match cmd {
@@ -2402,7 +2402,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// ADCENTER / CONTENTBROWSER — browse another drawing's named
 /// content and add it to this one.
-fn start_adcenter(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_adcenter(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_design_center();
     Some(app.finish_dispatch(command_text))
 }
@@ -2414,7 +2414,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// BLOCKSPALETTE opens the Blocks palette; BLOCKSPALETTECLOSE
 /// closes it. `_BLOCKSPALETTE <tab>` opens it on a tab.
-fn start_blockpalette(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_blockpalette(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let task = app.open_blocks_palette(None);
     Some(Task::batch([task, app.finish_dispatch(command_text)]))
 }
@@ -2425,7 +2425,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 #[cfg(not(target_arch = "wasm32"))]
-fn start_docximport(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_docximport(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.pick_docx_import())
 }
 
@@ -2435,7 +2435,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_docximport
 ));
 
-fn start_externalreferencesclose(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_externalreferencesclose(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.panels_shown.show_external_references = false;
     Some(app.finish_dispatch(command_text))
 }
@@ -2445,7 +2445,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_externalreferencesclose
 ));
 
-fn start_wblock_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_wblock_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.lifecycle.read_only {
         app.command_line.push_error(
@@ -2506,7 +2506,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// XBIND                         list the drawing references
 /// XBIND <reference>             list its bindable symbols
 /// XBIND <reference> <kind> <name> [<name>…] [<kind> <name>…]
-fn start_xbind_any_case(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xbind_any_case(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let rest = cmd
         .trim_start_matches('-')
@@ -2681,10 +2681,10 @@ inventory::submit!(crate::app::commands::AppCommandFamily {
 mod tests {
     use crate::ui::messages::PanelsMsg;
     use crate::ui::window::block_definition::BlockDefMsg;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -2786,7 +2786,7 @@ mod tests {
     }
 
     /// Run one command line and return only the command-line text it appended.
-    fn run_capture(app: &mut OpenCADStudio, cmd: &str) -> String {
+    fn run_capture(app: &mut ThryvoCADStudio, cmd: &str) -> String {
         let start = app.command_line.history.len();
         let _ = app.run_command_line(cmd);
         app.command_line.history[start..]
@@ -2796,7 +2796,7 @@ mod tests {
             .join("\n")
     }
 
-    fn define_line_block(app: &mut OpenCADStudio, tab: usize, name: &str) {
+    fn define_line_block(app: &mut ThryvoCADStudio, tab: usize, name: &str) {
         let mut line = document::entities::Line::new();
         line.start = document::types::Vector3::ZERO;
         line.end = document::types::Vector3::new(10.0, 0.0, 0.0);
@@ -2810,7 +2810,7 @@ mod tests {
             .unwrap();
     }
 
-    fn feed(app: &mut OpenCADStudio, text: &str) {
+    fn feed(app: &mut ThryvoCADStudio, text: &str) {
         let _ = app.update(crate::app::Message::CommandInput(text.to_string()));
         let _ = app.update(crate::app::Message::CommandLine(crate::ui::command_line::CommandLineMsg::Submit));
     }
@@ -3063,7 +3063,7 @@ mod tests {
             )
             .unwrap();
         app.refresh_block_palette();
-        let inserts = |app: &OpenCADStudio| -> Vec<document::types::Vector3> {
+        let inserts = |app: &ThryvoCADStudio| -> Vec<document::types::Vector3> {
             app.tabs[i]
                 .scene
                 .session
@@ -3138,12 +3138,12 @@ mod tests {
         );
         scene.define_block_raw("Other", document::types::Vector3::ZERO, vec![line(2.0)]);
         app.refresh_block_palette();
-        let preview = |app: &crate::app::OpenCADStudio, name: &str| {
+        let preview = |app: &crate::app::ThryvoCADStudio, name: &str| {
             Rc::clone(&app.block_dialogs.block_palette.current_entry(name).unwrap().preview)
         };
         // A preview is worked out once shown, and the one kept for Recent /
         // Favorites is the same, not a copy.
-        let kept = |app: &crate::app::OpenCADStudio, name: &str| {
+        let kept = |app: &crate::app::ThryvoCADStudio, name: &str| {
             let key = format!("|{}", name.to_ascii_uppercase());
             app.block_dialogs.block_palette
                 .ref_wires
@@ -3215,7 +3215,7 @@ mod tests {
         }
         app.panels_shown.show_block_palette = true;
         app.block_dialogs.block_palette.view = ViewMode::Large;
-        let built = |app: &crate::app::OpenCADStudio| {
+        let built = |app: &crate::app::ThryvoCADStudio| {
             app.block_dialogs.block_palette
                 .blocks
                 .iter()
@@ -3265,7 +3265,7 @@ mod tests {
         let mut app = fresh_app();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
-        let define = |app: &mut crate::app::OpenCADStudio, name: &str| {
+        let define = |app: &mut crate::app::ThryvoCADStudio, name: &str| {
             app.tabs[i].scene.define_block_raw(
                 name,
                 document::types::Vector3::ZERO,
@@ -3275,7 +3275,7 @@ mod tests {
         for k in 0..300 {
             define(&mut app, &format!("B{k:03}"));
         }
-        let built = |app: &crate::app::OpenCADStudio| {
+        let built = |app: &crate::app::ThryvoCADStudio| {
             app.block_dialogs.block_palette
                 .blocks
                 .iter()
@@ -3332,7 +3332,7 @@ mod tests {
         ));
         // Listed at once, without its thumbnail: that is read in the
         // background once the message is handled.
-        let entry = |app: &crate::app::OpenCADStudio| {
+        let entry = |app: &crate::app::ThryvoCADStudio| {
             app.block_dialogs.block_palette
                 .library_entries
                 .iter()
@@ -3404,7 +3404,7 @@ mod tests {
         assert_eq!(app.tabs[0].dirty, dirty_before);
     }
 
-    fn add_dwg_xref(app: &mut OpenCADStudio, name: &str, saved: &str) {
+    fn add_dwg_xref(app: &mut ThryvoCADStudio, name: &str, saved: &str) {
         let i = app.active_tab;
         let mut br = document::tables::BlockRecord::new(name);
         br.flags.is_xref = true;
@@ -3754,7 +3754,7 @@ mod tests {
         let i = app.active_tab;
         app.tabs[i].current_path = Some(dir.path().join("host.dwg"));
         let block = app.tabs[i].scene.session.document.block_records.get("PLAN").unwrap().handle;
-        let body_count = |app: &OpenCADStudio| app.tabs[i].scene.session.document.entities()
+        let body_count = |app: &ThryvoCADStudio| app.tabs[i].scene.session.document.entities()
             .filter(|e| e.common().owner_handle == block).count();
         assert_eq!(body_count(&app), 0);
         let out = run_capture(&mut app, "XREF Reload PLAN");
@@ -3999,7 +3999,7 @@ mod tests {
 /// text alone is pasted as text or not at all.
 #[cfg(all(test, any(target_os = "windows", target_os = "linux")))]
 mod svg_clipboard_format_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::entities::Line;
     use document::EntityType;
 
@@ -4025,7 +4025,7 @@ mod svg_clipboard_format_tests {
 
     #[test]
     fn copyclip_does_not_leave_the_svg_to_a_text_only_write() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let line = app.tabs[i]
@@ -4073,7 +4073,7 @@ inventory::submit!(crate::command::CommandStart::new(&["IMAGECLIP"], || {
     Box::new(crate::modules::insert::pdf_clip::PdfClipCommand::image())
 }));
 
-fn start_ifc_v2_reload(app:&mut OpenCADStudio,command_text:&str,i:usize)->Option<Task<Message>> {
+fn start_ifc_v2_reload(app:&mut ThryvoCADStudio,command_text:&str,i:usize)->Option<Task<Message>> {
     #[cfg(target_arch="wasm32")]
     let base=Some(std::path::PathBuf::new());
     #[cfg(not(target_arch="wasm32"))]

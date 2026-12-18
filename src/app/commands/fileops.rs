@@ -15,7 +15,7 @@ use crate::ui::messages::ScriptMsg;
 // `SETVAR ?` (`modules::registry::VariableNames`).
 inventory::submit!(crate::modules::registry::VariableNames(|| vec!["SHADEMODE", "VSCURRENT"]));
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The drawing templates (.dwt) in the template folder
     /// ([`Self::template_dir`]): the default template's folder, else the
     /// templates folder Options › Files lists (#5066).
@@ -706,7 +706,7 @@ fn parse_background_color(args: &[&str]) -> Option<[f32; 4]> {
 // ── Native ARCHIVE / ETRANSMIT ───────────────────────────────────────────────
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The drawing has unsaved changes: Yes saves them and packages the
     /// saved drawing, No packages the last saved copy without them, Cancel
     /// writes nothing. A script answers on the command line.
@@ -877,7 +877,7 @@ fn write_archive_folder(
 
 #[cfg(not(target_arch = "wasm32"))]
 fn report_package_issues(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     cmd: &str,
     package: &crate::io::transmit::TransmittalPackage,
 ) {
@@ -907,7 +907,7 @@ fn report_package_issues(
 // whose bytes never entered the session is reported as skipped rather than
 // silently dropped, the web counterpart of native's missing-file skip.
 #[cfg(target_arch = "wasm32")]
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn archive_web(&mut self, i: usize, cmd: &str) -> Task<Message> {
         let Some(src) = self.tabs[i].current_path.clone() else {
             self.command_line.push_error(
@@ -1074,7 +1074,7 @@ inventory::submit!(crate::command::CommandStart::new(
 ));
 
 /// DXFOUT: Save As with the DXF format already chosen.
-fn start_dxfout(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dxfout(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.lifecycle.read_only {
         app.command_line.push_error(
             crate::t!("Read-only session (--read-only): saving is disabled.").as_ref(),
@@ -1107,7 +1107,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// OOPS — restore the objects removed by the most recent ERASE,
 /// without undoing any work done since.
-fn start_oops(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_oops(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.copied.oops_cache.is_empty() {
         app.command_line
             .push_info(crate::t!("OOPS: nothing to restore.").as_ref());
@@ -1134,7 +1134,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// Native ARCHIVE retains its sibling folder. ETRANSMIT writes a
 /// ZIP on native and web; both use the same dependency inventory.
-fn start_archive(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_archive(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     #[cfg(not(target_arch = "wasm32"))]
     {
@@ -1161,7 +1161,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// ── Frame-budget HUD (Phase 5.3) ───────────────────────────────
 /// Toggle the per-rebuild wire-tessellation readout overlay.
-fn start_perf(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_perf(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.status_ui.perf_hud = !app.status_ui.perf_hud;
     crate::perf::set_ui_enabled(app.status_ui.perf_hud);
     app.command_line.push_info(
@@ -1180,7 +1180,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_perf
 ));
 
-fn start_saveas_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_saveas_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     Some(app.save_as_from_command_line(i, cmd["SAVEAS ".len()..].trim()))
 }
@@ -1190,7 +1190,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_saveas_args,
 });
 
-fn start_dxfout_objects(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dxfout_objects(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     Some(app.dxfout_objects(i, command_text["_DXFOUTOBJECTS ".len()..].trim()))
 }
 
@@ -1199,7 +1199,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_dxfout_objects,
 });
 
-fn start_package_answered(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_package_answered(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     #[cfg(not(target_arch = "wasm32"))]
     app.package_answered(i, command_text["_PACKAGE ".len()..].trim());
     #[cfg(target_arch = "wasm32")]
@@ -1212,7 +1212,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_package_answered,
 });
 
-fn start_dxfout_write(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_dxfout_write(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     #[cfg(not(target_arch = "wasm32"))]
     {
         Some(app.dxfout_write(i, command_text["_DXFOUTWRITE ".len()..].trim()))
@@ -1230,7 +1230,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// UNDO <n> — step back n operations at once; bare UNDO / U is one step.
-fn start_undo_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_undo_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let arg = cmd["UNDO ".len()..].trim();
     match arg.parse::<usize>() {
@@ -1249,7 +1249,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_undo_args,
 });
 
-fn start_multiple_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_multiple_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let name = cmd["MULTIPLE ".len()..].trim().to_string();
     if name.is_empty() || name.eq_ignore_ascii_case("MULTIPLE") {
@@ -1264,7 +1264,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_multiple_args,
 });
 
-fn start_background_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_background_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let args = cmd.split_whitespace().skip(1).collect::<Vec<_>>();
     let is_paper = app.tabs[i].scene.session.current_layout != "Model";
@@ -1366,7 +1366,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_background_args,
 });
 
-fn start_open_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_open_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = cmd["OPEN ".len()..].trim().trim_matches('"');
     if path.is_empty() {
@@ -1380,7 +1380,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_open_args,
 });
 
-fn start_script_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_script_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = cmd.split_once(' ').map(|(_, r)| r.trim().to_string());
     match path {
@@ -1434,7 +1434,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// With FILEDIA 0, or while a script runs, OPEN and SAVEAS ask on
 /// the command line instead of showing a file dialog.
-fn start_open(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_open(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.file_prompts_on_command_line() {
         use crate::command::FreeTextValuePromptCommand;
         let c = FreeTextValuePromptCommand::new("OPEN", "OPEN  Enter name of drawing to open:");
@@ -1453,7 +1453,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// SAVEALL — write every open drawing that already has a file path.
 /// Tabs without a path (never saved) are skipped with a note.
-fn start_saveall(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_saveall(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     if app.lifecycle.read_only {
         app.command_line.push_error(
             crate::t!("Read-only session (--read-only): saving is disabled.").as_ref(),
@@ -1520,7 +1520,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_saveall
 ));
 
-fn start_saveas(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_saveas(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.file_prompts_on_command_line() {
         if app.lifecycle.read_only {
             app.command_line.push_error(
@@ -1558,7 +1558,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// MULTIPLE — repeat the next command until it is cancelled.
-fn start_multiple(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_multiple(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     let c = crate::command::ValuePromptCommand::new(
         "MULTIPLE",
         "Enter command name to repeat:",
@@ -1582,7 +1582,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// offering exactly what the render-mode widget offers. (#621)
 /// VISUALSTYLES opens the manager; VS, VSCURRENT and SHADEMODE ask
 /// for a style at the command line.
-fn start_visualstyles(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_visualstyles(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.dialogs.visual_styles_crease = Some(app.theme.model_space.edge_smooth.to_string());
     app.active_modal = Some(crate::app::ModalKind::VisualStyles);
     app.modal_frame.modal_resize = iced::Vector::ZERO;
@@ -1596,7 +1596,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// The close runs as its own message: this arm may be reached from
 /// inside the prompt's own command step, which still indexes the tab.
-fn start_close_no(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_close_no(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.tabs[i].dirty = false;
     Some(Task::done(Message::Tab(TabMsg::Close(app.tabs[i].id))))
 }
@@ -1606,7 +1606,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_close_no
 ));
 
-fn start_exit_no(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_exit_no(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     if let Some(d) = app.first_unsaved_drawing() {
         app.tabs[d].dirty = false;
     }
@@ -1618,7 +1618,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_exit_no
 ));
 
-fn start_exit_yes(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_exit_yes(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(match app.first_unsaved_drawing() {
         Some(d) => app.save_then(d, true),
         None => app.exit_from_command_line(),
@@ -1632,7 +1632,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// LAYERS opens the Layer Manager pallet (its close button or
 /// the toggle message close it).
-fn start_layers(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layers(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     app.open_layers_pallet();
     // Already in a window of its own, perhaps behind the main one.
@@ -1650,7 +1650,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// SCRIPT <path> — run a command script: each non-comment
 /// line is fed through the same command path the `--script` startup
 /// flag uses. Blank rows submit Enter to the active command.
-fn start_script(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_script(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     #[cfg(not(target_arch = "wasm32"))]
     {
         let _ = (app, command_text, i);
@@ -1683,7 +1683,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_script
 ));
 
-fn start_new(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_new(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_page.start_templates = None;
     // No template anywhere (a fresh profile): start a blank drawing, as
     // QNEW does, instead of a picker over an empty folder (#5066).
@@ -1729,7 +1729,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// the command works both as a one-shot (`BACKGROUND BLACK`) and as a
 /// type-then-choose flow (`BACKGROUND` ⏎, then `BLACK`). The prompt
 /// delegates back to the inline handler below via `Dispatch`.
-fn start_background(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_background(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::ValuePromptCommand;
     let c = ValuePromptCommand::new(
         "BACKGROUND",
@@ -1745,7 +1745,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_background
 ));
 
-fn start_close(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_close(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.tabs[i].dirty
         && !app.tabs[i].is_start
@@ -1772,7 +1772,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// CLOSEALL closes every open drawing, asking about each unsaved one
 /// as the tab bar's Close All does (#4970).
-fn start_closeall(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_closeall(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::DocTab(crate::ui::messages::DocTabMsg::CloseAll)))
 }
 
@@ -1783,7 +1783,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// With FILEDIA 0 or in a script, each unsaved drawing is asked
 /// about on the command line, so a script can end the program.
-fn start_exit(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_exit(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     if cfg!(not(target_arch = "wasm32")) && app.file_prompts_on_command_line() {
         return Some(app.exit_from_command_line());
     }
@@ -1803,7 +1803,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// QNEW starts from the default template (Options > Files); NEW
 /// asks which template to start from (#1635).
-fn start_qnew(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_qnew(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Tab(TabMsg::New)))
 }
 
@@ -1814,7 +1814,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// DRAWINGRECOVERY: the recovery copies sessions that ended left behind,
 /// to open or delete each (#5064).
-fn start_drawing_recovery(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_drawing_recovery(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_drawing_recovery();
     Some(app.finish_dispatch(command_text))
 }
@@ -1825,7 +1825,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 inventory::submit!(crate::command::CommandRegistration { names: &["DRAWINGRECOVERY"] });
 
-fn start_save(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_save(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Save(SaveMsg::File)))
 }
 
@@ -1834,7 +1834,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_save
 ));
 
-fn start_undo(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_undo(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::History(HistoryMsg::Undo)))
 }
 
@@ -1843,7 +1843,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_undo
 ));
 
-fn start_redo(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_redo(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::History(HistoryMsg::Redo)))
 }
 
@@ -1852,7 +1852,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_redo
 ));
 
-fn start_clear(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_clear(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::DocumentFile(DocumentFileMsg::ClearScene)))
 }
 
@@ -1865,7 +1865,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// prompt the tab-close handler already runs).
 /// Unsaved changes are asked about on the command line where a
 /// script can answer (FILEDIA 0 or a running script).
-fn start_close_yes(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_close_yes(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     Some(app.save_then(i, false))
 }
 
@@ -1878,7 +1878,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// drafting aid, the same state the status-bar pill drives. Camera
 /// projection is a separate concern: PARALLEL / PERSP, driven by the
 /// Projection ribbon group.
-fn start_ortho(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_ortho(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::StatusBar(StatusBarMsg::ToggleOrtho)))
 }
 
@@ -1887,7 +1887,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_ortho
 ));
 
-fn start_parallel(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_parallel(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::RenderMenu(RenderMenuMsg::SetProjection(true))))
 }
 
@@ -1896,7 +1896,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_parallel
 ));
 
-fn start_persp(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_persp(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::RenderMenu(RenderMenuMsg::SetProjection(false))))
 }
 
@@ -1906,7 +1906,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// A style by name: `VSCURRENT FLAT`, and what the picker dispatches.
-fn start_vscurrent_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_vscurrent_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::modules::view::visual_style;
     let style = cmd.split_whitespace().nth(1).unwrap_or("");
@@ -1938,10 +1938,10 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -1961,7 +1961,7 @@ mod tests {
         .unwrap();
         let out = dir.join("out file.dwg");
         let _ = std::fs::remove_file(&out);
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.scripts.script_queue.extend([
             format!("OPEN \"{}\"", a.display()),
             "CIRCLE 0,0 5".to_string(),
@@ -1995,7 +1995,7 @@ mod tests {
             crate::io::save_to_bytes(&doc, "dxf", doc.version).unwrap(),
         )
         .unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let text = format!(
             "OPEN \"{}\"\nCIRCLE 0,0 5\nEXIT\nY\nCIRCLE 1,1 2\n",
             a.display()
@@ -2162,7 +2162,7 @@ ZOOM EXTENTS
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn transmittal_command_fixture(tag: &str) -> (std::path::PathBuf, OpenCADStudio) {
+    fn transmittal_command_fixture(tag: &str) -> (std::path::PathBuf, ThryvoCADStudio) {
         let dir = std::env::temp_dir().join(format!(
             "ocs-transmit-command-{tag}-{}-{}",
             std::process::id(),
@@ -2258,7 +2258,7 @@ ZOOM EXTENTS
     #[test]
     fn native_etransmit_asks_about_unsaved_changes() {
         use crate::ui::command_line::CommandLineMsg;
-        let type_line = |app: &mut OpenCADStudio, text: &str| {
+        let type_line = |app: &mut ThryvoCADStudio, text: &str| {
             let _ = app.update(Message::CommandInput(text.to_string()));
             let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
         };

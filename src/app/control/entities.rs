@@ -185,7 +185,7 @@ fn parse_entities_set_color(value: &Value) -> Parsed<document::types::Color> {
     Err(invalid())
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// `entities_create` — build a batch of typed entities, auto-create the
     /// layers they name, and commit everything as one undoable step. All definitions are validated before the first
     /// entity is added, so the batch is all-or-nothing.

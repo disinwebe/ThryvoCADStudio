@@ -2,10 +2,10 @@
 use crate::ui::messages::TabMsg;
 
     use super::Message;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn app_with_three_tabs() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_three_tabs() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         for _ in 0..3 {
             let _ = app.update(Message::Tab(TabMsg::New));
         }

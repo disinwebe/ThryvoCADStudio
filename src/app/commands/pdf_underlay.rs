@@ -5,7 +5,7 @@ use super::*;
 use crate::ui::ribbon::UnderlayContext;
 use document::entities::{Underlay, UnderlayDisplayFlags};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The selected underlays when they are all of one kind, or nothing
     /// when anything else (or another kind) is selected.
     fn selected_pdf_underlays(&self, i: usize) -> Vec<(document::Handle, Underlay)> {
@@ -311,7 +311,7 @@ inventory::submit!(crate::command::CommandStart::new(
     )
 ));
 
-fn start_pdfulmono(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdfulmono(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let on = !app
         .selected_pdf_underlays(i)
         .first()
@@ -325,7 +325,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pdfulmono
 ));
 
-fn start_pdfulshow(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdfulshow(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let on = !app
         .selected_pdf_underlays(i)
         .first()
@@ -340,7 +340,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 ));
 
 /// Enable Snap switches PDFOSNAP, DWFOSNAP or DGNOSNAP.
-fn start_pdfulsnap(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdfulsnap(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let Some((_, underlay)) = app.selected_pdf_underlays(i).into_iter().next() else {
         return Some(Task::none());
     };
@@ -358,7 +358,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 ));
 
 /// External Reference tab: the selected xrefs.
-fn start_xrefedit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xrefedit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let Some(&handle) = app.selected_xrefs(i).first() else {
         return Some(Task::none());
@@ -378,7 +378,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_xrefedit
 ));
 
-fn start_xrefclip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xrefclip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     let inserts = app.selected_xrefs(i);
     if inserts.is_empty() {
@@ -407,7 +407,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_xrefclip
 ));
 
-fn start_xrefunclip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_xrefunclip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let inserts = app.selected_xrefs(i);
     if !inserts.is_empty() {
         app.apply_xclip(
@@ -425,7 +425,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 ));
 
 /// The chosen objects' point clouds, then the option.
-fn start_pcstylize(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pcstylize(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::command::CadCommand;
     let handles: Vec<document::Handle> = app.tabs[i]
@@ -450,7 +450,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pcstylize
 ));
 
-fn start_pccropshow(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pccropshow(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let on = !app
         .selected_point_clouds(i)
         .first()
@@ -468,7 +468,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
 
 /// The Point Cloud Manager docks on the right like External
 /// References and opens expanded.
-fn start_pointcloudmanager(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_pointcloudmanager(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let id = crate::ui::dock::PanelId::PointCloudManager;
     app.float_on_first_open(id);
     app.palettes.pc_manager.show = true;
@@ -481,7 +481,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_pointcloudmanager
 ));
 
-fn start_pointcloudmanagerclose(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_pointcloudmanagerclose(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.palettes.pc_manager.show = false;
     app.dock_unpeek(crate::ui::dock::PanelId::PointCloudManager);
     Some(app.finish_dispatch(command_text))
@@ -492,7 +492,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_pointcloudmanagerclose
 ));
 
-fn start_pdfulunclip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdfulunclip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.edit_selected_underlays(i, "PDFCLIP", |u| {
         u.clip_boundary_vertices.clear();
         u.clip_inverted = false;
@@ -506,7 +506,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pdfulunclip
 ));
 
-fn start_pdfulclip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdfulclip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     let Some((handle, underlay)) = app.selected_pdf_underlays(i).into_iter().next()
     else {
@@ -531,7 +531,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pdfulclip
 ));
 
-fn start_pdfulimport(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdfulimport(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     let Some((handle, _)) = app.selected_pdf_underlays(i).into_iter().next() else {
         return Some(Task::none());
@@ -548,7 +548,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pdfulimport
 ));
 
-fn start_pcstylizeapply_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pcstylizeapply_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let c = command_text;
     let mut parts = c.split_whitespace().skip(1);
     let stylization: i16 = parts.next().and_then(|v| v.parse().ok()).unwrap_or(1);
@@ -567,7 +567,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// Point cloud tools: a crop of the first selected cloud, or the
 /// crops of every selected one.
-fn start_pccroprect(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pccroprect(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::command::CadCommand;
     let Some(&(handle, _)) = app.selected_point_clouds(i).first() else {
@@ -599,7 +599,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pccroprect
 ));
 
-fn start_pccropinvert(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pccropinvert(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.edit_selected_point_clouds(i, "POINTCLOUDCROP", |data| {
     for crop in &mut data.croppings {
         crop.inverted = !crop.inverted;
@@ -613,7 +613,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_pccropinvert
 ));
 
-fn start_pcuncrop(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pcuncrop(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app
     .edit_selected_point_clouds(i, "POINTCLOUDUNCROP", |data| data.croppings.clear());
     Some(app.finish_dispatch(command_text))

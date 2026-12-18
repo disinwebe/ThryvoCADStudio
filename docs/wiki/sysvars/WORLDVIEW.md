@@ -13,4 +13,4 @@ related: UCS
 | 1 | World coordinate system |
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet.
+- Stored with the drawing; it does not change anything in ThryvoCAD Studio yet.

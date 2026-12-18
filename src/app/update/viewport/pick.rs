@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn solid_select_hit(
         &self,
         i: usize,

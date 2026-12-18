@@ -1,6 +1,6 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) mod docx_import;
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::command::CadCommand;
 use iced::Task;
 use std::path::PathBuf;
@@ -204,7 +204,7 @@ pub(crate) struct AppCommandStart {
     pub internal: bool,
 }
 
-type AppStartFn = fn(&mut OpenCADStudio, &str, usize) -> Option<Task<Message>>;
+type AppStartFn = fn(&mut ThryvoCADStudio, &str, usize) -> Option<Task<Message>>;
 
 impl AppCommandStart {
     /// A command that a user types.
@@ -282,7 +282,7 @@ pub(crate) fn is_internal_step(name: &str) -> bool {
 /// with, and started like an [`AppCommandStart`] with the whole line.
 pub(crate) struct AppCommandPrefix {
     pub prefix: &'static str,
-    pub start: fn(&mut OpenCADStudio, &str, usize) -> Option<Task<Message>>,
+    pub start: fn(&mut ThryvoCADStudio, &str, usize) -> Option<Task<Message>>,
 }
 
 inventory::collect!(AppCommandPrefix);
@@ -292,7 +292,7 @@ inventory::collect!(AppCommandPrefix);
 /// commands' `Kind::of`): tried after the names and prefixes.
 pub(crate) struct AppCommandMatch {
     pub matches: fn(&str) -> bool,
-    pub start: fn(&mut OpenCADStudio, &str, usize) -> Option<Task<Message>>,
+    pub start: fn(&mut ThryvoCADStudio, &str, usize) -> Option<Task<Message>>,
 }
 
 inventory::collect!(AppCommandMatch);
@@ -303,7 +303,7 @@ inventory::collect!(AppCommandMatch);
 /// the order is what decides between two families that would both answer.
 pub(crate) struct AppCommandFamily {
     pub order: u16,
-    pub dispatch: fn(&mut OpenCADStudio, &str, usize) -> Option<Task<Message>>,
+    pub dispatch: fn(&mut ThryvoCADStudio, &str, usize) -> Option<Task<Message>>,
 }
 
 inventory::collect!(AppCommandFamily);
@@ -315,7 +315,7 @@ inventory::collect!(AppCommandFamily);
 /// names; answers `None` for a line that is not its own. The families do not
 /// share a name, so their order does not matter.
 pub(crate) struct AppTransparentFamily {
-    pub dispatch: fn(&mut OpenCADStudio, &str, usize) -> Option<Task<Message>>,
+    pub dispatch: fn(&mut ThryvoCADStudio, &str, usize) -> Option<Task<Message>>,
 }
 
 inventory::collect!(AppTransparentFamily);
@@ -347,7 +347,7 @@ pub(in crate::app) fn is_point_modifier_token(cmd: &str) -> bool {
     WORDS.iter().any(|word| cmd.trim().eq_ignore_ascii_case(word))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// First `"{prefix}{n}"` (n ≥ 1) not already used by a block record in the
     /// active drawing. Used to auto-name a paste-as-block definition.
     pub(super) fn unique_block_name(&self, prefix: &str) -> String {
@@ -1981,20 +1981,20 @@ inventory::submit!(crate::command::CommandRegistration {
 
 #[cfg(test)]
 mod marquee_cancel_tests {
-    use crate::app::{GripPendingValue, Message, OpenCADStudio};
+    use crate::app::{GripPendingValue, Message, ThryvoCADStudio};
     use crate::scene::model::object::GripMenuAction;
     use crate::scene::pick::grip::GripEdit;
     use document::Handle;
     use iced::time::Instant;
 
-    fn fresh() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
     /// Arm a held box drag.
-    fn arm_marquee(app: &mut OpenCADStudio) {
+    fn arm_marquee(app: &mut ThryvoCADStudio) {
         let i = app.active_tab;
         let mut sel = app.tabs[i].scene.selection.borrow_mut();
         sel.input.left_down = true;
@@ -2009,7 +2009,7 @@ mod marquee_cancel_tests {
     }
 
     /// Arm a held lasso drag.
-    fn arm_lasso(app: &mut OpenCADStudio) {
+    fn arm_lasso(app: &mut ThryvoCADStudio) {
         let i = app.active_tab;
         let mut sel = app.tabs[i].scene.selection.borrow_mut();
         sel.input.left_down = true;
@@ -2370,10 +2370,10 @@ fn strip_command_prefixes(cmd: &str) -> Option<&str> {
 
 #[cfg(test)]
 mod ribbon_highlight_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn fresh() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -2416,8 +2416,8 @@ mod stretch_preselection_tests {
     use document::types::Vector3;
     use glam::DVec3;
 
-    fn fresh() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -2525,7 +2525,7 @@ mod stretch_preselection_tests {
             width: 800.0,
             height: 600.0,
         };
-        let on_screen = |app: &OpenCADStudio| {
+        let on_screen = |app: &ThryvoCADStudio| {
             let p = app.tabs[i]
                 .scene
                 .view_state.camera

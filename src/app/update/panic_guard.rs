@@ -15,7 +15,7 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 
 /// After this many caught panics the next one is not caught.
 pub(in crate::app) const CAUGHT_PANIC_LIMIT: u32 = 5;
@@ -48,7 +48,7 @@ pub(in crate::app) fn test_panic_point(at: TestPanicAt) {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// [`Self::update`] under a panic guard. See the module comment.
     pub(in crate::app) fn update_guarded(&mut self, msg: Message) -> Task<Message> {
         let before = self

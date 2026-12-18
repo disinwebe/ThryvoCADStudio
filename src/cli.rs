@@ -19,10 +19,10 @@ use std::path::PathBuf;
 
 use clap::Parser;
 
-/// Open CAD Studio command-line options.
+/// ThryvoCAD Studio command-line options.
 #[derive(Parser, Debug, Default)]
 #[command(
-    name = "OpenCADStudio",
+    name = "ThryvoCADStudio",
     version = env!("OCS_FULL_VERSION"),
     long_version = concat!(
         env!("OCS_FULL_VERSION"),
@@ -31,7 +31,7 @@ use clap::Parser;
         "\nprofile: ", env!("OCS_BUILD_PROFILE"),
         "\nfeatures: ", env!("OCS_BUILD_FEATURES"),
     ),
-    about = crate::t!("Open CAD Studio — 2D/3D CAD editor").into_owned(),
+    about = crate::t!("ThryvoCAD Studio — 2D/3D CAD editor").into_owned(),
     long_about = None,
 )]
 pub struct Cli {
@@ -97,9 +97,9 @@ pub struct Cli {
     #[arg(long, hide = true)]
     pub headless_session: bool,
 
-    /// Export and synchronize AI agent MCP tool schemas to ~/.gemini/antigravity/mcp/opencadstudio/ and exit.
+    /// Export and synchronize AI agent MCP tool schemas to ~/.gemini/antigravity/mcp/thryvocadstudio/ and exit.
     #[arg(long = "sync-mcp-schemas")]
-    #[arg(help = crate::t!("Export and synchronize AI agent MCP tool schemas to ~/.gemini/antigravity/mcp/opencadstudio/ and exit.").into_owned(), long_help = None)]
+    #[arg(help = crate::t!("Export and synchronize AI agent MCP tool schemas to ~/.gemini/antigravity/mcp/thryvocadstudio/ and exit.").into_owned(), long_help = None)]
     pub sync_mcp_schemas: bool,
 
     /// TCP port for --serve (defaults to stdin/stdout).
@@ -236,7 +236,7 @@ mod tests {
             assert!(parse_http_addr(bad).is_err(), "{bad:?}");
         }
         let cli =
-            Cli::try_parse_from(["OpenCADStudio", "--mcp", "--http", "0.0.0.0:8765"]).unwrap();
+            Cli::try_parse_from(["ThryvoCADStudio", "--mcp", "--http", "0.0.0.0:8765"]).unwrap();
         assert!(cli.mcp);
         assert_eq!(cli.http, Some(addr(Some("0.0.0.0"), 8765)));
     }

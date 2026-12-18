@@ -139,7 +139,7 @@ pub fn report_from(payload: &str, where_: &str, when: u64) -> String {
     // boundaries still place the fault.
     let backtrace = std::backtrace::Backtrace::force_capture();
     [
-        format!("Open CAD Studio {} crash report", env!("OCS_APP_VERSION")),
+        format!("ThryvoCAD Studio {} crash report", env!("OCS_APP_VERSION")),
         format!("when: {when} (unix seconds)"),
         format!("os: {} {}", std::env::consts::OS, std::env::consts::ARCH),
         format!("gpu backend: {backend}"),
@@ -232,7 +232,7 @@ mod tests {
     #[test]
     fn a_report_names_the_message_and_the_line() {
         let text = super::report_from("a deliberate test panic", "src/sys.rs:1:2", 42);
-        assert!(text.starts_with("Open CAD Studio "), "{text}");
+        assert!(text.starts_with("ThryvoCAD Studio "), "{text}");
         assert!(text.contains("panic: a deliberate test panic"), "{text}");
         assert!(text.contains("at: src/sys.rs:1:2"), "{text}");
         assert!(text.contains("when: 42 (unix seconds)"), "{text}");

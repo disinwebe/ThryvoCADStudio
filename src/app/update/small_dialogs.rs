@@ -26,7 +26,7 @@ use crate::ui::window::drafting_settings::DraftingMsg;
 // ── drawing_units ──
 // How the application handles `DrawingUnitsMsg`, the messages of `crate::ui::window::drawing_units`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_drawing_units(&mut self, msg: DrawingUnitsMsg) -> Task<Message> {
         match msg {
             DrawingUnitsMsg::OpenDrawingUnits => {
@@ -118,7 +118,7 @@ impl OpenCADStudio {
 // ── tolerance_dialog ──
 // How the application handles `ToleranceDialogMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_tolerance_dialog(&mut self, msg: ToleranceDialogMsg) -> Task<Message> {
         match msg {
             ToleranceDialogMsg::Field(field) => {
@@ -162,7 +162,7 @@ impl OpenCADStudio {
 // ── overkill ──
 // How the application handles `OverkillMsg`, the messages of `crate::ui::window::overkill`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_overkill(&mut self, msg: OverkillMsg) -> Task<Message> {
         match msg {
             OverkillMsg::SettingsChanged(settings) => {
@@ -191,7 +191,7 @@ impl OpenCADStudio {
 // ── array_classic ──
 // How the application handles `ArrayClassicMsg`, the messages of `crate::ui::window::array_classic`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_array_classic(&mut self, msg: crate::ui::window::array_classic::ArrayClassicMsg) -> Task<Message> {
         use crate::ui::window::array_classic::ArrayClassicMsg as M;
         let limit = crate::modules::draw::modify::array::MAX_ARRAY_ITEMS as u64;
@@ -248,7 +248,7 @@ impl OpenCADStudio {
 // ── conform_surface ──
 // How the application handles `ConformSurfaceMsg`, the messages of `crate::ui::window::conform_surface`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_conform_surface(&mut self, msg: crate::ui::window::conform_surface::ConformSurfaceMsg) -> Task<Message> {
         use crate::ui::window::conform_surface::ConformSurfaceMsg;
         if !matches!(msg, ConformSurfaceMsg::Ok) {
@@ -269,7 +269,7 @@ impl OpenCADStudio {
 // ── composite_surface ──
 // How the application handles `CompositeSurfaceMsg`, the messages of `crate::ui::window::composite_surface`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_composite_surface(&mut self, msg: crate::ui::window::composite_surface::CompositeSurfaceMsg) -> Task<Message> {
         use crate::ui::window::composite_surface::CompositeSurfaceMsg;
         if !matches!(msg, CompositeSurfaceMsg::Apply) {
@@ -289,7 +289,7 @@ impl OpenCADStudio {
 // ── conform_drainage ──
 // How the application handles `ConformDrainageMsg`, the messages of `crate::ui::window::conform_drainage`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_conform_drainage(&mut self, msg: crate::ui::window::conform_drainage::ConformDrainageMsg) -> Task<Message> {
         use crate::ui::window::conform_drainage::ConformDrainageMsg;
         if !matches!(msg, ConformDrainageMsg::Ok) {
@@ -310,7 +310,7 @@ impl OpenCADStudio {
 // ── conform_string ──
 // How the application handles `ConformStringMsg`, the messages of `crate::ui::window::conform_string`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_conform_string(&mut self, msg: crate::ui::window::conform_string::ConformStringMsg) -> Task<Message> {
         use crate::ui::window::conform_string::ConformStringMsg;
         if !matches!(msg, ConformStringMsg::Ok) {
@@ -331,7 +331,7 @@ impl OpenCADStudio {
 // ── mc_export ──
 // How the application handles `McExportMsg`, the messages of `crate::ui::window::mc_export`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_mc_export(&mut self, msg: crate::ui::window::mc_export::McExportMsg) -> Task<Message> {
         use crate::ui::window::mc_export::McExportMsg;
         if !matches!(msg, McExportMsg::Ok) {
@@ -352,7 +352,7 @@ impl OpenCADStudio {
 // ── conform_point ──
 // How the application handles `ConformPointMsg`, the messages of `crate::ui::window::conform_point`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_conform_point(&mut self, msg: crate::ui::window::conform_point::ConformPointMsg) -> Task<Message> {
         use crate::ui::window::conform_point::ConformPointMsg;
         if !matches!(msg, ConformPointMsg::Ok) {
@@ -373,7 +373,7 @@ impl OpenCADStudio {
 // ── text_inline ──
 // How the application handles `TextInlineMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_text_inline(&mut self, msg: TextInlineMsg) -> Task<Message> {
         match msg {
             TextInlineMsg::Input(s) => {
@@ -403,7 +403,7 @@ impl OpenCADStudio {
 // ── named_parameters ──
 // How the application handles `NamedParametersMsg`, the messages of `crate::ui::window::named_parameters`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_named_parameters(&mut self, msg: NamedParametersMsg) -> Task<Message> {
         self.named_parameter_editor_error = None;
         match msg {
@@ -466,7 +466,7 @@ impl OpenCADStudio {
 // ── parameters ──
 // How the application handles `ParametersMsg`, the messages of `crate::ui::window::parameters_manager`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_parameters(&mut self, msg: ParametersMsg) -> Task<Message> {
         match msg {
             ParametersMsg::ManagerEdit(name, cell) => {
@@ -596,7 +596,7 @@ impl OpenCADStudio {
 // ── data_link ──
 // How the application handles `DataLinkMsg`, the messages of `crate::ui::window::annotation_data`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_data_link(&mut self, msg: DataLinkMsg) -> Task<Message> {
         match msg {
             DataLinkMsg::ManagerOpen => {
@@ -633,7 +633,7 @@ impl OpenCADStudio {
 // ── data_extraction ──
 // How the application handles `DataExtractionMsg`, the messages of `crate::ui::window::annotation_data`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_data_extraction(&mut self, msg: DataExtractionMsg) -> Task<Message> {
         match msg {
             DataExtractionMsg::Open => {
@@ -728,7 +728,7 @@ impl OpenCADStudio {
 // ── auto_constrain ──
 // How the application handles `AutoConstrainMsg`, the messages of `crate::ui::window::auto_constrain_settings`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_auto_constrain(&mut self, msg: AutoConstrainMsg) -> Task<Message> {
         match msg {
             AutoConstrainMsg::SelectRow(index) => {
@@ -847,7 +847,7 @@ impl OpenCADStudio {
 // ── anno_object ──
 // How the application handles `AnnoObjectMsg`, the messages of `crate::ui::style::anno_object_scale`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_anno_object(&mut self, msg: AnnoObjectMsg) -> Task<Message> {
         let Some(msg) = self.anno_scale.anno_object_scale.edit(msg) else {
             return Task::none();
@@ -1011,7 +1011,7 @@ impl OpenCADStudio {
 // ── missing_fonts ──
 // How the application handles `MissingFontsMsg`, the messages of `crate::ui::window::missing_fonts`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_missing_fonts(&mut self, msg: MissingFontsMsg) -> Task<Message> {
         match msg {
             MissingFontsMsg::SourceChanged(url) => {
@@ -1137,7 +1137,7 @@ impl OpenCADStudio {
 // ── clipboard ──
 // How the application handles `ClipboardMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_clipboard(&mut self, msg: ClipboardMsg) -> Task<Message> {
         match msg {
             // Ctrl+V. The MText editor and (on the web) the TEXT editor read the
@@ -1352,7 +1352,7 @@ impl OpenCADStudio {
 // ── control ──
 // How the application handles `ControlMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_control(&mut self, msg: ControlMsg) -> Task<Message> {
         match msg {
             ControlMsg::Request(envelope) => {
@@ -1428,7 +1428,7 @@ impl OpenCADStudio {
 // ── color_window ──
 // How the application handles `ColorWindowMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_color_window(&mut self, msg: ColorWindowMsg) -> Task<Message> {
         match msg {
             ColorWindowMsg::OpenColorWindow(target, color) => {
@@ -1506,7 +1506,7 @@ impl OpenCADStudio {
 // ── table ──
 // How the application handles `TableMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_table(&mut self, msg: TableMsg) -> Task<Message> {
         match msg {
             TableMsg::InsertStyle(value) => self.on_table_insert_style(value),
@@ -1558,7 +1558,7 @@ impl OpenCADStudio {
 // ── alias ──
 // How the application handles `AliasMsg`, the messages of `crate::ui::window::alias_editor`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_alias(&mut self, msg: AliasMsg) -> Task<Message> {
         let task = self.update_alias_effect(msg);
         self.autosave_cui_aliases();
@@ -1714,7 +1714,7 @@ impl OpenCADStudio {
 // ── shortcut ──
 // How the application handles `ShortcutMsg`, the messages of `crate::ui::window::shortcuts`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_shortcut(&mut self, msg: ShortcutMsg) -> Task<Message> {
         // Typing on the Keyboard shortcuts page takes Up and Down back from
         // its list.
@@ -1870,7 +1870,7 @@ impl OpenCADStudio {
 // ── drafting ──
 // How the application handles `DraftingMsg`, the messages of `crate::ui::window::drafting_settings`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_drafting(&mut self, msg: DraftingMsg) -> Task<Message> {
         use crate::ui::window::drafting_settings::DraftingSettingsState;
         let Some(msg) =

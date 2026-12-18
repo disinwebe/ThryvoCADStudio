@@ -19,7 +19,7 @@ use std::{
 
 pub(crate) struct Work {
     id: u64,
-    finish: Box<dyn FnOnce(&mut OpenCADStudio) + Send>,
+    finish: Box<dyn FnOnce(&mut ThryvoCADStudio) + Send>,
 }
 
 type Selection = Vec<(u64, String, RefKind, bool)>;
@@ -35,7 +35,7 @@ fn stamp(paths: &[String], base: &Path) -> Vec<Option<(PathBuf, Option<FileFinge
         .collect()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn ifc_busy(&mut self) -> bool {
         if self.ifc_work.is_none() {
             return false;
@@ -308,7 +308,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn start_ifc_attachment(
         &mut self,
         ticket: crate::ui::window::import_dialogs::ReadTicket,

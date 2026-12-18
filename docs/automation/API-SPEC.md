@@ -1,9 +1,9 @@
-# OpenCADStudio Automation API — Specification
+# ThryvoCADStudio Automation API — Specification
 
 Specification version **1.1** · API protocol **1** · applies to fork builds
 `2026.41` and later (`2026.40` for everything except §3.5 and §6.12).
 
-This document is the complete, self-contained reference for the OpenCADStudio
+This document is the complete, self-contained reference for the ThryvoCADStudio
 automation API. Everything a client needs — conventions, transports, the
 operation catalogue, validation rules, error codes and worked examples — lives
 here. The API is transport-neutral: one operation dispatcher serves every
@@ -71,7 +71,7 @@ MCP advertise the whole surface; feature detection is `capabilities` (§4).
 
 ### 3.1 HTTP REST — headless (`--http <port>`)
 
-`OpenCADStudio --http 8090` runs a private, window-less session behind a
+`ThryvoCADStudio --http 8090` runs a private, window-less session behind a
 resource-oriented REST surface at `http://127.0.0.1:<port>/api/v1` (loopback
 bind only, JSON bodies, one request per connection, no CORS headers). A
 machine-readable OpenAPI 3 description of the whole surface is served at
@@ -111,7 +111,7 @@ sends nothing for **15 s** is dropped.
 
 ### 3.2 HTTP REST — GUI-hosted (`--http <port>` **with a drawing file**)
 
-`OpenCADStudio.exe "<file>" --http 8090` boots the **normal editor** and hosts
+`ThryvoCADStudio.exe "<file>" --http 8090` boots the **normal editor** and hosts
 the same REST surface on this very process, aimed at the drawing the person at
 the screen is working on: identical routes, identical semantics, plus the
 human-in-the-loop picks of §6.12 (which need the window this process owns).
@@ -808,7 +808,7 @@ curl -s -H "Authorization: Bearer $OCS_API_TOKEN" -X POST http://127.0.0.1:8090/
 ### 7.2 Sample entities with the person at the screen (GUI-hosted)
 
 ```sh
-OpenCADStudio.exe "C:/drawings/plan.dwg" --http 8090   # the editor stays interactive
+ThryvoCADStudio.exe "C:/drawings/plan.dwg" --http 8090   # the editor stays interactive
 
 # Ask the person to pick block references; the connection parks until they
 # press Enter (or Esc). No polling loop needed.

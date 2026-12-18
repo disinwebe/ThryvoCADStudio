@@ -1,4 +1,4 @@
-//! OpenCADStudio mesh export benchmark (IO5/IO6).
+//! ThryvoCADStudio mesh export benchmark (IO5/IO6).
 //!
 //! STL export gathers every triangle into an intermediate `Vec<Tri>` before
 //! serializing, and the STEP writer builds a `format!`ed `String` per
@@ -25,9 +25,9 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use OpenCADStudio::io::step::{Schema, StepItem};
-use OpenCADStudio::io::stl::build_stl;
-use OpenCADStudio::scene::model::mesh_model::MeshModel;
+use ThryvoCADStudio::io::step::{Schema, StepItem};
+use ThryvoCADStudio::io::stl::build_stl;
+use ThryvoCADStudio::scene::model::mesh_model::MeshModel;
 
 /// Cells per side; two triangles per cell.
 const GRID: usize = 255;
@@ -100,7 +100,7 @@ fn build_step(mesh: &MeshModel) -> Result<String, String> {
         layer: None,
         color: None,
     };
-    OpenCADStudio::io::step::build_step(&[item], 1.0, Schema::Ap214, "part")
+    ThryvoCADStudio::io::step::build_step(&[item], 1.0, Schema::Ap214, "part")
 }
 
 fn main() {

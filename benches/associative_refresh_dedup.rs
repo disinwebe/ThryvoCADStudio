@@ -1,4 +1,4 @@
-//! OpenCADStudio associative-refresh dedup benchmark suite.
+//! ThryvoCADStudio associative-refresh dedup benchmark suite.
 //!
 //! Every geometry edit funnels through `bump_entities_with_solve_policy`.
 //! Each associative family (centre lines, centre marks, dimensions, hatches,
@@ -32,7 +32,7 @@ use document::entities::{
     CenterLineAssociation, CenterLineSource, CenterLineSourceKind, EntityType, Line,
 };
 use document::types::{Handle, Vector3};
-use OpenCADStudio::scene::{ChangeKind, Scene};
+use ThryvoCADStudio::scene::{ChangeKind, Scene};
 
 const CARRIERS: usize = 6_000;
 const ITERATIONS: usize = 20;

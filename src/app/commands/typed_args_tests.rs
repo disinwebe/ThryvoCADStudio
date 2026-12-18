@@ -1,11 +1,11 @@
 //! Prompt commands read the values in their arguments with the typed-entry
 //! reader: unit names, mixed units and arithmetic, in the drawing's unit.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 
 /// A new drawing in millimetres, with this thread's unit context read from it.
-fn millimetre_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn millimetre_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = 4;

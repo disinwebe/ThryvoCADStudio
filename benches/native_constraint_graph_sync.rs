@@ -1,4 +1,4 @@
-//! OpenCADStudio native constraint graph sync benchmark suite.
+//! ThryvoCADStudio native constraint graph sync benchmark suite.
 //!
 //! Every non-appearance edit used to rebuild the whole DWG-native associative
 //! constraint graph through `Scene::sync_native_parametric_graph`.
@@ -58,11 +58,11 @@ use document::entities::{EntityType, Line};
 use document::objects::ObjectType;
 use document::tables::BlockRecord;
 use document::types::{Handle, Vector3};
-use OpenCADStudio::scene::named_parameters::DrivingValue;
-use OpenCADStudio::scene::parametric_constraints::{
+use ThryvoCADStudio::scene::named_parameters::DrivingValue;
+use ThryvoCADStudio::scene::parametric_constraints::{
     ConstraintKind, ParametricRef, ParametricScope,
 };
-use OpenCADStudio::scene::{ChangeKind, Scene};
+use ThryvoCADStudio::scene::{ChangeKind, Scene};
 
 const RUNS: usize = 5;
 const ITERATIONS: usize = 30;

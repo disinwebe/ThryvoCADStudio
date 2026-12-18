@@ -7,10 +7,10 @@
 //! modification time and size), is given at once. Otherwise a worker reads
 //! the file, the node gives no output for now, and the graph runs again
 //! when the read ends and its drawing is the active one
-//! ([`OpenCADStudio::run_waiting_graph`]). That run joins the undo step of the
+//! ([`ThryvoCADStudio::run_waiting_graph`]). That run joins the undo step of the
 //! run that started the read.
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use iced::Task;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
@@ -135,7 +135,7 @@ pub(in crate::app) fn read_file(kind: FileKind, path: &std::path::Path) -> FileC
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Whether a node of drawing `i` may use the file at `path`. A graph can
     /// come from another person, so a server is asked about, as for the
     /// references of the drawing.
@@ -280,8 +280,8 @@ mod tests {
     use graph::{NodeId, Port};
     use serde_json::{json, Value};
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -296,7 +296,7 @@ mod tests {
 
     /// Adds a "Read CSV" node for `path` to the current drawing's graph;
     /// returns its id and the task of the run, not run.
-    fn read_csv(app: &mut OpenCADStudio, path: &std::path::Path) -> (NodeId, Task<Message>) {
+    fn read_csv(app: &mut ThryvoCADStudio, path: &std::path::Path) -> (NodeId, Task<Message>) {
         let i = app.active_tab;
         let spec = crate::app::node_graph::ops::resolve("Read CSV").expect("node type");
         let id = app.tabs[i]
@@ -310,7 +310,7 @@ mod tests {
         (id, task)
     }
 
-    fn column(app: &OpenCADStudio, id: NodeId) -> Value {
+    fn column(app: &ThryvoCADStudio, id: NodeId) -> Value {
         let graph = &app.tabs[app.active_tab].graph.engine;
         graph
             .node(id)
@@ -318,7 +318,7 @@ mod tests {
             .unwrap_or(Value::Null)
     }
 
-    fn undo_steps(app: &mut OpenCADStudio) -> usize {
+    fn undo_steps(app: &mut ThryvoCADStudio) -> usize {
         app.finish_all_pending_history();
         app.tabs[app.active_tab].history.undo_stack.len()
     }
@@ -382,7 +382,7 @@ mod tests {
         app.control.automation_seen = false;
         let _ = app.update(Message::Noop);
         assert!(app.server_prompt.asked().is_some());
-        let column = |app: &OpenCADStudio| {
+        let column = |app: &ThryvoCADStudio| {
             let node = app.tabs[first].graph.engine.node(id).unwrap();
             node.outputs.get("column 1").cloned()
         };
@@ -415,7 +415,7 @@ mod tests {
             let _ = app.on_graph(GraphMsg::Set(Port { node, field }, value));
         }
         let objects =
-            |app: &OpenCADStudio, i: usize| app.tabs[i].scene.session.document.entities().count();
+            |app: &ThryvoCADStudio, i: usize| app.tabs[i].scene.session.document.entities().count();
         assert_eq!(objects(&app, first), 1);
         let path = csv_file("other-drawing", "x\n1\n2\n");
         let before = undo_steps(&mut app);

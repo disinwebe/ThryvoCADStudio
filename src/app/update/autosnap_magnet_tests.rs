@@ -1,9 +1,9 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::ui::window::options::OptionsMsg;
 
 #[test]
 fn the_magnet_checkbox_is_saved_and_restored() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     assert!(app.prefs.autosnap_magnet, "the magnet is on by default");
 
     let _ = app.update_root(Message::Options(OptionsMsg::AutoSnapMagnetChanged(false)));
@@ -15,7 +15,7 @@ fn the_magnet_checkbox_is_saved_and_restored() {
         .settings;
     assert!(!saved.autosnap_magnet);
 
-    let mut next = OpenCADStudio::new_for_test();
+    let mut next = ThryvoCADStudio::new_for_test();
     next.apply_settings(&saved);
     assert!(!next.prefs.autosnap_magnet, "the next session keeps it off");
 

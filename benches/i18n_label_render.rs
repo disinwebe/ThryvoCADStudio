@@ -1,4 +1,4 @@
-//! OpenCADStudio UI label translation benchmark.
+//! ThryvoCADStudio UI label translation benchmark.
 //!
 //! Every `t!` call resolves a source string to a catalog id (memoized since
 //! `14ca1b07a`) and then renders that id through Fluent, which walks the
@@ -20,7 +20,7 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use OpenCADStudio::i18n;
+use ThryvoCADStudio::i18n;
 
 const LABELS: [&str; 64] = [
     "Import Styles",
@@ -119,7 +119,7 @@ fn t_rebuild() -> u64 {
 fn tr_rebuild() -> u64 {
     let mut labels = Vec::with_capacity(TR_LOOKUPS_PER_REBUILD);
     for _ in 0..TR_LOOKUPS_PER_REBUILD {
-        labels.push(OpenCADStudio::tr!("ribbon-tab", "draw"));
+        labels.push(ThryvoCADStudio::tr!("ribbon-tab", "draw"));
     }
     digest(
         labels

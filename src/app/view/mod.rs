@@ -1,7 +1,7 @@
 use super::history::history_dropdown_labels;
 use super::tab_document::DocumentTab;
 use super::tab_document::DynComponent;
-use super::{ArrowKey, Message, OpenCADStudio};
+use super::{ArrowKey, Message, ThryvoCADStudio};
 use crate::scene::pick::grip::{grips_to_screen, grips_to_screen_paper, grips_to_screen_rte};
 use crate::scene::view::viewport_pane::ViewportPane;
 use crate::scene::{VIEWCUBE_PAD, VIEWCUBE_REGION_PX};
@@ -94,7 +94,7 @@ fn test_block_widgets_height(widgets: &super::visibility::TestBlockWidgets) -> f
 }
 
 /// Vertical space the overlaid command line takes at the viewport bottom.
-fn command_line_inset(app: &OpenCADStudio) -> f32 {
+fn command_line_inset(app: &ThryvoCADStudio) -> f32 {
     if app.command_line.history_open {
         app.command_line.history_height.clamp(
             crate::ui::command_line::HISTORY_HEIGHT_MIN,
@@ -1079,7 +1079,7 @@ fn failed_window_view(window_id: window::Id) -> Element<'static, Message> {
         .into()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The view of a window, under a panic guard (`scene/view/draw_guard.rs`).
     /// After a panic the window shows [`failed_window_view`] until the user
     /// asks to try again.
@@ -4711,7 +4711,7 @@ bg={bg_ms:.1}ms n={view_count}"
             }
             None => modal_underlay,
         };
-        // Shared CAD colour picker. Indexed ACI colours use OpenCADStudio's own
+        // Shared CAD colour picker. Indexed ACI colours use ThryvoCADStudio's own
         // dialog; True Color keeps the existing iced_aw gradient picker.
         // Which part of the widget tree the frame went into. Reported as a
         // breakdown rather than one number, because a first switch to a paper
@@ -4837,7 +4837,7 @@ bg={bg_ms:.1}ms n={view_count}"
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The open drawings for the Quick Access Switch Windows menu, as
     /// (tab index, name, is the current one); empty while that menu is
     /// closed.
@@ -5374,7 +5374,7 @@ fn doc_tab_context_menu(
     crate::ui::kit::menu::view(items)
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The open drawings, as the Window menu lists them: tab index and name.
     fn open_drawings(&self) -> Vec<(usize, String)> {
         self.tabs
@@ -5449,7 +5449,7 @@ fn doc_tab_menu_items(
 /// The layouts of drawing `idx` shown under its hovered tab: Model and its
 /// paper layouts, a check on the current one; a pick switches drawing and
 /// layout.
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The open ☰ menu of the drawing-tab bar: under the bar (and its line),
     /// its right edge on the ☰ button's, kept inside the window. A press
     /// anywhere else closes it and still reaches what is under it.
@@ -5932,6 +5932,12 @@ pub(super) struct StartPanels {
     pub discussions: bool,
 }
 
+/// ThryvoCAD Studio: the Start page's donation button, Patreon supporters,
+/// sponsor logos, tutorial videos, GitHub Discussions, Reddit and web-app
+/// links all belong to the upstream Open CAD Studio project. Keep them off
+/// until ThryvoCAD has its own channels.
+const UPSTREAM_COMMUNITY: bool = false;
+
 fn start_page_content<'a>(
     patrons: &'a [(String, i64)],
     videos: &'a [crate::videos::VideoEntry],
@@ -5951,10 +5957,15 @@ fn start_page_content<'a>(
     templates: Option<&'a [std::path::PathBuf]>,
     shown: StartPanels,
 ) -> Element<'a, Message> {
+    let shown = StartPanels {
+        tutorials: shown.tutorials && UPSTREAM_COMMUNITY,
+        discussions: shown.discussions && UPSTREAM_COMMUNITY,
+        ..shown
+    };
     let show_recent = shown.recent;
     // With Recent Documents in the middle, the left column is as narrow as
     // the Supporters column (#4919), so the headline steps down to fit it.
-    let headline = text("Open CAD Studio")
+    let headline = text("ThryvoCAD Studio")
         .size(if show_recent && shown.recent_centre {
             crate::ui::style::start_metrics::HEADLINE * 0.75
         } else {
@@ -6096,8 +6107,9 @@ fn start_page_content<'a>(
             }
         },
         outline_btn(crate::tr!("start", "open-file"), Message::FileOpen(FileOpenMsg::OpenFile)).into(),
-        donate_btn.into(),
-    ], 48.0);
+    ].into_iter()
+        .chain(UPSTREAM_COMMUNITY.then(|| donate_btn.into()))
+        .collect(), 48.0);
 
     #[cfg_attr(target_arch = "wasm32", allow(unused_mut))]
     let mut secondary_items: Vec<Element<'a, Message>> = vec![
@@ -6116,7 +6128,7 @@ fn start_page_content<'a>(
     // The web build is already in the browser, so only the desktop offers a
     // link to the web version.
     #[cfg(not(target_arch = "wasm32"))]
-    {
+    if UPSTREAM_COMMUNITY {
         // Filled with the active theme's primary colour.
         secondary_items.push(
             button(label_text(crate::t!("OCS Web").to_string()))
@@ -6151,7 +6163,7 @@ fn start_page_content<'a>(
                 )))
                 .width(crate::ui::style::start_metrics::ACTION_ICON)
                 .height(crate::ui::style::start_metrics::ACTION_ICON),
-                text("r/OpenCADStudio").size(crate::ui::style::start_metrics::ACTION_TEXT),
+                text("r/ThryvoCADStudio").size(crate::ui::style::start_metrics::ACTION_TEXT),
             ]
             .spacing(7)
             .align_y(iced::Center),
@@ -6160,7 +6172,7 @@ fn start_page_content<'a>(
     )
     .width(fill)
     .on_press(Message::FileOpen(FileOpenMsg::OpenUrl(
-        "https://www.reddit.com/r/OpenCADStudio/".to_string(),
+        "https://www.reddit.com/r/ThryvoCADStudio/".to_string(),
     )))
     .padding(crate::ui::style::start_metrics::ACTION_PAD)
     .style(|theme: &Theme, status| {
@@ -6217,11 +6229,20 @@ fn start_page_content<'a>(
         Space::new().height(iced::Length::Fixed(crate::ui::style::start_metrics::GAP_L)),
         container(secondary_row).center_x(Fill),
         Space::new().height(iced::Length::Fixed(crate::ui::style::start_metrics::GAP_L)),
-        container(reddit_btn)
-            .center_x(Fill)
-            .padding([0.0, if stacked { 16.0 } else { 0.0 }]),
-        Space::new().height(iced::Length::Fixed(20.0)),
-        sponsors,
+        if UPSTREAM_COMMUNITY {
+            Element::from(
+                column![
+                    container(reddit_btn)
+                        .center_x(Fill)
+                        .padding([0.0, if stacked { 16.0 } else { 0.0 }]),
+                    Space::new().height(iced::Length::Fixed(20.0)),
+                    sponsors,
+                ]
+                .width(Fill),
+            )
+        } else {
+            Space::new().into()
+        },
         Space::new().height(iced::Length::Fixed(52.0)),
     ]
     .spacing(0)
@@ -6249,7 +6270,7 @@ fn start_page_content<'a>(
     let recent_min_w = if centre { panel_w * 2.0 } else { panel_w };
     let panel_widths = [recent_min_w, panel_w, panel_w, panel_w];
     // A panel hidden in Options takes no room.
-    let mut panel_visible = [show_recent, shown.tutorials, shown.discussions, true];
+    let mut panel_visible = [show_recent, shown.tutorials, shown.discussions, UPSTREAM_COMMUNITY];
     let required_width = |visible: &[bool; 4]| {
         let visible_panels = visible.iter().filter(|&&shown| shown).count();
         welcome_wide_min
@@ -6695,11 +6716,13 @@ fn start_page_content<'a>(
                     tab_btn(crate::tr!("start", "welcome"), super::StartSection::Welcome).into(),
                 ])
                 .chain(discussions_tab)
-                .chain([tab_btn(
-                    crate::tr!("start", "supporters"),
-                    super::StartSection::Supporters,
-                )
-                .into()]),
+                .chain(UPSTREAM_COMMUNITY.then(|| {
+                    tab_btn(
+                        crate::tr!("start", "supporters"),
+                        super::StartSection::Supporters,
+                    )
+                    .into()
+                })),
         )
         .spacing(crate::ui::style::start_metrics::GAP)
         .align_y(iced::Center)
@@ -7350,7 +7373,7 @@ mod tests {
         use iced_test::runtime::user_interface::{Cache, UserInterface};
         use iced_test::Selector;
 
-        let mut app = crate::app::OpenCADStudio::new_for_test();
+        let mut app = crate::app::ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app.block_dialogs.visibility_popup = Some(crate::app::visibility::VisibilityPopup {
             insert_handle: document::Handle::new(1),
@@ -7509,7 +7532,7 @@ fn refedit_working_set_count(
         .count()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Whether the dynamic-input fields, the MText preview or an inline text
     /// edit take the keystrokes: the command-line field is read-only then.
     pub(in crate::app) fn dyn_capturing(&self) -> bool {
@@ -7539,7 +7562,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// VPHIGHLIGHT: the Model viewport to outline and the outline's alpha.
     /// The one under the pointer (only with several viewports; none while
     /// the pointer is away), or the active one while the pointer is on the
@@ -7584,7 +7607,7 @@ pub fn set_keypad_decimal_point(on: bool) {
     KEYPAD_DECIMAL_POINT.store(on, std::sync::atomic::Ordering::Relaxed);
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The Quick Select dialog's content, when it is open (tests render it
     /// headless; the app shows it in its tool window).
     #[cfg(test)]

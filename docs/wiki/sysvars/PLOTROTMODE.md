@@ -10,4 +10,4 @@ related: PLOT, PLOTOFFSET
 Accepted values are 0, 1 and 2.
 
 ## Notes
-- Stored in the settings; it does not change anything in Open CAD Studio yet. A rotated plot always turns the sheet about the page.
+- Stored in the settings; it does not change anything in ThryvoCAD Studio yet. A rotated plot always turns the sheet about the page.

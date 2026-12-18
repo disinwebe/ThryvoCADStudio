@@ -1,13 +1,13 @@
 //! An MLEADER whose label sizes its parts with inline `\H`.
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use document::entities::multileader::TextAttachmentPointType;
 
 const RAW: &str = r"{\H0.2;Stalp cu }\P{\H0.2;separator\P}";
 const OBJECT_HEIGHT: f64 = 0.8097;
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -16,7 +16,7 @@ fn new_app() -> OpenCADStudio {
 
 /// A label with Justify Right whose two lines are sized by inline `\H`, open
 /// in the in-place editor.
-fn open_mleader(app: &mut OpenCADStudio) {
+fn open_mleader(app: &mut ThryvoCADStudio) {
     let mut ml = document::entities::MultiLeader::default();
     ml.context.text_string = RAW.into();
     ml.context.text_height = OBJECT_HEIGHT;
@@ -31,18 +31,18 @@ fn open_mleader(app: &mut OpenCADStudio) {
     app.open_mtext_editor(DVec3::new(10.0, 5.0, 0.0), Some(h), RAW, OBJECT_HEIGHT, None);
 }
 
-fn ed(app: &OpenCADStudio) -> &MTextEditorState {
+fn ed(app: &ThryvoCADStudio) -> &MTextEditorState {
     app.mtext_editor.as_ref().unwrap()
 }
 
-fn caret_at(app: &mut OpenCADStudio, at: usize) {
+fn caret_at(app: &mut ThryvoCADStudio, at: usize) {
     let ed = app.mtext_editor.as_mut().unwrap();
     ed.caret = at;
     ed.sel = Some((at, at));
     ed.sel_anchor = at;
 }
 
-fn ribbon_height(app: &OpenCADStudio) -> String {
+fn ribbon_height(app: &ThryvoCADStudio) -> String {
     app.text_editor_ribbon_state().unwrap().height
 }
 
@@ -191,7 +191,7 @@ fn text_without_an_inline_height_sizes_the_frame_by_the_object_height() {
 
 /// A left-attached label with no width whose 1-high text is followed by an
 /// empty line kept at height 20 (`\P` inside the `\H20` group).
-fn open_label_with_a_tall_empty_line(app: &mut OpenCADStudio, raw: &str) {
+fn open_label_with_a_tall_empty_line(app: &mut ThryvoCADStudio, raw: &str) {
     let mut ml = document::entities::MultiLeader::default();
     ml.context.text_string = raw.into();
     ml.context.text_height = 4.0;

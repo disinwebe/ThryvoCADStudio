@@ -1,7 +1,7 @@
 //! ATTDEF (dialog), -ATTDEF (command line), AFLAGS, and the Edit Attribute
 //! Definition dialog opened by double-click / TEXTEDIT / DDEDIT.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::modules::draw::draw::attdef::{
     self as attdef, AttdefCommand, AttdefPickCommand, AttdefPlaceCommand, AttdefSpec, Justify,
@@ -17,7 +17,7 @@ use crate::command::result::DocumentEdit;
 // `SETVAR ?` (`modules::registry::VariableNames`).
 inventory::submit!(crate::modules::registry::VariableNames(|| vec!["AFLAGS", "ATTMODE0", "ATTMODE1", "ATTMODE2"]));
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
 
     /// AFLAGS: the session's attribute modes (0–63, default 16).
     pub(super) fn dispatch_aflags(&mut self, cmd: &str) -> Option<Task<Message>> {
@@ -342,7 +342,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_attdef_picked_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_attdef_picked_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let mut parts = cmd.split_whitespace().skip(1);
     if let (Some(kind), Some(value), Some(state)) =
@@ -370,7 +370,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_attdef_picked_args,
 });
 
-fn start_attdef_value(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_attdef_value(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     let value = attdef::session().editor_value.take();
     if let Some(state) = app.attribute_dialogs.attdef_dialog.as_mut() {
         if let Some(value) = value {
@@ -387,7 +387,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_attdef_value
 ));
 
-fn start_attdef_2(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attdef_2(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     // Placement measures the tag with its style's font.
     crate::entities::common::set_fixed_text_heights(&app.tabs[i].scene.session.document);
     app.open_attdef_dialog(i);
@@ -399,7 +399,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_attdef_2
 ));
 
-fn start_attdef(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attdef(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     // Placement measures the tag with its style's font.
     crate::entities::common::set_fixed_text_heights(&app.tabs[i].scene.session.document);
     let defaults = crate::scene::creation_style::current_text_defaults(
@@ -434,7 +434,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_attdef
 ));
 
-fn start_attmode0(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attmode0(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     super::draw::start_attdisp_args(app, "ATTDISP OFF", i)
 }
 
@@ -443,7 +443,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_attmode0
 ));
 
-fn start_attmode1(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attmode1(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     super::draw::start_attdisp_args(app, "ATTDISP NORMAL", i)
 }
 
@@ -452,7 +452,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_attmode1
 ));
 
-fn start_attmode2(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_attmode2(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     super::draw::start_attdisp_args(app, "ATTDISP ON", i)
 }
 
@@ -472,7 +472,7 @@ mod tests {
 
     #[test]
     fn the_attribute_definition_dialog_seeds_its_numbers_at_drawing_precision() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.open_attdef_dialog(0);
         let state = app.attribute_dialogs.attdef_dialog.as_ref().expect("the dialog is open");
         assert_eq!(state.height, "2.5000");

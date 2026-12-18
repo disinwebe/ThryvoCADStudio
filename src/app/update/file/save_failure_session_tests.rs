@@ -3,7 +3,7 @@
 //! from the close prompt or at quit keeps the drawing open.
 
 use crate::app::{
-    Message, ModalKind, OpenCADStudio, PendingClose, SaveContinuation, SaveOutcome, SavePurpose,
+    Message, ModalKind, ThryvoCADStudio, PendingClose, SaveContinuation, SaveOutcome, SavePurpose,
 };
 use iced::futures::StreamExt;
 use std::path::{Path, PathBuf};
@@ -35,8 +35,8 @@ impl Drop for Scratch {
 
 /// An app with one edited drawing saved at `plan.dxf`, and its recovery
 /// copies in the `recovery` folder of `scratch`.
-fn app_with_saved_drawing(scratch: &Scratch) -> (OpenCADStudio, PathBuf) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_saved_drawing(scratch: &Scratch) -> (ThryvoCADStudio, PathBuf) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.prefs.save_file_path = scratch.0.join("recovery").to_string_lossy().into_owned();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
@@ -63,7 +63,7 @@ fn finished(task: iced::Task<Message>) -> SaveOutcome {
     panic!("the save gave no result")
 }
 
-fn save(app: &mut OpenCADStudio, path: &Path, purpose: SavePurpose) -> SaveOutcome {
+fn save(app: &mut ThryvoCADStudio, path: &Path, purpose: SavePurpose) -> SaveOutcome {
     let i = app.active_tab;
     let version = app.tabs[i].scene.session.document.version;
     finished(app.queue_native_save(
@@ -77,7 +77,7 @@ fn save(app: &mut OpenCADStudio, path: &Path, purpose: SavePurpose) -> SaveOutco
     ))
 }
 
-fn autosave(app: &mut OpenCADStudio) -> SaveOutcome {
+fn autosave(app: &mut ThryvoCADStudio) -> SaveOutcome {
     finished(app.on_autosave())
 }
 
@@ -145,11 +145,11 @@ fn the_copy_of_an_ended_session_is_moved_aside_and_reported() {
     let scratch = Scratch::new("ended-session");
     let folder = scratch.0.join("recovery");
     std::fs::create_dir_all(&folder).unwrap();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.prefs.save_file_path = folder.to_string_lossy().into_owned();
     // The copy of the ended session is empty: the move does not read it.
-    let ended = "OpenCADStudio_Drawing1_ended_3.sv$";
-    let running = format!("OpenCADStudio_Drawing1_{}_3.sv$", super::autosave_session());
+    let ended = "ThryvoCADStudio_Drawing1_ended_3.sv$";
+    let running = format!("ThryvoCADStudio_Drawing1_{}_3.sv$", super::autosave_session());
     let other = "notes.txt";
     std::fs::write(folder.join(ended), b"").unwrap();
     std::fs::write(folder.join(&running), b"copy").unwrap();
@@ -157,7 +157,7 @@ fn the_copy_of_an_ended_session_is_moved_aside_and_reported() {
 
     app.recover_ended_session_autosaves();
 
-    let kept = "OpenCADStudio_Drawing1_ended_3.ocs-recovered.sv$";
+    let kept = "ThryvoCADStudio_Drawing1_ended_3.ocs-recovered.sv$";
     let mut names: Vec<String> = std::fs::read_dir(&folder)
         .unwrap()
         .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
@@ -177,8 +177,8 @@ fn the_copy_of_an_ended_session_is_moved_aside_and_reported() {
 }
 
 /// An app with one edited drawing that has no file yet.
-fn app_with_untitled_drawing(scratch: &Scratch) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_untitled_drawing(scratch: &Scratch) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.prefs.save_file_path = scratch.0.join("recovery").to_string_lossy().into_owned();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
@@ -189,12 +189,12 @@ fn app_with_untitled_drawing(scratch: &Scratch) -> OpenCADStudio {
 
 /// The answer of the system save dialog: the save goes to `folder`, with
 /// the name and format that the app suggested.
-fn save_dialog_answer(app: &mut OpenCADStudio, folder: &Path) -> SaveOutcome {
+fn save_dialog_answer(app: &mut ThryvoCADStudio, folder: &Path) -> SaveOutcome {
     let path = folder.join(&app.save_dialog.save_dialog_filename);
     finished(app.on_save_dialog_path_picked(Some(path)))
 }
 
-fn has_tab(app: &OpenCADStudio, id: u64) -> bool {
+fn has_tab(app: &ThryvoCADStudio, id: u64) -> bool {
     app.tabs.iter().any(|tab| tab.id == id)
 }
 
@@ -375,14 +375,14 @@ fn a_drawing_changed_outside_at_quit_is_kept_until_the_user_overwrites_it() {
 
 /// Starts an autosave of every edited drawing and returns its task, not
 /// yet run: the autosave runs until the task is given to `finished`.
-fn autosave_running(app: &mut OpenCADStudio) -> iced::Task<Message> {
+fn autosave_running(app: &mut ThryvoCADStudio) -> iced::Task<Message> {
     let task = app.on_autosave();
     assert!(!app.file_jobs.active_save_jobs.is_empty(), "the autosave runs");
     task
 }
 
 /// Ends the autosave of `task` and returns the save that waited for it.
-fn waiting_save(app: &mut OpenCADStudio, autosave: iced::Task<Message>) -> SaveOutcome {
+fn waiting_save(app: &mut ThryvoCADStudio, autosave: iced::Task<Message>) -> SaveOutcome {
     let autosaved = finished(autosave);
     assert_eq!(autosaved.purpose, SavePurpose::Autosave);
     finished(app.on_save_finished(autosaved))
@@ -461,7 +461,7 @@ fn a_save_during_a_save_of_the_same_drawing_is_refused() {
     let (mut app, drawing) = app_with_saved_drawing(&scratch);
     let i = app.active_tab;
     let version = app.tabs[i].scene.session.document.version;
-    let save = |app: &mut OpenCADStudio| {
+    let save = |app: &mut ThryvoCADStudio| {
         app.queue_native_save(
             i,
             drawing.clone(),

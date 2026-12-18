@@ -1,33 +1,33 @@
 //! Bullets, numbering, tab and line spacing mode, through the editor's own
 //! messages.
 use super::*;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::MTextMsg;
 
 /// The bullet the menu writes: the Symbol font's `·` and the tab.
 const BULLET: &str = "{\\fSymbol|b0|i0|c2|p18;\u{b7}\t}";
 
-fn app(raw: &str) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app(raw: &str) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
     app.open_mtext_editor(DVec3::ZERO, None, raw, 2.5, None);
     app
 }
-fn ed(app: &OpenCADStudio) -> &MTextEditorState {
+fn ed(app: &ThryvoCADStudio) -> &MTextEditorState {
     app.mtext_editor.as_ref().unwrap()
 }
-fn select(app: &mut OpenCADStudio, a: usize, b: usize) {
+fn select(app: &mut ThryvoCADStudio, a: usize, b: usize) {
     let ed = app.mtext_editor.as_mut().unwrap();
     ed.sel = Some((a, b));
     ed.sel_anchor = a;
     ed.caret = b;
 }
-fn raw(app: &OpenCADStudio) -> String {
+fn raw(app: &ThryvoCADStudio) -> String {
     ed(app).content.text()
 }
-fn texts(app: &OpenCADStudio) -> Vec<String> {
+fn texts(app: &ThryvoCADStudio) -> Vec<String> {
     ed(app)
         .doc
         .to_plain_text()

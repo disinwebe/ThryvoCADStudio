@@ -15,7 +15,7 @@ const CANVAS: Point = Point::new(900.0, 700.0);
 const CLOSE: f64 = 1e-9;
 
 struct Rig {
-    app: OpenCADStudio,
+    app: ThryvoCADStudio,
     i: usize,
     cache: Option<Cache>,
     renderer: iced::Renderer,
@@ -32,7 +32,7 @@ impl Rig {
                 std::env::var("ICED_TEST_BACKEND").ok().as_deref(),
             ))
             .expect("headless renderer");
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         Rig {

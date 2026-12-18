@@ -278,7 +278,7 @@ pub fn corners_from_placement(origin: Vector3, width: f64, aspect: f64) -> (Vect
 pub fn build_placeholder_ole(upper_left: Vector3, lower_right: Vector3) -> Ole2Frame {
     let mut ole = Ole2Frame::new();
     ole.ole_object_type = OleObjectType::Embedded;
-    ole.source_application = "OpenCADStudio".to_string();
+    ole.source_application = "ThryvoCADStudio".to_string();
     ole.upper_left_corner = upper_left;
     ole.lower_right_corner = lower_right;
     ole.envelope = OleFrameEnvelope::Geometry {

@@ -1,4 +1,4 @@
-//! OpenCADStudio dependency-index rebuild benchmark.
+//! ThryvoCADStudio dependency-index rebuild benchmark.
 //!
 //! Any edit that can move an entity between style targets (add, erase, paste,
 //! undo, a layer or style change) drops `Scene`'s dependency index, and the
@@ -25,7 +25,7 @@ use std::time::Instant;
 use document::entities::{EntityType, Insert, Line, Text};
 use document::tables::BlockRecord;
 use document::types::Vector3;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 const BLOCK_LINES: usize = 50;
 const INSERTS: usize = 1_000;

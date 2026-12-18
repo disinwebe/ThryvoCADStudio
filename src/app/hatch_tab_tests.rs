@@ -1,25 +1,25 @@
 //! The ribbon's Hatch tab, and the switches for the floating Hatch and Table
 //! Cell panels.
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::modules::draw::draw::hatch::HatchFill;
 use crate::ui::messages::PanelsMsg;
 use crate::ui::ribbon::hatch_tab::lit;
 use crate::ui::window::hatch_panel::kind_code;
 
-fn hatching() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn hatching() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.update(super::Message::Command("HATCH".into()));
     app.sync_hatch_ribbon();
     app
 }
 
-fn tool(app: &mut OpenCADStudio, action: &str) {
+fn tool(app: &mut ThryvoCADStudio, action: &str) {
     let _ = app.dispatch_command(&format!("_HATCHTAB {action}"));
     app.sync_hatch_ribbon();
 }
 
-fn shown(app: &OpenCADStudio) -> bool {
+fn shown(app: &ThryvoCADStudio) -> bool {
     app.ribbon.tab_state("hatch_editor") == ("hatch_editor", true)
 }
 
@@ -93,19 +93,19 @@ fn the_hatch_panel_button_hides_and_shows_the_floating_panel() {
 
 #[test]
 fn the_table_cell_panel_is_off_until_switched_on_and_is_remembered() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     assert!(!app.panels_shown.show_table_cell_panel);
     let _ = app.update(super::Message::Panels(PanelsMsg::ToggleTableCellPanel));
     assert!(app.panels_shown.show_table_cell_panel);
     let config = app.current_config();
-    let mut next = OpenCADStudio::new_for_test();
+    let mut next = ThryvoCADStudio::new_for_test();
     next.apply_config(config);
     assert!(next.panels_shown.show_table_cell_panel);
 }
 
 /// Two closed squares side by side, seen from above in an 800 x 600 view.
-fn two_squares() -> (OpenCADStudio, Vec<document::Handle>) {
-    let mut app = OpenCADStudio::new_for_test();
+fn two_squares() -> (ThryvoCADStudio, Vec<document::Handle>) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.snapper.snap_enabled = false;
     app.snapper.grid_snap_on = false;
@@ -128,7 +128,7 @@ fn two_squares() -> (OpenCADStudio, Vec<document::Handle>) {
     (app, squares.to_vec())
 }
 
-fn click(app: &mut OpenCADStudio, x: f64, y: f64) {
+fn click(app: &mut ThryvoCADStudio, x: f64, y: f64) {
     let i = app.active_tab;
     let bounds = iced::Rectangle::with_size(iced::Size::new(800.0, 600.0));
     let at = app.tabs[i]
@@ -144,7 +144,7 @@ fn click(app: &mut OpenCADStudio, x: f64, y: f64) {
     app.sync_hatch_ribbon();
 }
 
-fn hatches(app: &OpenCADStudio) -> Vec<document::entities::Hatch> {
+fn hatches(app: &ThryvoCADStudio) -> Vec<document::entities::Hatch> {
     app.tabs[app.active_tab]
         .scene
         .session

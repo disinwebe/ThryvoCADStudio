@@ -2,7 +2,7 @@
 
 use super::failure;
 use crate::app::control::text_ops::decode_dxf_escapes;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::scene::block_authoring::{definition_dictionary, DictionaryOwners};
 use crate::scene::model::object::PropValue;
 use document::objects::{DynamicBlockData, ObjectType};
@@ -35,7 +35,7 @@ fn resolve_visibility_state(
     effective_def: Option<Handle>,
     evaluated_def: Option<Handle>,
 ) -> Option<(String, String)> {
-    if let Some(prop) = OpenCADStudio::visibility_property(doc, insert_handle) {
+    if let Some(prop) = ThryvoCADStudio::visibility_property(doc, insert_handle) {
         if let PropValue::Choice { selected, .. } | PropValue::ChoiceWithTooltip { selected, .. } =
             prop.value
         {
@@ -736,7 +736,7 @@ fn insert_world_xy_bounds(
     ([min_x, min_y], [max_x, max_y])
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Extract dynamic block properties (parameters, visibility state, lookup choice) for an `Insert`.
     pub(crate) fn extract_dynamic_properties(
         &self,
@@ -1224,7 +1224,7 @@ mod tests {
 
     #[test]
     fn extracts_schedule_tags_attributes_dynamic_properties_and_filters_anonymous_blocks() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let i = app.active_tab;
         app.tabs[i].is_start = false;
 

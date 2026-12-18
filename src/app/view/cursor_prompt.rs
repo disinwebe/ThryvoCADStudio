@@ -2,7 +2,7 @@
 
 use super::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The running command's prompt without its "[A/B/…]" listing: the command
     /// line has the options as buttons, and a long listing covers the drawing.
     /// With the command line hidden the listing stays, as nothing else shows
@@ -30,7 +30,7 @@ mod tests {
 
     #[test]
     fn a_long_option_listing_stays_off_the_crosshairs() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.dispatch_command("HATCH");
         let long = "EDIT  Scale:1  [Style/Origin/Properties] <Properties>:".to_string();

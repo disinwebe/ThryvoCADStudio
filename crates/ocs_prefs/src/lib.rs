@@ -1,4 +1,4 @@
-//! Open CAD Studio's user profile: the settings (`UserSettings`) and the
+//! ThryvoCAD Studio's user profile: the settings (`UserSettings`) and the
 //! saved configuration file around them (`AppConfig`), with the defaults a
 //! fresh profile ships with. The application reads and writes them; nothing
 //! here knows the application itself.

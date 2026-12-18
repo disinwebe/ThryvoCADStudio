@@ -7,7 +7,7 @@
 //! name prompts for the value like the other variables. `PSETUPIN` brings named page setups in
 //! from another drawing (see `app::update::page_setup_import`).
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::Task;
 
 /// The variables this family answers for, for the command registry and the
@@ -35,7 +35,7 @@ enum Outcome {
     Current(String),
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(crate) fn dispatch_plotvars(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         // PSETUPIN [file [* | name,name…]] — the dash form is the same
         // command; both read the file and report on the command line.
@@ -243,15 +243,15 @@ inventory::submit!(crate::app::commands::AppCommandFamily {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .last()

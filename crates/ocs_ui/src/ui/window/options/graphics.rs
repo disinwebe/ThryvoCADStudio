@@ -19,7 +19,7 @@ fn unknown(s: &str) -> String {
 
 /// The line under the page title.
 pub fn hint() -> String {
-    crate::t!("Saved immediately. Changes take effect the next time Open CAD Studio starts.")
+    crate::t!("Saved immediately. Changes take effect the next time ThryvoCAD Studio starts.")
         .into_owned()
 }
 

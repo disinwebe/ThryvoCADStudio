@@ -108,8 +108,8 @@ same origin, and the app stops using its own browser storage (recent files, auto
 snapshots, the restored session, the service worker, `?file=` links). `window.ocsControl`
 stays off unless `&automation=1` is added too.
 
-Messages from the parent carry `source: "opencadstudio-host"`, messages from the app
-`source: "opencadstudio-embed"`; others are ignored.
+Messages from the parent carry `source: "thryvocadstudio-host"`, messages from the app
+`source: "thryvocadstudio-embed"`; others are ignored.
 
 | Parent → app | Fields |
 |---|---|
@@ -137,10 +137,10 @@ memory, with no upload and no copy of the app on its own site:
 ```js
 const tab = window.open('https://<ocs-web>/?handoff=1');
 window.addEventListener('message', (e) => {
-  if (e.source !== tab || e.data?.source !== 'opencadstudio-embed') return;
+  if (e.source !== tab || e.data?.source !== 'thryvocadstudio-embed') return;
   if (e.data.type === 'ocs:ready') {
     tab.postMessage(
-      { source: 'opencadstudio-host', type: 'ocs:open', name: 'plan.dxf', buffer },
+      { source: 'thryvocadstudio-host', type: 'ocs:open', name: 'plan.dxf', buffer },
       '*', [buffer]);
   }
 });
@@ -158,7 +158,7 @@ with `ocs:accepted` (`name`) or `ocs:error` (`code`: `invalid_open`, `file_too_l
 A dialog can be open when the page is ready. The donation prompt appears once per
 application version in each browser profile, so a fresh or disposable profile always
 sees it — unless the session is automated: the first control request drops a prompt
-that is still queued, and a host that sets `localStorage["opencadstudio.automation"]`
+that is still queued, and a host that sets `localStorage["thryvocadstudio.automation"]`
 to `"1"` before the page loads never gets one. A prompt already on screen stays. While a modal is open `state.modal` is set, and `{"op":"new"}` returns `ok`
 without creating a tab until the modal is closed. Close it first:
 

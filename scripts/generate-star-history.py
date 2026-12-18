@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate OpenCADStudio GitHub growth SVG charts."""
+"""Generate ThryvoCADStudio GitHub growth SVG charts."""
 
 from __future__ import annotations
 
@@ -83,7 +83,7 @@ def fetch_star_dates(repository: str, token: str | None) -> list[datetime]:
     url = f"https://api.github.com/repos/{repository}/stargazers?per_page=100"
     headers = {
         "Accept": "application/vnd.github.star+json",
-        "User-Agent": "OpenCADStudio-star-history",
+        "User-Agent": "ThryvoCADStudio-star-history",
         "X-GitHub-Api-Version": API_VERSION,
     }
     if token:
@@ -115,7 +115,7 @@ def fetch_release_downloads(
     url = f"https://api.github.com/repos/{repository}/releases?per_page=100"
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "OpenCADStudio-growth-history",
+        "User-Agent": "ThryvoCADStudio-growth-history",
         "X-GitHub-Api-Version": API_VERSION,
     }
     if token:

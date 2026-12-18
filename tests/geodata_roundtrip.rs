@@ -1,6 +1,6 @@
 use document::objects::ObjectType;
 use document::{Document, DxfVersion};
-use OpenCADStudio::io::crs::{self, CrsDefinition};
+use ThryvoCADStudio::io::crs::{self, CrsDefinition};
 
 #[test]
 fn authored_epsg_5514_geodata_survives_dwg_and_dxf_reopen() {
@@ -25,9 +25,9 @@ fn authored_epsg_5514_geodata_survives_dwg_and_dxf_reopen() {
         let expected_definition = geo.coordinate_system_definition.clone();
         let expected_geo = geo.clone();
 
-        let bytes = OpenCADStudio::io::save_to_bytes(&document, format, document.version)
+        let bytes = ThryvoCADStudio::io::save_to_bytes(&document, format, document.version)
             .unwrap_or_else(|error| panic!("save {format}: {error}"));
-        let reopened = OpenCADStudio::io::load_bytes(&format!("geodata.{format}"), bytes)
+        let reopened = ThryvoCADStudio::io::load_bytes(&format!("geodata.{format}"), bytes)
             .unwrap_or_else(|error| panic!("reopen {format}: {error}"));
         let reopened_handle = crs::model_space_geo_data_handle(&reopened)
             .unwrap_or_else(|| panic!("canonical GEODATA missing after {format} reopen"));

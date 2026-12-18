@@ -20,7 +20,7 @@ struct BlockList<'a> {
     header: usize,
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Up or Down in the list of the open block or attribute dialog: the row
     /// above or below, as a click on it, kept in view. It stops at the ends.
     pub(super) fn block_list_step(&mut self, direction: ArrowKey) -> Task<Message> {

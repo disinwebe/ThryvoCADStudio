@@ -9,8 +9,8 @@ const SETUP: &str = "A3 test";
 
 /// An app with two paper layouts and a named page setup on ISO A3: the
 /// first layout's page setup with the paper changed.
-fn app_with_a3_setup() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_a3_setup() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let i = app.active_tab;
     app.tabs[i]
         .scene
@@ -33,11 +33,11 @@ fn app_with_a3_setup() -> OpenCADStudio {
     app
 }
 
-fn open_print_all(app: &mut OpenCADStudio) {
+fn open_print_all(app: &mut ThryvoCADStudio) {
     let _ = app.update(Message::Print(PrintMsg::AllOpen));
 }
 
-fn edit(app: &mut OpenCADStudio, msg: PrintMsg) {
+fn edit(app: &mut ThryvoCADStudio, msg: PrintMsg) {
     let _ = app.update(Message::Print(msg));
 }
 
@@ -49,7 +49,7 @@ fn long_sides(pages: &[crate::output::pdf_export::PdfPageInput]) -> Vec<f64> {
         .collect()
 }
 
-fn layouts(app: &OpenCADStudio) -> Vec<String> {
+fn layouts(app: &ThryvoCADStudio) -> Vec<String> {
     app.print_all
         .print_all_layouts
         .iter()

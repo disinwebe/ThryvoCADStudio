@@ -1,6 +1,6 @@
 # Files and Formats
 
-Open CAD Studio reads and writes DWG and DXF itself, with no conversion service in between. Drawings you save open in other programs that read these formats, and theirs open here.
+ThryvoCAD Studio reads and writes DWG and DXF itself, with no conversion service in between. Drawings you save open in other programs that read these formats, and theirs open here.
 
 ## Opening drawings
 
@@ -12,7 +12,7 @@ DWG, DXF, backup (`.bak`) and autosave (`.sv$`) files can all be opened.
 
 **Missing fonts and references.** When a drawing uses fonts or external references that cannot be found, it still opens: substitute fonts are used and missing references are listed in the External References palette.
 
-**Files on a server.** A drawing can name files on a file server (`\\server\share`) or a web server (`https://...`). The drawing opens without them, and Open CAD Studio asks if you allow the server. Allow only servers that you know: a server can see that you opened the drawing, and a file server also gets your sign-in.
+**Files on a server.** A drawing can name files on a file server (`\\server\share`) or a web server (`https://...`). The drawing opens without them, and ThryvoCAD Studio asks if you allow the server. Allow only servers that you know: a server can see that you opened the drawing, and a file server also gets your sign-in.
 
 - **Allow** loads the files. All drawings can use this server until you close the program.
 - **Always allow this server** also keeps the answer for the next time.
@@ -22,7 +22,7 @@ A sheet set, a sheet list for `PUBLISH` (`.dsd`) and a node graph can name files
 
 The servers that you always allow are in **Options › Open and Save › Files on a Server**. There you can add and remove a server. **Allow all servers without a question** is for an office that keeps all its files on servers: then any drawing can contact any server. A change counts for the files that load after it.
 
-Open CAD Studio does not ask about mapped drives (such as `Z:`), about the server that you open a drawing from, or about a server that you pick a file from. A run without a window, such as a batch conversion, does not ask: it leaves the files out and prints a message.
+ThryvoCAD Studio does not ask about mapped drives (such as `Z:`), about the server that you open a drawing from, or about a server that you pick a file from. A run without a window, such as a batch conversion, does not ask: it leaves the files out and prints a message.
 
 ## Saving
 
@@ -101,8 +101,8 @@ If a drawing cannot be read cleanly, the program offers to open it in **recovery
 The desktop program can convert drawings without opening a window:
 
 ```bash
-OpenCADStudio --export input.dwg output.dxf
-OpenCADStudio --export old.dxf new.dwg --target-version R14
+ThryvoCADStudio --export input.dwg output.dxf
+ThryvoCADStudio --export old.dxf new.dwg --target-version R14
 ```
 
 See [Automation and Plugins](Automation-and-Plugins).

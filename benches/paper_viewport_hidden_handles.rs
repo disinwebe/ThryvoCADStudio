@@ -1,4 +1,4 @@
-//! OpenCADStudio paper-space per-viewport hidden-handle benchmark.
+//! ThryvoCADStudio paper-space per-viewport hidden-handle benchmark.
 //!
 //! `Scene::build_viewports` runs once per frame. For every content viewport on
 //! a paper sheet it asks `Scene::viewport_hidden_handles` which handles that
@@ -28,7 +28,7 @@ use std::time::Instant;
 use document::classes::DxfClass;
 use document::entities::{EntityType, Insert, Line, Viewport};
 use document::types::{Handle, Vector3};
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 const ENTITIES: usize = 100_000;
 const VIEWPORTS: usize = 8;

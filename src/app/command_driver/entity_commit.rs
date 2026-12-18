@@ -1,7 +1,7 @@
 use super::*;
 use crate::command::result::DocumentEdit;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Commits one entity of the active command with its commit preferences:
     /// `preserve_style` keeps layer and appearance, the command's
     /// `preserve_commit_appearance` keeps appearance with the layer chosen by
@@ -1630,7 +1630,7 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod hatch_transparency_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use crate::command::StepInput;
     use document::types::{Transparency, Vector2};
     use glam::DVec3;
@@ -1641,7 +1641,7 @@ mod hatch_transparency_tests {
     /// transparent (invisible).
     #[test]
     fn a_new_hatch_takes_the_panel_transparency_percent() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut square = document::entities::LwPolyline::from_points(vec![

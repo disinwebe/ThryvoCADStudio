@@ -1,10 +1,10 @@
 use super::*;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::window::plot::PlotMsg;
 
-fn app_with_test_table() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_test_table() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let mut table = crate::io::plot_style::PlotStyleTable::identity("Test.ctb");
     table.aci_entries[1].screening = 65;
     app.plot_ui.plot_dialog.style_name = table.name.clone();
@@ -109,14 +109,14 @@ fn closing_after_save_keeps_saved_table_and_discards_later_edits() {
 
 // ── Arrow keys in the ACI list ───────────────────────────────────────────
 
-fn opened() -> OpenCADStudio {
+fn opened() -> ThryvoCADStudio {
     let mut app = app_with_test_table();
     let _ = app.update(Message::Plot(PlotMsg::StylePanelOpen));
     assert_eq!(app.active_modal, Some(crate::app::ModalKind::Plotstyle));
     app
 }
 
-fn key(app: &mut OpenCADStudio, name: &str) {
+fn key(app: &mut ThryvoCADStudio, name: &str) {
     use crate::ui::window::shortcuts::ShortcutMsg;
     let _ = app.update(Message::Shortcut(ShortcutMsg::Pressed(name.into())));
 }
@@ -162,7 +162,7 @@ fn the_list_scrolls_only_when_the_color_leaves_the_view() {
         height: 100.0,
         content: 255.0 * 23.0 - 1.0,
     })));
-    let offset = |app: &OpenCADStudio| app.plot_style_panel.plotstyle_list_view.unwrap().offset;
+    let offset = |app: &ThryvoCADStudio| app.plot_style_panel.plotstyle_list_view.unwrap().offset;
     for _ in 0..3 {
         key(&mut app, "ARROWDOWN");
     }
@@ -196,7 +196,7 @@ fn left_and_right_do_nothing_in_the_list() {
 #[test]
 fn screening_takes_a_whole_number_with_arithmetic() {
     let mut app = app_with_test_table();
-    let screening = |app: &OpenCADStudio| {
+    let screening = |app: &ThryvoCADStudio| {
         app.plot_style_panel
             .active_plot_style
             .as_ref()

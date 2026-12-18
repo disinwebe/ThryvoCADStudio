@@ -52,7 +52,7 @@ fn help_url(topic: Option<&str>) -> String {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// CUIIMPORT <path>: the shortcuts file is read and parsed off the UI
     /// thread; the shortcuts are loaded when the read ends
     /// ([`Self::finish_shortcuts_import`]).
@@ -113,10 +113,10 @@ fn read_shortcuts_file(path: &str) -> Result<Vec<(String, String)>, String> {
 
 #[cfg(test)]
 mod cuiimport_read_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -256,7 +256,7 @@ fn ensure_draw_order_table(
     handle
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
 
     /// Replace the current layout's user viewports with `rects`
     /// (`cx, cz, width, height`), returning how many were created.
@@ -691,7 +691,7 @@ impl crate::command::SelectionGathering for DrawOrderCommand {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Put `selected` in front of or behind everything in its space
     /// (`to_front`), or above / under `relative`'s reference objects. The
     /// order is written to the space's sort table. `Some(None)`: reordered
@@ -966,7 +966,7 @@ inventory::submit!(crate::command::CommandStart::new(&["CUIEXPORT"], || {
     ))
 }));
 
-fn start_donate(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_donate(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.command_line
         .push_info(crate::t!("Opening Patreon page...").as_ref());
     Some(crate::sys::open_url(
@@ -980,11 +980,11 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_donate
 ));
 
-fn start_webversion(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_webversion(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.command_line
         .push_info(crate::t!("Opening OCS Web...").as_ref());
     Some(crate::sys::open_url(
-        "https://hakanseven12.github.io/OpenCADStudio/",
+        "https://hakanseven12.github.io/ThryvoCADStudio/",
         app.windows.main_window,
     ))
 }
@@ -995,7 +995,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── DWGPROPS — Drawing Properties dialog ─────────────────────
-fn start_dwgprops(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_dwgprops(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_drawing_properties();
     Some(app.finish_dispatch(command_text))
 }
@@ -1005,7 +1005,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_dwgprops
 ));
 
-fn start_geographiclocation(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_geographiclocation(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.open_geographic_location();
     Some(app.finish_dispatch(command_text))
 }
@@ -1015,14 +1015,14 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_geographiclocation
 ));
 
-fn start_report(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_report(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     // Pre-fill the GitHub issue body with version + platform so
     // reports arrive with the basics already filled in. The rule
     // is `***`: text typed right above a `---` line turns into a
     // Markdown heading.
     let body = format!(
         "<!-- Describe the issue and the steps to reproduce it. -->\n\n\n\
-         ***\n- Open CAD Studio: v{}\n- Revision: {} ({}, {})\n- Platform: {}\n",
+         ***\n- ThryvoCAD Studio: v{}\n- Revision: {} ({}, {})\n- Platform: {}\n",
         env!("OCS_FULL_VERSION"),
         env!("OCS_GIT_REV"),
         env!("OCS_COMMIT_DATE"),
@@ -1043,7 +1043,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_report
 ));
 
-fn start_about(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_about(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::About(AboutMsg::Open)))
 }
 
@@ -1054,7 +1054,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// The user's own commands from the right-click menu, at the
 /// cursor: bound to a key, a menu without leaving the drawing.
-fn start_popmenu(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_popmenu(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     let i = app.active_tab;
     let at = app.tabs[i].scene.selection.borrow().input.last_move_pos;
     let Some(at) = at.filter(|_| !app.menus.context_menu_custom.custom.is_empty()) else {
@@ -1082,7 +1082,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// The check the program makes at start, on request: the notice
 /// when a newer release is out, a line saying so when not.
-fn start_checkforupdates(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_checkforupdates(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     if cfg!(target_arch = "wasm32") {
         app.command_line
             .push_output(&crate::tr!("view", "web-always-latest"));
@@ -1101,7 +1101,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_checkforupdates
 ));
 
-fn start_plugins(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_plugins(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Plugin(PluginMsg::ManagerOpen)))
 }
 
@@ -1110,7 +1110,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_plugins
 ));
 
-fn start_changelog(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_changelog(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.command_line
         .push_info(crate::t!("Opening release notes...").as_ref());
     Some(crate::sys::open_url(
@@ -1127,7 +1127,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── ALIASEDIT — command-alias editor ───────────────────────────
 /// Opens the command-alias table editor (ocad.pgp). Keyboard
 /// key-bindings are edited separately via CUI (below).
-fn start_aliasedit(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_aliasedit(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Alias(AliasMsg::EditorOpen)))
 }
 
@@ -1137,7 +1137,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── CUI — keyboard shortcut / key-binding editor ───────────────
-fn start_cui(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_cui(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Ribbon(RibbonMsg::CustomizeOpen)))
 }
 
@@ -1150,7 +1150,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// Both names were registered for autocomplete but never dispatched,
 /// so typing either one answered "Unknown command" and the dialog
 /// could only be reached from the button on the start page.
-fn start_options(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_options(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Options(OptionsMsg::Open)))
 }
 
@@ -1159,7 +1159,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_options
 ));
 
-fn start_parametersclose(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_parametersclose(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     if app.tabs[app.active_tab]
         .active_block_edit_session()
         .is_some()
@@ -1183,7 +1183,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── Layout Manager GUI ─────────────────────────────────────────
-fn start_layoutmanager(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_layoutmanager(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::LayoutManager(LayoutManagerMsg::Open)))
 }
 
@@ -1207,7 +1207,7 @@ fn plan_twist(scene: &crate::scene::Scene) -> f64 {
 }
 
 /// ── Layout / viewport ──────────────────────────────────────────
-fn start_mview(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_mview(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::modules::layout::mview::MviewCommand;
     if app.tabs[i].scene.session.current_layout == "Model" {
         let mut layouts = app.tabs[i].scene.layout_names();
@@ -1238,7 +1238,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// MVSETUP — sheet border in model space, viewports on a layout.
-fn start_mvsetup(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_mvsetup(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let scene = &mut app.tabs[i].scene;
     let target = (scene.session.current_layout == "Model").then(|| {
         scene
@@ -1274,7 +1274,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── ALIGNSPACE — line a viewport's view up with the sheet: model
 /// points picked inside the viewport land on paper points
 /// picked on the sheet (#3132).
-fn start_alignspace(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_alignspace(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let scene = &app.tabs[i].scene;
     if scene.session.current_layout == "Model" {
         app.command_line.push_error(
@@ -1322,7 +1322,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── MSPACE / PSPACE ───────────────────────────────────────────
-fn start_mspace(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_mspace(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Space(SpaceMsg::MspaceCommand)))
 }
 
@@ -1331,7 +1331,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_mspace
 ));
 
-fn start_pspace(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_pspace(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::Space(SpaceMsg::PspaceCommand)))
 }
 
@@ -1347,7 +1347,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// whole area meanwhile. VPMIN puts back its rectangle, its clipping, its
 /// whole view and its annotation scale and returns to the sheet. Both drop
 /// the selection, as a change of space does. Each drawing keeps its own.
-fn start_vpmax(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vpmax(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].scene.session.current_layout == "Model" {
         app.command_line
             .push_error(crate::t!("VPMAX: switch to a paper layout first.").as_ref());
@@ -1455,14 +1455,14 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// Back on the sheet, as PSPACE returns to it. Leaving the viewport drops
 /// what the cursor marked; already on the sheet, that goes here.
-fn return_to_the_sheet(app: &mut OpenCADStudio, i: usize) -> Task<Message> {
+fn return_to_the_sheet(app: &mut ThryvoCADStudio, i: usize) -> Task<Message> {
     if app.tabs[i].scene.session.active_viewport.is_none() {
         app.reset_space_interaction_state();
     }
     app.update_space(SpaceMsg::ExitViewport)
 }
 
-fn start_vpmin(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vpmin(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     let tab = &app.tabs[i];
     let Some(saved) = tab.vpmax_state.as_ref() else {
         app.command_line
@@ -1576,7 +1576,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_vpmin
 ));
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Put back, as VPMIN does, the viewport VPMAX maximized in drawing `i`
     /// when it is maximized in the layout on screen; `None` when there is no
     /// such viewport. For work on the sheet that the maximized viewport would
@@ -1605,7 +1605,7 @@ impl OpenCADStudio {
 /// back: the boundary is drawn over the viewport as it stays on the sheet,
 /// Delete is offered for the clip it had, and an undo takes back only the
 /// clip.
-fn start_vpclip(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vpclip(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let restored = app.put_back_maximized_viewport(i);
     let command = crate::modules::layout::mview::MviewCommand::vpclip_select();
     app.command_line.push_info(&command.prompt());
@@ -1623,7 +1623,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// ── VPLAYER — per-viewport layer freeze/thaw ──────────────────
-fn start_vplayer(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vplayer(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let scene = &app.tabs[i].scene;
     if scene.session.current_layout == "Model" {
         app.command_line.push_error(
@@ -1681,7 +1681,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── Draw Order ────────────────────────────────────────────────
 /// TEXTTOFRONT / TEXTTOBACK — move every text and dimension object to
 /// the front (or back) of the draw order via the DRAWORDER machinery.
-fn start_texttofront(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_texttofront(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let to_front = cmd.ends_with("FRONT");
     let block_handle = app.tabs[i].scene.interaction_block_handle();
@@ -1722,7 +1722,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_texttofront
 ));
 
-fn start_draworder_front(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_draworder_front(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let selected: Vec<document::Handle> = app.tabs[i]
         .scene
@@ -1766,7 +1766,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// CUIEXPORT <path> — write the keyboard-shortcut customizations
 /// (the drawing-independent CUI data) to a plain "KEY COMMAND" file.
-fn start_cuiexport_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_cuiexport_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = cmd.trim_start_matches("CUIEXPORT").trim();
     if path.is_empty() {
@@ -1798,7 +1798,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_cuiexport_args,
 });
 
-fn start_vpscale_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vpscale_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let value = cmd
         .strip_prefix("VPSCALE")
@@ -1875,7 +1875,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_vpscale_args,
 });
 
-fn start_vplock_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vplock_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let value = cmd
         .strip_prefix("VPLOCK")
@@ -1947,7 +1947,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_vplock_args,
 });
 
-fn start_draworder_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_draworder_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let parts: Vec<&str> = cmd.split_whitespace().collect();
     let option = parts.get(1).unwrap_or(&"").to_uppercase();
@@ -2037,7 +2037,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// VISUALSTYLES <name> — put the active viewport in one of the seven
 /// render modes. The style-definition manager is not modelled.
-fn start_visualstyles_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_visualstyles_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::modules::view::visual_style;
     let name = cmd.strip_prefix("VISUALSTYLES").unwrap_or("").trim();
@@ -2119,7 +2119,7 @@ fn dialog_help_topic(kind: ModalKind) -> Option<&'static str> {
     })
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// What F1 / HELP without a name is about: the dialog that is up, else the
     /// running command, else the command or variable name typed on the
     /// command line, else the focused tool window. `None` opens the help
@@ -2151,9 +2151,9 @@ impl OpenCADStudio {
 }
 
 /// HELP opens the wiki; without a name (F1, which runs transparently) it
-/// opens the page of what is in hand ([`OpenCADStudio::help_context`]), and
+/// opens the page of what is in hand ([`ThryvoCADStudio::help_context`]), and
 /// `HELP <name>` opens the page of a command or alias, or searches the wiki.
-fn start_help_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_help_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let topic = match command_text.strip_prefix("HELP").map(str::trim) {
         Some(name) if !name.is_empty() => {
             let name = name.to_ascii_uppercase();
@@ -2174,7 +2174,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_help_args,
 });
 
-fn start_useri_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_useri_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let is_real = cmd.starts_with("USERR");
     let rest = if is_real {
@@ -2239,7 +2239,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_useri_args,
 });
 
-fn start_cuiimport_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_cuiimport_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let path = cmd
         .trim_start_matches("CUIIMPORT")
@@ -2266,7 +2266,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── Keyboard Shortcuts panel ──────────────────────────────────
-fn start_shortcuts_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_shortcuts_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let raw_rest = cmd.trim_start_matches("SHORTCUTS").trim();
     let parts: Vec<&str> = raw_rest.splitn(3, ' ').collect();
@@ -2339,7 +2339,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_shortcuts_args,
 });
 
-fn start_alignspace_model_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_alignspace_model_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let points: Vec<glam::DVec2> = cmd["ALIGNSPACE_MODEL ".len()..]
         .split_whitespace()
@@ -2386,7 +2386,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_alignspace_model_args,
 });
 
-fn start_chspace_target_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_chspace_target_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let Some(handles) = app.pending.chspace_pending.take() else {
         return Some(Task::none());
     };
@@ -2421,7 +2421,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// even though we don't have a LISP / DIESEL runtime yet.
 /// USERI 1 42        → header.user_int1 = 42
 /// USERR 3 1.5e-3    → header.user_real3 = 0.0015
-fn start_useri(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_useri(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use crate::command::UserRegCommand;
     let name = if cmd == "USERR" { "USERR" } else { "USERI" };
@@ -2436,7 +2436,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_useri
 ));
 
-fn start_parameters(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_parameters(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     // Inside a block edit session the command names the definition's
     // parameters, which the docked manager lists and edits; the global
     // formula modal is what is left when no definition is open.
@@ -2459,7 +2459,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// ── VPSCALE / VPLOCK — per-viewport plot scale and lock ──────
 /// A layout viewport is the only place a repeatable plot scale can
 /// live, so both commands refuse to run in model space.
-fn start_vpscale(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vpscale(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].scene.session.current_layout == "Model" {
         app.command_line
             .push_error(crate::t!("VPSCALE: switch to a paper layout first.").as_ref());
@@ -2480,7 +2480,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_vpscale
 ));
 
-fn start_vplock(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vplock(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.tabs[i].scene.session.current_layout == "Model" {
         app.command_line
             .push_error(crate::t!("VPLOCK: switch to a paper layout first.").as_ref());
@@ -2503,7 +2503,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// a viewport, keeping their apparent size and place (#1428).
 /// Inside a viewport the selection goes to the sheet; on the
 /// sheet it goes into the model through the viewport under it.
-fn start_chspace(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_chspace(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let handles: Vec<document::Handle> = app.tabs[i]
         .scene
         .selected_entities()
@@ -2575,7 +2575,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// HATCHTOBACK ÔÇö move every hatch object in the active space to the back of the draw order.
-fn start_hatchtoback(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_hatchtoback(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     use document::objects::ObjectType;
     let block_handle = app.tabs[i].scene.interaction_block_handle();
@@ -2693,7 +2693,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_hatchtoback
 ));
 
-fn start_draworder(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_draworder(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let selected: Vec<document::Handle> = app.tabs[i]
         .scene
         .selected_entities()
@@ -2712,7 +2712,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 /// HIDE — hidden-line view of the active viewport.
-fn start_hide(_app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_hide(_app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(Task::done(Message::RenderMenu(RenderMenuMsg::SetRenderMode(
         document::entities::ViewportRenderMode::HiddenLine,
     ))))
@@ -2725,7 +2725,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// SYNCPVIEWPORTS — copy the first selected viewport's display settings
 /// (view direction/target, scale, snap/grid, frozen layers) to the rest.
-fn start_syncpviewports(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_syncpviewports(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let vps: Vec<document::Handle> = app.tabs[i]
         .scene
         .selected_entities()
@@ -2786,7 +2786,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// Tile the model viewports into preset splits. Each delegates to the
 /// matching VPORTS configuration so the Model/paper handling stays in
 /// one place.
-fn start_horizontal(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_horizontal(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_families("VPORTS 2H", i)
 }
 
@@ -2795,7 +2795,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_horizontal
 ));
 
-fn start_vertical(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vertical(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_families("VPORTS 2V", i)
 }
 
@@ -2804,7 +2804,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_vertical
 ));
 
-fn start_vpjoin(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vpjoin(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_families("VPORTS SINGLE", i)
 }
 
@@ -2813,7 +2813,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_vpjoin
 ));
 
-fn start_cascade(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_cascade(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_families("VPORTS 4", i)
 }
 
@@ -2829,7 +2829,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 /// VPORTS RESTORE <name>     re-create them
 /// VPORTS LIST / DELETE <n>  manage the saved configurations
 /// -VPORTS is the scriptable alias.
-fn start_vports_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_vports_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let line = cmd.trim_start_matches('-');
     let mut words = line.split_whitespace();
@@ -3169,7 +3169,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 });
 
 /// ── Color Scheme / Theme selector ─────────────────────────────
-fn start_colorscheme_prompt(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_colorscheme_prompt(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::ValuePromptCommand;
     let c = ValuePromptCommand::new(
         "COLORSCHEME",
@@ -3196,7 +3196,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_colorscheme_prompt,
 });
 
-fn start_colorscheme_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_colorscheme_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let sub = cmd.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
     let upper_sub = sub.to_ascii_uppercase();
@@ -3281,12 +3281,12 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::objects::ObjectType;
     use document::EntityType;
 
-    fn fresh_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -3824,7 +3824,7 @@ mod tests {
         assert!(!has_hatch, "Undo must revert the SortEntitiesTable entry");
     }
 
-    fn effective_sort_map(app: &OpenCADStudio) -> rustc_hash::FxHashMap<u64, u64> {
+    fn effective_sort_map(app: &ThryvoCADStudio) -> rustc_hash::FxHashMap<u64, u64> {
         let i = app.active_tab;
         let block_handle = app.tabs[i].scene.current_layout_block_handle_pub();
         app.tabs[i]
@@ -4659,7 +4659,7 @@ mod tests {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// CHSPACE's move: `handles` to the other space through `frame`, keeping
     /// their apparent size and place.
     fn chspace_through(
@@ -4735,7 +4735,7 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod vports_dropdown_tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::modules::RibbonItem;
 
     #[test]
@@ -4745,7 +4745,7 @@ mod vports_dropdown_tests {
         else {
             panic!("a dropdown");
         };
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         for (cmd, label, _) in items {
@@ -4773,7 +4773,7 @@ mod vports_dropdown_tests {
 mod viewport_highlight_tests {
     use crate::ui::messages::ViewportMsg;
     use crate::ui::ribbon::RibbonMsg;
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
 
     fn tool() -> crate::modules::ToolDef {
         let module = crate::modules::view::ViewModule;
@@ -4794,7 +4794,7 @@ mod viewport_highlight_tests {
     /// at once.
     #[test]
     fn the_outline_switch_keeps_the_active_viewport_outlined_while_its_wheel_turns() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -4836,11 +4836,11 @@ mod viewport_highlight_tests {
     /// sends no exit; the outline must not stay pinned afterwards.
     #[test]
     fn the_outline_switch_hover_ends_when_the_chip_goes_away() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
-        let two = |app: &mut OpenCADStudio| {
+        let two = |app: &mut ThryvoCADStudio| {
             let _ = app.update(Message::DropdownSelectItem {
                 dropdown_id: "VPORTS_CONFIG",
                 cmd: "VPORTS 2V".into(),
@@ -4889,7 +4889,7 @@ mod viewport_highlight_tests {
 
     #[test]
     fn the_ribbon_switch_and_the_variables_control_the_hover_outline() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         assert!(app.theme.model_space.viewport_hover_highlight, "on by default");
         assert_eq!(
@@ -4929,10 +4929,10 @@ mod viewport_highlight_tests {
 
     #[test]
     fn the_hovered_viewport_is_the_one_under_the_cursor() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
-        let at = |app: &OpenCADStudio, x: f32| {
+        let at = |app: &ThryvoCADStudio, x: f32| {
             app.tabs[i]
                 .scene
                 .hovered_model_pane_px(800.0, 600.0, Some(iced::Point::new(x, 300.0)))

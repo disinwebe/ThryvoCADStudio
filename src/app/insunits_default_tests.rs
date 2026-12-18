@@ -1,7 +1,7 @@
 //! INSUNITSDEFSOURCE and INSUNITSDEFTARGET: per-user settings that give a
 //! side with INSUNITS 0 its units when a block is placed. Set at the command
 //! line or in Options, kept in the profile, used by -INSERT.
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::modules::draw::defaults;
 use crate::ui::window::options::OptionsMsg;
 use document::types::Vector3;
@@ -14,8 +14,8 @@ const METERS: i16 = 6;
 
 /// A drawing with INSUNITS `drawing_units` holding PART, a line from 0,0 to
 /// 10,0 in a block whose units are `block_units`.
-fn drawing(drawing_units: i16, block_units: i16) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing(drawing_units: i16, block_units: i16) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = drawing_units;
@@ -39,7 +39,7 @@ fn drawing(drawing_units: i16, block_units: i16) -> OpenCADStudio {
 }
 
 /// The X scale of PART placed at 0,0 with -INSERT.
-fn placed_scale(app: &mut OpenCADStudio) -> f64 {
+fn placed_scale(app: &mut ThryvoCADStudio) -> f64 {
     let _ = app.run_command_line("-INSERT PART 0,0 1 1 0");
     let i = app.active_tab;
     app.tabs[i]
@@ -91,7 +91,7 @@ fn setvar_refuses_a_code_with_no_size() {
 
 #[test]
 fn options_sets_both_and_the_next_session_keeps_them() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.update(Message::Options(OptionsMsg::InsunitsDefSourceChanged(
         INCHES,
     )));
@@ -113,7 +113,7 @@ fn options_sets_both_and_the_next_session_keeps_them() {
 
     defaults::set_insunits_def_source(UNITLESS);
     defaults::set_insunits_def_target(UNITLESS);
-    let mut next = OpenCADStudio::new_for_test();
+    let mut next = ThryvoCADStudio::new_for_test();
     next.apply_settings(&saved);
     assert_eq!(defaults::get_insunits_def_source(), INCHES);
     assert_eq!(defaults::get_insunits_def_target(), MILLIMETERS);

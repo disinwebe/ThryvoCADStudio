@@ -25,7 +25,7 @@ use crate::ui::messages::StartPageMsg;
 // ── window ──
 // How the application handles `WindowMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_window(&mut self, msg: WindowMsg) -> Task<Message> {
         match msg {
             WindowMsg::RetryWindowView(window_id) => {
@@ -170,7 +170,7 @@ impl OpenCADStudio {
 // ── os_window ──
 // How the application handles `OsWindowMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_os_window(&mut self, msg: OsWindowMsg) -> Task<Message> {
         match msg {
             OsWindowMsg::Closed(id) => {
@@ -214,7 +214,7 @@ impl OpenCADStudio {
 // ── chrome ──
 // How the application handles `ChromeMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_chrome(&mut self, msg: ChromeMsg) -> Task<Message> {
         match msg {
             ChromeMsg::ScrollLayoutTabs(dx) => iced::widget::operation::scroll_by(
@@ -264,7 +264,7 @@ impl OpenCADStudio {
 // ── title_bar ──
 // The app's own title bar over the ribbon: moving, maximizing, minimizing and closing the main window, and resizing it from its edges.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_title_bar(&mut self, msg: TitleBarMsg) -> Task<Message> {
         let Some(id) = self.windows.main_window else {
             return Task::none();
@@ -313,11 +313,11 @@ impl OpenCADStudio {
 #[cfg(test)]
 mod title_bar_tests {
     use crate::ui::window::options::OptionsMsg;
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::ui::title_bar::TitleBarMsg;
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.windows.main_window = Some(iced::window::Id::unique());
         // As in the app, where the ribbon reads it from `title_bar::drawn`.
         app.ribbon.set_in_title_bar(app.draws_title_bar());
@@ -373,7 +373,7 @@ mod title_bar_tests {
 // ── tool_window_frame ──
 // How the application handles `ToolWindowFrameMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_tool_window_frame(&mut self, msg: ToolWindowFrameMsg) -> Task<Message> {
         match msg {
             ToolWindowFrameMsg::Grab(kind) => {
@@ -394,7 +394,7 @@ impl OpenCADStudio {
 // ── modal ──
 // How the application handles `ModalMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_modal(&mut self, msg: ModalMsg) -> Task<Message> {
         match msg {
             ModalMsg::Grab => {
@@ -489,7 +489,7 @@ impl OpenCADStudio {
 // ── about ──
 // How the application handles `AboutMsg`, the messages of `crate::ui::window::about`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_about(&mut self, msg: AboutMsg) -> Task<Message> {
         match msg {
             AboutMsg::Open => {
@@ -552,7 +552,7 @@ fn update_notice_body(info: &crate::io::update_check::UpdateInfo) -> String {
     info.body.clone()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_app_update(&mut self, msg: UpdateMsg) -> Task<Message> {
         match msg {
             // ── Page Setup ────────────────────────────────────────────────
@@ -633,7 +633,7 @@ impl OpenCADStudio {
 // ── perf ──
 // How the application handles `PerfMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_perf(&mut self, msg: PerfMsg) -> Task<Message> {
         match msg {
             PerfMsg::Copy => {
@@ -655,7 +655,7 @@ impl OpenCADStudio {
 // ── frame_pulse ──
 // How the application handles `FramePulseMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_frame_pulse(&mut self, msg: FramePulseMsg) -> Task<Message> {
         match msg {
             FramePulseMsg::HoverDwellTick => self.on_hover_dwell_tick(),
@@ -670,7 +670,7 @@ impl OpenCADStudio {
 // ── platform ──
 // How the application handles `PlatformMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_platform(&mut self, msg: PlatformMsg) -> Task<Message> {
         match msg {
             #[cfg(target_arch = "wasm32")]
@@ -879,7 +879,7 @@ impl OpenCADStudio {
 // ── web ──
 // How the application handles `WebMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_web(&mut self, msg: WebMsg) -> Task<Message> {
         match msg {
             // Web: a per-script font arrived. The same bytes feed drawing text,
@@ -1278,7 +1278,7 @@ impl OpenCADStudio {
 // ── background ──
 // How the application handles `BackgroundMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_background(&mut self, msg: BackgroundMsg) -> Task<Message> {
         match msg {
             BackgroundMsg::GraphFileRead(read) => {
@@ -1408,7 +1408,7 @@ impl OpenCADStudio {
 // ── gesture ──
 // How the application handles `GestureMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_gesture(&mut self, msg: GestureMsg) -> Task<Message> {
         match msg {
             GestureMsg::TrackpadPinch(magnification) => self.on_pinch_zoom(magnification),
@@ -1420,7 +1420,7 @@ impl OpenCADStudio {
 // ── space_mouse ──
 // How the application handles `SpaceMouseMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_space_mouse(&mut self, msg: SpaceMouseMsg) -> Task<Message> {
         match msg {
             SpaceMouseMsg::Wake => self.on_spacemouse_wake(),
@@ -1512,7 +1512,7 @@ impl OpenCADStudio {
 // ── start_page ──
 // How the application handles `StartPageMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_start_page(&mut self, msg: StartPageMsg) -> Task<Message> {
         match msg {
             StartPageMsg::StartSectionSelect(section) => {

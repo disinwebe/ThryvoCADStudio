@@ -4,11 +4,11 @@
 
 use iced::{Element, Task};
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::ui::dock::PanelId;
 use crate::ui::window::assistant::{AssistantMsg, INPUT_ID};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn assistant_view<'a>(
         &'a self,
         width: f32,

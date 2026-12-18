@@ -10,7 +10,7 @@ use document::EntityType;
 use glam::DVec3;
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 
 /// A polyline's vertices in world coordinates and whether it is closed;
 /// `None` for anything else. A 2D polyline must lie in plan.
@@ -100,7 +100,7 @@ pub(crate) fn survey_labels(points: &[DVec3], closed: bool, size: f64, decimals:
     out
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn survey_label_apply(&mut self, i: usize, value: &str) {
         let scene = &self.tabs[i].scene;
         let doc = &scene.session.document;
@@ -136,7 +136,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_survey_label(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_survey_label(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::{CadCommand, SelectThenValueCommand};
     let has_selection = !app.tabs[i].scene.selected_entities().is_empty();
     let command = SelectThenValueCommand::new(
@@ -154,7 +154,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_survey_label
 ));
 
-fn start_survey_label_apply(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_survey_label_apply(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let value = command_text.split_once(' ').map_or("", |(_, rest)| rest);
     app.survey_label_apply(i, value);
     Some(Task::none())
@@ -167,7 +167,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 /// SURVEYSYMBOLS: define the survey point symbols the drawing lacks, so
 /// the Blocks palette and -INSERT offer them.
-fn start_survey_symbols(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_survey_symbols(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::catalog::survey_symbols::{ensure_survey_symbol, SYMBOLS};
     let missing: Vec<&str> = SYMBOLS
         .iter()

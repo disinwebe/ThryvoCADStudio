@@ -1,24 +1,24 @@
 use super::*;
 
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::ui::overlay::NavCursor;
 use crate::ui::messages::ViewportMsg;
 use crate::ui::command_line::CommandLineMsg;
 
-fn zoom_armed_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn zoom_armed_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.tabs[0].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
     let _ = app.dispatch_command("ZOOM DYNAMIC");
     app
 }
 
-fn drag_to(app: &mut OpenCADStudio, y: f32) {
+fn drag_to(app: &mut ThryvoCADStudio, y: f32) {
     let _ = app.update(Message::Viewport(ViewportMsg::Move(Point::new(400.0, y))));
 }
 
-fn zoom_dir_out(app: &OpenCADStudio) -> bool {
+fn zoom_dir_out(app: &ThryvoCADStudio) -> bool {
     app.tabs[0].scene.selection.borrow().input.zoom_dir_out
 }
 
@@ -65,7 +65,7 @@ fn jitter_below_the_dead_zone_does_not_flip_the_glyph() {
 /// hand, which read as "drag the sheet" during a zoom and an orbit.
 #[test]
 fn each_navigation_tool_reports_its_own_mode() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     for (command, want) in [
         ("PAN", NavCursor::Pan),

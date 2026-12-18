@@ -1,7 +1,7 @@
 use super::*;
 use crate::command::result::HostRequest;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn handle_open_mtext_editor(&mut self, result: CmdResult) {
         let i = self.active_tab;
         let CmdResult::Request(HostRequest::OpenMTextEditor {

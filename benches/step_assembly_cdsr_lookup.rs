@@ -1,4 +1,4 @@
-//! OpenCADStudio STEP assembly CDSR lookup benchmark suite.
+//! ThryvoCADStudio STEP assembly CDSR lookup benchmark suite.
 //!
 //! The placement of every NEXT_ASSEMBLY_USAGE_OCCURRENCE was found by a
 //! linear scan over every entity id looking for the
@@ -25,7 +25,7 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use OpenCADStudio::io::step_import::read;
+use ThryvoCADStudio::io::step_import::read;
 
 const OCCURRENCES: usize = 500;
 const CHILDREN: usize = 100;
@@ -233,7 +233,7 @@ fn build_step() -> String {
 /// A hash of everything the assembly import produces: product and root
 /// counts, each child placement and every body, so both sides of the
 /// optimization must agree bit for bit.
-fn sink(model: &OpenCADStudio::io::step_import::StepModel) -> u64 {
+fn sink(model: &ThryvoCADStudio::io::step_import::StepModel) -> u64 {
     let mut hash: u64 = 0x9e37_79b9_7f4a_7c15;
     let mix = |hash: &mut u64, value: u64| {
         *hash = hash.wrapping_mul(0x100_0000_01b3).wrapping_add(value);

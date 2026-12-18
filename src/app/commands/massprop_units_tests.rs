@@ -1,7 +1,7 @@
 //! MASSPROP reports in the current UCS and in the drawing's units, as LIST
 //! does.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::command_line::{CommandLineMsg, EntryKind};
 use document::entities::{Circle, Line, Solid3D};
 use document::types::Vector3;
@@ -9,8 +9,8 @@ use document::{EntityType, Handle};
 
 /// A new drawing in architectural units to 1/16" (LUNITS 4, LUPREC 4), with
 /// the UCS `ucs`.
-fn app(ucs: document::tables::Ucs) -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app(ucs: document::tables::Ucs) -> (ThryvoCADStudio, usize) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -32,7 +32,7 @@ fn turned_ucs() -> document::tables::Ucs {
 
 /// MASSPROP on the preselected `handle`, typed and ended with Enter, and the
 /// output it wrote.
-fn massprop(app: &mut OpenCADStudio, i: usize, handle: Handle) -> String {
+fn massprop(app: &mut ThryvoCADStudio, i: usize, handle: Handle) -> String {
     app.tabs[i].scene.select_entities(&[handle]);
     let from = app.command_line.history.len();
     let _ = app.update(Message::CommandInput("MASSPROP".to_string()));
@@ -46,7 +46,7 @@ fn massprop(app: &mut OpenCADStudio, i: usize, handle: Handle) -> String {
 }
 
 /// A box solid of `size` with its centroid at `center` (world).
-fn add_box(app: &mut OpenCADStudio, i: usize, center: [f64; 3], size: [f64; 3]) -> Handle {
+fn add_box(app: &mut ThryvoCADStudio, i: usize, center: [f64; 3], size: [f64; 3]) -> Handle {
     use crate::scene::model::solid_model;
     let body = solid_model::box_solid(center, size[0], size[1], size[2]).expect("kernel box");
     let sat = crate::scene::convert::acis_export::solid_to_sat(&body).expect("sat");
@@ -119,7 +119,7 @@ fn massprop_gives_the_height_of_a_curve_in_a_front_ucs() {
 
 /// A 2-by-2 square region with its corner at the origin of `plane`.
 fn add_square_region(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     i: usize,
     plane: crate::command::WorkingPlane,
 ) -> Handle {

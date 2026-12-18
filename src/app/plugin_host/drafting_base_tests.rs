@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 use iced::Point;
 use ocs_plugin_api::host::{CommandStep, HostApi, InteractiveCommand};
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::ViewportMsg;
 
 /// One pipe segment per click: the command keeps drawing from the last
@@ -32,8 +32,8 @@ impl InteractiveCommand for Segments {
     }
 }
 
-fn app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -47,7 +47,7 @@ fn app() -> OpenCADStudio {
     app
 }
 
-fn screen(app: &OpenCADStudio, point: glam::DVec3) -> Point {
+fn screen(app: &ThryvoCADStudio, point: glam::DVec3) -> Point {
     let p = app.tabs[app.active_tab]
         .scene
         .view_state
@@ -61,7 +61,7 @@ fn screen(app: &OpenCADStudio, point: glam::DVec3) -> Point {
     Point::new(p.x, p.y)
 }
 
-fn click(app: &mut OpenCADStudio, aim: glam::DVec3) {
+fn click(app: &mut ThryvoCADStudio, aim: glam::DVec3) {
     let at = screen(app, aim);
     app.pointer_pulses.move_pass_due = None;
     let _ = app.update(Message::Viewport(ViewportMsg::Move(at)));

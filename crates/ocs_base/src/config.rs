@@ -1,6 +1,6 @@
 //! Shared per-user config directory used by the small settings stores (recent
 //! files, status-bar layout, ribbon collapse mode, …). Everything lives under
-//! `<platform-config>/OpenCADStudio` so the app keeps a single tidy folder.
+//! `<platform-config>/ThryvoCADStudio` so the app keeps a single tidy folder.
 //! Also the GUI startup configuration `main` reads off the command line
 //! ([`GuiConfig`]).
 
@@ -42,7 +42,7 @@ pub fn gui_config() -> GuiConfig {
     GUI_CONFIG.get().cloned().unwrap_or_default()
 }
 
-/// The OpenCADStudio config directory (not created). `None` when the platform
+/// The ThryvoCADStudio config directory (not created). `None` when the platform
 /// config base can't be resolved (e.g. no `HOME`). Callers `join` their own
 /// file name onto it and `create_dir_all` its parent before writing.
 #[cfg(not(target_arch = "wasm32"))]
@@ -71,7 +71,7 @@ pub fn config_dir() -> Option<PathBuf> {
         p
     };
     let mut p = base;
-    p.push("OpenCADStudio");
+    p.push("ThryvoCADStudio");
     Some(p)
 }
 

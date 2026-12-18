@@ -7,7 +7,7 @@ use document::objects::ObjectType;
 use document::Handle;
 use iced::Task;
 
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::scene::ChangeKind;
 use crate::ui::window::surface_dialogs::{
     object_layer, template_name, CloudArea, CloudFilter, CloudRow, CloudSelection, CorridorSurfacesWindow, LayerRow, CreateSurfaceWindow, CropSurfaceWindow, CropTarget, GradingGroupWindow, LayerList, Modifier, NameStep,
@@ -188,7 +188,7 @@ fn site_name(a: &document::classes::arch::ArchEntityData) -> String {
     a.decode().strings.into_iter().find(|t| !t.is_empty() && !t.starts_with("AeccImp")).unwrap_or_else(|| "Site".into())
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// CREATESURFACE: the Create Surface window with the measured defaults.
     pub(in crate::app) fn open_create_surface(&mut self, purpose: Purpose) {
         let i = self.active_tab;
@@ -1517,7 +1517,7 @@ fn cloud_points(doc: &document::Document) -> Vec<(Handle, String, Vec<[f64; 3]>,
         .collect()
 }
 
-fn start_surface_tool(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_surface_tool(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     let kind = crate::modules::civil::surface_tools::Kind::of(command_text)?;
     let c = crate::modules::civil::surface_tools::SurfaceToolCommand::new(kind, &app.tabs[i].scene.session.document);
@@ -1535,7 +1535,7 @@ inventory::submit!(crate::app::commands::AppCommandMatch {
     start: start_surface_tool,
 });
 
-fn start_surface_derive(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_surface_derive(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.surface_derive(i, &command_text[crate::modules::civil::surface_tools::DERIVE.len()..]);
     Some(app.finish_dispatch(command_text))
 }
@@ -1545,7 +1545,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_surface_derive,
 });
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Adds the smoothed (`S`) or simplified (`P`) copy of a surface as a
     /// new surface: `rest` is `<S|P> <handle> <value>`.
     fn surface_derive(&mut self, i: usize, rest: &str) {
@@ -1595,7 +1595,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_surface_drape(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_surface_drape(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.surface_drape(i, &command_text[crate::modules::civil::surface_tools::DRAPE.len()..]);
     Some(app.finish_dispatch(command_text))
 }
@@ -1605,7 +1605,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_surface_drape,
 });
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Drapes the object `rest` (its handle) on the first surface it
     /// crosses: one 3D polyline per stretch over the surface.
     fn surface_drape(&mut self, i: usize, rest: &str) {
@@ -1627,7 +1627,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_surface_edit(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_surface_edit(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.surface_edit(i, &command_text[crate::modules::civil::surface_tools::EDIT.len()..]);
     Some(app.finish_dispatch(command_text))
 }
@@ -1637,7 +1637,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_surface_edit,
 });
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Records an edit in a surface's definition and rebuilds it: `rest`
     /// is `<handle> A x y z`, `D x y`, `W x y` or `R d`.
     fn surface_edit(&mut self, i: usize, rest: &str) {
@@ -1667,7 +1667,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_surface_volume(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_surface_volume(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let rest = &command_text[crate::modules::civil::surface_tools::VOLUME.len()..];
     let words: Vec<&str> = rest.split_whitespace().collect();
     if let [x, y, h] = words[..] {

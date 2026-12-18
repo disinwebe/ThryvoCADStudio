@@ -1,7 +1,7 @@
 //! The Drawing Properties dialog (DWGPROPS): edits the drawing's summary
 //! info as one undoable step.
 
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use crate::ui::window::drawing_properties::{DwgPropsMsg, State, SummaryField, Tab};
 use document::document::SummaryInfo;
 use iced::Task;
@@ -73,7 +73,7 @@ fn summary_as_shown(doc: &document::Document) -> SummaryInfo {
     info
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn general_rows(&self) -> Vec<(String, String)> {
         let tab = &self.tabs[self.active_tab];
         let doc = &tab.scene.session.document;
@@ -211,8 +211,8 @@ mod tests {
     use crate::app::ModalKind;
     use crate::ui::window::drawing_properties::{SummaryField, Tab};
 
-    fn app_with_summary() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_summary() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let info = &mut app.tabs[i].scene.session.document.summary_info;
@@ -225,12 +225,12 @@ mod tests {
         app
     }
 
-    fn undo_len(app: &mut OpenCADStudio) -> usize {
+    fn undo_len(app: &mut ThryvoCADStudio) -> usize {
         app.finish_all_pending_history();
         app.tabs[app.active_tab].history.undo_stack.len()
     }
 
-    fn state(app: &OpenCADStudio) -> &crate::ui::window::drawing_properties::State {
+    fn state(app: &ThryvoCADStudio) -> &crate::ui::window::drawing_properties::State {
         app.dialogs.drawing_properties.as_ref().expect("dialog state")
     }
 
@@ -353,7 +353,7 @@ mod tests {
             Some((r"\AcVar CustomDP.cost".into(), vec![])),
             "A",
         );
-        let shown = |app: &OpenCADStudio| match app.tabs[i].scene.session.document.get_entity(t) {
+        let shown = |app: &ThryvoCADStudio| match app.tabs[i].scene.session.document.get_entity(t) {
             Some(EntityType::MText(m)) => m.value.clone(),
             o => panic!("{o:?}"),
         };

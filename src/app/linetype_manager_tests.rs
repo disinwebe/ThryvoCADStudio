@@ -14,40 +14,40 @@ use crate::ui::command_line::CommandLineMsg;
 use crate::ui::messages::ScriptMsg;
 use crate::ui::style::linetype::LinetypeMsg;
 
-fn fresh() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn fresh() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app.tabs[app.active_tab].is_start = false;
     app
 }
 
-fn doc(app: &OpenCADStudio) -> &Document {
+fn doc(app: &ThryvoCADStudio) -> &Document {
     &app.tabs[app.active_tab].scene.session.document
 }
 
-fn doc_mut(app: &mut OpenCADStudio) -> &mut Document {
+fn doc_mut(app: &mut ThryvoCADStudio) -> &mut Document {
     let i = app.active_tab;
     &mut app.tabs[i].scene.session.document
 }
 
-fn send(app: &mut OpenCADStudio, message: M) {
+fn send(app: &mut ThryvoCADStudio, message: M) {
     let _ = app.update(Message::Linetype(message));
 }
 
-fn typed(app: &mut OpenCADStudio, line: &str) {
+fn typed(app: &mut ThryvoCADStudio, line: &str) {
     let _ = app.update(Message::CommandInput(line.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
-fn is_open(app: &OpenCADStudio) -> bool {
+fn is_open(app: &ThryvoCADStudio) -> bool {
     app.active_modal == Some(ModalKind::LinetypeManager)
 }
 
-fn undo_depth(app: &OpenCADStudio) -> usize {
+fn undo_depth(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].history.undo_stack.len()
 }
 
-fn lengths(app: &OpenCADStudio, name: &str) -> Vec<f64> {
+fn lengths(app: &ThryvoCADStudio, name: &str) -> Vec<f64> {
     doc(app)
         .line_types
         .get(name)
@@ -58,13 +58,13 @@ fn lengths(app: &OpenCADStudio, name: &str) -> Vec<f64> {
         .collect()
 }
 
-fn add_simple(app: &mut OpenCADStudio, name: &str, pattern: &[f64]) {
+fn add_simple(app: &mut ThryvoCADStudio, name: &str, pattern: &[f64]) {
     let linetype = service::plan_create(doc(app), name, "Own", pattern).unwrap();
     service::apply_create(doc_mut(app), linetype).unwrap();
 }
 
 /// A drawing with linetype FENCE and the manager open on it.
-fn open_on_fence() -> OpenCADStudio {
+fn open_on_fence() -> ThryvoCADStudio {
     let mut app = fresh();
     add_simple(&mut app, "FENCE", &[8.0, -2.0, 3.0, -1.0]);
     send(&mut app, M::Open);
@@ -72,13 +72,13 @@ fn open_on_fence() -> OpenCADStudio {
     app
 }
 
-fn add_line(app: &mut OpenCADStudio, linetype: &str) -> Handle {
+fn add_line(app: &mut ThryvoCADStudio, linetype: &str) -> Handle {
     let mut line = Line::from_points(Vector3::ZERO, Vector3::new(10.0, 4.0, 0.0));
     line.common.linetype = linetype.to_string();
     doc_mut(app).add_entity(EntityType::Line(line)).unwrap()
 }
 
-fn entity_linetype(app: &OpenCADStudio, handle: Handle) -> String {
+fn entity_linetype(app: &ThryvoCADStudio, handle: Handle) -> String {
     doc(app)
         .get_entity(handle)
         .unwrap()
@@ -87,18 +87,18 @@ fn entity_linetype(app: &OpenCADStudio, handle: Handle) -> String {
         .clone()
 }
 
-fn add_layer(app: &mut OpenCADStudio, name: &str, linetype: &str) {
+fn add_layer(app: &mut ThryvoCADStudio, name: &str, linetype: &str) {
     let mut layer = Layer::new(name);
     layer.handle = doc_mut(app).allocate_handle();
     layer.line_type = linetype.to_string();
     doc_mut(app).layers.add(layer).unwrap();
 }
 
-fn close(app: &mut OpenCADStudio) {
+fn close(app: &mut ThryvoCADStudio) {
     let _ = app.update(Message::CloseModal);
 }
 
-fn complex_linetype(app: &mut OpenCADStudio) {
+fn complex_linetype(app: &mut ThryvoCADStudio) {
     let mut style = TextStyle::new("NOTES");
     style.handle = doc_mut(app).allocate_handle();
     let style_handle = style.handle;
@@ -118,7 +118,7 @@ fn complex_linetype(app: &mut OpenCADStudio) {
     doc_mut(app).line_types.add(linetype).unwrap();
 }
 
-fn blocked(app: &OpenCADStudio) -> Option<String> {
+fn blocked(app: &ThryvoCADStudio) -> Option<String> {
     app.linetype_draft_error().map(|reason| reason.into_owned())
 }
 
@@ -212,11 +212,11 @@ fn only_a_window_of_its_own_is_raised() {
 
 // ── Arrow keys ───────────────────────────────────────────────────────────
 
-fn key(app: &mut OpenCADStudio, name: &str) {
+fn key(app: &mut ThryvoCADStudio, name: &str) {
     let _ = app.update(Message::Shortcut(ShortcutMsg::Pressed(name.into())));
 }
 
-fn row_after(app: &OpenCADStudio, name: &str) -> String {
+fn row_after(app: &ThryvoCADStudio, name: &str) -> String {
     let (names, _) = app.linetype_list();
     let index = names.iter().position(|n| n == name).unwrap();
     names[index + 1].clone()
@@ -261,7 +261,7 @@ fn the_list_stays_still_until_the_selection_reaches_its_edge() {
             content: count * 23.0 - 1.0,
         }),
     );
-    let offset = |app: &OpenCADStudio| app.linetype_manager.linetype_list_view.unwrap().offset;
+    let offset = |app: &ThryvoCADStudio| app.linetype_manager.linetype_list_view.unwrap().offset;
     for step in 1..=3 {
         key(&mut app, "ARROWDOWN");
         assert_eq!(app.linetype_manager.linetype_selected, names[step]);
@@ -369,7 +369,7 @@ fn an_arrow_keeps_a_valid_edit_and_a_bad_one_stays_put() {
 
 #[test]
 fn typing_in_a_field_hands_the_arrows_to_it_until_a_row_is_pressed() {
-    type Edit = fn(&mut OpenCADStudio);
+    type Edit = fn(&mut ThryvoCADStudio);
     let edits: [Edit; 3] = [
         |app| send(app, M::Description("Words".into())),
         |app| send(app, M::ElementLength(0, "6".into())),
@@ -478,7 +478,7 @@ fn new_and_copy_are_one_undo_step_on_apply() {
 // ── Pattern editing ──────────────────────────────────────────────────────
 
 /// FENCE edited to the asymmetric 1.5,-0.25,dot,-0.75.
-fn edit_to_asymmetric(app: &mut OpenCADStudio) {
+fn edit_to_asymmetric(app: &mut ThryvoCADStudio) {
     send(app, M::ElementLength(0, "1.5".into()));
     send(app, M::ElementLength(1, "0.25".into()));
     send(app, M::ElementKind(2, ElementKind::Dot));
@@ -550,7 +550,7 @@ fn a_kind_change_keeps_a_usable_length() {
 
 #[test]
 fn invalid_edits_block_apply_with_the_reason_and_change_nothing() {
-    type Break = fn(&mut OpenCADStudio);
+    type Break = fn(&mut ThryvoCADStudio);
     let cases: [(&str, Break); 7] = [
         ("leading gap", |app| {
             send(app, M::ElementKind(0, ElementKind::Gap))
@@ -665,7 +665,7 @@ fn another_managers_close_leaves_a_layer_edit_alone() {
 
 // ── Rename ───────────────────────────────────────────────────────────────
 
-fn rename(app: &mut OpenCADStudio, old: &str, new: &str) {
+fn rename(app: &mut ThryvoCADStudio, old: &str, new: &str) {
     let _ = app.update(Message::StyleRename(StyleRenameMsg::Start(StyleKind::Linetype, old.into())));
     let _ = app.update(Message::StyleRename(StyleRenameMsg::Edit(new.into())));
     let _ = app.update(Message::StyleRename(StyleRenameMsg::Commit(StyleKind::Linetype)));
@@ -695,7 +695,7 @@ fn an_inline_rename_updates_references_and_undoes_in_one_step() {
     app.finish_pending_history(app.active_tab);
     assert_eq!(doc(&app).line_types.get("POSTS").unwrap().handle, handle);
     assert_eq!(entity_linetype(&app, line), "POSTS");
-    let attribute_of = |app: &OpenCADStudio| match doc(app).get_entity(insert) {
+    let attribute_of = |app: &ThryvoCADStudio| match doc(app).get_entity(insert) {
         Some(EntityType::Insert(insert)) => insert.attributes[0].common.linetype.clone(),
         _ => panic!("not an insert"),
     };
@@ -769,7 +769,7 @@ fn delete_agrees_with_purge_and_undoes() {
 
 // ── Set Current ──────────────────────────────────────────────────────────
 
-fn drawn_linetype(app: &mut OpenCADStudio) -> String {
+fn drawn_linetype(app: &mut ThryvoCADStudio) -> String {
     let known = doc(app).entities().count();
     typed(app, "LINE");
     typed(app, "0,0");
@@ -852,7 +852,7 @@ fn counts_include_objects_and_layers_and_the_filter_hides_unused() {
     add_line(&mut app, "fence");
     add_layer(&mut app, "WALLS", "FENCE");
     send(&mut app, M::Open);
-    let count_of = |app: &OpenCADStudio, wanted: &str| {
+    let count_of = |app: &ThryvoCADStudio, wanted: &str| {
         let (names, rows) = app.linetype_list();
         names
             .iter()
@@ -940,7 +940,7 @@ fn a_bad_scale_blocks_apply() {
 #[test]
 fn an_import_is_staged_with_the_other_changes() {
     let source = "*ZZ-IMPORTED,Loaded\nA,6,-3,1,-2\n".to_string();
-    let load = |app: &mut OpenCADStudio| {
+    let load = |app: &mut ThryvoCADStudio| {
         let _ = app.update(Message::Linetype(LinetypeMsg::Loaded(Some((None, source.clone())))));
     };
     let mut app = open_on_fence();

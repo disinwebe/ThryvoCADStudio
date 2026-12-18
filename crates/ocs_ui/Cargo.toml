@@ -3,7 +3,7 @@ name = "ocs_ui"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open CAD Studio's user interface: the views, windows, panels, ribbon and input handling, and the message they send, without the application shell."
+description = "ThryvoCAD Studio's user interface: the views, windows, panels, ribbon and input handling, and the message they send, without the application shell."
 publish = false
 
 [features]

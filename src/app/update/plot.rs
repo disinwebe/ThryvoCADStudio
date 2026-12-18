@@ -3,7 +3,7 @@
 use super::*;
 use crate::ui::window::plot::PlotMsg;
 use crate::ui::window::print_all::PrintMsg;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::window::plot::{PageSetupImportDraft, PageSetupImportMsg, PlotDlgMsg};
 use iced::Task;
 use std::path::{Path, PathBuf};
@@ -12,7 +12,7 @@ use crate::ui::messages::FileImportMsg;
 // ── plot ──
 // How the application handles `PlotMsg`, the messages of `crate::ui::window::plot`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_plot(&mut self, msg: PlotMsg) -> Task<Message> {
         match msg {
             PlotMsg::DialogOpen => self.on_plot_dialog_open(),
@@ -407,7 +407,7 @@ impl OpenCADStudio {
 // ── print ──
 // How the application handles `PrintMsg`, the messages of `crate::ui::window::print_all`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_print(&mut self, msg: PrintMsg) -> Task<Message> {
         let Some(msg) = self.print_all.edit(msg) else {
             return Task::none();
@@ -541,7 +541,7 @@ fn read_page_setups_task(path: PathBuf) -> Task<Message> {
     )
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn on_page_setup_import(&mut self, msg: PageSetupImportMsg) -> Task<Message> {
         match msg {
             PageSetupImportMsg::Pick => Task::perform(
@@ -714,7 +714,7 @@ impl OpenCADStudio {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod page_setup_import_tests {
     use crate::ui::messages::LayoutMsg;
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::ui::window::plot::{PageSetupImportMsg as I, PlotDlgMsg};
 
     const FIXTURE: &str = concat!(
@@ -722,14 +722,14 @@ mod page_setup_import_tests {
         "/tests/fixtures/plot/page-setups-metric.dxf"
     );
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.update(Message::Layout(LayoutMsg::Switch("Layout1".into())));
         app
     }
 
-    fn last_line(app: &OpenCADStudio) -> String {
+    fn last_line(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history
             .last()

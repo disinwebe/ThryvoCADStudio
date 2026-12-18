@@ -5,7 +5,7 @@ use document::classes::civil as c3d;
 use document::types::{Vector2, Vector3};
 use document::{EntityType, Handle};
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::modules::surface::command::{civil_class, SurfaceRequest};
 use crate::scene::ChangeKind;
 
@@ -614,7 +614,7 @@ fn alignment_label_group(
     (!group.labels.is_empty()).then_some(group)
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn civil(&mut self, i: usize, req: &SurfaceRequest) -> Result<String, String> {
         let name = req.command;
         let layer = self.tabs[i].active_layer.clone();

@@ -11,8 +11,8 @@ use document::EntityType;
 
 /// INSERT a 10-unit block at scale 1 with 1:50 current, through the
 /// command and the host's commit, and return the placed reference.
-fn place(annotative_block: bool) -> (OpenCADStudio, document::entities::Insert, document::Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn place(annotative_block: bool) -> (ThryvoCADStudio, document::entities::Insert, document::Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.attribute_dialog = false;

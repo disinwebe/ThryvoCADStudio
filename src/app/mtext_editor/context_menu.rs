@@ -2,7 +2,7 @@
 //! an automatic list leave under the text they changed. Every row runs a
 //! `_MTED` tool, so the menu, the ribbon and a script do the same thing.
 use super::*;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::Task;
 pub use crate::ui::messages::ContextGroup;
 use crate::ui::messages::MTextMsg;
@@ -41,7 +41,7 @@ impl MTextEditorState {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Right-click on the text at visible offset `offset`: the caret goes
     /// there unless it is inside the selection, and the menu opens.
     pub(in crate::app) fn mtext_context_open(&mut self, at: iced::Point, offset: usize) {

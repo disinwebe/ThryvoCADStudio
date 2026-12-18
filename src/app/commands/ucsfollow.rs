@@ -1,12 +1,12 @@
 //! UCSFOLLOW is a drawing/viewport variable, not an application preference.
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::Task;
 
 inventory::submit!(crate::command::CommandRegistration {
     names: &["UCSFOLLOW"]
 });
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(crate) fn dispatch_ucsfollow(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let rest = cmd.trim();
         let mut parts = rest.splitn(2, char::is_whitespace);
@@ -78,8 +78,8 @@ inventory::submit!(crate::app::commands::AppCommandFamily {
 mod tests {
     use super::*;
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app
     }

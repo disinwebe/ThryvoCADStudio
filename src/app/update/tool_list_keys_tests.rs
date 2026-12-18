@@ -2,7 +2,7 @@
 //! Group Properties, Customize User Interface, Check Spelling and the
 //! surface list, after a click in the list.
 
-use crate::app::{ArrowKey, Message, ModalKind, OpenCADStudio};
+use crate::app::{ArrowKey, Message, ModalKind, ThryvoCADStudio};
 use crate::ui::list_keys::ListKeys;
 use crate::ui::window::find_replace::{self, FindMsg, FindNotice, FindScope};
 use crate::ui::window::point_group::{self, ListCol, PgTab, PointGroupMsg, PointGroupWindow};
@@ -12,7 +12,7 @@ use crate::ui::window::spell_dialog::{self, SpellMsg, SpellState};
 use crate::ui::window::surface_list::{SurfaceList, SurfaceListMsg};
 use crate::ui::window::user_command_editor as own;
 
-fn press(app: &mut OpenCADStudio, direction: ArrowKey) {
+fn press(app: &mut ThryvoCADStudio, direction: ArrowKey) {
     let _ = app.update(Message::ArrowKeyPressed {
         direction,
         shortcut: String::new(),
@@ -20,18 +20,18 @@ fn press(app: &mut OpenCADStudio, direction: ArrowKey) {
     });
 }
 
-fn down(app: &mut OpenCADStudio) {
+fn down(app: &mut ThryvoCADStudio) {
     press(app, ArrowKey::Down);
 }
 
-fn up(app: &mut OpenCADStudio) {
+fn up(app: &mut ThryvoCADStudio) {
     press(app, ArrowKey::Up);
 }
 
 /// One frame of the window; `act` gets it, and the application gets what the
 /// widgets sent.
 fn frame(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     act: impl FnOnce(&mut iced_test::simulator::Simulator<'_, Message>),
 ) {
     let mut ui = iced_test::Simulator::with_size(
@@ -50,7 +50,7 @@ fn frame(
 }
 
 /// A click on the row that shows `label`.
-fn click(app: &mut OpenCADStudio, label: &str) {
+fn click(app: &mut ThryvoCADStudio, label: &str) {
     frame(app, |ui| {
         ui.click(label).unwrap_or_else(|e| panic!("{label}: {e:?}"));
     });
@@ -59,9 +59,9 @@ fn click(app: &mut OpenCADStudio, label: &str) {
 /// The drawn list `id` tells where it is scrolled; keys past its end then
 /// scroll it to its last row, and back to the first.
 fn assert_scrolls(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     id: iced::widget::Id,
-    keys: impl Fn(&OpenCADStudio) -> ListKeys,
+    keys: impl Fn(&ThryvoCADStudio) -> ListKeys,
 ) {
     frame(app, |ui| {
         ui.find(id).expect("the list has its id");
@@ -82,15 +82,15 @@ fn assert_scrolls(
     assert!(offset < 30.0, "the first row shows: {offset}");
 }
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
 // ── Check Spelling ──
 
-fn spell_app(words: &[&str]) -> OpenCADStudio {
+fn spell_app(words: &[&str]) -> ThryvoCADStudio {
     let mut app = new_app();
     app.spell = Some(SpellState {
         suggestions: words.iter().map(|w| w.to_string()).collect(),
@@ -108,7 +108,7 @@ fn spell_app(words: &[&str]) -> OpenCADStudio {
     app
 }
 
-fn replacement(app: &OpenCADStudio) -> &str {
+fn replacement(app: &ThryvoCADStudio) -> &str {
     &app.spell.as_ref().unwrap().replacement
 }
 
@@ -146,7 +146,7 @@ fn the_spelling_suggestions_scroll_to_the_reached_word() {
 // ── Find and Replace ──
 
 /// `count` texts `note 1`, `note 2`, ... listed as results.
-fn find_app(count: usize) -> OpenCADStudio {
+fn find_app(count: usize) -> ThryvoCADStudio {
     let mut app = new_app();
     for n in 1..=count {
         let mut text = document::entities::Text::new();
@@ -172,7 +172,7 @@ fn find_app(count: usize) -> OpenCADStudio {
 }
 
 /// The text of each highlighted result.
-fn found(app: &OpenCADStudio) -> Vec<&str> {
+fn found(app: &ThryvoCADStudio) -> Vec<&str> {
     let state = &app.dialogs.find_replace;
     state
         .results
@@ -186,7 +186,7 @@ fn row(n: usize, ctrl: bool, shift: bool) -> Message {
     Message::Find(FindMsg::Row(n, Some((ctrl, shift))))
 }
 
-fn view_target(app: &OpenCADStudio) -> glam::DVec3 {
+fn view_target(app: &ThryvoCADStudio) -> glam::DVec3 {
     let scene = &app.tabs[app.active_tab].scene;
     let target = scene.view_state.camera.borrow().target;
     target
@@ -276,7 +276,7 @@ fn the_arrows_step_through_the_surface_list() {
         list_keys: ListKeys::default(),
     });
     app.active_modal = Some(ModalKind::SurfaceList);
-    let picked = |app: &OpenCADStudio| app.surface_list.as_ref().unwrap().picked;
+    let picked = |app: &ThryvoCADStudio| app.surface_list.as_ref().unwrap().picked;
     down(&mut app);
     assert_eq!(picked(&app), 0, "no click in the list yet");
     click(&mut app, "Design");
@@ -315,7 +315,7 @@ fn point(number: u32, name: &str, easting: f64) -> crate::modules::civil::point_
 fn point_group_app(
     points: Vec<crate::modules::civil::point_group_query::Point>,
     tab: PgTab,
-) -> OpenCADStudio {
+) -> ThryvoCADStudio {
     let mut app = new_app();
     app.open_point_group_window(None);
     group(&mut app).points = points;
@@ -325,7 +325,7 @@ fn point_group_app(
     app
 }
 
-fn group(app: &mut OpenCADStudio) -> &mut PointGroupWindow {
+fn group(app: &mut ThryvoCADStudio) -> &mut PointGroupWindow {
     app.point_ui.point_tools.point_group.as_mut().unwrap()
 }
 
@@ -338,7 +338,7 @@ fn the_arrows_step_through_the_point_list_as_sorted_and_filtered() {
         point(4, "oak", 40.0),
     ];
     let mut app = point_group_app(points, PgTab::PointList);
-    let picked = |app: &mut OpenCADStudio| group(app).list.picked;
+    let picked = |app: &mut ThryvoCADStudio| group(app).list.picked;
     down(&mut app);
     assert_eq!(picked(&mut app), None, "no click in the list yet");
     let _ = app.update(Message::PointGroup(PointGroupMsg::ListSort(
@@ -379,7 +379,7 @@ fn the_point_list_scrolls_to_the_reached_point() {
 }
 
 /// The window on Query Builder with `rows` new rows.
-fn query_app(rows: usize) -> OpenCADStudio {
+fn query_app(rows: usize) -> ThryvoCADStudio {
     let mut app = point_group_app(Vec::new(), PgTab::QueryBuilder);
     let window = group(&mut app);
     window.modify_query = true;
@@ -390,7 +390,7 @@ fn query_app(rows: usize) -> OpenCADStudio {
 #[test]
 fn the_arrows_step_through_the_query_rows() {
     let mut app = query_app(3);
-    let row = |app: &mut OpenCADStudio| group(app).row;
+    let row = |app: &mut ThryvoCADStudio| group(app).row;
     let pg = Message::PointGroup;
     down(&mut app);
     assert_eq!(row(&mut app), None, "no click in the rows yet");
@@ -440,17 +440,17 @@ fn a_scrolled_point_list_keeps_the_error_on_show() {
 
 // ── Customize User Interface ──
 
-fn customize(app: &mut OpenCADStudio, msg: CustomizeMsg) {
+fn customize(app: &mut ThryvoCADStudio, msg: CustomizeMsg) {
     let _ = app.update(Message::RibbonCustomize(msg));
 }
 
-fn window(app: &OpenCADStudio) -> &ribbon_customize::State {
+fn window(app: &ThryvoCADStudio) -> &ribbon_customize::State {
     app.menus.ribbon_customize.as_ref().unwrap()
 }
 
 /// The window with `count` panels `Panel 0`, ..., each with the commands
 /// LINE, CIRCLE and ARC.
-fn customize_app(count: usize) -> OpenCADStudio {
+fn customize_app(count: usize) -> ThryvoCADStudio {
     let mut app = new_app();
     app.ribbon.set_custom_panels(
         (0..count)
@@ -538,7 +538,7 @@ fn the_arrows_step_through_the_commands_the_search_shows() {
     }
 }
 
-fn shortcuts_app() -> OpenCADStudio {
+fn shortcuts_app() -> ThryvoCADStudio {
     let mut app = customize_app(1);
     customize(&mut app, CustomizeMsg::Shortcuts);
     app.shortcut_editor.shortcut_editor_rows = [("F2", "LINE"), ("F4", "ARC"), ("F6", "PLINE")]
@@ -599,7 +599,7 @@ fn the_keys_stay_with_the_page_they_were_given_on() {
 
 #[test]
 fn the_lists_of_customize_scroll_to_the_reached_row() {
-    let keys = |list: List| move |app: &OpenCADStudio| window(app).list_keys[list as usize];
+    let keys = |list: List| move |app: &ThryvoCADStudio| window(app).list_keys[list as usize];
     let id = |list: List| iced::widget::Id::new(list.id());
 
     let mut app = customize_app(60);
@@ -640,7 +640,7 @@ mod plugins {
     use crate::ui::messages::PluginMsg;
 
     /// Three curated plugins and a linked repository.
-    fn plugin_app() -> OpenCADStudio {
+    fn plugin_app() -> ThryvoCADStudio {
         let mut app = new_app();
         app.plugins.plugin_registry = ["grids", "pipes", "trees"]
             .map(|name| crate::plugin::external::RegistryEntry {
@@ -655,7 +655,7 @@ mod plugins {
         app
     }
 
-    fn selected(app: &OpenCADStudio) -> Option<&str> {
+    fn selected(app: &ThryvoCADStudio) -> Option<&str> {
         app.plugin_ui.selected_plugin_repo.as_deref()
     }
 

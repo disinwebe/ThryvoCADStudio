@@ -1,6 +1,6 @@
-# Open CAD Studio plugin template
+# ThryvoCAD Studio plugin template
 
-A complete scaffold for an **external** Open CAD Studio add-on. A plugin is its
+A complete scaffold for an **external** ThryvoCAD Studio add-on. A plugin is its
 own repository that builds a `cdylib`; the host loads it at runtime. Copy this
 folder into a new repo and rename the placeholders.
 
@@ -26,13 +26,13 @@ folder into a new repo and rename the placeholders.
 
 ```sh
 cargo build --release
-mkdir -p "<config>/OpenCADStudio/plugins/opencad.my_plugin"
-cp target/release/*my_plugin*.so "<config>/OpenCADStudio/plugins/opencad.my_plugin/"
+mkdir -p "<config>/ThryvoCADStudio/plugins/opencad.my_plugin"
+cp target/release/*my_plugin*.so "<config>/ThryvoCADStudio/plugins/opencad.my_plugin/"
 sed "s|__RUSTC_VERSION__|$(rustc --version)|" plugin.toml > \
-  "<config>/OpenCADStudio/plugins/opencad.my_plugin/plugin.toml"
+  "<config>/ThryvoCADStudio/plugins/opencad.my_plugin/plugin.toml"
 ```
 
-Restart Open CAD Studio: the ribbon tab appears and `MP_` commands route to your
+Restart ThryvoCAD Studio: the ribbon tab appears and `MP_` commands route to your
 plugin. (`<config>` = `%APPDATA%` / `~/Library/Application Support` /
 `$XDG_CONFIG_HOME`.)
 

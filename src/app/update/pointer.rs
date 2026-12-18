@@ -18,7 +18,7 @@ use crate::ui::messages::SelectSimilarSettingsMsg;
 // ── pointer ──
 // The pointer in the drawing area and its panes: `ViewportMsg` and `PaneMsg`. The two share arms (a press or release reaches both), so they are handled together, as whole messages.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_pointer(&mut self, msg: Message) -> Task<Message> {
         match msg {
             // A multi-finger gesture owns the pointer while it runs.
@@ -502,7 +502,7 @@ impl OpenCADStudio {
 // ── view_cube ──
 // How the application handles `ViewCubeMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_view_cube(&mut self, msg: ViewCubeMsg) -> Task<Message> {
         match msg {
             // ── Cursor / viewport messages ─────────────────────────────────
@@ -601,7 +601,7 @@ impl OpenCADStudio {
 // ── render_menu ──
 // How the application handles `RenderMenuMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_render_menu(&mut self, msg: RenderMenuMsg) -> Task<Message> {
         match msg {
             RenderMenuMsg::SetRenderMode(mode) => {
@@ -647,7 +647,7 @@ impl OpenCADStudio {
 // ── space ──
 // How the application handles `SpaceMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn update_space(&mut self, msg: SpaceMsg) -> Task<Message> {
         match msg {
             SpaceMsg::SplitModelViewport(horizontal) => {
@@ -779,7 +779,7 @@ impl OpenCADStudio {
 // ── snap ──
 // How the application handles `SnapMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_snap(&mut self, msg: SnapMsg) -> Task<Message> {
         match msg {
             SnapMsg::OverridePick(t) => {
@@ -887,7 +887,7 @@ impl OpenCADStudio {
 // ── polar_custom ──
 // How the application handles `PolarCustomMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_polar_custom(&mut self, msg: PolarCustomMsg) -> Task<Message> {
         match msg {
             PolarCustomMsg::Input(s) => {
@@ -918,7 +918,7 @@ impl OpenCADStudio {
 // ── grip ──
 // How the application handles `GripMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_grip(&mut self, msg: GripMsg) -> Task<Message> {
         match msg {
             GripMsg::DwellTick => {
@@ -976,7 +976,7 @@ impl OpenCADStudio {
 // ── selection ──
 // How the application handles `SelectionMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_selection(&mut self, msg: SelectionMsg) -> Task<Message> {
         match msg {
             SelectionMsg::FilterSelectAll => {
@@ -1082,7 +1082,7 @@ impl OpenCADStudio {
 // ── selection_edit ──
 // How the application handles `SelectionEditMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_selection_edit(&mut self, msg: SelectionEditMsg) -> Task<Message> {
         match msg {
             SelectionEditMsg::DeleteSelected => {
@@ -1203,7 +1203,7 @@ impl OpenCADStudio {
 // ── selection_cycle ──
 // How the application handles `SelectionCycleMsg`, the messages of `crate::ui::popup::cycle_popup`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// A selection click's list box picks live: the selection from before it
     /// opened comes back and `handle` is picked on top, as the click would
     /// have picked it. Other list boxes (a command's object pick, a table
@@ -1341,7 +1341,7 @@ impl OpenCADStudio {
 // ── select_similar_settings ──
 // How the application handles `SelectSimilarSettingsMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_select_similar_settings(&mut self, msg: SelectSimilarSettingsMsg) -> Task<Message> {
         match msg {
             SelectSimilarSettingsMsg::Toggle(bit) => {

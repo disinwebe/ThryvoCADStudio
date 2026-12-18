@@ -1,9 +1,9 @@
 //! Dock behaviour through the app: drags, hover, menus, and the real view.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 
-pub(super) fn fresh() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+pub(super) fn fresh() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     // These tests drive dock controls, not the hardware warning dialog.
     // Software snapshots intentionally have no scene GPU adapter.
@@ -47,7 +47,7 @@ fn with_stack(f: impl FnOnce() + Send + 'static) {
         .unwrap_or_else(|e| std::panic::resume_unwind(e));
 }
 
-fn dock_app() -> OpenCADStudio {
+fn dock_app() -> ThryvoCADStudio {
     let mut app = fresh();
     // Tests load the user's persisted config; reset the dock to a known
     // state so this stays hermetic.
@@ -65,7 +65,7 @@ fn dock_app() -> OpenCADStudio {
 }
 
 /// Where the current dock drag would land, if it has started.
-fn drag_target(app: &OpenCADStudio) -> Option<crate::ui::dock::DropTarget> {
+fn drag_target(app: &ThryvoCADStudio) -> Option<crate::ui::dock::DropTarget> {
     app.dock_ui.dock_drag
         .and_then(|d| d.movement())
         .and_then(|(_, _, target)| target)
@@ -74,7 +74,7 @@ fn drag_target(app: &OpenCADStudio) -> Option<crate::ui::dock::DropTarget> {
 /// Press `id`'s title bar at `from`, drag to `to`, and return the target
 /// shown just before release.
 fn drag_panel(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     id: crate::ui::dock::PanelId,
     from: iced::Point,
     to: iced::Point,
@@ -402,7 +402,7 @@ fn dock_float_resize_grows_the_panel() {
         260.0,
         300.0,
     ));
-    let resize = |app: &mut OpenCADStudio, edge: FloatEdge, from: (f32, f32), to: (f32, f32)| {
+    let resize = |app: &mut ThryvoCADStudio, edge: FloatEdge, from: (f32, f32), to: (f32, f32)| {
         let _ = app.on_dock(DockMsg::FloatResizeGrab(PanelId::BlockPalette, edge));
         let _ = app.on_dock(DockMsg::DragMove(iced::Point::new(from.0, from.1)));
         let _ = app.on_dock(DockMsg::DragMove(iced::Point::new(to.0, to.1)));
@@ -440,8 +440,8 @@ fn dock_and_window_changes_set_the_viewport_size_before_layout() {
     use crate::ui::dock::{DockMsg, PanelId};
     let mut app = dock_app();
     let i = app.active_tab;
-    let vp = |app: &OpenCADStudio| app.tabs[i].scene.selection.borrow().view.vp_size;
-    let room = |app: &OpenCADStudio| {
+    let vp = |app: &ThryvoCADStudio| app.tabs[i].scene.selection.borrow().view.vp_size;
+    let room = |app: &ThryvoCADStudio| {
         let (l, r) = app.dock_edge_insets();
         l + r
     };
@@ -653,7 +653,7 @@ fn floating_title_bar_without_docking_flips_at_the_screen_edge() {
 
 /// The screen x (in the window) of the model camera's target, measured
 /// against the current docked edges.
-fn target_screen_x(app: &OpenCADStudio, probe: glam::DVec3) -> f64 {
+fn target_screen_x(app: &ThryvoCADStudio, probe: glam::DVec3) -> f64 {
     let i = app.active_tab;
     let cam = app.tabs[i].scene.view_state.camera.borrow();
     let (left, right) = app.dock_edge_insets();
@@ -861,12 +861,12 @@ fn headless_renderer() -> iced::Renderer {
 const VIEW_SIZE: iced::Size = iced::Size::new(1600.0, 900.0);
 
 /// Centre of the first text `label` in the real view.
-fn find_in_view(app: &OpenCADStudio, label: &str) -> iced::Point {
+fn find_in_view(app: &ThryvoCADStudio, label: &str) -> iced::Point {
     try_find_in_view(app, label).unwrap_or_else(|| panic!("{label} not found"))
 }
 
 /// Centre of the first text `label` in the real view, if it is there.
-fn try_find_in_view(app: &OpenCADStudio, label: &str) -> Option<iced::Point> {
+fn try_find_in_view(app: &ThryvoCADStudio, label: &str) -> Option<iced::Point> {
     use iced_test::core::widget;
     use iced_test::runtime::user_interface::{Cache, UserInterface};
     use iced_test::Selector;
@@ -884,7 +884,7 @@ fn try_find_in_view(app: &OpenCADStudio, label: &str) -> Option<iced::Point> {
 
 /// Centre of the drawing tab named `name`: the lowest text `name` in the real
 /// view, the title bar showing the same name above it.
-fn find_tab_in_view(app: &OpenCADStudio, name: &str) -> iced::Point {
+fn find_tab_in_view(app: &ThryvoCADStudio, name: &str) -> iced::Point {
     use iced_test::core::widget;
     use iced_test::runtime::user_interface::{Cache, UserInterface};
     use iced_test::Selector;
@@ -906,7 +906,7 @@ fn find_tab_in_view(app: &OpenCADStudio, name: &str) -> iced::Point {
 /// `at`: feed `events` one at a time, and between events hand the
 /// published messages to the app and rebuild the view while keeping the
 /// widget-tree cache, as the runtime does.
-fn drive_view(app: &mut OpenCADStudio, at: iced::Point, events: &[iced::Event]) {
+fn drive_view(app: &mut ThryvoCADStudio, at: iced::Point, events: &[iced::Event]) {
     use iced_test::core::{mouse, shell, window};
     use iced_test::runtime::user_interface::{Cache, UserInterface};
     let mut renderer = headless_renderer();
@@ -1497,7 +1497,7 @@ fn orientation_parameter_batch_starts_from_actual_palette_rows() {
     });
 }
 
-pub(super) fn authoring_app() -> OpenCADStudio {
+pub(super) fn authoring_app() -> ThryvoCADStudio {
     use document::{
         entities::{Insert, Line},
         types::Vector3,
@@ -1788,7 +1788,7 @@ fn block_actions_lookup_palette_asks_for_the_parameter_before_the_table() {
         let _ = app.run_command_line("BPARAMETER LOOKUP 0,0");
         let i = app.active_tab;
         let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-        let placed = |app: &OpenCADStudio| {
+        let placed = |app: &ThryvoCADStudio| {
             crate::scene::block_lookup::parameters(&app.tabs[i].scene.session.document, definition)
                 .into_iter()
                 .map(|(handle, _)| handle)
@@ -2226,7 +2226,7 @@ fn authoring_palettes_unwired_move_action_does_not_start_a_command() {
 }
 
 /// Locate rotated category controls by their stable widget IDs.
-fn authoring_control(app: &OpenCADStudio, id: &'static str) -> iced::Point {
+fn authoring_control(app: &ThryvoCADStudio, id: &'static str) -> iced::Point {
     use iced_test::core::widget;
     use iced_test::runtime::user_interface::{Cache, UserInterface};
     use iced_test::Selector;
@@ -2247,7 +2247,7 @@ fn authoring_control(app: &OpenCADStudio, id: &'static str) -> iced::Point {
 #[test]
 fn block_edit_entry_dialog_answers_an_empty_name_when_ok_is_clicked() {
     use crate::app::ModalKind;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].scene.session.deselect_all();
@@ -2283,7 +2283,7 @@ fn block_edit_entry_dialog_answers_an_empty_name_when_ok_is_clicked() {
     assert!(app.tabs[tab].active_block_edit.is_none());
 }
 
-fn authoring_click(app: &mut OpenCADStudio, point: iced::Point) {
+fn authoring_click(app: &mut ThryvoCADStudio, point: iced::Point) {
     drive_view(
         app,
         point,
@@ -2425,7 +2425,7 @@ fn authoring_palettes_selected_page_survives_test_block_and_close_and_ignores_hi
 }
 
 /// Optional rendered evidence when reviewing palette layout changes.
-fn authoring_capture(app: &OpenCADStudio, name: &str) {
+fn authoring_capture(app: &ThryvoCADStudio, name: &str) {
     if std::env::var_os("OCS_AUTHORING_PALETTE_CAPTURES").is_none() {
         return;
     }
@@ -2670,7 +2670,7 @@ fn layer_tree_node_menu_items_act() {
     let mut renderer = headless_renderer();
     let mut cache = Cache::default();
     let mut step =
-        |app: &mut OpenCADStudio, at: iced::Point, events: &[iced::Event], find: Option<&str>| {
+        |app: &mut ThryvoCADStudio, at: iced::Point, events: &[iced::Event], find: Option<&str>| {
             let cursor = mouse::Cursor::Available(at);
             let mut found = None;
             for event in events {
@@ -2987,7 +2987,7 @@ fn the_docks_run_up_to_the_ribbon_beside_the_drawing_tabs() {
         // the docks are a tab bar taller than the drawing.
         assert!(!app.doc_tabs_ui.file_tabs_above_docks);
         // The viewport's height is measured whenever the view lays out.
-        let vp_h = |app: &OpenCADStudio| {
+        let vp_h = |app: &ThryvoCADStudio| {
             app.tabs[app.active_tab]
                 .scene
                 .selection
@@ -3099,7 +3099,7 @@ fn a_group_grip_lights_only_after_its_latest_hover_rests() {
 }
 
 /// Click on a strip icon: press and release without moving.
-fn click_icon(app: &mut OpenCADStudio, id: crate::ui::dock::PanelId) {
+fn click_icon(app: &mut ThryvoCADStudio, id: crate::ui::dock::PanelId) {
     let _ = app.on_dock(crate::ui::dock::DockMsg::IconPress(id));
     let _ = app.on_dock(crate::ui::dock::DockMsg::DragRelease);
 }
@@ -3215,7 +3215,7 @@ fn a_click_on_the_shown_icon_folds_the_edge_in_the_real_view() {
         let mut app = dock_app();
         let title = find_in_view(&app, "PROPERTIES");
         let at = iced::Point::new(crate::ui::dock::DOCK_STRIP_W / 2.0, title.y);
-        let click = |app: &mut OpenCADStudio| {
+        let click = |app: &mut ThryvoCADStudio| {
             let mut simulator = iced_test::Simulator::with_size(
                 iced::Settings::default(),
                 VIEW_SIZE,
@@ -3279,7 +3279,7 @@ use crate::ui::messages::ChromeMsg;
 /// Calc in a window of its own on a second screen to the right (physical
 /// `PALLET_WINDOW_AT`, scale 1.5).
 #[cfg(not(target_arch = "wasm32"))]
-fn app_with_pallet_window() -> (OpenCADStudio, iced::window::Id) {
+fn app_with_pallet_window() -> (ThryvoCADStudio, iced::window::Id) {
     use crate::ui::dock::PanelId;
     let mut app = dock_app();
     app.windows.main_window = Some(iced::window::Id::unique());
@@ -3303,7 +3303,7 @@ fn app_with_pallet_window() -> (OpenCADStudio, iced::window::Id) {
 
 /// Window `window` as the app knows it.
 #[cfg(not(target_arch = "wasm32"))]
-fn os_window(app: &OpenCADStudio, window: iced::window::Id) -> crate::app::tool_windows::OsWindow {
+fn os_window(app: &ThryvoCADStudio, window: iced::window::Id) -> crate::app::tool_windows::OsWindow {
     *app.windows.os_windows
         .iter()
         .find(|w| w.id == window)
@@ -3311,7 +3311,7 @@ fn os_window(app: &OpenCADStudio, window: iced::window::Id) -> crate::app::tool_
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn has_window(app: &OpenCADStudio, window: iced::window::Id) -> bool {
+fn has_window(app: &ThryvoCADStudio, window: iced::window::Id) -> bool {
     app.windows.os_windows.iter().any(|w| w.id == window)
 }
 
@@ -3334,7 +3334,7 @@ fn over_workspace(p: iced::Point) -> iced::Point {
 /// `to` (in its own space). Returns where it would land just before release.
 #[cfg(not(target_arch = "wasm32"))]
 fn drag_window_to(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     window: iced::window::Id,
     to: iced::Point,
 ) -> Option<crate::ui::dock::DropTarget> {
@@ -3347,7 +3347,7 @@ fn drag_window_to(
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn release_window(app: &mut OpenCADStudio, window: iced::window::Id) -> Task {
+fn release_window(app: &mut ThryvoCADStudio, window: iced::window::Id) -> Task {
     use crate::ui::dock::DockMsg;
     app.update_root(Message::Dock(DockMsg::WindowRelease(window)))
 }
@@ -3651,7 +3651,7 @@ fn a_pallet_windows_bar_floats_or_docks_it() {
 /// The pointer enters (`inside`) or leaves pallet window `window`, and the
 /// hover delay runs out: the update of that.
 #[cfg(not(target_arch = "wasm32"))]
-fn hover_settled(app: &mut OpenCADStudio, window: iced::window::Id, inside: bool) -> Task {
+fn hover_settled(app: &mut ThryvoCADStudio, window: iced::window::Id, inside: bool) -> Task {
     use crate::ui::dock::DockMsg;
     let _ = app.update_root(Message::Dock(DockMsg::WindowHover(window, inside)));
     let gen = os_window(app, window).fold_gen;
@@ -3670,7 +3670,7 @@ fn an_auto_hiding_pallet_window_folds_to_its_title_bar() {
     use crate::ui::dock::{DockMsg, PanelId};
     let (mut app, window) = app_with_pallet_window();
     let full = os_window(&app, window).placement;
-    let folded = |app: &OpenCADStudio| os_window(app, window).folded;
+    let folded = |app: &ThryvoCADStudio| os_window(app, window).folded;
     // Pinned: leaving changes nothing.
     let _ = hover_settled(&mut app, window, false);
     assert!(!folded(&app));
@@ -3772,7 +3772,7 @@ fn a_pallet_window_draws_its_title_bar_and_menu() {
 
 /// A dock app whose main window stands at (100, 50), Properties docked.
 #[cfg(not(target_arch = "wasm32"))]
-fn app_for_tear_out() -> (OpenCADStudio, iced::window::Id) {
+fn app_for_tear_out() -> (ThryvoCADStudio, iced::window::Id) {
     let mut app = dock_app();
     let main = iced::window::Id::unique();
     app.windows.main_window = Some(main);
@@ -3783,7 +3783,7 @@ fn app_for_tear_out() -> (OpenCADStudio, iced::window::Id) {
 /// Press Properties' title bar and drag it towards the right edge; the
 /// grab offset the drag holds it at.
 #[cfg(not(target_arch = "wasm32"))]
-fn drag_to_the_edge(app: &mut OpenCADStudio) -> iced::Vector {
+fn drag_to_the_edge(app: &mut ThryvoCADStudio) -> iced::Vector {
     use crate::ui::dock::{DockDrag, DockMsg, PanelId};
     let _ = app.update_root(Message::Dock(DockMsg::DockGrab(PanelId::Properties)));
     assert_eq!(
@@ -3803,7 +3803,7 @@ fn drag_to_the_edge(app: &mut OpenCADStudio) -> iced::Vector {
 /// Properties torn out of the main window (pointer at (1700, 300) in it).
 #[cfg(not(target_arch = "wasm32"))]
 fn torn_out() -> (
-    OpenCADStudio,
+    ThryvoCADStudio,
     iced::window::Id,
     iced::window::Id,
     iced::Vector,
@@ -3824,7 +3824,7 @@ fn pointer(window: iced::window::Id, x: f32, y: f32) -> Message {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn torn_window(app: &OpenCADStudio) -> Option<iced::window::Id> {
+fn torn_window(app: &ThryvoCADStudio) -> Option<iced::window::Id> {
     app.windows.os_windows
         .iter()
         .find(|w| {
@@ -3861,7 +3861,7 @@ fn a_pallet_dragged_past_the_main_windows_edge_tears_out_at_once() {
         "the main window still feeds it"
     );
     let s = crate::ui::icons::scale_factor();
-    let placement = |app: &OpenCADStudio| {
+    let placement = |app: &ThryvoCADStudio| {
         let p = os_window(app, window).placement;
         (p.x, p.y)
     };
@@ -4004,7 +4004,7 @@ fn a_tear_out_that_never_released_leaves_nothing_behind() {
 
 /// Quick Calc's window as the system's move loop moves it (Windows).
 #[cfg(not(target_arch = "wasm32"))]
-fn system_moving(app: &mut OpenCADStudio, window: iced::window::Id) {
+fn system_moving(app: &mut ThryvoCADStudio, window: iced::window::Id) {
     use crate::ui::dock::{DockDrag, DragSource, PanelId};
     app.windows.main_window_at = Some(iced::Point::ORIGIN);
     app.dock_ui.dock_drag = Some(DockDrag::Move {

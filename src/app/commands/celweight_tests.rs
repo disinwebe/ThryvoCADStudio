@@ -1,14 +1,14 @@
 //! SETVAR CELWEIGHT: the lineweight new objects get.
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
-fn celweight(app: &OpenCADStudio) -> i16 {
+fn celweight(app: &ThryvoCADStudio) -> i16 {
     app.tabs[app.active_tab]
         .scene
         .session

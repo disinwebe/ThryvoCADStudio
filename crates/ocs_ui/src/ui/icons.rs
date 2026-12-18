@@ -477,13 +477,22 @@ fn logo_letters() -> &'static [u8] {
     static LETTERS: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
     LETTERS.get_or_init(|| {
         let source = std::str::from_utf8(LOGO).expect("logo.svg is UTF-8");
+        // ThryvoCAD: the mark's faces use gradients, so keep the <defs>.
+        let defs = source
+            .find("<defs>")
+            .and_then(|start| {
+                source[start..]
+                    .find("</defs>")
+                    .map(|end| &source[start..start + end + "</defs>".len()])
+            })
+            .unwrap_or("");
         let paths: String = source
             .split("<path")
             .skip(1)
             .map(|rest| format!("<path{}/>", &rest[..rest.find("/>").unwrap_or(rest.len())]))
             .collect();
         format!(
-            r#"<svg width="724" height="292" viewBox="110 192 724 292" fill="none" xmlns="http://www.w3.org/2000/svg">{paths}</svg>"#
+            r#"<svg width="608" height="788" viewBox="208 80 608 788" fill="none" xmlns="http://www.w3.org/2000/svg">{defs}{paths}</svg>"#
         )
         .into_bytes()
     })

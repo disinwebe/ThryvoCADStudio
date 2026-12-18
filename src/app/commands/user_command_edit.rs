@@ -4,13 +4,13 @@
 use iced::Task;
 
 use super::user_commands::NameOwner;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::user_commands::{find, valid_name, UserCommand};
 use crate::ui::user_icons;
 use crate::ui::window::user_command_editor::{Msg, State};
 use crate::ui::window::user_command_import::Msg as ReviewMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// What else answers to `name`, to tell the user; `None` when nothing
     /// does.
     pub(in crate::app) fn taken_name_note(&self, name: &str) -> Option<String> {
@@ -301,8 +301,8 @@ mod tests {
     use iced::widget::text_editor::{Action, Edit};
 
     /// The window open on the user's commands, with a new one.
-    fn editing() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn editing() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app.ribbon.set_user_commands(Vec::new());
         let _ = app.update(Message::Ribbon(RibbonMsg::CustomizeOpen));
@@ -311,15 +311,15 @@ mod tests {
         app
     }
 
-    fn edit(app: &mut OpenCADStudio, msg: Msg) {
+    fn edit(app: &mut ThryvoCADStudio, msg: Msg) {
         let _ = app.update(Message::RibbonCustomize(WindowMsg::Own(msg)));
     }
 
-    fn state(app: &OpenCADStudio) -> &State {
+    fn state(app: &ThryvoCADStudio) -> &State {
         &app.menus.ribbon_customize.as_ref().unwrap().own
     }
 
-    fn type_sequence(app: &mut OpenCADStudio, text: &str) {
+    fn type_sequence(app: &mut ThryvoCADStudio, text: &str) {
         edit(
             app,
             Msg::Sequence(Action::Edit(Edit::Paste(std::sync::Arc::new(
@@ -432,7 +432,7 @@ mod tests {
     #[test]
     fn a_picture_is_taken_and_dropped() {
         let mut app = editing();
-        let icon = |app: &OpenCADStudio| app.ribbon.user_commands()[0].icon.clone();
+        let icon = |app: &ThryvoCADStudio| app.ribbon.user_commands()[0].icon.clone();
         edit(&mut app, Msg::Picked(Some(Ok(svg(16)))));
         let first = icon(&app).unwrap();
         assert_eq!(user_icons::bytes(&first), Some(svg(16)));
@@ -510,7 +510,7 @@ mod tests {
     #[test]
     fn the_window_keeps_its_shape() {
         let mut app = editing();
-        let find = |app: &OpenCADStudio, size, label: &str| {
+        let find = |app: &ThryvoCADStudio, size, label: &str| {
             iced_test::Simulator::with_size(iced::Settings::default(), size, app.view_main())
                 .find(label.to_string())
                 .unwrap_or_else(|_| panic!("{label} not found"))
@@ -532,7 +532,7 @@ mod tests {
                 find(&app, size, label);
             }
         }
-        let bottom = |app: &OpenCADStudio, id: &'static str| {
+        let bottom = |app: &ThryvoCADStudio, id: &'static str| {
             iced_test::Simulator::with_size(iced::Settings::default(), big, app.view_main())
                 .find(iced::widget::Id::new(id))
                 .unwrap_or_else(|_| panic!("{id} not found"))
@@ -547,7 +547,7 @@ mod tests {
         assert!((list + 4.0 - sequence).abs() < 1.0, "{list} {sequence}");
         // The line for a name that cannot be used takes room only when it
         // says something.
-        let y = |app: &OpenCADStudio, label| find(app, big, label).y;
+        let y = |app: &ThryvoCADStudio, label| find(app, big, label).y;
         let name_gap = y(&app, "Tooltip") - y(&app, "Name");
         edit(&mut app, Msg::Name("LINE".into()));
         let error = state(&app).name_error.clone().expect("LINE is taken");

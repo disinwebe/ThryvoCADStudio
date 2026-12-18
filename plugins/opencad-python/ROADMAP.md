@@ -1,4 +1,4 @@
-# Open CAD Studio — Python Scripting & AutoLISP Migration Plan
+# ThryvoCAD Studio — Python Scripting & AutoLISP Migration Plan
 
 **Status:** Phase 1 is done and host-verified, and the general document model that
 followed (entities, drawing tables, block contents and the command runner) is described in
@@ -6,14 +6,14 @@ followed (entities, drawing tables, block contents and the command runner) is de
 translator) is a separate project that is not part of this repository. This file is kept as
 the original planning document and Phase 1 build log.
 
-**Author:** Open CAD Studio contributors
+**Author:** ThryvoCAD Studio contributors
 **Date:** September 2026
 
-This document plans embedded Python scripting for Open CAD Studio as an
+This document plans embedded Python scripting for ThryvoCAD Studio as an
 **external plugin** (not a host change), followed by a best-effort AutoLISP →
 Python transpiler built on top of it. It supersedes the host-embedded design
 sketched in an earlier draft of this document: scripting fits OCS's existing
-plugin model better than it fits inside the host. OpenCADStudio's
+plugin model better than it fits inside the host. ThryvoCADStudio's
 `docs/plugin-architecture.md` explicitly lists "sandboxed scripting
 (Python/Lua)" as a non-goal of the external-plugin *system* itself — this
 plan doesn't touch that system, it just builds a plugin that happens to
@@ -39,7 +39,7 @@ out-of-process runner boundary.
 
 ### 1.1 — Scaffold
 
-- [x] New repo from OpenCADStudio's `docs/plugin-template/`; `plugin.toml`
+- [x] New repo from ThryvoCADStudio's `docs/plugin-template/`; `plugin.toml`
       + `Cargo.toml` pinning `ocs_plugin_api` (`host` feature) and matching the
       target host's `acadrust_source` / `rustc_version` (see Risks). Scaffolded
       locally at `~/Documents/MacApps/opencad-python` (this repo — no remote
@@ -135,7 +135,7 @@ out-of-process runner boundary.
       - **Testing pitfall worth remembering**: `--mcp` doesn't run headless —
         it's a thin JSON-RPC client that reuses any already-running OCS
         instance it finds under `$HOME/Library/Application Support/
-        OpenCADStudio/automation` (`descriptors()` in
+        ThryvoCADStudio/automation` (`descriptors()` in
         `crates/ocs_mcp/src/mcp_intent.rs`), spawning
         a fresh one only if none exists. First test run silently talked to
         the *user's own already-running production app* (which obviously had
@@ -168,7 +168,7 @@ out-of-process runner boundary.
       `run_command_line` + `drive_headless_task` — the exact machinery
       `--serve`/`--mcp` automation's `"run"` op already uses — via a new
       `PluginRequest::RunCommand` and one match arm in
-      `handle_plugin_request`. Full detail: OpenCADStudio's
+      `handle_plugin_request`. Full detail: ThryvoCADStudio's
       `docs/plugin-architecture.md`'s `HostApi` table, and this plugin's own
       `PLUGIN.md`.
       - **Found and fixed a real deadlock along the way**: the naive version
@@ -286,10 +286,10 @@ out-of-process runner boundary.
 ### 1.6 — Distribution
 
 - [ ] Publish binaries per platform on GitHub Releases (matches every other
-      plugin's release shape already documented in OpenCADStudio's
+      plugin's release shape already documented in ThryvoCADStudio's
       `plugin-architecture.md`).
 - [ ] Manual repo link works immediately (`owner/repo`, no OCS PR needed);
-      listing in OpenCADStudio's curated `plugins/registry.json` is a
+      listing in ThryvoCADStudio's curated `plugins/registry.json` is a
       separate, optional later step once the plugin is stable.
 
 **Risk to track continuously:** a plugin must match the host's exact
@@ -372,7 +372,7 @@ them).
       aren't compiled artifacts and can tolerate softer compatibility breaks?
 - [ ] Whether scripts should ever be able to register permanent ribbon tools
       (leaning: no — keep that exclusive to compiled plugins, per
-      OpenCADStudio's `plugin-architecture.md`'s "one package, one entry
+      ThryvoCADStudio's `plugin-architecture.md`'s "one package, one entry
       point" goal).
 
 ---
@@ -381,10 +381,10 @@ them).
 
 | Piece | Location |
 |-------|----------|
-| Existing plugin architecture (non-goal note) | OpenCADStudio's `docs/plugin-architecture.md` |
-| Plugin host API this plugin wraps | OpenCADStudio's `crates/ocs_plugin_api` (`HostApi` trait) |
-| Plugin scaffold this was started from | OpenCADStudio's `docs/plugin-template/` |
-| Existing automation/headless surface | OpenCADStudio's `src/app/control/transport.rs` |
+| Existing plugin architecture (non-goal note) | ThryvoCADStudio's `docs/plugin-architecture.md` |
+| Plugin host API this plugin wraps | ThryvoCADStudio's `crates/ocs_plugin_api` (`HostApi` trait) |
+| Plugin scaffold this was started from | ThryvoCADStudio's `docs/plugin-template/` |
+| Existing automation/headless surface | ThryvoCADStudio's `src/app/control/transport.rs` |
 | RustPython | https://github.com/RustPython/RustPython |
 | AutoLISP corpus — Lee Mac | https://lee-mac.com/ |
 | AutoLISP corpus — Whole-Spec catalog (157 routines) | https://whole-spec.com/en/cad-tips/lisp-catalog/ |

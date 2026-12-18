@@ -3,7 +3,7 @@ use super::*;
 // RED: `|v0| Message::Layer(LayerMsg::ToggleVisible(v0))` currently carries a panel-row `usize`;
 // these tests pass a layer `String` name and fail to compile until the
 // #22 migration lands.
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::window::layers::LayerSortCol;
 use crate::ui::window::shortcuts::ShortcutMsg;
 use crate::ui::window::layers::LayerMsg;
@@ -126,7 +126,7 @@ fn ribbon_layer_color_changes_only_named_layer_and_supports_undo() {
     );
 }
 
-fn rename_layer(app: &mut OpenCADStudio, old_name: &str, new_name: &str) {
+fn rename_layer(app: &mut ThryvoCADStudio, old_name: &str, new_name: &str) {
     let i = app.active_tab;
     assert!(
         app.tabs[i]
@@ -141,8 +141,8 @@ fn rename_layer(app: &mut OpenCADStudio, old_name: &str, new_name: &str) {
     let _ = app.on_layer_rename_commit();
 }
 
-fn app_with_zulu_alpha() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_zulu_alpha() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.on_layer_new();
     let first = app.tabs[app.active_tab].layers.edit_buf.clone();
@@ -343,7 +343,7 @@ fn layer_color_picker_toggle_follows_name_across_resort() {
 fn shift_select_skips_filtered_out_rows() {
     // #50: rows hidden by the live filter must not join a shift-range.
     // Sorted panel: A1(0), B9(1), C1(2); filter "1" hides B9.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     for new in ["C1", "B9", "A1"] {
         let _ = app.on_layer_new();
@@ -388,7 +388,7 @@ fn layer_toggle_visible_unknown_name_is_noop() {
     assert_eq!(before, after, "unknown name must change nothing");
 }
 
-fn panel_transparency(app: &OpenCADStudio, name: &str) -> i32 {
+fn panel_transparency(app: &ThryvoCADStudio, name: &str) -> i32 {
     app.tabs[app.active_tab]
         .layers
         .layers
@@ -402,7 +402,7 @@ fn panel_transparency(app: &OpenCADStudio, name: &str) -> i32 {
 fn layer_transparency_edit_is_one_undo_step_on_enter() {
     // #43 / #2610: typing fills the field only; Enter applies it as one
     // undo step, however many keys were typed.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.finish_pending_history(i);
@@ -437,7 +437,7 @@ fn layer_transparency_edit_is_one_undo_step_on_enter() {
 
 #[test]
 fn layer_transparency_out_of_range_says_so_and_keeps_the_value() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.finish_pending_history(i);
@@ -528,14 +528,14 @@ fn ctrl_click_on_a_layer_name_extends_the_selection() {
     assert!(selected.contains(&"ALPHA".to_string()) && selected.contains(&"ZULU".to_string()));
 }
 
-fn selected(app: &OpenCADStudio) -> Vec<String> {
+fn selected(app: &ThryvoCADStudio) -> Vec<String> {
     let mut names = app.tabs[app.active_tab].layers.selected_names();
     names.sort();
     names
 }
 
 /// The messages a click on `label` sends from the Layer manager as drawn.
-fn layer_panel_click(app: &OpenCADStudio, label: &str) -> Vec<Message> {
+fn layer_panel_click(app: &ThryvoCADStudio, label: &str) -> Vec<Message> {
     let _one = crate::headless_ui_lock();
     let view = app.tabs[app.active_tab].layers.view_panel(
         130.0,
@@ -739,7 +739,7 @@ fn a_new_layer_can_start_frozen_in_every_viewport() {
     );
 }
 
-fn row(app: &OpenCADStudio, name: &str) -> crate::ui::window::layers::Layer {
+fn row(app: &ThryvoCADStudio, name: &str) -> crate::ui::window::layers::Layer {
     app.tabs[app.active_tab]
         .layers
         .layers
@@ -791,7 +791,7 @@ fn layer_object_counts_follow_the_drawing() {
     );
 }
 
-fn shown(app: &OpenCADStudio) -> Vec<String> {
+fn shown(app: &ThryvoCADStudio) -> Vec<String> {
     let panel = &app.tabs[app.active_tab].layers;
     let mut names: Vec<String> = panel
         .visible_indices()
@@ -863,7 +863,7 @@ fn layer_filters_in_the_drawing_nested_saved_from_search() {
     app.dock_open_at_default(crate::ui::dock::PanelId::Layers);
     app.finish_pending_history(i);
     let _ = app.run_command_line("LAYERFILTER NEW LETTERS A*,Z*");
-    let stored = |app: &OpenCADStudio| {
+    let stored = |app: &ThryvoCADStudio| {
         crate::app::layer_filter_store::stored_layer_filters(
             &app.tabs[app.active_tab].scene.session.document,
         )
@@ -987,7 +987,7 @@ fn groups_from_menu_and_drop_node_eye_and_purge() {
     app.panels_shown.show_layers = true;
     app.dock_open_at_default(crate::ui::dock::PanelId::Layers);
     let _ = app.run_command_line("LAYERGROUP NEW WALLS ZULU");
-    let members = |app: &OpenCADStudio| app.tabs[app.active_tab].layers.groups[0].1.clone();
+    let members = |app: &ThryvoCADStudio| app.tabs[app.active_tab].layers.groups[0].1.clone();
     // ALPHA in by the menu, out again by its tick.
     let _ = app.update(Message::Layer(LayerMsg::Menu(
         "ALPHA".into(),
@@ -1121,7 +1121,7 @@ fn layer_filter_from_the_editor_and_the_node_menu() {
         .iter()
         .any(|p| p.field == "frozen"));
     // Or: not frozen and named A* or Z*.
-    let edit = |app: &mut OpenCADStudio, row, e| {
+    let edit = |app: &mut ThryvoCADStudio, row, e| {
         let _ = app.update(Message::FilterDialog(FilterMsg::Edit(row, e)));
     };
     edit(
@@ -1363,7 +1363,7 @@ fn plot_toggle_keeps_the_row_order_like_the_other_toggles() {
     let mut app = app_with_zulu_alpha();
     let i = app.active_tab;
     let _ = app.update(Message::Layer(LayerMsg::Sort(LayerSortCol::Plot)));
-    let order = |app: &OpenCADStudio| -> Vec<String> {
+    let order = |app: &ThryvoCADStudio| -> Vec<String> {
         app.tabs[i]
             .layers
             .layers

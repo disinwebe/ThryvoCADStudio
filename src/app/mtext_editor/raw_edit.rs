@@ -61,7 +61,7 @@ impl MTextEditorState {
     }
 }
 
-impl crate::app::OpenCADStudio {
+impl crate::app::ThryvoCADStudio {
     /// The edited MTEXT hosts native FIELDs the editor could not locate.
     /// For a table cell only that cell counts: a field in another cell of
     /// the table leaves this one editable.
@@ -556,7 +556,7 @@ fn only_format_changed(kind: MTextFmt, before: &SpanProperties, after: &SpanProp
     normalized == *before
 }
 
-impl crate::app::OpenCADStudio {
+impl crate::app::ThryvoCADStudio {
     /// B, I, U, overline or S on the selection: on everywhere unless every
     /// character already has it, then off. Only the selection changes, and
     /// only in that one property; anything else refuses the toggle.
@@ -673,28 +673,28 @@ impl crate::app::OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use crate::ui::messages::MTextMsg;
     use glam::DVec3;
 
-    fn app(raw: &str) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app(raw: &str) -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.tabs
             .push(crate::app::tab_document::DocumentTab::new_drawing(1));
         app.active_tab = 1;
         app.open_mtext_editor(DVec3::ZERO, None, raw, 2.5, None);
         app
     }
-    fn raw(app: &OpenCADStudio) -> String {
+    fn raw(app: &ThryvoCADStudio) -> String {
         app.mtext_editor.as_ref().unwrap().content.text()
     }
-    fn caret(app: &mut OpenCADStudio, at: usize) {
+    fn caret(app: &mut ThryvoCADStudio, at: usize) {
         let ed = app.mtext_editor.as_mut().unwrap();
         ed.caret = at;
         ed.sel = Some((at, at));
         ed.sel_anchor = at;
     }
-    fn select(app: &mut OpenCADStudio, a: usize, b: usize) {
+    fn select(app: &mut ThryvoCADStudio, a: usize, b: usize) {
         let ed = app.mtext_editor.as_mut().unwrap();
         ed.sel = Some((a, b));
         ed.sel_anchor = a;
@@ -793,13 +793,13 @@ mod tests {
         assert_eq!(raw(&app), before);
     }
 
-    fn fmt(app: &mut OpenCADStudio, kind: crate::app::mtext_editor::MTextFmt) {
+    fn fmt(app: &mut ThryvoCADStudio, kind: crate::app::mtext_editor::MTextFmt) {
         app.mtext_apply_fmt(kind);
     }
-    fn cells(app: &OpenCADStudio) -> Vec<super::Cell> {
+    fn cells(app: &ThryvoCADStudio) -> Vec<super::Cell> {
         super::doc_to_cells(&app.mtext_editor.as_ref().unwrap().doc)
     }
-    fn props(app: &OpenCADStudio, n: usize) -> document::entities::mtext_format::SpanProperties {
+    fn props(app: &ThryvoCADStudio, n: usize) -> document::entities::mtext_format::SpanProperties {
         match &cells(app)[n] {
             super::Cell::Char(_, p) => p.clone(),
             _ => panic!("char"),
@@ -953,7 +953,7 @@ mod tests {
         }
     }
 
-    fn state(app: &OpenCADStudio, kind: crate::app::mtext_editor::MTextFmt) -> super::FormatState {
+    fn state(app: &ThryvoCADStudio, kind: crate::app::mtext_editor::MTextFmt) -> super::FormatState {
         app.mtext_editor.as_ref().unwrap().format_state(kind)
     }
 

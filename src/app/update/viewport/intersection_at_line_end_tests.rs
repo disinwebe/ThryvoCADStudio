@@ -2,7 +2,7 @@
 //! Intersection at every zoom, both while the cursor moves and once it rests.
 
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::snap::SnapType;
 use crate::ui::messages::ViewportMsg;
 use glam::DVec3;
@@ -17,8 +17,8 @@ const STEM_END: DVec3 = DVec3::new(157.54754873438347, 132.08415947461552, 0.0);
 
 /// The T junction seen `height` units tall around the stem's end, LINE waiting
 /// for its next point, and only Intersection on.
-fn t_junction(height: f64) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn t_junction(height: f64) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     for (a, b) in [
@@ -41,7 +41,7 @@ fn t_junction(height: f64) -> OpenCADStudio {
     app
 }
 
-fn screen(app: &OpenCADStudio, point: DVec3) -> Point {
+fn screen(app: &ThryvoCADStudio, point: DVec3) -> Point {
     let p = app.tabs[app.active_tab]
         .scene
         .view_state
@@ -53,7 +53,7 @@ fn screen(app: &OpenCADStudio, point: DVec3) -> Point {
 }
 
 /// The snap shown while the cursor moves onto `point`, then once it rests.
-fn moving_then_resting(app: &mut OpenCADStudio, point: DVec3) -> [Option<(SnapType, DVec3)>; 2] {
+fn moving_then_resting(app: &mut ThryvoCADStudio, point: DVec3) -> [Option<(SnapType, DVec3)>; 2] {
     let i = app.active_tab;
     let long_ago = Instant::now() - Duration::from_secs(1);
     let at = screen(app, point);

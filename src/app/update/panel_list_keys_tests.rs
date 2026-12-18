@@ -2,7 +2,7 @@
 //! Manager, Geometry Cleanup, the Traverse Editor and the Design Center after
 //! a click in them.
 
-use crate::app::{ArrowKey, Message, OpenCADStudio};
+use crate::app::{ArrowKey, Message, ThryvoCADStudio};
 use crate::modules::civil::traverse::{Cell, Row, Side};
 use crate::ui::dock::{Chrome, PanelId};
 use crate::ui::list_keys::ListView;
@@ -23,8 +23,8 @@ use iced::widget::text_input;
 
 type Field = text_input::State<<iced::Renderer as iced::advanced::text::Renderer>::Paragraph>;
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -42,7 +42,7 @@ fn arrow(direction: ArrowKey) -> Message {
 /// Sends `message` and what its tasks give back. `field` is a text field of
 /// the window, for the questions the app asks its widgets.
 fn send_with(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     message: Message,
     field: &mut Option<(iced::widget::Id, Field)>,
 ) {
@@ -51,7 +51,7 @@ fn send_with(
     run(app, task, field);
 
     fn run(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         task: iced::Task<Message>,
         field: &mut Option<(iced::widget::Id, Field)>,
     ) {
@@ -76,11 +76,11 @@ fn send_with(
     }
 }
 
-fn send(app: &mut OpenCADStudio, message: Message) {
+fn send(app: &mut ThryvoCADStudio, message: Message) {
     send_with(app, message, &mut None);
 }
 
-fn press(app: &mut OpenCADStudio, direction: ArrowKey, times: usize) {
+fn press(app: &mut ThryvoCADStudio, direction: ArrowKey, times: usize) {
     for _ in 0..times {
         send(app, arrow(direction));
     }
@@ -110,13 +110,13 @@ fn clicked(view: iced::Element<'_, Message>, label: &str) -> Vec<Message> {
 
 /// A set with the subset `Walls` (sheets `01`, `02`) and the sheet `03`, not
 /// saved, in the open palette; the ids in the order shown.
-fn sheet_app() -> (OpenCADStudio, [String; 5]) {
+fn sheet_app() -> (ThryvoCADStudio, [String; 5]) {
     let mut app = new_app();
     let ids = open_sheets(&mut app);
     (app, ids)
 }
 
-fn open_sheets(app: &mut OpenCADStudio) -> [String; 5] {
+fn open_sheets(app: &mut ThryvoCADStudio) -> [String; 5] {
     let mut db = SheetSetDatabase::new("House", "");
     let set = db.sheet_set().id().to_string();
     let walls = db.add_subset(&set, "Walls", "").unwrap();
@@ -129,11 +129,11 @@ fn open_sheets(app: &mut OpenCADStudio) -> [String; 5] {
     [set, walls, one, two, three]
 }
 
-fn sheet_msg(app: &mut OpenCADStudio, message: SheetSetMsg) {
+fn sheet_msg(app: &mut ThryvoCADStudio, message: SheetSetMsg) {
     send(app, Message::SheetSet(message));
 }
 
-fn sheet(app: &OpenCADStudio) -> Option<&str> {
+fn sheet(app: &ThryvoCADStudio) -> Option<&str> {
     app.sheet_sets.sheet_set.selected.as_deref()
 }
 
@@ -192,7 +192,7 @@ fn the_sheet_tree_scrolls_to_the_row_reached() {
         ..at_top(120.0)
     };
     sheet_msg(&mut app, SheetSetMsg::ListScrolled(view));
-    let offset = |app: &OpenCADStudio| app.sheet_sets.sheet_set.list_keys.view.unwrap().offset;
+    let offset = |app: &ThryvoCADStudio| app.sheet_sets.sheet_set.list_keys.view.unwrap().offset;
     press(&mut app, ArrowKey::Down, 1);
     assert_eq!(offset(&app), 0.0, "the subset is in view");
     press(&mut app, ArrowKey::Down, 1);
@@ -218,13 +218,13 @@ fn a_click_on_a_sheet_gives_the_tree_the_keys() {
 
 /// A drawing with the point clouds `North` and `South`, whose files are not
 /// read (no scans), and the open palette; their keys.
-fn cloud_app() -> (OpenCADStudio, [String; 2]) {
+fn cloud_app() -> (ThryvoCADStudio, [String; 2]) {
     let mut app = new_app();
     let keys = open_clouds(&mut app);
     (app, keys)
 }
 
-fn open_clouds(app: &mut OpenCADStudio) -> [String; 2] {
+fn open_clouds(app: &mut ThryvoCADStudio) -> [String; 2] {
     let keys = ["North", "South"].map(|name| {
         let data = PointCloudExData {
             class_version: 1,
@@ -270,11 +270,11 @@ fn open_clouds(app: &mut OpenCADStudio) -> [String; 2] {
     keys
 }
 
-fn cloud_msg(app: &mut OpenCADStudio, message: PcManagerMsg) {
+fn cloud_msg(app: &mut ThryvoCADStudio, message: PcManagerMsg) {
     send(app, Message::PcManager(message));
 }
 
-fn cloud(app: &OpenCADStudio) -> Option<&str> {
+fn cloud(app: &ThryvoCADStudio) -> Option<&str> {
     app.palettes.pc_manager.selected.as_deref()
 }
 
@@ -352,13 +352,13 @@ fn a_click_on_a_cloud_gives_the_tree_the_keys() {
 /// A drawing with `walls` walls, each with a line past it and a line short
 /// of it, scanned in the open palette; the lines. The tree lists all the
 /// overshoots and then all the undershoots, the scan does not.
-fn cleanup_app(walls: usize) -> OpenCADStudio {
+fn cleanup_app(walls: usize) -> ThryvoCADStudio {
     let mut app = new_app();
     open_cleanup(&mut app, walls);
     app
 }
 
-fn open_cleanup(app: &mut OpenCADStudio, walls: usize) {
+fn open_cleanup(app: &mut ThryvoCADStudio, walls: usize) {
     let i = app.active_tab;
     let mut handles = Vec::new();
     for n in 0..walls {
@@ -383,16 +383,16 @@ fn open_cleanup(app: &mut OpenCADStudio, walls: usize) {
     let _ = app.dispatch_command(&format!("_GEOMETRYCLEANUPSCAN {}", list.join(",")));
 }
 
-fn cleanup_msg(app: &mut OpenCADStudio, message: GeometryCleanupMsg) {
+fn cleanup_msg(app: &mut ThryvoCADStudio, message: GeometryCleanupMsg) {
     send(app, Message::GeometryCleanup(message));
 }
 
-fn error_rows(app: &OpenCADStudio) -> Vec<usize> {
+fn error_rows(app: &ThryvoCADStudio) -> Vec<usize> {
     let palette = &app.palettes.geometry_cleanup;
     geometry_cleanup::rows(palette, palette.scan.as_ref().unwrap())
 }
 
-fn picked(app: &OpenCADStudio) -> Option<usize> {
+fn picked(app: &ThryvoCADStudio) -> Option<usize> {
     app.palettes.geometry_cleanup.picked
 }
 
@@ -502,13 +502,13 @@ fn a_click_on_an_error_gives_the_list_the_keys() {
 // ── Traverse Editor ─────────────────────────────────────────────────────────
 
 /// The open editor with a start point, three lines and the empty last row.
-fn traverse_app() -> OpenCADStudio {
+fn traverse_app() -> ThryvoCADStudio {
     let mut app = new_app();
     open_traverse(&mut app);
     app
 }
 
-fn open_traverse(app: &mut OpenCADStudio) {
+fn open_traverse(app: &mut ThryvoCADStudio) {
     app.open_traverse_editor();
     let line = |angle: &str| Row {
         side: Side::Line,
@@ -530,11 +530,11 @@ fn open_traverse(app: &mut OpenCADStudio) {
     assert_eq!(app.palettes.traverse.rows.len(), 5);
 }
 
-fn traverse_msg(app: &mut OpenCADStudio, message: TraverseMsg) {
+fn traverse_msg(app: &mut ThryvoCADStudio, message: TraverseMsg) {
     send(app, Message::Traverse(message));
 }
 
-fn traverse_row(app: &OpenCADStudio) -> usize {
+fn traverse_row(app: &ThryvoCADStudio) -> usize {
     app.palettes.traverse.selected
 }
 
@@ -556,7 +556,7 @@ fn the_traverse_rows_step_and_stop_at_the_ends() {
 fn a_traverse_step_zooms_to_the_row_as_a_click_does() {
     let mut app = traverse_app();
     traverse_msg(&mut app, TraverseMsg::Zoom(ZoomMode::CurrentRow));
-    let camera = |app: &OpenCADStudio| {
+    let camera = |app: &ThryvoCADStudio| {
         let camera = app.tabs[app.active_tab].scene.view_state.camera.borrow();
         (camera.target, camera.distance)
     };
@@ -600,7 +600,7 @@ fn the_traverse_rows_scroll_to_the_row_reached() {
         ..at_top(120.0)
     };
     traverse_msg(&mut app, TraverseMsg::RowsScrolled(30.0, view));
-    let offset = |app: &OpenCADStudio| app.palettes.traverse.list_keys.view.unwrap().offset;
+    let offset = |app: &ThryvoCADStudio| app.palettes.traverse.list_keys.view.unwrap().offset;
     press(&mut app, ArrowKey::Down, 1);
     assert_eq!(offset(&app), 0.0);
     press(&mut app, ArrowKey::Down, 1);
@@ -649,7 +649,7 @@ fn two_rows_of(rows: usize) -> ListView {
 }
 
 /// The panel open with three open drawings, the last one picked.
-fn with_design_center() -> OpenCADStudio {
+fn with_design_center() -> ThryvoCADStudio {
     let mut app = new_app();
     let _ = app.update(Message::Tab(TabMsg::New));
     let _ = app.update(Message::Tab(TabMsg::New));
@@ -658,11 +658,11 @@ fn with_design_center() -> OpenCADStudio {
     app
 }
 
-fn center(app: &OpenCADStudio) -> &design_center::State {
+fn center(app: &ThryvoCADStudio) -> &design_center::State {
     app.dialogs.design_center.as_ref().unwrap()
 }
 
-fn center_msg(app: &mut OpenCADStudio, msg: DesignCenterMsg) {
+fn center_msg(app: &mut ThryvoCADStudio, msg: DesignCenterMsg) {
     let _ = app.update(Message::DesignCenter(msg));
 }
 
@@ -749,7 +749,7 @@ fn design_center_lists_scroll_each_to_its_own_row() {
         &mut app,
         DesignCenterMsg::KindListScrolled(two_rows_of(kinds)),
     );
-    let offsets = |app: &OpenCADStudio| {
+    let offsets = |app: &ThryvoCADStudio| {
         (
             center(app).source_keys.view.unwrap().offset,
             center(app).kind_keys.view.unwrap().offset,
@@ -805,7 +805,7 @@ fn the_arrows_work_in_the_design_centers_own_window() {
 // ── All ─────────────────────────────────────────────────────────────────────
 
 /// Opens the Layer manager on the layers `0` and `WALLS`.
-fn open_layers(app: &mut OpenCADStudio) {
+fn open_layers(app: &mut ThryvoCADStudio) {
     let walls = document::tables::Layer::new("WALLS");
     let i = app.active_tab;
     let document = &mut app.tabs[i].scene.session.document;
@@ -815,7 +815,7 @@ fn open_layers(app: &mut OpenCADStudio) {
 }
 
 /// Opens the Files palette on the new folder `dir` with two drawings.
-fn open_files(app: &mut OpenCADStudio, dir: &std::path::Path) {
+fn open_files(app: &mut ThryvoCADStudio, dir: &std::path::Path) {
     let _ = std::fs::remove_dir_all(dir);
     std::fs::create_dir_all(dir).unwrap();
     for name in ["A.dwg", "B.dwg"] {
@@ -826,7 +826,7 @@ fn open_files(app: &mut OpenCADStudio, dir: &std::path::Path) {
 }
 
 /// Opens External References on the images `a.png` and `b.png`.
-fn open_references(app: &mut OpenCADStudio) {
+fn open_references(app: &mut ThryvoCADStudio) {
     use document::objects::{ImageDefinition, ObjectType};
     let i = app.active_tab;
     for name in ["a.png", "b.png"] {
@@ -845,7 +845,7 @@ fn open_references(app: &mut OpenCADStudio) {
 }
 
 /// What each panel has selected.
-fn selections(app: &OpenCADStudio) -> Vec<(PanelId, String)> {
+fn selections(app: &ThryvoCADStudio) -> Vec<(PanelId, String)> {
     let references = &app.xref_ui.xref_manager;
     vec![
         (

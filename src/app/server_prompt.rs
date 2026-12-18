@@ -40,7 +40,7 @@ impl ServerPrompt {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The references of document `i` are new or changed.
     pub(in crate::app) fn check_servers(&mut self, i: usize) {
         self.check_servers_of(Subject::Drawing(self.tabs[i].id));

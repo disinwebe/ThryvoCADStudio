@@ -1,12 +1,12 @@
 //! REVIEWNOTE: the command's start and the point it hands back.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::annotate::review_note::{ReviewNotePointCommand, POINT_PICKED};
 use crate::ui::window::review_note::ReviewNoteTarget;
 use iced::Task;
 
 fn start_reviewnote(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     command_text: &str,
     i: usize,
 ) -> Option<Task<Message>> {
@@ -37,7 +37,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// `REVIEWNOTE_POINT_PICKED x y z`: the note dialog for a new note there.
 fn start_reviewnote_point_picked(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     command_text: &str,
     i: usize,
 ) -> Option<Task<Message>> {
@@ -60,7 +60,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 /// `REVIEWNOTE_RESOLVED`: the Resolved keyword, which shows or hides the
 /// resolved notes.
 fn start_reviewnote_resolved(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     command_text: &str,
     i: usize,
 ) -> Option<Task<Message>> {

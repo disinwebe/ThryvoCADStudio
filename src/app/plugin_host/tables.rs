@@ -450,7 +450,7 @@ impl<'a> HostSession<'a> {
                 })
                 .ok_or_else(|| format!("layout {name:?} does not exist"))
         };
-        let names_taken = |app: &crate::app::OpenCADStudio, tab: usize, name: &str| {
+        let names_taken = |app: &crate::app::ThryvoCADStudio, tab: usize, name: &str| {
             app.tabs[tab]
                 .scene
                 .layout_names()
@@ -780,7 +780,7 @@ impl<'a> HostSession<'a> {
     /// `TableOperation::BlockVisibilitySet`: the Visibility row of a block
     /// reference.
     fn block_visibility_set(&mut self, insert: Handle, state: &str) -> Result<Handle, String> {
-        let index = OpenCADStudio::visibility_state_index(self.document(), insert, state)?;
+        let index = ThryvoCADStudio::visibility_state_index(self.document(), insert, state)?;
         let scene = &self.app.tabs[self.tab].scene;
         if scene.is_layer_locked(insert) {
             return Err(format!("entity {insert:?} is on a locked layer"));
@@ -792,7 +792,7 @@ impl<'a> HostSession<'a> {
             return Ok(insert);
         };
         self.push_undo("Visibility State");
-        if !OpenCADStudio::set_visibility_state(&mut self.app.tabs[self.tab].scene, insert, index) {
+        if !ThryvoCADStudio::set_visibility_state(&mut self.app.tabs[self.tab].scene, insert, index) {
             return Err(format!("visibility state \"{state}\" could not be shown"));
         }
         self.finish_block_change();

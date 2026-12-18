@@ -1,6 +1,6 @@
 use super::*;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::scene::model::object::GripMenuAction;
 use document::entities::LwPolyline;
 use document::types::Vector2;
@@ -9,8 +9,8 @@ use glam::DVec3;
 use crate::ui::messages::ViewportMsg;
 use crate::ui::messages::HistoryMsg;
 
-fn app_with_polyline() -> (OpenCADStudio, usize, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_polyline() -> (ThryvoCADStudio, usize, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let polyline = LwPolyline::from_points(vec![
@@ -26,12 +26,12 @@ fn app_with_polyline() -> (OpenCADStudio, usize, Handle) {
     (app, i, handle)
 }
 
-fn pick_up(app: &mut OpenCADStudio, i: usize, handle: Handle, grip_id: usize, at: DVec3) {
+fn pick_up(app: &mut ThryvoCADStudio, i: usize, handle: Handle, grip_id: usize, at: DVec3) {
     let edit = app.grip_edit_for_hit(i, handle, grip_id, false, at);
     app.tabs[i].active_grip = Some(edit);
 }
 
-fn press_ctrl(app: &mut OpenCADStudio) {
+fn press_ctrl(app: &mut ThryvoCADStudio) {
     let _ = app.update(Message::SetModifiers {
         shift: false,
         ctrl: true,
@@ -44,7 +44,7 @@ fn press_ctrl(app: &mut OpenCADStudio) {
     });
 }
 
-fn polyline(app: &OpenCADStudio, i: usize, handle: Handle) -> LwPolyline {
+fn polyline(app: &ThryvoCADStudio, i: usize, handle: Handle) -> LwPolyline {
     match app.tabs[i].scene.session.document.get_entity(handle) {
         Some(EntityType::LwPolyline(polyline)) => polyline.clone(),
         other => panic!("expected a polyline, found {other:?}"),
@@ -157,7 +157,7 @@ fn escape_during_the_cycle_restores_the_polyline() {
 fn ctrl_leaves_other_grips_alone() {
     use document::entities::Line;
     use document::types::Vector3;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let line = Line::from_points(Vector3::new(0.0, 0.0, 0.0), Vector3::new(10.0, 0.0, 0.0));
@@ -173,8 +173,8 @@ fn ctrl_leaves_other_grips_alone() {
     );
 }
 
-fn app_with_line() -> (OpenCADStudio, usize, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_line() -> (ThryvoCADStudio, usize, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let line = document::entities::Line::from_points(
@@ -187,7 +187,7 @@ fn app_with_line() -> (OpenCADStudio, usize, Handle) {
     (app, i, handle)
 }
 
-fn command_name(app: &OpenCADStudio, i: usize) -> Option<&'static str> {
+fn command_name(app: &ThryvoCADStudio, i: usize) -> Option<&'static str> {
     app.tabs[i].active_cmd.as_ref().map(|cmd| cmd.name())
 }
 

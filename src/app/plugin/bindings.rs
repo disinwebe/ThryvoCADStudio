@@ -115,7 +115,7 @@ pub(crate) fn command_applies(command: &ocs_plugin_api::ops::DeclaredCommand, ki
 /// command without a list stays at the ribbon default (enabled). Called on
 /// every selection change and after a load — and on every ribbon draw, so
 /// a stale state never outlives the selection that made it.
-pub(crate) fn refresh_declared_command_tools(app: &crate::app::OpenCADStudio) {
+pub(crate) fn refresh_declared_command_tools(app: &crate::app::ThryvoCADStudio) {
     let Some(tab) = app.tabs.get(app.active_tab) else {
         return;
     };

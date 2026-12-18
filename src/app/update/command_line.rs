@@ -5,7 +5,7 @@ use crate::ui::window::shortcuts::ShortcutMsg;
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::command_line::CommandHistoryMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_command_line(&mut self, msg: CommandLineMsg) -> Task<Message> {
         match msg {
             CommandLineMsg::SpaceProbe => iced::widget::operation::is_focused(

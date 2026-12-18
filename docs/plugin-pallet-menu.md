@@ -15,7 +15,7 @@ so the only missing piece was the listing itself.
 ## Stage 1 — host-side listing (this branch, no API change)
 
 `app/dock/view.rs` now builds the menu rows from
-`OpenCADStudio::pallet_menu_entries(side, tab)` instead of `PanelId::ALL`:
+`ThryvoCADStudio::pallet_menu_entries(side, tab)` instead of `PanelId::ALL`:
 
 - built-ins keep their historical order and the block-edit-session gate;
 - every registered plugin panel follows, sorted by authored title
@@ -107,7 +107,7 @@ fn set_panel_pallet_icons(&mut self, entries: &[PalletIcon { panel_id: String, i
 
 ## Verification
 
-- WSL `cargo check -p OpenCADStudio` + the new dock test.
+- WSL `cargo check -p ThryvoCADStudio` + the new dock test.
 - Windows release build from the same branch, then the `firetest-ocsgui`
   skill: `state plugin_panels` before/after menu toggles prove presence
   (`on_screen`/`location`/`visible`) exactly like host-owned panels.

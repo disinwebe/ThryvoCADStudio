@@ -1,9 +1,9 @@
 use super::*;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::MTextMsg;
 
-fn app(normal: Vector3) -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app(normal: Vector3) -> (ThryvoCADStudio, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -21,7 +21,7 @@ fn app(normal: Vector3) -> (OpenCADStudio, Handle) {
     (app, h)
 }
 
-fn mt_of(app: &OpenCADStudio, h: Handle) -> &MText {
+fn mt_of(app: &ThryvoCADStudio, h: Handle) -> &MText {
     let EntityType::MText(mt) = app.tabs[1].scene.session.document.get_entity(h).unwrap() else {
         panic!()
     };
@@ -210,7 +210,7 @@ fn tilted_plane_text_keeps_its_in_plane_x_direction_through_dwg() {
 /// Saving the label leaves the multileader's angle as it was.
 #[test]
 fn a_turned_multileader_label_opens_at_its_drawn_angle() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;

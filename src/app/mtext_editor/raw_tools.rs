@@ -8,7 +8,7 @@ use super::raw_edit::{editor_document, font_code};
 use super::raw_operations::{apply_patches, TextEdit};
 use super::raw_paragraph_codes::{rewrite, InForce};
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use document::entities::mtext_format::{MTextColor, MTextFont, MTextScalar};
 use std::ops::Range;
 
@@ -202,7 +202,7 @@ impl MTextEditorState {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Clear: the selection's character formatting, the touched paragraphs'
     /// paragraph formatting, or both.
     pub(in crate::app) fn mtext_clear(&mut self, mode: ClearMode) {

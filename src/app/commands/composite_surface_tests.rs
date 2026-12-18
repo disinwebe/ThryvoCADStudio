@@ -8,8 +8,8 @@ use document::types::Vector3;
 const E: f64 = 500_000.0;
 const N: f64 = 6_000_000.0;
 
-fn app() -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> (ThryvoCADStudio, usize) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     (app, i)
@@ -17,7 +17,7 @@ fn app() -> (OpenCADStudio, usize) {
 
 /// A level TIN surface at `z` over the local square `(x0, y0)`-`(x1, y1)`.
 fn square(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     name: &str,
     (x0, y0): (f64, f64),
     (x1, y1): (f64, f64),
@@ -33,7 +33,7 @@ fn square(
 }
 
 /// The elevation of surface `h` at local `(x, y)`.
-fn at(app: &OpenCADStudio, h: Handle, x: f64, y: f64) -> Option<f64> {
+fn at(app: &ThryvoCADStudio, h: Handle, x: f64, y: f64) -> Option<f64> {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     let tin = ocs_model::entities::civil::engine_tin(doc, h)?;
     let (x, y) = (E + x, N + y);
@@ -50,20 +50,20 @@ fn near(a: Option<f64>, b: f64) -> bool {
     a.is_some_and(|a| (a - b).abs() < 1e-6)
 }
 
-fn handle(app: &OpenCADStudio, name: &str) -> Option<Handle> {
+fn handle(app: &ThryvoCADStudio, name: &str) -> Option<Handle> {
     super::super::surfaces::surfaces(&app.tabs[app.active_tab].scene.session.document)
         .into_iter()
         .find(|(n, _)| n == name)
         .map(|(_, h)| Handle::new(h))
 }
 
-fn run(app: &mut OpenCADStudio, line: &str) {
+fn run(app: &mut ThryvoCADStudio, line: &str) {
     let i = app.active_tab;
     let _ = start_createcompositesurface(app, line, i);
 }
 
 /// Ground, a design and a dig; each the lowest in a different place.
-fn job(app: &mut OpenCADStudio) -> (Handle, Handle, Handle) {
+fn job(app: &mut ThryvoCADStudio) -> (Handle, Handle, Handle) {
     let ground = square(app, "Ground", (0.0, 0.0), (40.0, 40.0), 10.0);
     let design = square(app, "Design", (5.0, 5.0), (25.0, 25.0), 9.5);
     let dig = square(app, "Dig", (20.0, 20.0), (30.0, 30.0), 9.0);
@@ -272,7 +272,7 @@ fn the_palette_makes_and_changes_a_composite() {
     assert!(handle(&app, "New Composite Surface (1)").is_some());
 }
 
-fn select(app: &mut OpenCADStudio, handles: &[Handle]) {
+fn select(app: &mut ThryvoCADStudio, handles: &[Handle]) {
     let scene = &mut app.tabs[app.active_tab].scene;
     scene.session.selection_set.selected.clear();
     for h in handles {
@@ -281,7 +281,7 @@ fn select(app: &mut OpenCADStudio, handles: &[Handle]) {
 }
 
 /// The Composite Surface rows the Properties panel shows, as label = value.
-fn rows(app: &mut OpenCADStudio) -> Vec<String> {
+fn rows(app: &mut ThryvoCADStudio) -> Vec<String> {
     use crate::scene::model::object::PropValue;
     app.refresh_properties();
     let panel = &app.tabs[app.active_tab].properties;
@@ -353,7 +353,7 @@ fn properties_show_a_composite_and_no_plain_surface() {
         .scene
         .bump_entities(&[(ground, ChangeKind::Removed), (dig, ChangeKind::Removed)]);
     let _ = app.update(Message::CommandInput(String::new()));
-    let told = |app: &OpenCADStudio| {
+    let told = |app: &ThryvoCADStudio| {
         app.command_line
             .history
             .iter()
@@ -381,7 +381,7 @@ fn properties_show_a_composite_and_no_plain_surface() {
 #[test]
 fn the_menu_edits_the_selected_composite() {
     use crate::ui::popup::context_menu::{MenuAction, MenuRow};
-    let offered = |app: &OpenCADStudio| {
+    let offered = |app: &ThryvoCADStudio| {
         app.current_context_menu().rows.into_iter().find_map(|row| match row {
             MenuRow::Item(item) if item.label == "Edit Composite Surface..." => Some(item.action),
             _ => None,

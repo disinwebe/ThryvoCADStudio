@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, CmdResult};
 use iced::Task;
 use crate::command::result::DocumentEdit;
@@ -10,7 +10,7 @@ inventory::submit!(crate::app::commands::AppTransparentFamily {
     },
 });
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn start_block_grip_set(&mut self) -> Task<Message> {
         let tab = &self.tabs[self.active_tab];
         let Some(session) = tab.active_block_edit_session() else {

@@ -3,7 +3,7 @@ name = "ocs_base"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open CAD Studio's foundations: localisation, configuration, platform glue and helpers with no knowledge of CAD."
+description = "ThryvoCAD Studio's foundations: localisation, configuration, platform glue and helpers with no knowledge of CAD."
 publish = false
 
 [features]

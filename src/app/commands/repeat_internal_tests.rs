@@ -2,19 +2,19 @@
 //! Select's and FILTER's NAMEDSEL forms) stay out of Repeat, the recall and
 //! the command Enter repeats.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use document::entities::Line;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
 /// `count` lines; line `n` runs from (0, 5n) to (10, 5n).
-fn add_lines(app: &mut OpenCADStudio, count: usize) -> Vec<Handle> {
+fn add_lines(app: &mut ThryvoCADStudio, count: usize) -> Vec<Handle> {
     let i = app.active_tab;
     (0..count)
         .map(|row| {
@@ -38,7 +38,7 @@ fn hex(handles: &[Handle]) -> String {
 }
 
 /// Repeat's list, the recall and the command Enter repeats.
-fn records(app: &OpenCADStudio) -> (Vec<String>, Vec<String>, Option<String>) {
+fn records(app: &ThryvoCADStudio) -> (Vec<String>, Vec<String>, Option<String>) {
     (
         app.command_line.recent_commands.clone(),
         app.command_line.cmd_recall.clone(),
@@ -47,7 +47,7 @@ fn records(app: &OpenCADStudio) -> (Vec<String>, Vec<String>, Option<String>) {
 }
 
 /// LINE typed and ended with Esc: the three records hold LINE.
-fn after_a_typed_line(app: &mut OpenCADStudio) {
+fn after_a_typed_line(app: &mut ThryvoCADStudio) {
     let _ = app.run_command_line("LINE");
     let _ = app.update(Message::CommandLine(
         crate::ui::command_line::CommandLineMsg::Escape,
@@ -123,11 +123,11 @@ fn namedsel_typed_by_the_user_stays_in_repeat_and_its_follow_up_does_not() {
     );
 }
 
-fn palette(app: &mut OpenCADStudio, msg: crate::ui::window::named_selections::NamedSelectionsMsg) {
+fn palette(app: &mut ThryvoCADStudio, msg: crate::ui::window::named_selections::NamedSelectionsMsg) {
     let _ = app.update(Message::NamedSelections(msg));
 }
 
-fn pick(app: &mut OpenCADStudio, name: &str) {
+fn pick(app: &mut ThryvoCADStudio, name: &str) {
     use crate::ui::window::named_selections::NamedSelectionsMsg as Msg;
     palette(
         app,
@@ -138,13 +138,13 @@ fn pick(app: &mut OpenCADStudio, name: &str) {
     );
 }
 
-fn select_only(app: &mut OpenCADStudio, handle: Handle) {
+fn select_only(app: &mut ThryvoCADStudio, handle: Handle) {
     let i = app.active_tab;
     app.tabs[i].scene.session.deselect_all();
     app.tabs[i].scene.select_entity(handle, true);
 }
 
-fn members(app: &OpenCADStudio, name: &str) -> Option<Vec<Handle>> {
+fn members(app: &ThryvoCADStudio, name: &str) -> Option<Vec<Handle>> {
     app.tabs[app.active_tab]
         .scene
         .named_selection(name)
@@ -152,7 +152,7 @@ fn members(app: &OpenCADStudio, name: &str) -> Option<Vec<Handle>> {
 }
 
 /// Three lines; the palette is open; LINE typed and ended.
-fn palette_open() -> (OpenCADStudio, Vec<Handle>) {
+fn palette_open() -> (ThryvoCADStudio, Vec<Handle>) {
     let mut app = new_app();
     let lines = add_lines(&mut app, 3);
     let _ = app.dispatch_command("NAMEDSELOPEN");
@@ -218,7 +218,7 @@ fn quick_select_and_filter_into_a_set_leave_repeat_alone() {
     use crate::ui::messages::{FilterMsg, QSelectMsg};
     let (mut app, lines) = palette_open();
     let before = records(&app);
-    let qselect = |app: &mut OpenCADStudio, msg| {
+    let qselect = |app: &mut ThryvoCADStudio, msg| {
         let _ = app.update(Message::QSelect(msg));
     };
     qselect(&mut app, QSelectMsg::Open);
@@ -231,7 +231,7 @@ fn quick_select_and_filter_into_a_set_leave_repeat_alone() {
     qselect(&mut app, QSelectMsg::Open);
     qselect(&mut app, QSelectMsg::SetType(Some("Line".into())));
     qselect(&mut app, QSelectMsg::Advanced);
-    let filter = |app: &mut OpenCADStudio, msg| {
+    let filter = |app: &mut ThryvoCADStudio, msg| {
         let _ = app.update(Message::FilterDialog(msg));
     };
     filter(&mut app, FilterMsg::Target(QSelectTarget::Set));
@@ -248,7 +248,7 @@ fn palette_hide_isolate_and_unisolate_are_recorded() {
     let (mut app, lines) = palette_open();
     let _ = app.dispatch_unrecorded(&format!("NAMEDSEL SAVE A {}", hex(&lines[..1])));
     pick(&mut app, "A");
-    let last = |app: &OpenCADStudio| {
+    let last = |app: &ThryvoCADStudio| {
         let (recent, recall, _) = records(app);
         (recent.last().cloned(), recall.last().cloned())
     };

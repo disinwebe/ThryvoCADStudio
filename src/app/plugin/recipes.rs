@@ -765,7 +765,7 @@ fn step_request(
 mod tests {
     use super::*;
     use crate::app::plugin_host::HostSession;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
     const CALLER: &str = "test.recipe.plugin";
 
@@ -843,9 +843,9 @@ mod tests {
 
     /// A document with two COGO points (10 and 12) and the group holding
     /// both; answers the handles in that order.
-    fn document_with_points() -> (OpenCADStudio, [Handle; 2], Handle) {
+    fn document_with_points() -> (ThryvoCADStudio, [Handle; 2], Handle) {
         use document::types::Vector3;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         app.tabs[tab].is_start = false;
@@ -901,7 +901,7 @@ mod tests {
     /// One recipe's run on the caller's document, the way the bridge's run
     /// answers into it.
     fn run(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         declarations: &str,
         command_id: &str,
         args: &serde_json::Value,
@@ -950,7 +950,7 @@ mod tests {
     }
 
     /// The member numbers one point group carries after the runs' writes.
-    fn group_members(app: &mut OpenCADStudio, tab: usize, group: Handle) -> Vec<u32> {
+    fn group_members(app: &mut ThryvoCADStudio, tab: usize, group: Handle) -> Vec<u32> {
         let doc = &app.tabs[tab].scene.session.document;
         match doc.objects.get(&group) {
             Some(document::objects::ObjectType::Arch(record)) => record.point_group_numbers(),
@@ -1228,7 +1228,7 @@ mod tests {
     fn p15_the_range_recipe_answers_within_4KiB() {
         use document::classes::civil as c3d;
         use document::types::Vector3;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         app.tabs[tab].is_start = false;

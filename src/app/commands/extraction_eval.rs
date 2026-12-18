@@ -7,7 +7,7 @@
 //! value but packaging a drawing does not compare its tables.
 
 use crate::app::annotation_data::{self, OutdatedExtraction};
-use crate::app::{ExtractionPrompt, Message, ModalKind, OpenCADStudio};
+use crate::app::{ExtractionPrompt, Message, ModalKind, ThryvoCADStudio};
 use crate::ui::window::extraction_outdated::OutdatedChoice;
 use iced::Task;
 
@@ -38,7 +38,7 @@ pub(crate) const EVENT_SAVE: i32 = 2;
 pub(crate) const EVENT_PLOT: i32 = 4;
 pub(crate) const EVENT_PUBLISH: i32 = 8;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Refreshes the linked tables and stamps their links in one undo step.
     pub(super) fn apply_link_updates(&mut self, i: usize, updates: Vec<LinkUpdate>) -> usize {
         if updates.is_empty() {

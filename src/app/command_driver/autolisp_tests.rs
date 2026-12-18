@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::entities::{Circle, Line, LwPolyline, LwVertex};
     use document::types::Vector3;
     use document::{EntityType, Handle};
@@ -16,7 +16,7 @@ mod tests {
     }
 
     fn run_test(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         cat: &'static str,
         cmd: &'static str,
         opt: &'static str,
@@ -80,7 +80,7 @@ mod tests {
         }
     }
 
-    fn add_dummy_line(app: &mut OpenCADStudio, x1: f64, y1: f64, x2: f64, y2: f64) -> Handle {
+    fn add_dummy_line(app: &mut ThryvoCADStudio, x1: f64, y1: f64, x2: f64, y2: f64) -> Handle {
         let i = app.active_tab;
         let mut line = Line::new();
         line.start = Vector3::new(x1, y1, 0.0);
@@ -88,7 +88,7 @@ mod tests {
         app.tabs[i].scene.add_entity(EntityType::Line(line))
     }
 
-    fn add_dummy_circle(app: &mut OpenCADStudio, cx: f64, cy: f64, r: f64) -> Handle {
+    fn add_dummy_circle(app: &mut ThryvoCADStudio, cx: f64, cy: f64, r: f64) -> Handle {
         let i = app.active_tab;
         let mut c = Circle::new();
         c.center = Vector3::new(cx, cy, 0.0);
@@ -96,7 +96,7 @@ mod tests {
         app.tabs[i].scene.add_entity(EntityType::Circle(c))
     }
 
-    fn add_dummy_lwpoly(app: &mut OpenCADStudio, pts: &[(f64, f64)], closed: bool) -> Handle {
+    fn add_dummy_lwpoly(app: &mut ThryvoCADStudio, pts: &[(f64, f64)], closed: bool) -> Handle {
         let i = app.active_tab;
         let mut pl = LwPolyline::new();
         pl.is_closed = closed;
@@ -108,7 +108,7 @@ mod tests {
 
     #[test]
     fn all_cad_commands_and_options() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let mut records = Vec::new();
 

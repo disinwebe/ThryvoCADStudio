@@ -1,4 +1,4 @@
-//! OpenCADStudio grip-drag OTRACK candidate source benchmark suite.
+//! ThryvoCADStudio grip-drag OTRACK candidate source benchmark suite.
 //!
 //! While a grip is dragged, `viewport.rs` built a `Vec<WireModel>` by
 //! deep-cloning every near-cursor snap candidate plus the frozen grip
@@ -24,9 +24,9 @@ use std::mem::size_of;
 use std::sync::Arc;
 use std::time::Instant;
 
-use OpenCADStudio::scene::model::wire_model::WireModel;
-use OpenCADStudio::scene::pick::interaction_index::InteractionCandidates;
-use OpenCADStudio::snap::wire_source::WireSource;
+use ThryvoCADStudio::scene::model::wire_model::WireModel;
+use ThryvoCADStudio::scene::pick::interaction_index::InteractionCandidates;
+use ThryvoCADStudio::snap::wire_source::WireSource;
 
 const CANDIDATE_WIRES: usize = 80;
 const REFERENCE_WIRES: usize = 10;

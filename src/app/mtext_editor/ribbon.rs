@@ -2,7 +2,7 @@
 //! editor after every update, and the `_MTED <action>` tools it runs.
 
 use super::*;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::ribbon::text_editor::TextEditorRibbon;
 use document::entities::mtext_format::MTextParagraphAlignment;
 use iced::Task;
@@ -17,7 +17,7 @@ const FORMATS: [(MTextFmt, &str); 5] = [
     (MTextFmt::Strike, "_MTED STRIKE"),
 ];
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// What the Text Editor tab shows of the open editor, or None while no
     /// multiline text is edited.
     pub(in crate::app) fn text_editor_ribbon_state(&self) -> Option<TextEditorRibbon> {

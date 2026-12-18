@@ -2023,7 +2023,7 @@ fn unknown_key_errors(map: &serde_json::Map<String, Value>, allowed: &[&str]) ->
 mod tests {
     use super::*;
     use crate::app::plugin_host::HostSession;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use ocs_plugin_api::ops::{OpApply, OpItem, OpUndo, OpUndoMode};
 
     const CALLER: &str = "test.civil.plugin";
@@ -2038,7 +2038,7 @@ mod tests {
     /// write capability of this version.
     fn with_capable_caller(f: impl FnOnce(&mut HostSession<'_>)) {
         let _guard = crate::plugin::writes::install_test_declarations(CALLER, CAPABLE_DECLARATIONS);
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let mut host = HostSession::new(&mut app, 0);
         f(&mut host);
     }

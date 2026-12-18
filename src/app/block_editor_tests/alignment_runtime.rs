@@ -73,14 +73,14 @@ fn block_alignment_runtime_grip_events_preview_history_and_native_roundtrips() {
             );
             // The destination is a point along the line, not one of its ends.
             app.snapper.enabled.insert(crate::snap::SnapType::Nearest);
-            let select = |app: &mut OpenCADStudio| {
+            let select = |app: &mut ThryvoCADStudio| {
                 app.tabs[i].scene.select_entity(insert, true);
                 app.tabs[i].selected_handle = Some(insert);
                 app.tabs[i].selected_grips.clear();
                 app.tabs[i].selected_grip_handles.clear();
                 app.refresh_test_action_grips([0.; 3]);
             };
-            let click = |app: &mut OpenCADStudio, point: DVec3| {
+            let click = |app: &mut ThryvoCADStudio, point: DVec3| {
                 let scene = &app.tabs[i].scene;
                 let tile = scene.active_model_tile_bounds(1000., 800.);
                 let at = scene

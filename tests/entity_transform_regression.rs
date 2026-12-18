@@ -33,8 +33,8 @@ use document::entities::{
 use document::types::{Vector2, Vector3};
 use document::EntityType;
 use glam::{DQuat, DVec3};
-use OpenCADStudio::entities::transform::{EntityTransform, WorkingPlane};
-use OpenCADStudio::scene::view::dispatch::apply_transform;
+use ThryvoCADStudio::entities::transform::{EntityTransform, WorkingPlane};
+use ThryvoCADStudio::scene::view::dispatch::apply_transform;
 
 const GOLDEN: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -1380,9 +1380,9 @@ fn arc_end_points_follow_point_math_in_plane() {
 /// re-export from `command` updates this test on purpose.
 #[test]
 fn command_reexports_the_transform_types() {
-    let from_command: OpenCADStudio::command::EntityTransform =
+    let from_command: ThryvoCADStudio::command::EntityTransform =
         EntityTransform::Translate(DVec3::ONE);
     let _: EntityTransform = from_command;
-    let plane: OpenCADStudio::command::WorkingPlane = WorkingPlane::default();
+    let plane: ThryvoCADStudio::command::WorkingPlane = WorkingPlane::default();
     let _: WorkingPlane = plane;
 }

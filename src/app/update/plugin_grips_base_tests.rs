@@ -10,13 +10,13 @@ use ocs_plugin_api::host::{
     CustomGripPhase, CustomGripResponse, PluginGrip, PluginGripBased, PluginGripShape,
 };
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::plugin::grip_points;
 
 const PLUGIN: &str = "test.grip-base";
 
-fn app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (1600.0, 800.0);
@@ -36,7 +36,7 @@ fn grip(point: [f64; 3]) -> PluginGrip {
     }
 }
 
-fn declare(app: &mut OpenCADStudio, point: [f64; 3], base: Option<[f64; 3]>) {
+fn declare(app: &mut ThryvoCADStudio, point: [f64; 3], base: Option<[f64; 3]>) {
     let i = app.active_tab;
     let mut host = crate::app::plugin_host::HostSession::new(app, i);
     let based = vec![PluginGripBased {
@@ -47,7 +47,7 @@ fn declare(app: &mut OpenCADStudio, point: [f64; 3], base: Option<[f64; 3]>) {
         .expect("declaration accepted");
 }
 
-fn screen_of(app: &OpenCADStudio, world: [f64; 3]) -> iced::Point {
+fn screen_of(app: &ThryvoCADStudio, world: [f64; 3]) -> iced::Point {
     let i = app.active_tab;
     let (vw, vh) = app.tabs[i].scene.selection.borrow().view.vp_size;
     let tile = app.tabs[i].scene.active_model_tile_bounds(vw, vh);
@@ -77,7 +77,7 @@ fn sink() -> std::rc::Rc<std::cell::RefCell<Vec<(CustomGripPhase, [f64; 3])>>> {
     events
 }
 
-fn press(app: &mut OpenCADStudio, point: iced::Point) {
+fn press(app: &mut ThryvoCADStudio, point: iced::Point) {
     let i = app.active_tab;
     {
         let mut selection = app.tabs[i].scene.selection.borrow_mut();

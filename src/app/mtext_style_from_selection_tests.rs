@@ -17,8 +17,8 @@ use crate::ui::messages::HistoryMsg;
 /// A drawing whose style "Notes" has a fixed height of 2.5, width 0.8 and a
 /// 15° oblique angle, with one TEXT in it that follows all three; the editor
 /// open on `raw` at `height` in "Notes".
-fn editing(raw: &str, height: f64) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn editing(raw: &str, height: f64) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let doc = &mut app.tabs[app.active_tab].scene.session.document;
     let mut notes = TextStyle::new("Notes");
@@ -39,11 +39,11 @@ fn editing(raw: &str, height: f64) -> OpenCADStudio {
     app
 }
 
-fn ed(app: &OpenCADStudio) -> &MTextEditorState {
+fn ed(app: &ThryvoCADStudio) -> &MTextEditorState {
     app.mtext_editor.as_ref().unwrap()
 }
 
-fn style(app: &OpenCADStudio, name: &str) -> Option<TextStyle> {
+fn style(app: &ThryvoCADStudio, name: &str) -> Option<TextStyle> {
     app.tabs[app.active_tab]
         .scene
         .session.document
@@ -53,7 +53,7 @@ fn style(app: &OpenCADStudio, name: &str) -> Option<TextStyle> {
 }
 
 /// Height, width and oblique (degrees) of the drawing's TEXT.
-fn text_values(app: &OpenCADStudio) -> (f64, f64, f64) {
+fn text_values(app: &ThryvoCADStudio) -> (f64, f64, f64) {
     app.tabs[app.active_tab]
         .scene
         .session.document

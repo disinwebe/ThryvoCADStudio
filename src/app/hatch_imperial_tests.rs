@@ -1,12 +1,12 @@
 //! HATCH in a drawing with MEASUREMENT 0 (imperial) stores the pattern at
 //! its size in inches, 1/25.4 of the metric catalog, except the ISO patterns.
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::ui::command_line::CommandLineMsg;
 use document::EntityType;
 
 /// A new drawing with this MEASUREMENT and a circle of radius 10 at 0,0.
-fn drawing(measurement: i16) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing(measurement: i16) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.measurement = measurement;
@@ -17,13 +17,13 @@ fn drawing(measurement: i16) -> OpenCADStudio {
 }
 
 /// One input typed at the command line and ended with Enter.
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
 /// The pattern name and the spacing of the first stored line of the hatch.
-fn hatched(app: &mut OpenCADStudio) -> (String, f64) {
+fn hatched(app: &mut ThryvoCADStudio) -> (String, f64) {
     let _ = app.run_command_line("HATCH 0,0");
     let i = app.active_tab;
     app.tabs[i]

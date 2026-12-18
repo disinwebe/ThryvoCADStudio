@@ -18,8 +18,8 @@ fn style(name: &str, font_file: &str, family: &str) -> TextStyle {
 }
 
 /// A clean drawing with these text styles added.
-fn app_with(styles: Vec<TextStyle>) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with(styles: Vec<TextStyle>) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let doc = &mut app.tabs[app.active_tab].scene.session.document;
     for mut style in styles {
@@ -33,7 +33,7 @@ fn app_with(styles: Vec<TextStyle>) -> OpenCADStudio {
 /// names a TrueType font and an SHX file nothing here has. The TrueType font
 /// is the bundled web font, so every machine has it, not only those with
 /// office fonts installed.
-fn font_list_open() -> OpenCADStudio {
+fn font_list_open() -> ThryvoCADStudio {
     let bytes = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/web/fonts/latin.ttf"))
         .expect("bundled web font");
     let (family, _) = crate::scene::text::sysfont::register_font_file("FontList-Test.ttf", &bytes)
@@ -49,7 +49,7 @@ fn font_list_open() -> OpenCADStudio {
     app
 }
 
-fn window(app: &OpenCADStudio, width: f32) -> Simulator<'_, Message> {
+fn window(app: &ThryvoCADStudio, width: f32) -> Simulator<'_, Message> {
     Simulator::with_size(
         iced::Settings::default(),
         iced::Size::new(width, 760.0),
@@ -68,7 +68,7 @@ fn shown(simulator: &mut Simulator<'_, Message>, text: &str) -> iced::Rectangle 
 /// Snapshots of `app` in the light and the dark theme, for a look: only with
 /// `OCS_TEXT_STYLE_CAPTURES` set to a folder, as rendering them on every run
 /// slows the parallel suite enough to break its timing-sensitive tests.
-fn snapshots(app: &OpenCADStudio, folder: &str, width: f32) {
+fn snapshots(app: &ThryvoCADStudio, folder: &str, width: f32) {
     let Some(root) = std::env::var_os("OCS_TEXT_STYLE_CAPTURES") else {
         return;
     };
@@ -151,7 +151,7 @@ fn a_missing_font_names_the_font_drawn_in_its_place() {
 
 /// "Notes" draws with a fixed height of 2.5 and the text style "Roman" with
 /// romans.shx; the MTEXT editor open on `raw`.
-fn mtext_editor(raw: &str) -> OpenCADStudio {
+fn mtext_editor(raw: &str) -> ThryvoCADStudio {
     let mut notes = style("Notes", "lostfont.shx", "");
     notes.height = 2.5;
     let mut app = app_with(vec![notes, style("Roman", "romans.shx", "")]);

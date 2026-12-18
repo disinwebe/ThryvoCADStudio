@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_viewport_move_inner(&mut self, p: Point) -> Task<Message> {
         self.with_entered_viewport_snap_clip(|app| app.move_viewport_pointer(p))
     }

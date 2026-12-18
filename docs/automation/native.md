@@ -1,9 +1,9 @@
 # Driving the native builds
 
 Every native build has three entry points besides the editor window: the MCP
-server described in the [README](README.md) (`OpenCADStudio --mcp`), a headless
-JSON-line channel for scripts and CI (`OpenCADStudio --serve`), and a one-shot
-converter (`OpenCADStudio --export IN OUT`). The browser entry is described in
+server described in the [README](README.md) (`ThryvoCADStudio --mcp`), a headless
+JSON-line channel for scripts and CI (`ThryvoCADStudio --serve`), and a one-shot
+converter (`ThryvoCADStudio --export IN OUT`). The browser entry is described in
 [web.md](web.md).
 
 ## Choosing a channel
@@ -20,7 +20,7 @@ converter (`OpenCADStudio --export IN OUT`). The browser entry is described in
 
 ## `--mcp --headless`
 
-`OpenCADStudio --mcp --headless` (or `--mcp` with `OCS_MCP_HEADLESS=1`; with
+`ThryvoCADStudio --mcp --headless` (or `--mcp` with `OCS_MCP_HEADLESS=1`; with
 `--http PORT` too) runs the same MCP server, but when no editor is running it
 starts a document session without a window instead of the desktop editor. No
 display, GPU or startup dialog is involved. The session writes the usual
@@ -148,7 +148,7 @@ README describes.
 
 ## `--export`
 
-`OpenCADStudio --export IN OUT` loads `IN` and writes `OUT` without a window or
+`ThryvoCADStudio --export IN OUT` loads `IN` and writes `OUT` without a window or
 a session. The output format follows the extension: `.dxf` writes DXF, any other
 extension writes DWG at the document's own version. Add `--target-version R14`
 (or `2000`, `2004`, `2007`, `2010`, `2013`, `2018`) to choose explicitly. The

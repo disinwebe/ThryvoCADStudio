@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::scene::model::object::{PropValue, Property};
 use document::entities::{Insert, Line};
 use document::types::Vector3;
@@ -9,15 +9,15 @@ use crate::ui::properties::PropMsg;
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::window::hyperlink_dialog::HyperlinkMsg;
 
-fn fixture() -> OpenCADStudio {
+fn fixture() -> ThryvoCADStudio {
     fixture_with_entities(vec![EntityType::Line(Line::from_points(
         Vector3::ZERO,
         Vector3::UNIT_X,
     ))])
 }
 
-fn fixture_with_entities(entities: Vec<EntityType>) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture_with_entities(entities: Vec<EntityType>) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i]
@@ -33,7 +33,7 @@ fn fixture_with_entities(entities: Vec<EntityType>) -> OpenCADStudio {
     app
 }
 
-fn row(app: &OpenCADStudio, field: &str) -> Property {
+fn row(app: &ThryvoCADStudio, field: &str) -> Property {
     app.tabs[app.active_tab]
         .properties
         .sections
@@ -44,7 +44,7 @@ fn row(app: &OpenCADStudio, field: &str) -> Property {
         .clone()
 }
 
-fn edit(app: &mut OpenCADStudio, field: &str, value: &str) {
+fn edit(app: &mut ThryvoCADStudio, field: &str, value: &str) {
     let property = row(app, field);
     let _ = app
         .set_property_value(property, &serde_json::json!(value))
@@ -705,7 +705,7 @@ fn block_properties_staged_values_do_not_follow_a_different_definition() {
     );
 }
 
-fn select_editor_line(app: &mut OpenCADStudio) -> document::types::Handle {
+fn select_editor_line(app: &mut ThryvoCADStudio) -> document::types::Handle {
     let i = app.active_tab;
     let handle = app.tabs[i]
         .scene
@@ -722,7 +722,7 @@ fn select_editor_line(app: &mut OpenCADStudio) -> document::types::Handle {
 
 /// Select one line of the edited definition by position, replacing whatever
 /// was selected so each call starts from a known selection.
-fn select_editor_line_at(app: &mut OpenCADStudio, index: usize) -> document::types::Handle {
+fn select_editor_line_at(app: &mut ThryvoCADStudio, index: usize) -> document::types::Handle {
     let i = app.active_tab;
     let handle = app.tabs[i]
         .scene
@@ -753,7 +753,7 @@ fn block_parameter_key() -> crate::scene::model::object::BlockParameterKey {
 }
 
 fn open_dynamic_value_list(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
 ) -> crate::scene::model::object::BlockParameterKey {
     let key = block_parameter_key();
     let _ = app.update(Message::Prop(PropMsg::BlockPickerToggle { key, quick: false }));
@@ -804,10 +804,10 @@ fn a_generic_choice_list_is_panel_state_and_closes_on_escape_or_a_value() {
         EntityType::Line(Line::from_points(Vector3::ZERO, Vector3::UNIT_Y)),
     ]);
     let i = app.active_tab;
-    let toggle = |app: &mut OpenCADStudio, field, quick: bool| {
+    let toggle = |app: &mut ThryvoCADStudio, field, quick: bool| {
         let _ = app.update(Message::Prop(PropMsg::ChoiceToggle { field, quick }));
     };
-    let open = |app: &OpenCADStudio| app.tabs[app.active_tab].properties.open_choice;
+    let open = |app: &ThryvoCADStudio| app.tabs[app.active_tab].properties.open_choice;
 
     // A definition row: both surfaces read it, a dismissal closes it, and a
     // picked value reaches the definition.
@@ -970,10 +970,10 @@ fn enter_does_not_reach_the_command_line_while_the_list_is_open() {
 #[test]
 fn a_printable_key_belongs_to_the_open_list() {
     for open in [
-        |app: &mut OpenCADStudio| {
+        |app: &mut ThryvoCADStudio| {
             let _ = open_dynamic_value_list(app);
         },
-        |app: &mut OpenCADStudio| {
+        |app: &mut ThryvoCADStudio| {
             let _ = app.update(Message::Prop(PropMsg::ChoiceToggle {
                 field: "bedit_units",
                 quick: false,
@@ -1020,7 +1020,7 @@ fn a_rebuild_without_a_dynamic_row_drops_the_list() {
 fn a_parameter_value_written_through_the_control_surface_moves_the_reference() {
     use crate::scene::{block_actions as actions, block_distance_parameter as distance};
 
-    fn control(app: &mut OpenCADStudio, mut req: serde_json::Value) -> serde_json::Value {
+    fn control(app: &mut ThryvoCADStudio, mut req: serde_json::Value) -> serde_json::Value {
         let state = app.control_state();
         req["protocol"] = serde_json::json!(1);
         req["document_id"] = state["document_id"].clone();
@@ -1041,7 +1041,7 @@ fn a_parameter_value_written_through_the_control_surface_moves_the_reference() {
         response
     }
 
-    fn rows(app: &mut OpenCADStudio) -> Vec<serde_json::Value> {
+    fn rows(app: &mut ThryvoCADStudio) -> Vec<serde_json::Value> {
         let answer = control(app, serde_json::json!({"op":"properties"}));
         assert_eq!(answer["ok"], serde_json::json!(true), "{answer}");
         let mut rows = Vec::new();
@@ -1055,7 +1055,7 @@ fn a_parameter_value_written_through_the_control_surface_moves_the_reference() {
         rows
     }
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.define_block_raw(
@@ -1100,7 +1100,7 @@ fn a_parameter_value_written_through_the_control_surface_moves_the_reference() {
     app.tabs[i].scene.select_entity(insert, true);
     app.tabs[i].selected_handle = Some(insert);
     let id = format!("dyn_{:X}_distance", parameter.value());
-    let printed = |app: &mut OpenCADStudio| -> f64 {
+    let printed = |app: &mut ThryvoCADStudio| -> f64 {
         rows(app)
             .into_iter()
             .find(|row| row["id"].as_str() == Some(id.as_str()))

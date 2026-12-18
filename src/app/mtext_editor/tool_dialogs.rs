@@ -4,7 +4,7 @@
 
 use super::prefs::{prefs, update_prefs};
 use super::*;
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::ui::window::mtext_dialogs::{MTextDialog, MTextDialogMsg as M};
 use crate::ui::window::mtext_tool_dialogs::{
     AutoStackDraft, CharsetDraft, DictionariesDraft, HighlightDraft, SpellSettingsDraft,
@@ -24,7 +24,7 @@ fn read_import(path: &str) -> Result<String, String> {
     Ok(import_text::file_source(path, &bytes))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The window `which` of this file, or None for another one.
     pub(super) fn mtext_tool_dialog(&self, which: &str) -> Option<MTextDialog> {
         let ed = self.mtext_editor.as_ref()?;

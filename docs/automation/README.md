@@ -1,21 +1,21 @@
-# OpenCADStudio MCP control
+# ThryvoCADStudio MCP control
 
 > **Client developers start here:** [`API-SPEC.md`](API-SPEC.md) is the
 > consolidated, transport-neutral API specification — conventions, envelope,
 > error codes and the full operation catalogue in one document. This README
 > remains the operator-facing guide (setup, smoke tests, walkthroughs).
 
-Every native OpenCADStudio build contains the same MCP server as the editor. `OpenCADStudio --mcp` starts it over stdio, opens the desktop editor when needed, and exposes the live document without Python, a package manager, a sidecar service, or client-specific code.MCP lets an AI client inspect the open drawing, execute editor commands, and verify the result through a shared protocol. Install OpenCADStudio, then add a local MCP server in the client and set its command to:
+Every native ThryvoCADStudio build contains the same MCP server as the editor. `ThryvoCADStudio --mcp` starts it over stdio, opens the desktop editor when needed, and exposes the live document without Python, a package manager, a sidecar service, or client-specific code.MCP lets an AI client inspect the open drawing, execute editor commands, and verify the result through a shared protocol. Install ThryvoCADStudio, then add a local MCP server in the client and set its command to:
 
 ```sh
-OpenCADStudio --mcp
+ThryvoCADStudio --mcp
 ```
 
-The copy button next to the **MCP** button in the command line copies a ready-to-paste `mcpServers` entry with the path of the running install, and prints the matching `claude mcp add` line in the command history. The client must start that command over standard input/output. If it asks for the executable and arguments separately, select the installed `OpenCADStudio` executable and enter `--mcp` as its only argument. The exact registration screen or configuration location belongs to the client. Once connected, the 20 tools below should appear in the client's MCP tool list.
+The copy button next to the **MCP** button in the command line copies a ready-to-paste `mcpServers` entry with the path of the running install, and prints the matching `claude mcp add` line in the command history. The client must start that command over standard input/output. If it asks for the executable and arguments separately, select the installed `ThryvoCADStudio` executable and enter `--mcp` as its only argument. The exact registration screen or configuration location belongs to the client. Once connected, the 20 tools below should appear in the client's MCP tool list.
 
 The server provides four general-purpose tools:
 
-- `ocs_sessions` finds running editor sessions and opens OpenCADStudio when none exists.
+- `ocs_sessions` finds running editor sessions and opens ThryvoCADStudio when none exists.
 - `ocs_read` discovers capabilities and reads document state, complete database records, command manifests, entities, properties, kernel measurements and spatial relationships, history, events, and operation status.
 - `ocs_execute` performs one operation, an atomic record update, or a sequential batch against the real editor.
 - `ocs_capture` returns a bounded PNG of the drawing viewport or complete window.
@@ -61,7 +61,7 @@ own once it detects a rebuild so the client starts a fresh one. No action is
 needed on your side; if a client reports version errors after an upgrade,
 reconnecting its MCP servers picks up the new build.
 
-Run `python docs/automation/mcp_acceptance.py target/debug/OpenCADStudio.exe`
+Run `python docs/automation/mcp_acceptance.py target/debug/ThryvoCADStudio.exe`
 for a repeatable end-to-end acceptance. It creates visible geometry through
 MCP, audits and verified-saves DWG 2000/2013/2018 plus DXF 2000, and records a
 viewport PNG and JSON report below `target/acceptance/`.
@@ -74,7 +74,7 @@ AUDIT without repairs, and keeps one log per version. A console that stays
 alive after `QUIT` is terminated after the timeout (only the process the runner
 launched), and `ForcedTermination` is recorded separately from the audit result.
 
-Native builds also accept a second, headless entry point (`OpenCADStudio --serve`, one
+Native builds also accept a second, headless entry point (`ThryvoCADStudio --serve`, one
 JSON request per line) for scripts and CI; the two native channels, their startup dialogs
 and their limits are described in [native.md](native.md).
 
@@ -271,7 +271,7 @@ A `run` reply also carries two fields that describe what happened to the line:
 When a line ends at the `TEXT` content step (`TEXT 0,0 5 0 hello`) the text is
 typed into the in-place editor and committed, so the line behaves exactly as the
 same input typed into the GUI command line would: one `Text` entity, nothing
-unconsumed, and the command closed rather than left armed for a second line. Geometry stays in OpenCADStudio and its geometry kernel.
+unconsumed, and the command closed rather than left armed for a second line. Geometry stays in ThryvoCADStudio and its geometry kernel.
 
 `ocs_capture` defaults to the drawing viewport and a longest edge of 1600 pixels. Set `scope` to `window` for the full interface or change `max_dimension` between 256 and 4096.
 
@@ -287,20 +287,20 @@ The source-tree protocol smoke test treats the executable as a black box and use
 
 ```sh
 cargo build
-python3 docs/automation/mcp_smoke.py target/debug/OpenCADStudio
+python3 docs/automation/mcp_smoke.py target/debug/ThryvoCADStudio
 ```
 
 The repeatable live-editor evaluation draws three isolated entities in one batch, verifies exact intersections, nearest geometry and kernel measurements, removes the entities, and reports call count, elapsed time and wire bytes:
 
 ```sh
-python3 docs/automation/mcp_eval.py target/debug/OpenCADStudio
+python3 docs/automation/mcp_eval.py target/debug/ThryvoCADStudio
 ```
 
 The web build is driven through two JavaScript functions instead of a process; see [web.md](web.md).
 
 ## MCP over HTTP (`--mcp --http`)
 
-`OpenCADStudio --mcp --http [HOST:]PORT` serves the same MCP server over
+`ThryvoCADStudio --mcp --http [HOST:]PORT` serves the same MCP server over
 streamable HTTP instead of stdio, for a client in another process or container
 (such as the OpenAEC SuperCloud). Each `POST /mcp` carries one JSON-RPC message
 as `application/json` and gets one JSON answer. Server-initiated notifications
@@ -313,9 +313,9 @@ handled one at a time in arrival order, the same loop as stdio, so a cancel
 posted while a request waits still cancels it.
 
 ```sh
-OpenCADStudio --mcp --http 8765                 # 127.0.0.1:8765
+ThryvoCADStudio --mcp --http 8765                 # 127.0.0.1:8765
 export OCS_MCP_TOKEN="$(openssl rand -hex 32)"
-OpenCADStudio --mcp --http 0.0.0.0:8765         # off loopback: token required
+ThryvoCADStudio --mcp --http 0.0.0.0:8765         # off loopback: token required
 ```
 
 | Variable | Meaning |
@@ -355,7 +355,7 @@ the REST API of the next sections, which always listens on 127.0.0.1.
 
 ## Managed mode (`OPENAEC_BEHEERD=1`)
 
-With `OPENAEC_BEHEERD=1` in its environment, `OpenCADStudio --mcp` (stdio or
+With `OPENAEC_BEHEERD=1` in its environment, `ThryvoCADStudio --mcp` (stdio or
 HTTP) keeps every file an agent names inside the work folder `OPENAEC_MAP`. The
 adapter checks each request before it reaches the editor: every `ocs_read` and
 `ocs_execute` call, every intent tool (they go through the same path) and every
@@ -446,7 +446,7 @@ What managed mode does not cover:
 
 ## Headless automation server (`--serve`)
 
-Application clients that do not speak MCP spawn `OpenCADStudio --serve` and exchange one JSON object per line over stdin/stdout (`--port N` switches to `127.0.0.1:<N>`, one client at a time). The greeting line carries the build version and the session identity:
+Application clients that do not speak MCP spawn `ThryvoCADStudio --serve` and exchange one JSON object per line over stdin/stdout (`--port N` switches to `127.0.0.1:<N>`, one client at a time). The greeting line carries the build version and the session identity:
 
 ```json
 {"ok":true,"ready":true,"version":"2026.38","session_id":"…"}
@@ -566,7 +566,7 @@ The stdio path is covered black-box by a Python script that draws two entities, 
 
 
 ```sh
-python3 docs/automation/serve_smoke.py target/debug/OpenCADStudio
+python3 docs/automation/serve_smoke.py target/debug/ThryvoCADStudio
 ```
 
 ## Capability areas
@@ -577,7 +577,7 @@ editor, events and plotting.
 
 ## REST API (`--http`) — for ordinary HTTP clients
 
-`OpenCADStudio --http 8090` runs the same headless session behind a
+`ThryvoCADStudio --http 8090` runs the same headless session behind a
 resource-oriented REST surface on `http://127.0.0.1:<port>/api/v1`. Any
 HTTP client works — curl, Python, C# `HttpClient`, JS `fetch`; there is no
 SDK and nothing AI-specific. The server keeps one drawing session alive
@@ -595,13 +595,13 @@ cannot drive or read the session. The same token guards `--serve --port`
 
 ```sh
 export OCS_API_TOKEN=$(openssl rand -hex 32)
-OpenCADStudio --http 8090            # start the REST server (headless)
+ThryvoCADStudio --http 8090            # start the REST server (headless)
 curl -H "Authorization: Bearer $OCS_API_TOKEN" http://127.0.0.1:8090/api/v1/ready
 ```
 
 ### GUI-hosted REST channel (`--http` + file)
 
-`OpenCADStudio.exe "<file>" --http 8090` boots the **normal editor** and
+`ThryvoCADStudio.exe "<file>" --http 8090` boots the **normal editor** and
 hosts a loopback REST channel on this very process, bound to
 `http://127.0.0.1:8090/api/v1`: the **full REST API aimed at the live
 session** — control the drawing (create, move, plot, query, records, …)
@@ -829,7 +829,7 @@ new-from-template round trip, a cross-document copy, groups and selection
 sets, and a close-with-discard — runs as an automated black-box check:
 
 ```sh
-python3 docs/automation/rest_smoke.py target/debug/OpenCADStudio
+python3 docs/automation/rest_smoke.py target/debug/ThryvoCADStudio
 ```
 
 ## Entity operations reference (protocol ops)

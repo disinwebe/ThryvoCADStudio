@@ -3,7 +3,7 @@
 //! CI. When a test fails, find why the step does more work before raising a
 //! limit, and give the reason on that line.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::scene::annotative::INSERT_FLAG_LOOKUPS;
 use crate::scene::view::camera::Camera;
 use document::entities::{Insert, Line};
@@ -102,13 +102,13 @@ const fn limit(full_builds: u64, patches: u64, contexts: u64, settings_writes: u
 }
 
 /// An app with a drawing of [`LINES`] lines that was drawn one time.
-fn large_drawing() -> OpenCADStudio {
+fn large_drawing() -> ThryvoCADStudio {
     large_drawing_on("0")
 }
 
 /// [`large_drawing`] with its lines on `layer`.
-fn large_drawing_on(layer: &str) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn large_drawing_on(layer: &str) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     if layer != "0" {
         script(&mut app, &format!("-LAYER N {layer}  "));
@@ -133,7 +133,7 @@ fn large_drawing_on(layer: &str) -> OpenCADStudio {
 }
 
 /// Draws model space, as a frame does, and gives the number of wires.
-fn draw(app: &OpenCADStudio) -> usize {
+fn draw(app: &ThryvoCADStudio) -> usize {
     let scene = &app.tabs[app.active_tab].scene;
     scene
         .model_tile_wires_arc(0, &Camera::default(), 1.0, 1.0)
@@ -141,7 +141,7 @@ fn draw(app: &OpenCADStudio) -> usize {
 }
 
 /// The counters now.
-fn work(app: &OpenCADStudio) -> Work {
+fn work(app: &ThryvoCADStudio) -> Work {
     let display = app.tabs[app.active_tab].scene.display_work();
     Work {
         full_builds: display.full_builds,
@@ -151,7 +151,7 @@ fn work(app: &OpenCADStudio) -> Work {
     }
 }
 
-fn since(app: &OpenCADStudio, before: Work) -> Work {
+fn since(app: &ThryvoCADStudio, before: Work) -> Work {
     let now = work(app);
     Work {
         full_builds: now.full_builds - before.full_builds,
@@ -161,24 +161,24 @@ fn since(app: &OpenCADStudio, before: Work) -> Work {
     }
 }
 
-fn script(app: &mut OpenCADStudio, line: &str) {
+fn script(app: &mut ThryvoCADStudio, line: &str) {
     let _ = app.update_root(Message::Script(ScriptMsg::Line(line.to_string())));
 }
 
 /// One instalment of a command: the command stays at its next prompt.
-fn script_part(app: &mut OpenCADStudio, line: &str) {
+fn script_part(app: &mut ThryvoCADStudio, line: &str) {
     let _ = app.run_command_line_streaming(line, false);
 }
 
-fn pointer_to(app: &mut OpenCADStudio, x: f32, y: f32) {
+fn pointer_to(app: &mut ThryvoCADStudio, x: f32, y: f32) {
     let _ = app.update(Message::Viewport(ViewportMsg::Move(iced::Point::new(x, y))));
 }
 
-fn entities(app: &OpenCADStudio) -> usize {
+fn entities(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab].scene.session.document.entities().count()
 }
 
-fn prompt(app: &OpenCADStudio) -> String {
+fn prompt(app: &ThryvoCADStudio) -> String {
     app.tabs[app.active_tab]
         .active_cmd
         .as_ref()
@@ -187,14 +187,14 @@ fn prompt(app: &OpenCADStudio) -> String {
 }
 
 /// The start point of the line `handle`.
-fn start_of(app: &OpenCADStudio, handle: Handle) -> (f64, f64) {
+fn start_of(app: &ThryvoCADStudio, handle: Handle) -> (f64, f64) {
     match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
         Some(EntityType::Line(line)) => (line.start.x, line.start.y),
         _ => panic!("the line exists"),
     }
 }
 
-fn last_line(app: &OpenCADStudio) -> Handle {
+fn last_line(app: &ThryvoCADStudio) -> Handle {
     app.tabs[app.active_tab]
         .scene
         .session.document
@@ -206,7 +206,7 @@ fn last_line(app: &OpenCADStudio) -> Handle {
 
 /// Does `step`, draws one frame, and fails if the two together did more
 /// work than the limit of `name`.
-fn within_limit(app: &mut OpenCADStudio, name: &str, step: impl FnOnce(&mut OpenCADStudio)) {
+fn within_limit(app: &mut ThryvoCADStudio, name: &str, step: impl FnOnce(&mut ThryvoCADStudio)) {
     let (_, limit) = LIMITS
         .iter()
         .find(|(step_name, _)| *step_name == name)
@@ -390,8 +390,8 @@ const DOUBLINGS: u32 = 10;
 
 /// An app with a drawing of block references, text, hatched circles and
 /// dimensions, that was drawn one time.
-fn mixed_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn mixed_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].scene.define_block_raw(
@@ -431,11 +431,11 @@ fn mixed_drawing() -> OpenCADStudio {
 }
 
 /// One whole command line.
-fn command(app: &mut OpenCADStudio, line: &str) {
+fn command(app: &mut ThryvoCADStudio, line: &str) {
     let _ = app.run_command_line(line);
 }
 
-fn count(app: &OpenCADStudio, is_kind: fn(&EntityType) -> bool) -> usize {
+fn count(app: &ThryvoCADStudio, is_kind: fn(&EntityType) -> bool) -> usize {
     let document = &app.tabs[app.active_tab].scene.session.document;
     document.entities().filter(|entity| is_kind(entity)).count()
 }
@@ -529,7 +529,7 @@ fn a_changed_setting_is_written_one_time_and_not_again() {
 }
 
 /// The wires that the display shows, and how many of them are red.
-fn shown(app: &OpenCADStudio) -> (usize, usize) {
+fn shown(app: &ThryvoCADStudio) -> (usize, usize) {
     let scene = &app.tabs[app.active_tab].scene;
     let wires = scene.model_tile_wires_arc(0, &Camera::default(), 1.0, 1.0);
     let shown = wires.iter().filter(|wire| wire.display_visible);
@@ -541,7 +541,7 @@ fn shown(app: &OpenCADStudio) -> (usize, usize) {
 }
 
 /// Where the view looks, and from how far.
-fn view(app: &OpenCADStudio) -> (glam::DVec3, f32) {
+fn view(app: &ThryvoCADStudio) -> (glam::DVec3, f32) {
     let camera = app.tabs[app.active_tab].scene.view_state.camera.borrow();
     (camera.target, camera.distance)
 }

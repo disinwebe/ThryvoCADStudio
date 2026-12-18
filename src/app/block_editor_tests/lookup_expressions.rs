@@ -5,7 +5,7 @@ use crate::ui::window::block_lookup::Action as A;
 use crate::ui::properties::PropMsg;
 use crate::ui::messages::BlockWindowsMsg;
 
-fn choice(app: &OpenCADStudio) -> (BlockParameterKey, usize) {
+fn choice(app: &ThryvoCADStudio) -> (BlockParameterKey, usize) {
     app.tabs[app.active_tab]
         .properties
         .sections

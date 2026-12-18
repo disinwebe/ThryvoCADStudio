@@ -1,6 +1,6 @@
 # Installation
 
-Open CAD Studio comes as a desktop program for Windows, Linux and macOS, and as a web app that runs in the browser. Both open the same drawings with the same editing tools. The desktop program adds file associations, printing to system printers, PDF output, plugins, command scripts and command-line automation.
+ThryvoCAD Studio comes as a desktop program for Windows, Linux and macOS, and as a web app that runs in the browser. Both open the same drawings with the same editing tools. The desktop program adds file associations, printing to system printers, PDF output, plugins, command scripts and command-line automation.
 
 All downloads are on the [download page](https://www.opencadstudio.com/download/), which always points at the latest release. Every release and its files are also listed on the [releases page](https://github.com/HakanSeven12/OpenCADStudio/releases).
 
@@ -22,21 +22,21 @@ Pick the package that matches your processor: `x86_64` for most PCs, `arm64` for
 **AppImage.** Download the AppImage for your processor (`linux-x86_64` or `linux-aarch64`), make it executable and run it:
 
 ```bash
-chmod +x OpenCADStudio-*-linux-x86_64.AppImage
-./OpenCADStudio-*-linux-x86_64.AppImage
+chmod +x ThryvoCADStudio-*-linux-x86_64.AppImage
+./ThryvoCADStudio-*-linux-x86_64.AppImage
 ```
 
 **Flatpak.** The program is also published as a Flatpak through FlatPark, which follows new releases:
 
 ```bash
 flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
-flatpak install flatpark io.github.HakanSeven12.OpenCadStudio
+flatpak install flatpark com.thryvo.ThryvoCADStudio
 ```
 
 The Flatpak opens and saves drawings through the system file chooser. External references and underlays that point to other files need access to your home folder:
 
 ```bash
-flatpak override --user --filesystem=home io.github.HakanSeven12.OpenCadStudio
+flatpak override --user --filesystem=home com.thryvo.ThryvoCADStudio
 ```
 
 **Snap.** Each release also has a snap package. It is not in the store yet, so it installs only with `--dangerous` and does not update itself.
@@ -44,7 +44,7 @@ flatpak override --user --filesystem=home io.github.HakanSeven12.OpenCadStudio
 ## macOS
 
 1. Download the `.dmg` for your Mac: `macos-arm64` for M-series Macs, `macos-x86_64` for older Macs.
-2. Open it and drag **OpenCADStudio.app** into **Applications**.
+2. Open it and drag **ThryvoCADStudio.app** into **Applications**.
 3. If the first start is blocked, allow the app under **System Settings › Privacy & Security**.
 
 ## Updating
@@ -57,9 +57,9 @@ Settings, the alias file, shortcuts and your own patterns and linetypes are kept
 
 | System | Folder |
 |---|---|
-| Windows | `%APPDATA%\OpenCADStudio` |
-| Linux | `~/.config/OpenCADStudio` (or `$XDG_CONFIG_HOME/OpenCADStudio`) |
-| macOS | `~/Library/Application Support/OpenCADStudio` |
+| Windows | `%APPDATA%\ThryvoCADStudio` |
+| Linux | `~/.config/ThryvoCADStudio` (or `$XDG_CONFIG_HOME/ThryvoCADStudio`) |
+| macOS | `~/Library/Application Support/ThryvoCADStudio` |
 
 ## Language
 
@@ -71,8 +71,8 @@ The program is written in Rust. With a current stable Rust toolchain installed:
 
 ```bash
 git clone https://github.com/HakanSeven12/OpenCADStudio.git
-cd OpenCADStudio
-cargo build --release --bin OpenCADStudio
+cd ThryvoCADStudio
+cargo build --release --bin ThryvoCADStudio
 ```
 
 Linux needs the usual graphics and font development packages; the [README](https://github.com/HakanSeven12/OpenCADStudio#build-from-source) lists them, together with the steps for the web build.

@@ -1,18 +1,18 @@
 #[cfg(test)]
 mod selection_and_attribute_sync_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn out_text(app: &OpenCADStudio) -> String {
+    fn out_text(app: &ThryvoCADStudio) -> String {
         app.command_line.history_plain_text().trim().to_string()
     }
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
-    fn add_line(app: &mut OpenCADStudio, x1: f64, y1: f64, x2: f64, y2: f64) -> document::Handle {
+    fn add_line(app: &mut ThryvoCADStudio, x1: f64, y1: f64, x2: f64, y2: f64) -> document::Handle {
         use document::entities::Line;
         use document::types::Vector3;
         let i = app.active_tab;

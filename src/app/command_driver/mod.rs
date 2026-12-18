@@ -8,7 +8,7 @@
 //!
 //! # Handler signature rule (T5)
 //!
-//! Router arms stay thin: each forwards to a `handle_*` method on `OpenCADStudio`.
+//! Router arms stay thin: each forwards to a `handle_*` method on `ThryvoCADStudio`.
 //! - Payloads with **3 or fewer fields** are destructured at the router and passed
 //!   as individual arguments.
 //! - **Wide payloads** (more than 3 fields) are passed whole via
@@ -75,7 +75,7 @@
 //! - mleader arms + `apply_mleader_align`/`collect` helpers live in `mod.rs`
 //!   (router-only exception).
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::command::{CmdResult, SelectionEntity, StepInput};
 use document::Handle;
 use iced::Task;
@@ -108,7 +108,7 @@ pub(crate) use clipboard::{
 use crate::command::result::HostRequest;
 use crate::command::result::DocumentEdit;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Applies one command result, then — when that result ended the active
     /// command — drops the selection. Editing tools (MOVE, COPY, ROTATE, …) and
     /// every other interactive command leave nothing selected once they finish,

@@ -3,7 +3,7 @@ use super::super::util::*;
 use crate::command::result::DocumentEdit;
 use crate::ui::messages::SpaceMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_viewport_left_press(&mut self) -> Task<Message> {
         self.with_entered_viewport_snap_clip(Self::press_viewport_pointer)
     }

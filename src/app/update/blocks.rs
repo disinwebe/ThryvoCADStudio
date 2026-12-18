@@ -16,7 +16,7 @@ use crate::ui::messages::ColorWindowMsg;
 // ── block_def ──
 // How the application handles `BlockDefMsg`, the messages of `crate::ui::window::block_definition`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_block_def(&mut self, msg: BlockDefMsg) -> Task<Message> {
         let msg = match self.block_dialogs.block_definition.as_mut() {
             Some(state) => match state.edit(msg) {
@@ -153,7 +153,7 @@ impl OpenCADStudio {
 // ── block_edit ──
 // How the application handles `BlockEditMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_block_edit(&mut self, msg: BlockEditMsg) -> Task<Message> {
         match msg {
             BlockEditMsg::Switch(name) => {
@@ -240,7 +240,7 @@ impl OpenCADStudio {
 // ── block_editor_settings ──
 // How the application handles `BlockEditorSettingsMsg`, the messages of `crate::ui::window::block_editor_settings`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_block_editor_settings(&mut self, msg: BlockEditorSettingsMsg) -> Task<Message> {
         match msg {
             BlockEditorSettingsMsg::Input(index, value) => {
@@ -311,7 +311,7 @@ impl OpenCADStudio {
 // ── block_action_bar ──
 // How the application handles `BlockActionBarMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_block_action_bar(&mut self, msg: BlockActionBarMsg) -> Task<Message> {
         match msg {
             BlockActionBarMsg::Select(handle) => self.handle_action_bar(handle, false),
@@ -346,7 +346,7 @@ impl OpenCADStudio {
 // ── block_cycle ──
 // How the application handles `BlockCycleMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_block_cycle(&mut self, msg: BlockCycleMsg) -> Task<Message> {
         match msg {
             BlockCycleMsg::Select(index) => {
@@ -409,7 +409,7 @@ impl OpenCADStudio {
 // ── block_state_pick ──
 // How the application handles `BlockStatePickMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_block_state_pick(&mut self, msg: BlockStatePickMsg) -> Task<Message> {
         match msg {
             BlockStatePickMsg::VisibilityPick(idx) => {
@@ -472,7 +472,7 @@ impl OpenCADStudio {
 // ── block_windows ──
 // How the application handles `BlockWindowsMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_block_windows(&mut self, msg: BlockWindowsMsg) -> Task<Message> {
         match msg {
             BlockWindowsMsg::Visibility(action) => self.handle_block_visibility(action),
@@ -491,7 +491,7 @@ impl OpenCADStudio {
 // ── block_save_as ──
 // How the application handles `BlockSaveAsMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_block_save_as(&mut self, msg: BlockSaveAsMsg) -> Task<Message> {
         match msg {
             BlockSaveAsMsg::Name(name) => {
@@ -511,7 +511,7 @@ impl OpenCADStudio {
 // ── wblock ──
 // How the application handles `WblockMsg`, the messages of `crate::ui::window::wblock`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_wblock(&mut self, msg: WblockMsg) -> Task<Message> {
         let msg = match self.dialogs.wblock.as_mut() {
             Some(state) => match state.edit(msg) {
@@ -721,7 +721,7 @@ impl OpenCADStudio {
 // ── attr ──
 // How the application handles `AttrMsg`, the messages of `crate::ui::window::attribute_editor`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_attr(&mut self, msg: AttrMsg) -> Task<Message> {
         if msg.is_typing() {
             self.attribute_editor.attr_editor_list_keys.active = false;

@@ -3,7 +3,7 @@
 //! OLE scales are factors, the leader's vertices are lengths and its
 //! direction vectors are factors.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::entities::dim_override;
 use crate::ui::properties::PropMsg;
 use document::entities::{Dimension, DimensionLinear, Leader, Ole2Frame};
@@ -11,8 +11,8 @@ use document::types::Vector3;
 use document::EntityType;
 
 /// A new drawing in millimetres, with this thread's unit context read from it.
-fn millimetre_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn millimetre_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = 4;
@@ -21,7 +21,7 @@ fn millimetre_drawing() -> OpenCADStudio {
     app
 }
 
-fn select(app: &mut OpenCADStudio, handle: document::Handle) {
+fn select(app: &mut ThryvoCADStudio, handle: document::Handle) {
     let i = app.active_tab;
     app.tabs[i].scene.session.deselect_all();
     app.tabs[i].scene.select_entity(handle, true);
@@ -29,7 +29,7 @@ fn select(app: &mut OpenCADStudio, handle: document::Handle) {
     app.refresh_properties();
 }
 
-fn commit(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+fn commit(app: &mut ThryvoCADStudio, field: &'static str, value: &str) {
     let _ = app.update(Message::Prop(PropMsg::GeomInput {
         field,
         value: value.into(),
@@ -46,7 +46,7 @@ fn a_dimension_row_reads_a_size_as_a_length_and_a_scale_as_a_factor() {
         .scene
         .add_entity(EntityType::Dimension(Box::new(Dimension::Linear(dim))));
     select(&mut app, dimension);
-    let real = |app: &OpenCADStudio, field: &str| {
+    let real = |app: &ThryvoCADStudio, field: &str| {
         let entity = app.tabs[i]
             .scene
             .session
@@ -92,7 +92,7 @@ fn an_ole_side_is_a_length_and_its_scale_a_factor() {
     let handle = app.tabs[i]
         .scene
         .add_entity(EntityType::Ole2Frame(Box::new(ole)));
-    let size = |app: &OpenCADStudio| match app.tabs[i].scene.session.document.get_entity(handle) {
+    let size = |app: &ThryvoCADStudio| match app.tabs[i].scene.session.document.get_entity(handle) {
         Some(EntityType::Ole2Frame(ole)) => {
             let (_, w, h) = crate::entities::ole2frame::frame_box(ole);
             (w, h)

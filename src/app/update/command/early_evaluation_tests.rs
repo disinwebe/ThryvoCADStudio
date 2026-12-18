@@ -1,16 +1,16 @@
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::command_line::CommandLineMsg;
 
 /// A drawing whose unit is `insunits` (6 metres, 4 millimetres).
-fn drawing(insunits: i16) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing(insunits: i16) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = insunits;
     app
 }
 
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
@@ -149,7 +149,7 @@ fn a_typed_point_evaluates_its_parts() {
 
 /// A drawing in millimetres with one circle of radius 5 selected and shown in
 /// the Properties panel.
-fn circle_selected() -> OpenCADStudio {
+fn circle_selected() -> ThryvoCADStudio {
     let mut app = drawing(4);
     app.panels_shown.show_properties = true;
     app.automation_op(r#"{"op":"run","cmd":"CIRCLE 0,0 5"}"#);
@@ -164,7 +164,7 @@ fn circle_selected() -> OpenCADStudio {
 }
 
 /// Types `value` into the Properties row `field` and moves the focus away.
-fn commit_row(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+fn commit_row(app: &mut ThryvoCADStudio, field: &'static str, value: &str) {
     use crate::ui::properties::{FieldKey, PropMsg};
     let key = FieldKey::Geom(field);
     let _ = app.update(Message::Prop(PropMsg::SyncActive(Some(key.widget_id()))));
@@ -175,7 +175,7 @@ fn commit_row(app: &mut OpenCADStudio, field: &'static str, value: &str) {
     let _ = app.update(Message::Prop(PropMsg::SyncActive(None)));
 }
 
-fn circle_radius(app: &mut OpenCADStudio) -> f64 {
+fn circle_radius(app: &mut ThryvoCADStudio) -> f64 {
     let q = app.automation_op(r#"{"op":"query","type":"Circle","detail":"geometry"}"#);
     q["entities"][0]["radius"].as_f64().expect("radius")
 }

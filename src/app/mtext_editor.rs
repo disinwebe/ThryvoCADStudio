@@ -813,7 +813,7 @@ fn seed_mtext_state(state: &mut MTextEditorState, m: &MText) {
     state.original = Some(m.clone());
 }
 
-impl super::OpenCADStudio {
+impl super::ThryvoCADStudio {
     pub(in crate::app) fn mtext_suspends_ortho(&self) -> bool {
         self.tabs.get(self.active_tab).and_then(|tab| tab.active_cmd.as_ref())
             .is_some_and(|command| command.name() == "MTEXT")

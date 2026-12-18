@@ -1,9 +1,9 @@
 #[cfg(test)]
 mod insert_and_dimstyle_commands {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app
     }
@@ -41,7 +41,7 @@ mod insert_and_dimstyle_commands {
         };
         assert_eq!(step.options().len(), 2);
     }
-    fn out(app: &OpenCADStudio) -> String {
+    fn out(app: &ThryvoCADStudio) -> String {
         app.command_line
             .history_plain_text()
             .trim()

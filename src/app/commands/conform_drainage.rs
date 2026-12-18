@@ -20,7 +20,7 @@ use ocs_survey::conform::string::{DesignString, Vertex};
 use ocs_survey::conform::{self, drainage, drainage_pits};
 
 use super::conform_surface::{civil, point_id, safe, today, units};
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::conform_drainage::{parse, Request, Source, NAME};
 
 /// The design pipes on `layer` (case ignored): lines, 3D polylines and
@@ -139,7 +139,7 @@ fn pits_csv(text_path: &std::path::Path) -> std::path::PathBuf {
     text_path.with_file_name(format!("{stem} pits.csv"))
 }
 
-fn start_conformdrainage(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_conformdrainage(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let request = match parse(command_text) {
         Ok(r) => r,
         Err(e) => {
@@ -218,10 +218,10 @@ fn shots(doc: &document::Document, name: Option<&str>) -> Result<(Vec<conform::s
     Ok((shots, label))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Writes the drainage conformance report `request` asks for.
     fn conform_drainage(&mut self, i: usize, request: &Request) {
-        let fail = |app: &mut OpenCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
+        let fail = |app: &mut ThryvoCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
         let doc = &self.tabs[i].scene.session.document;
         let Some(layer) = request.layer.clone() else {
             return fail(self, crate::t!("name the design pipes' layer (LAYER \"<layer>\").").into_owned());

@@ -2,18 +2,18 @@
 //! stays at its prompt, the command's Undo takes back one step, and one UNDO
 //! after the command takes back all of it.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::{HistoryMsg, ScriptMsg};
 use document::entities::Line;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 
-fn script(app: &mut OpenCADStudio, line: &str) {
+fn script(app: &mut ThryvoCADStudio, line: &str) {
     let _ = app.update_root(Message::Script(ScriptMsg::Line(line.to_string())));
 }
 
-fn app_with_line() -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_line() -> (ThryvoCADStudio, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     let line = Line::from_points(Vector3::new(0.0, 0.0, 0.0), Vector3::new(5.0, 5.0, 0.0));
@@ -21,7 +21,7 @@ fn app_with_line() -> (OpenCADStudio, Handle) {
     (app, handle)
 }
 
-fn ends(app: &OpenCADStudio, handle: Handle) -> [(f64, f64); 2] {
+fn ends(app: &ThryvoCADStudio, handle: Handle) -> [(f64, f64); 2] {
     match app.tabs[app.active_tab]
         .scene
         .session
@@ -39,14 +39,14 @@ fn near(a: [(f64, f64); 2], b: [(f64, f64); 2]) -> bool {
         .all(|(p, q)| (p.0 - q.0).abs() < 1e-9 && (p.1 - q.1).abs() < 1e-9)
 }
 
-fn running(app: &OpenCADStudio) -> bool {
+fn running(app: &ThryvoCADStudio) -> bool {
     app.tabs[app.active_tab]
         .active_cmd
         .as_ref()
         .is_some_and(|command| command.name() == "MOCORO")
 }
 
-fn entities(app: &OpenCADStudio) -> usize {
+fn entities(app: &ThryvoCADStudio) -> usize {
     app.tabs[app.active_tab]
         .scene
         .session

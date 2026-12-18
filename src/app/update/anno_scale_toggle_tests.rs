@@ -3,10 +3,10 @@ use crate::ui::style::anno_object_scale::AnnoObjectMsg;
 
     // #59: silent no-op toggles must explain themselves on the command line.
     use super::Message;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
-    fn app_with_target() -> (OpenCADStudio, usize) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_with_target() -> (ThryvoCADStudio, usize) {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut line = document::entities::Line::new();
@@ -59,7 +59,7 @@ use crate::ui::style::anno_object_scale::AnnoObjectMsg;
 
     #[test]
     fn missing_target_toggle_explains_itself() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.anno_scale.anno_object_scale_target = None;
         let before = app.command_line.history.len();

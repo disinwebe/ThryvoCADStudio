@@ -1,7 +1,7 @@
-use super::{ModalKind, OpenCADStudio};
+use super::{ModalKind, ThryvoCADStudio};
 use crate::scene::pipeline::{GpuAdapter, GpuStatus};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn queue_startup_prompts(&mut self) {
         if crate::config::managed() {
             return;
@@ -18,7 +18,10 @@ impl OpenCADStudio {
         // web host opted in at boot) while control is enabled, the donation
         // prompt is suppressed — a modal would block every automated
         // operation until a client closed it by hand.
-        if self.prefs.donation_prompt_version != env!("OCS_APP_VERSION")
+        // ThryvoCAD Studio: the donation prompt solicits for upstream Open CAD
+        // Studio, so it stays off in this fork.
+        if false
+            && self.prefs.donation_prompt_version != env!("OCS_APP_VERSION")
             && !(self.control.enabled && self.control.automation_seen)
         {
             self.pending.pending_startup_modals
@@ -211,14 +214,14 @@ mod tests {
 
     #[test]
     fn silencing_the_popup_is_per_verdict_and_survives_a_settings_round_trip() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.gpu.gpu_status = GpuStatus::NoRenderer;
         let _ = app.update(Message::About(crate::ui::window::about::AboutMsg::GpuWarningSilence));
         assert_eq!(app.prefs.gpu_warning_silenced, "no-renderer");
         assert!(app.active_modal.is_none());
 
         let saved = serde_json::to_string(&app.current_config()).unwrap();
-        let mut restarted = OpenCADStudio::new_for_test();
+        let mut restarted = ThryvoCADStudio::new_for_test();
         restarted.apply_config(serde_json::from_str(&saved).unwrap());
         assert_eq!(restarted.prefs.gpu_warning_silenced, "no-renderer");
         // A different verdict is not covered by that choice.
@@ -232,7 +235,7 @@ mod tests {
 
     #[test]
     fn donation_prompt_persists_once_per_version() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         // Older settings have no donation version; headless construction never prompts.
         app.apply_config(serde_json::from_str::<AppConfig>("{}").unwrap());
         assert!(app.active_modal.is_none());
@@ -247,7 +250,7 @@ mod tests {
         let _ = app.update(Message::CloseModal);
         assert!(app.active_modal.is_none());
 
-        let mut restarted = OpenCADStudio::new_for_test();
+        let mut restarted = ThryvoCADStudio::new_for_test();
         restarted.apply_config(serde_json::from_str(&saved).unwrap());
         restarted.queue_startup_prompts();
         assert_eq!(restarted.prefs.donation_prompt_version, env!("OCS_APP_VERSION"));
@@ -267,7 +270,7 @@ mod tests {
     fn automation_sessions_skip_the_donation_prompt() {
         // First control contact drops a still-queued donation prompt and
         // stops later queueing while control stays enabled (#1349).
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.prefs.default_assoc_prompted = true;
         app.queue_startup_prompts();
         assert_eq!(app.active_modal, Some(ModalKind::DonationPrompt));
@@ -281,7 +284,7 @@ mod tests {
         assert_ne!(app.active_modal, Some(ModalKind::DonationPrompt));
 
         // A still-queued (not yet shown) prompt is dropped on first contact.
-        let mut queued = OpenCADStudio::new_for_test();
+        let mut queued = ThryvoCADStudio::new_for_test();
         queued.prefs.default_assoc_prompted = true;
         queued.prefs.donation_prompt_version = "previous-release".to_string();
         queued
@@ -293,7 +296,7 @@ mod tests {
 
         // A prompt already on screen is left for its reader; clients close
         // it themselves, and a session with no control traffic still prompts.
-        let mut human = OpenCADStudio::new_for_test();
+        let mut human = ThryvoCADStudio::new_for_test();
         human.prefs.default_assoc_prompted = true;
         human.queue_startup_prompts();
         assert_eq!(human.active_modal, Some(ModalKind::DonationPrompt));
@@ -301,7 +304,7 @@ mod tests {
 
     #[test]
     fn startup_dialogs_wait_their_turn_and_preserve_unseen_prompts() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.apply_config(AppConfig::default());
         app.queue_startup_prompts();
         assert_eq!(app.active_modal, Some(ModalKind::AssocPrompt));

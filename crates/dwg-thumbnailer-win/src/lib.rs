@@ -15,9 +15,9 @@
 //! Then restart Explorer (or run `ie4uinit.exe -show`) to refresh thumbnails.
 
 /// CLSID of this thumbnail provider (stable; used in the registry keys).
-pub const CLSID_DWG_THUMB_STR: &str = "{8F2A9C41-3B6E-4E2D-9C7A-1E0B5D6F42AA}";
+pub const CLSID_DWG_THUMB_STR: &str = "{E78F26E1-B588-4D8A-89FB-C42ABCEED3C9}";
 /// The interface id Explorer looks up under `.dwg\ShellEx`.
-pub const IID_ITHUMBNAILPROVIDER: &str = "{e357fccd-a995-4576-b01f-234630154e96}";
+pub const IID_ITHUMBNAILPROVIDER: &str = "{c921dac7-abee-42f6-8758-f760441f712a}";
 
 /// Upper height allowed for a badged thumbnail (`MAX_THUMBNAIL_DIM` + band).
 const MAX_BADGED_HEIGHT: u32 =
@@ -90,7 +90,7 @@ mod win {
     };
 
     /// CLSID of this thumbnail provider (stable; used in the registry keys).
-    /// {8F2A9C41-3B6E-4E2D-9C7A-1E0B5D6F42AA}
+    /// {E78F26E1-B588-4D8A-89FB-C42ABCEED3C9}
     const CLSID_DWG_THUMB: GUID = GUID::from_u128(0x8F2A9C41_3B6E_4E2D_9C7A_1E0B5D6F42AA);
 
     /// Our own module handle, captured in `DllMain` — needed to write the DLL path
@@ -394,7 +394,7 @@ mod win {
                 root,
                 &clsid_key,
                 None,
-                "OpenCADStudio DWG Thumbnail Provider",
+                "ThryvoCADStudio DWG Thumbnail Provider",
             )?;
             set_value(root, &inproc_key, None, dll)?;
             set_value(root, &inproc_key, Some("ThreadingModel"), "Apartment")?;

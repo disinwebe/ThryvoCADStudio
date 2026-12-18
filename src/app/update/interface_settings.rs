@@ -4,7 +4,7 @@
 use iced::Task;
 
 use crate::app::settings::MenuBarPosition;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::interface_settings::{InterfaceMsg, Snapshot, INTERFACE_SETTINGS_ID};
 use crate::ui::ribbon::RibbonLayout;
 use crate::ui::window::options::OptionsMsg;
@@ -24,7 +24,7 @@ fn theme_names() -> &'static [String] {
     })
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_interface(&mut self, message: InterfaceMsg) -> Task<Message> {
         // A pick from one of its lists closes that list; the popover stays.
         self.interface_settings.open_list = None;
@@ -210,11 +210,11 @@ mod tests {
     use crate::ui::interface_settings::InterfaceMsg as M;
     use crate::ui::ribbon::QatPosition;
 
-    fn app() -> OpenCADStudio {
-        OpenCADStudio::new_for_test()
+    fn app() -> ThryvoCADStudio {
+        ThryvoCADStudio::new_for_test()
     }
 
-    fn shown_toolbars(app: &OpenCADStudio) -> Vec<&'static str> {
+    fn shown_toolbars(app: &ThryvoCADStudio) -> Vec<&'static str> {
         app.ribbon
             .toolbars()
             .into_iter()

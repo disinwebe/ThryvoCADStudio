@@ -1,7 +1,7 @@
 
 #[cfg(test)]
 mod copy_and_viewport_commands {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
 
     /// MATCHPROP onto the layout's own sheet viewport changes nothing: the
@@ -121,7 +121,7 @@ mod copy_and_viewport_commands {
     /// the model for it to show. The sheet is the viewport the layout lists
     /// first, whatever its number.
     fn sheet_and_viewport(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         sheet_id: i16,
         viewport_id: i16,
     ) -> (document::Handle, document::Handle) {
@@ -195,13 +195,13 @@ mod copy_and_viewport_commands {
         );
     }
 
-    fn new_app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn new_app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         app
     }
 
-    fn lines(app: &mut OpenCADStudio) -> Vec<(f64, f64, f64, f64)> {
+    fn lines(app: &mut ThryvoCADStudio) -> Vec<(f64, f64, f64, f64)> {
         let q = app.automation_op(r#"{"op":"query","type":"Line","detail":"full"}"#);
         q["entities"]
             .as_array()
@@ -247,11 +247,11 @@ mod copy_and_viewport_commands {
         assert!((got[1].2 - 10.0).abs() < 1e-6, "{got:?}");
     }
 
-    fn out(app: &OpenCADStudio) -> String {
+    fn out(app: &ThryvoCADStudio) -> String {
         app.command_line.history_plain_text().trim().to_string()
     }
 
-    fn enter_layout(app: &mut OpenCADStudio) {
+    fn enter_layout(app: &mut ThryvoCADStudio) {
         let i = app.active_tab;
         let name = app.tabs[i]
             .scene
@@ -263,7 +263,7 @@ mod copy_and_viewport_commands {
         app.tabs[i].scene.load_current_layout_state();
     }
 
-    fn layout_viewport_handles(app: &OpenCADStudio) -> Vec<document::Handle> {
+    fn layout_viewport_handles(app: &ThryvoCADStudio) -> Vec<document::Handle> {
         let i = app.active_tab;
         let layout_block = app.tabs[i].scene.current_layout_block_handle_pub();
         app.tabs[i]
@@ -281,14 +281,14 @@ mod copy_and_viewport_commands {
             .collect()
     }
 
-    fn vp(app: &OpenCADStudio, handle: document::Handle) -> &document::entities::Viewport {
+    fn vp(app: &ThryvoCADStudio, handle: document::Handle) -> &document::entities::Viewport {
         match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
             Some(document::EntityType::Viewport(vp)) => vp,
             _ => panic!("viewport missing"),
         }
     }
 
-    fn effective_scale(app: &OpenCADStudio, handle: document::Handle) -> f64 {
+    fn effective_scale(app: &ThryvoCADStudio, handle: document::Handle) -> f64 {
         let vp = vp(app, handle);
         crate::scene::vp_effective_scale(vp.custom_scale, vp.view_height, vp.height)
     }
@@ -574,7 +574,7 @@ mod copy_and_viewport_commands {
         assert_eq!(current, "MYPAPER");
     }
 
-    fn model_lines(app: &OpenCADStudio) -> Vec<document::Handle> {
+    fn model_lines(app: &ThryvoCADStudio) -> Vec<document::Handle> {
         let i = app.active_tab;
         app.tabs[i]
             .scene
@@ -679,7 +679,7 @@ mod copy_and_viewport_commands {
         app.tabs[i]
             .scene
             .create_group("G".to_string(), vec![lines[0], lines[1]]);
-        let members = |app: &OpenCADStudio| {
+        let members = |app: &ThryvoCADStudio| {
             app.tabs[i]
                 .scene
                 .session.groups()
@@ -725,7 +725,7 @@ mod copy_and_viewport_commands {
         let _ = app.run_command_line("LINE 0,0 10,0");
         let _ = app.run_command_line("LINE 0,5 10,5");
         let lines = model_lines(&app);
-        let group_grips = |app: &OpenCADStudio| {
+        let group_grips = |app: &ThryvoCADStudio| {
             app.tabs[i]
                 .selected_grips
                 .iter()
@@ -761,7 +761,7 @@ mod copy_and_viewport_commands {
         let _ = app.run_command_line("LINE 0,0 10,0");
         let _ = app.run_command_line("LINE 0,5 40,5");
         let _ = app.run_command_line("CIRCLE 100,100 5");
-        let count = |app: &OpenCADStudio| app.tabs[app.active_tab].scene.selected_entities().len();
+        let count = |app: &ThryvoCADStudio| app.tabs[app.active_tab].scene.selected_entities().len();
 
         // Numeric comparison: only the 40-long line.
         let _ = app.run_command_line("QSELECT LENGTH > 20");
@@ -972,7 +972,7 @@ mod copy_and_viewport_commands {
 
     /// A block with one line and the given attribute definitions.
     fn block_with_attributes(
-        app: &mut crate::app::OpenCADStudio,
+        app: &mut crate::app::ThryvoCADStudio,
         name: &str,
         definitions: &[(&str, &str, &str)],
     ) -> (document::Handle, Vec<document::Handle>) {

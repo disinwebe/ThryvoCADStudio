@@ -1,10 +1,10 @@
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use crate::scene::{block_basepoint, block_lookup as lookup};
 use crate::ui::window::block_lookup::{Action, Draft, State};
 use iced::Task;
 use crate::command::result::DocumentEdit;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn handle_place_block_single_parameter(
         &mut self,
         result: crate::command::CmdResult,

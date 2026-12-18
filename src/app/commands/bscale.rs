@@ -1,7 +1,7 @@
 //! BSCALE: block references scaled about their insertion points, each axis
 //! on its own (`modules::insert::bscale` holds the prompts).
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::draw::select::SelectObjectsCommand;
 use crate::modules::insert::bscale::{new_scale, BScaleCommand};
 use document::types::{Matrix3, Matrix4};
@@ -12,7 +12,7 @@ fn is_insert(entity: &EntityType) -> bool {
     matches!(entity, EntityType::Insert(_))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn selected_inserts(&self, i: usize) -> Vec<Handle> {
         let scene = &self.tabs[i].scene;
         scene

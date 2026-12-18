@@ -4,7 +4,7 @@
 //! then the filter as JSON in `3` chunks). Records of an unknown version are
 //! left as they are and not offered.
 
-use super::{Message, OpenCADStudio, QSelectResult, QSelectScope};
+use super::{Message, ThryvoCADStudio, QSelectResult, QSelectScope};
 use crate::filter::Filter;
 use document::objects::{Dictionary, ObjectType, XRecord, XRecordEntry, XRecordValue};
 use document::{Document, Handle};
@@ -181,7 +181,7 @@ pub(crate) fn delete_saved_filter(document: &mut Document, name: &str) -> bool {
     true
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn saved_filter_names(&self, i: usize) -> Vec<String> {
         saved_filters(&self.tabs[i].scene.session.document)
             .into_iter()
@@ -273,7 +273,7 @@ mod tests {
     fn filter_name_applies_without_the_dialog_and_saving_is_undone() {
         use document::entities::{Circle, Line};
         use document::types::Vector3;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let _ = app.tabs[i]

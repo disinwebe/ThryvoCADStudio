@@ -2,7 +2,7 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::entities::table::CopiedCells;
 
 /// The table cells last copied.
@@ -16,7 +16,7 @@ pub(crate) struct CopiedTableCells {
     pub(in crate::app) hash: u64,
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Copies the picked cells. `None` when no table cell is picked.
     pub(in crate::app) fn copy_table_cells(&mut self, i: usize) -> Option<Task<Message>> {
         let tab = &self.tabs[i];

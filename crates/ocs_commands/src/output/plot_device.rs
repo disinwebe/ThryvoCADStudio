@@ -39,7 +39,7 @@ pub fn is_image_device(name: &str) -> bool {
 }
 /// the source application's spelling for "no plotter assigned" in the plot dialog…
 pub const NO_DEVICE_NAME: &str = "None";
-/// The label older Open CAD Studio builds wrote into drawings for PDF output.
+/// The label older ThryvoCAD Studio builds wrote into drawings for PDF output.
 /// Recognised on read so those drawings keep plotting to PDF, and always
 /// rewritten with [`PDF_DEVICE_NAME`] on save.
 const LEGACY_PDF_LABEL: &str = "Save to PDF file…";

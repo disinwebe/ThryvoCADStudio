@@ -1,11 +1,11 @@
 
 use crate::ui::messages::PointStyleMsg;
 
-    use super::{Message, OpenCADStudio};
+    use super::{Message, ThryvoCADStudio};
     use crate::app::ModalKind;
 
-    fn open_with_values(mode: i16, size: f64) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn open_with_values(mode: i16, size: f64) -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.tabs[app.active_tab]
             .scene
             .session.document
@@ -105,12 +105,12 @@ use crate::ui::messages::PointStyleMsg;
 // The grid is four rows (no enclosure, circle 32, square 64, both 96)
 // of five shapes (0 to 4).
 
-fn key(app: &mut OpenCADStudio, name: &str) {
+fn key(app: &mut ThryvoCADStudio, name: &str) {
     use crate::ui::window::shortcuts::ShortcutMsg;
     let _ = app.update(Message::Shortcut(ShortcutMsg::Pressed(name.into())));
 }
 
-fn staged(app: &OpenCADStudio) -> Option<i16> {
+fn staged(app: &ThryvoCADStudio) -> Option<i16> {
     app.point_ui.point_mode_buf
 }
 
@@ -164,7 +164,7 @@ fn the_arrows_stop_at_the_top_and_the_bottom() {
 fn a_step_changes_the_drawing_only_at_ok() {
     let mut app = open_with_values(0, 0.0);
     key(&mut app, "ARROWRIGHT");
-    let mode = |app: &OpenCADStudio| {
+    let mode = |app: &ThryvoCADStudio| {
         app.tabs[app.active_tab]
             .scene
             .session

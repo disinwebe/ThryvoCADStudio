@@ -24,9 +24,9 @@ static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 use document::entities::{Line, LwPolyline, LwVertex, Spline, Text};
 use document::types::{Vector2, Vector3};
 use document::EntityType;
-use OpenCADStudio::scene::convert::tessellate::points_to_ds;
-use OpenCADStudio::scene::pipeline::wire_arena::wire_run_bounds;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::convert::tessellate::points_to_ds;
+use ThryvoCADStudio::scene::pipeline::wire_arena::wire_run_bounds;
+use ThryvoCADStudio::scene::Scene;
 
 const RUNS: usize = 5;
 const WARMUP: usize = 1;
@@ -168,7 +168,7 @@ fn build_texts(entities: usize) -> Scene {
     scene
 }
 
-fn wire_point_count(wires: &[OpenCADStudio::scene::model::wire_model::WireModel]) -> usize {
+fn wire_point_count(wires: &[ThryvoCADStudio::scene::model::wire_model::WireModel]) -> usize {
     wires.iter().map(|w| w.points.len()).sum()
 }
 
@@ -200,7 +200,7 @@ fn rebuild_scene(label: &str, mut scene: Scene) {
     // Same rebuild, but every produced set stays alive: the cache eviction
     // inside the timed window then drops nothing, isolating the previous
     // set's teardown cost from the build cost.
-    let mut keep_alive: Vec<std::sync::Arc<Vec<OpenCADStudio::scene::model::wire_model::WireModel>>> =
+    let mut keep_alive: Vec<std::sync::Arc<Vec<ThryvoCADStudio::scene::model::wire_model::WireModel>>> =
         Vec::new();
     let mut samples = Vec::with_capacity(RUNS);
     for _ in 0..WARMUP {

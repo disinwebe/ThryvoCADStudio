@@ -1,15 +1,15 @@
 use super::*;
 
 mod hatch_double_click_tests {
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use document::entities::{BoundaryEdge, BoundaryPath, Hatch, PolylineEdge};
 use document::types::Vector2;
 use crate::ui::messages::ViewportMsg;
 use crate::ui::command_line::CommandLineMsg;
 
 /// A solid hatch over (0,0)–(10,10), and the window point at its centre.
-fn app_with_hatch() -> (OpenCADStudio, document::Handle, iced::Point, iced::Point) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_hatch() -> (ThryvoCADStudio, document::Handle, iced::Point, iced::Point) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut hatch = Hatch::new();
@@ -51,7 +51,7 @@ fn app_with_hatch() -> (OpenCADStudio, document::Handle, iced::Point, iced::Poin
     (app, handle, cursor, cursor_local)
 }
 
-fn click(app: &mut OpenCADStudio, cursor: iced::Point) {
+fn click(app: &mut ThryvoCADStudio, cursor: iced::Point) {
     let _ = app.update(Message::Viewport(ViewportMsg::Move(cursor)));
     let _ = app.update(Message::Viewport(ViewportMsg::LeftPressAt(cursor)));
     let _ = app.update(Message::Viewport(ViewportMsg::LeftRelease));
@@ -110,7 +110,7 @@ fn hatchedit_picks_a_hatch_by_its_fill() {
     let (mut app, _handle, cursor, _) = app_with_hatch();
     let i = app.active_tab;
     let _ = app.dispatch_command("HATCHEDIT");
-    let picking = |app: &OpenCADStudio| {
+    let picking = |app: &ThryvoCADStudio| {
         app.tabs[i]
             .active_cmd
             .as_ref()
@@ -151,7 +151,7 @@ fn matchprop_by_clicks_copies_a_hatch_pattern_to_another_hatch() {
     );
     let tile = app.tabs[i].scene.active_model_tile_bounds(800.0, 600.0);
     let bounds = iced::Rectangle { x: 0.0, y: 0.0, width: tile.width, height: tile.height };
-    let at = |app: &OpenCADStudio, x: f64, y: f64| {
+    let at = |app: &ThryvoCADStudio, x: f64, y: f64| {
         let p = app.tabs[i]
             .scene
             .view_state
@@ -185,7 +185,7 @@ fn matchprop_by_clicks_copies_a_hatch_pattern_to_another_hatch() {
 }
 
 /// HATCHEDIT on a hatch, its Hatch panel's scale edited, then `finish` sent.
-fn edit_then(finish: Message) -> (OpenCADStudio, document::Handle) {
+fn edit_then(finish: Message) -> (ThryvoCADStudio, document::Handle) {
     use crate::ui::window::hatch_panel::HatchPanelMsg as M;
     let (mut app, handle, cursor, _) = app_with_hatch();
     let i = app.active_tab;
@@ -200,7 +200,7 @@ fn edit_then(finish: Message) -> (OpenCADStudio, document::Handle) {
     (app, handle)
 }
 
-fn is_solid(app: &OpenCADStudio, handle: document::Handle) -> bool {
+fn is_solid(app: &ThryvoCADStudio, handle: document::Handle) -> bool {
     let i = app.active_tab;
     match app.tabs[i].scene.session.document.get_entity(handle) {
         Some(document::EntityType::Hatch(h)) => h.is_solid,

@@ -92,7 +92,7 @@ pub(super) fn validated_xrecord_entries(
 
 /// The registered panel `panel_id` names: its id, or loosely its title or
 /// command.
-pub(super) fn resolve_toggle_panel_id(app: &OpenCADStudio, panel_id: &str) -> Option<String> {
+pub(super) fn resolve_toggle_panel_id(app: &ThryvoCADStudio, panel_id: &str) -> Option<String> {
     if app.plugins.plugin_panel_ids.contains_key(panel_id) {
         return Some(panel_id.to_string());
     }

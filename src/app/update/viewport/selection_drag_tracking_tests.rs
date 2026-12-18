@@ -6,7 +6,7 @@ use super::*;
 /// pointer leaving the canvas (#3365).
 #[test]
 fn exit_keeps_a_pending_click_move_click_box() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     {

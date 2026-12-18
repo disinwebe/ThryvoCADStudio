@@ -3,7 +3,7 @@ name = "ocs_prefs"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open CAD Studio's user profile: the settings and the saved configuration file, without the application."
+description = "ThryvoCAD Studio's user profile: the settings and the saved configuration file, without the application."
 publish = false
 
 [features]

@@ -9,7 +9,7 @@ fn audit_python_layer_table_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -216,7 +216,7 @@ fn audit_python_text_and_dim_styles_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -455,7 +455,7 @@ fn audit_python_blocks_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -724,7 +724,7 @@ fn audit_python_block_contents_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -931,7 +931,7 @@ fn audit_python_linetypes_and_layouts_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(

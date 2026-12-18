@@ -2,14 +2,14 @@
 
 use std::path::{Path, PathBuf};
 
-use crate::app::{ArrowKey, Message, OpenCADStudio};
+use crate::app::{ArrowKey, Message, ThryvoCADStudio};
 use crate::ui::list_keys::ListView;
 use crate::ui::messages::ViewportMsg;
 use crate::ui::window::files_palette::FilesMsg;
 
 /// The open palette on a folder of its own (tests run in parallel): `Sub`,
 /// then `A.dwg`, `B.dwg` and `Plan.dwg`.
-fn app_with_folder(test: &str) -> (OpenCADStudio, PathBuf) {
+fn app_with_folder(test: &str) -> (ThryvoCADStudio, PathBuf) {
     let dir = std::env::temp_dir().join(format!(
         "ocs-files-palette-keys-{test}-{}",
         std::process::id()
@@ -19,7 +19,7 @@ fn app_with_folder(test: &str) -> (OpenCADStudio, PathBuf) {
     for name in ["A.dwg", "B.dwg", "Plan.dwg"] {
         std::fs::write(dir.join(name), b"").unwrap();
     }
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.run_command_line("FILESPALETTE");
     let _ = app.on_files_palette(FilesMsg::Picked(Ok(dir.clone())));
@@ -34,12 +34,12 @@ fn arrow(direction: ArrowKey) -> Message {
     }
 }
 
-fn click(app: &mut OpenCADStudio, path: PathBuf) {
+fn click(app: &mut ThryvoCADStudio, path: PathBuf) {
     let _ = app.on_files_palette(FilesMsg::Press(path.clone()));
     let _ = app.on_files_palette(FilesMsg::Release(path));
 }
 
-fn selected(app: &OpenCADStudio) -> Option<&Path> {
+fn selected(app: &ThryvoCADStudio) -> Option<&Path> {
     app.palettes.files_palette.selected.as_deref()
 }
 
@@ -132,7 +132,7 @@ fn the_list_scrolls_to_keep_the_reached_entry_in_view() {
         content: 80.0,
     }));
     let _ = app.update(arrow(ArrowKey::Down));
-    let view = |app: &OpenCADStudio| app.palettes.files_palette.list_view.unwrap().offset;
+    let view = |app: &ThryvoCADStudio| app.palettes.files_palette.list_view.unwrap().offset;
     assert_eq!(view(&app), 0.0, "the second row is in view");
     let _ = app.update(arrow(ArrowKey::Down));
     assert!(view(&app) > 0.0, "the third row: the list scrolls down");

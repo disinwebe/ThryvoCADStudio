@@ -5,17 +5,17 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>Open CAD Studio</string>
+    <string>ThryvoCAD Studio</string>
     <key>CFBundleExecutable</key>
-    <string>OpenCADStudio</string>
+    <string>ThryvoCADStudio</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>io.github.HakanSeven12.OpenCadStudio</string>
+    <string>com.thryvo.ThryvoCADStudio</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Open CAD Studio</string>
+    <string>ThryvoCAD Studio</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

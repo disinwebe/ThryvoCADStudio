@@ -521,7 +521,7 @@ class RulesDocument(unittest.TestCase):
 
     def test_every_crate_of_this_workspace_has_a_layer(self):
         root_package, crates = arch_check.workspace(Path(__file__).resolve().parents[1])
-        self.assertEqual(root_package, "OpenCADStudio")
+        self.assertEqual(root_package, "ThryvoCADStudio")
         self.assertEqual([name for name, _, _ in crates if name != root_package and name not in arch_check.CRATE_LAYERS], [])
 
 

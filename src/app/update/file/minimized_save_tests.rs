@@ -1,6 +1,6 @@
 use super::*;
 
-use crate::app::{Message, OpenCADStudio, SaveContinuation, SavePurpose};
+use crate::app::{Message, ThryvoCADStudio, SaveContinuation, SavePurpose};
 use iced::futures::StreamExt;
 use iced_runtime::window::Action as WindowAction;
 use iced_runtime::Action;
@@ -23,7 +23,7 @@ fn a_minimized_window_saves_without_reading_the_screen_back() {
     std::fs::create_dir_all(&dir).expect("scratch dir");
     let path = dir.join("minimized.dxf");
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = app.tabs.len() - 1;

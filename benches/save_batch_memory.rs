@@ -11,7 +11,7 @@ use document::{Document, EntityType};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::hint::black_box;
-use OpenCADStudio::io::{prepare_document_for_save, prepare_save_batch};
+use ThryvoCADStudio::io::{prepare_document_for_save, prepare_save_batch};
 
 #[global_allocator]
 static ALLOCATOR: allocation::CountingAllocator = allocation::CountingAllocator;
@@ -21,7 +21,7 @@ const DIMENSIONS: usize = 250;
 
 fn drawing(tab: usize, dimensions: usize) -> Document {
     let mut doc = Document::new();
-    OpenCADStudio::io::linetypes::populate_document(&mut doc);
+    ThryvoCADStudio::io::linetypes::populate_document(&mut doc);
     for i in 0..dimensions {
         let x = (i % 25) as f64 * 30.0;
         let y = (i / 25) as f64 * 20.0 + tab as f64;
@@ -98,7 +98,7 @@ fn measure(strategy: &str, flow: &str) -> Report {
             serde_json::to_writer(&mut fixture, entity).unwrap();
         }
     }
-    let fixture_sha256 = OpenCADStudio::io::recovery::hex_digest(fixture.0.finalize());
+    let fixture_sha256 = ThryvoCADStudio::io::recovery::hex_digest(fixture.0.finalize());
     let snapshots: Vec<_> = live_documents
         .iter()
         .enumerate()

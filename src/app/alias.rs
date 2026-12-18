@@ -18,7 +18,7 @@
 //! stored uppercased. Native builds use `ocad.pgp`; web builds store the same
 //! PGP text in `localStorage`.
 
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use rustc_hash::FxHashMap;
 #[cfg(not(target_arch = "wasm32"))]
 use std::path::PathBuf;
@@ -70,7 +70,7 @@ fn read_alias_version_web() -> u32 {
 }
 
 #[cfg(target_arch = "wasm32")]
-const WEB_ALIAS_KEY: &str = "opencadstudio.aliases";
+const WEB_ALIAS_KEY: &str = "thryvocadstudio.aliases";
 
 /// Version of the shipped default alias table. Bump this whenever the embedded
 /// defaults add aliases or change a default target, so existing profiles can be
@@ -87,7 +87,7 @@ const WEB_ALIAS_KEY: &str = "opencadstudio.aliases";
 const DEFAULT_ALIASES_VERSION: u32 = 23;
 
 #[cfg(target_arch = "wasm32")]
-const WEB_ALIAS_VERSION_KEY: &str = "opencadstudio.aliases.version";
+const WEB_ALIAS_VERSION_KEY: &str = "thryvocadstudio.aliases.version";
 
 /// The aliases introduced by a given version of the default table (1-indexed).
 /// A profile that last saw version `V` receives each alias in versions `V+1..`
@@ -211,7 +211,7 @@ pub(super) fn to_pgp(map: &FxHashMap<String, String>) -> String {
     let mut rows: Vec<(&String, &String)> = map.iter().collect();
     rows.sort_by(|a, b| a.0.cmp(b.0));
     let mut out = String::from(
-        "; OpenCADStudio command aliases.\n\
+        "; ThryvoCADStudio command aliases.\n\
          ; Format:  ALIAS,*COMMAND   (lines starting with ';' are comments)\n\
          ; Edit here or via the ALIASEDIT command. One alias per line.\n\n",
     );
@@ -345,7 +345,7 @@ fn alias_rows_as_pgp(rows: &[Vec<String>]) -> String {
     text
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Merge into the working buffer only. Apply persists; closing can discard.
     pub(super) fn import_alias_pgp(&mut self, bytes: &[u8]) {
         // A workbook is the two columns Export writes (#3444): read its rows
@@ -570,7 +570,7 @@ mod tests {
 
     #[test]
     fn import_merges_supported_aliases_without_activating_them() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let original = app.command_aliases.clone();
         app.alias_editor.alias_editor_rows = vec![("KEEP".into(), "LINE".into()), ("E".into(), "ERASE".into())];
         app.import_alias_pgp(
@@ -607,7 +607,7 @@ mod tests {
     /// name, a plugin's included.
     #[test]
     fn polish_names_resolve_only_in_polish_and_never_over_a_command() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         assert_eq!(app.polish_command_for("ROZC", true), Some("STRETCH"));
         assert_eq!(app.polish_command_for("LINIA", true), Some("LINE"));
         assert_eq!(app.polish_command_for("ROZC", false), None);
@@ -620,7 +620,7 @@ mod tests {
     /// Every Polish name stands for a command this application has.
     #[test]
     fn every_polish_name_stands_for_a_command() {
-        let app = OpenCADStudio::new_for_test();
+        let app = ThryvoCADStudio::new_for_test();
         let unknown: Vec<String> = crate::command::aliases::polish::NAMES
             .iter()
             .filter(|(_, command)| !app.is_command_name(command))

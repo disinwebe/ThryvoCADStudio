@@ -1,6 +1,6 @@
 # Entity tessellation paths
 
-How each opencadcodec `EntityType` becomes drawable geometry in OpenCADStudio.
+How each opencadcodec `EntityType` becomes drawable geometry in ThryvoCADStudio.
 
 There are **three ways** an entity gets there, and they must not be conflated:
 

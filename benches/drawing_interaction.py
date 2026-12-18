@@ -399,8 +399,8 @@ def assert_state(state):
 
 
 def prepare_config(artifacts):
-    source = Path(os.environ["APPDATA"]) / "OpenCADStudio"
-    config = artifacts / "config" / "OpenCADStudio"
+    source = Path(os.environ["APPDATA"]) / "ThryvoCADStudio"
+    config = artifacts / "config" / "ThryvoCADStudio"
     config.mkdir(parents=True)
     hashes = {}
     for name in ("settings.json", "settings.txt", "ocad.pgp", "ocad.pgp.version"):
@@ -460,7 +460,7 @@ def run_one(args, drawing, artifacts, version):
                 raise TimeoutError("Drawing/viewport did not become queryable")
             time.sleep(.1)
         assert_state(state)
-        if not version.splitlines()[0].startswith("OpenCADStudio " + state["version"] + "+"):
+        if not version.splitlines()[0].startswith("ThryvoCADStudio " + state["version"] + "+"):
             raise RuntimeError(f"Live editor {state['version']} differs from CLI build {version}")
         client.document_id = state["document_id"]
         if args.transport == "native":

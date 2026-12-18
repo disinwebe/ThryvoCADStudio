@@ -18,7 +18,7 @@ use crate::ui::messages::PanelsMsg;
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::messages::HistoryMsg;
 
-fn define_block(app: &mut crate::app::OpenCADStudio, name: &str) {
+fn define_block(app: &mut crate::app::ThryvoCADStudio, name: &str) {
     let i = app.active_tab;
     let line = Line::from_points(Vector3::ZERO, Vector3::new(10.0, 0.0, 0.0));
     app.tabs[i]
@@ -26,7 +26,7 @@ fn define_block(app: &mut crate::app::OpenCADStudio, name: &str) {
         .define_block_raw(name, Vector3::ZERO, vec![EntityType::Line(line)]);
 }
 
-fn fixture_dynamic_block(app: &mut crate::app::OpenCADStudio) -> String {
+fn fixture_dynamic_block(app: &mut crate::app::ThryvoCADStudio) -> String {
     let name = "DYN_VALVE";
     define_block(app, name);
     let i = app.active_tab;

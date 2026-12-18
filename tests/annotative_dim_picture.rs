@@ -6,7 +6,7 @@ use document::objects::{ObjectType, Scale};
 use document::tables::BlockRecord;
 use document::types::Vector3;
 use document::Handle;
-use OpenCADStudio::scene::{annotative, Scene};
+use ThryvoCADStudio::scene::{annotative, Scene};
 
 /// A dimension whose picture holds only a line no dimension would draw, so
 /// finding the line means the picture was drawn.

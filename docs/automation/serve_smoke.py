@@ -5,7 +5,7 @@ Exercises the ops an external client needs: state discovery, the wblock
 export, the plot-to-PDF export, and the capability advertisement. Uses only
 the Python standard library; treats the executable as a black box.
 
-    python3 docs/automation/serve_smoke.py target/debug/OpenCADStudio
+    python3 docs/automation/serve_smoke.py target/debug/ThryvoCADStudio
 """
 
 import json
@@ -40,7 +40,7 @@ class Serve:
 
 
 def main() -> None:
-    exe = Path(sys.argv[1] if len(sys.argv) > 1 else "target/debug/OpenCADStudio").resolve()
+    exe = Path(sys.argv[1] if len(sys.argv) > 1 else "target/debug/ThryvoCADStudio").resolve()
     out_dir = Path(tempfile.mkdtemp(prefix="ocs_serve_smoke_"))
     server = Serve(exe)
     try:

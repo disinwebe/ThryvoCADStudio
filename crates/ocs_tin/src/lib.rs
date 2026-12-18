@@ -1,4 +1,4 @@
-//! OpenCADStudio's surface engine: the computing side of TIN and grid
+//! ThryvoCADStudio's surface engine: the computing side of TIN and grid
 //! surfaces. A surface record is read and written by the drawing codec;
 //! everything worked out from a surface (its sections, where it crosses
 //! another, where a batter daylights on it, overlays of several surfaces)

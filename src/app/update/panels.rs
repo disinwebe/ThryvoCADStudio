@@ -12,14 +12,14 @@ use crate::ui::messages::DocTabMsg;
 use crate::ui::window::layer_state_manager::LayerStateMsg;
 use crate::ui::ribbon::RibbonMsg;
 use iced::Task;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::ribbon::{KeyTipInput, KeyTipStep};
 use crate::ui::window::layout_manager::LayoutManagerMsg;
 
 // ── panels ──
 // How the application handles `PanelsMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_panels(&mut self, msg: PanelsMsg) -> Task<Message> {
         match msg {
             PanelsMsg::ToggleRenderModeMenu(mode) => {
@@ -219,7 +219,7 @@ impl OpenCADStudio {
 // ── shortcuts_panel ──
 // How the application handles `ShortcutsPanelMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_shortcuts_panel(&mut self, msg: ShortcutsPanelMsg) -> Task<Message> {
         match msg {
             ShortcutsPanelMsg::ShortcutsFileRead(path, rows) => {
@@ -317,7 +317,7 @@ impl OpenCADStudio {
 // ── status_bar ──
 // How the application handles `StatusBarMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_status_bar(&mut self, msg: StatusBarMsg) -> Task<Message> {
         match msg {
             // ── Snap / mode toggles ───────────────────────────────────────
@@ -756,7 +756,7 @@ impl OpenCADStudio {
 // ── command_history ──
 // How the application handles `CommandHistoryMsg`, the messages of `crate::ui::command_line`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_command_history(&mut self, msg: CommandHistoryMsg) -> Task<Message> {
         match msg {
             CommandHistoryMsg::Prev => {
@@ -940,7 +940,7 @@ impl OpenCADStudio {
 // ── tab ──
 // How the application handles `TabMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_tab(&mut self, msg: TabMsg) -> Task<Message> {
         match msg {
             // ── Document tabs ─────────────────────────────────────────────
@@ -1135,7 +1135,7 @@ impl OpenCADStudio {
 // ── doc_tab ──
 // How the application handles `DocTabMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_doc_tab(&mut self, msg: DocTabMsg) -> Task<Message> {
         match msg {
             DocTabMsg::Hover(index) => {
@@ -1307,7 +1307,7 @@ impl OpenCADStudio {
 // ── layout ──
 // How the application handles `LayoutMsg`, the messages of `crate::ui::messages`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_layout(&mut self, msg: LayoutMsg) -> Task<Message> {
         match msg {
             LayoutMsg::Settled => {
@@ -1417,7 +1417,7 @@ impl OpenCADStudio {
 // ── ribbon ──
 // How the application handles `RibbonMsg`, the messages of `crate::ui::ribbon`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_ribbon(&mut self, msg: RibbonMsg) -> Task<Message> {
         let Some(msg) = self.ribbon.edit(msg) else {
             return Task::none();
@@ -1586,7 +1586,7 @@ impl OpenCADStudio {
 // ── keytips ──
 // Ribbon key tips: a lone Alt opens them, typed codes walk the ribbon and Esc goes back one level.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_keytip(&mut self, input: KeyTipInput) -> Task<Message> {
         match input {
             KeyTipInput::AltTap if self.ribbon.keytips_active() => self.hide_keytips(),
@@ -1673,12 +1673,12 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod keytips_tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use crate::ui::ribbon::KeyTipInput;
 
     #[test]
     fn no_key_tips_on_the_start_tab() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         assert!(app.tabs[app.active_tab].is_start);
         let _ = app.on_keytip(KeyTipInput::AltTap);
         let _ = app.on_keytip(KeyTipInput::Open { refocus: false });
@@ -1700,7 +1700,7 @@ mod keytips_tests {
 // ── layout_manager ──
 // How the application handles `LayoutManagerMsg`, the messages of `crate::ui::window::layout_manager`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_layout_manager(&mut self, msg: LayoutManagerMsg) -> Task<Message> {
         match msg {
             LayoutManagerMsg::Open => {

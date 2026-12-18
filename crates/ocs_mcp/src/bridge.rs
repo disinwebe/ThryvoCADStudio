@@ -489,7 +489,7 @@ pub(crate) fn sessions(launch_if_none: bool, config: &McpConfig) -> Result<Vec<V
                     if claimed {
                         release_startup_lock(&directory);
                     }
-                    return Err(format!("OpenCADStudio exited while starting ({status})"));
+                    return Err(format!("ThryvoCADStudio exited while starting ({status})"));
                 }
             }
             thread::sleep(Duration::from_millis(200));
@@ -502,7 +502,7 @@ pub(crate) fn sessions(launch_if_none: bool, config: &McpConfig) -> Result<Vec<V
             release_startup_lock(&directory);
         }
         if available.is_empty() {
-            return Err("OpenCADStudio is still starting; call ocs_sessions again".into());
+            return Err("ThryvoCADStudio is still starting; call ocs_sessions again".into());
         }
     }
     Ok(available
@@ -1273,7 +1273,7 @@ pub(crate) fn select_session_candidate(
         [] => Ok(None),
         [session_id] => Ok(Some(session_id.clone())),
         _ => Err(
-            "Multiple OpenCADStudio sessions are available; provide ocs_session_id from ocs_sessions"
+            "Multiple ThryvoCADStudio sessions are available; provide ocs_session_id from ocs_sessions"
                 .to_string(),
         ),
     }
@@ -1288,7 +1288,7 @@ pub(crate) fn resolve_intent_session(
     let connected: Vec<String> = clients.keys().cloned().collect();
     if explicit.is_some_and(|id| !id.is_empty()) || !connected.is_empty() {
         return select_session_candidate(explicit, &connected, &[])?
-            .ok_or_else(|| CallError::Tool("No OpenCADStudio session is available".to_string()));
+            .ok_or_else(|| CallError::Tool("No ThryvoCADStudio session is available".to_string()));
     }
     let discovered = sessions(true, config).map_err(CallError::Infra)?;
     let discovered: Vec<String> = discovered
@@ -1296,7 +1296,7 @@ pub(crate) fn resolve_intent_session(
         .filter_map(|session| session["session_id"].as_str().map(str::to_string))
         .collect();
     select_session_candidate(None, &[], &discovered)?
-        .ok_or_else(|| CallError::Tool("No OpenCADStudio session is available".to_string()))
+        .ok_or_else(|| CallError::Tool("No ThryvoCADStudio session is available".to_string()))
 }
 
 pub(crate) fn normalize_intent_arguments(

@@ -2,15 +2,15 @@
 //! value as what it is: a size in the drawing's unit, a factor, a whole
 //! number or degrees.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::style::mleaderstyle::{MLeaderMsg, MlsMsg};
 use crate::ui::style::mlstyle::MlMsg;
 use crate::ui::style::tablestyle::TableStyleMsg;
 use document::objects::ObjectType;
 
 /// A new millimetre drawing that shows grads.
-fn millimetres_in_grads() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn millimetres_in_grads() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -19,7 +19,7 @@ fn millimetres_in_grads() -> OpenCADStudio {
     app
 }
 
-fn objects(app: &OpenCADStudio) -> impl Iterator<Item = &ObjectType> {
+fn objects(app: &ThryvoCADStudio) -> impl Iterator<Item = &ObjectType> {
     app.tabs[app.active_tab]
         .scene
         .session
@@ -34,7 +34,7 @@ fn a_multileader_style_reads_sizes_factors_and_a_point_count() {
     let _ = app.update(Message::MLeader(MLeaderMsg::StyleDialogOpen));
     let _ = app.update(Message::MLeaderStyleDlg(MlsMsg::Modify));
     let name = app.style_dialogs.mleaderstyle_selected.clone();
-    let edit = |app: &mut OpenCADStudio, field: &'static str, value: &str| {
+    let edit = |app: &mut ThryvoCADStudio, field: &'static str, value: &str| {
         let _ = app.update(Message::MLeader(MLeaderMsg::StyleEdit {
             field,
             value: value.into(),
@@ -49,7 +49,7 @@ fn a_multileader_style_reads_sizes_factors_and_a_point_count() {
     )));
     edit(&mut app, "max_points", "=2*3");
     let _ = app.update(Message::MLeaderStyleDlg(MlsMsg::Ok));
-    let stored = |app: &OpenCADStudio| {
+    let stored = |app: &ThryvoCADStudio| {
         objects(app)
             .find_map(|o| match o {
                 ObjectType::MultiLeaderStyle(s) if s.name == name => Some(s.clone()),
@@ -77,7 +77,7 @@ fn a_multileader_style_reads_sizes_factors_and_a_point_count() {
 fn a_multiline_style_reads_offsets_as_lengths_and_cap_angles_in_degrees() {
     let mut app = millimetres_in_grads();
     let _ = app.update(Message::Ml(MlMsg::StyleDialogOpen));
-    let edit = |app: &mut OpenCADStudio, field: &'static str, value: &str| {
+    let edit = |app: &mut ThryvoCADStudio, field: &'static str, value: &str| {
         let _ = app.update(Message::Ml(MlMsg::StyleEdit {
             field,
             value: value.into(),
@@ -105,7 +105,7 @@ fn a_multiline_style_reads_offsets_as_lengths_and_cap_angles_in_degrees() {
 fn a_table_cell_style_reads_lengths_and_degrees() {
     let mut app = millimetres_in_grads();
     let _ = app.update(Message::TableStyle(TableStyleMsg::DialogOpen));
-    let edit = |app: &mut OpenCADStudio, field: &'static str, value: &str| {
+    let edit = |app: &mut ThryvoCADStudio, field: &'static str, value: &str| {
         let _ = app.update(Message::TableStyle(TableStyleMsg::CellEdit {
             field,
             value: value.into(),

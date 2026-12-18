@@ -2,13 +2,13 @@
 //! any other real with every place of LUPREC. The prompt for a new value and
 //! the line written after a change both do.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::command_line::EntryKind;
 
 /// A new drawing in architectural units to 1/16" (LUNITS 4, LUPREC 4), with
 /// this thread's unit context read from it.
-fn architectural() -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn architectural() -> (ThryvoCADStudio, usize) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -20,7 +20,7 @@ fn architectural() -> (OpenCADStudio, usize) {
 }
 
 /// The command line output written by the command `text`.
-fn output_of(app: &mut OpenCADStudio, text: &str) -> String {
+fn output_of(app: &mut ThryvoCADStudio, text: &str) -> String {
     let from = app.command_line.history.len();
     let _ = app.dispatch_command(text);
     app.command_line.history[from..]
@@ -87,14 +87,14 @@ fn the_factors_kept_outside_the_header_show_every_place() {
 }
 
 /// The current dimension style of the drawing, to change in a test.
-fn current_dim_style(app: &mut OpenCADStudio, i: usize) -> &mut document::tables::DimStyle {
+fn current_dim_style(app: &mut ThryvoCADStudio, i: usize) -> &mut document::tables::DimStyle {
     let document = &mut app.tabs[i].scene.session.document;
     let name = document.header.current_dimstyle_name.clone();
     document.dim_styles.get_mut(&name).expect("a current style")
 }
 
 /// The values set with SETVAR for the dimensions drawn next.
-fn dim_overrides(app: &OpenCADStudio, i: usize) -> Vec<(i16, document::xdata::XDataValue)> {
+fn dim_overrides(app: &ThryvoCADStudio, i: usize) -> Vec<(i16, document::xdata::XDataValue)> {
     app.tabs[i]
         .scene
         .annotation_edits

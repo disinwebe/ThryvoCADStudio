@@ -2,7 +2,7 @@ use super::*;
 
 #[test]
 fn xrecord_crud_round_trips_refusals_and_list() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let entries = || {
@@ -163,7 +163,7 @@ fn xrecord_crud_round_trips_refusals_and_list() {
 
 #[test]
 fn xrecord_mutations_are_single_undo_steps_that_restore_objects() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let original_entries = || vec![document::objects::XRecordEntry::string(1, "one")];
     let changed_entries = || {
@@ -255,7 +255,7 @@ fn xrecord_mutations_are_single_undo_steps_that_restore_objects() {
 /// the whole operation at once.
 #[test]
 fn xrecord_writes_join_a_plugin_initiated_undo_scope() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let original_entries = || vec![document::objects::XRecordEntry::string(1, "one")];
     let changed_entries = || {
@@ -342,7 +342,7 @@ fn xrecord_writes_join_a_plugin_initiated_undo_scope() {
 
 #[test]
 fn xrecords_survive_dxf_and_dwg_round_trips() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let entries = || {

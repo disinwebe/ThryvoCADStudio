@@ -14,19 +14,19 @@ const OWN: ViewSpacing = ViewSpacing {
     major_every: 4,
 };
 
-fn new_drawing(app: &mut OpenCADStudio) -> usize {
+fn new_drawing(app: &mut ThryvoCADStudio) -> usize {
     let _ = app.update(Message::Tab(TabMsg::New));
     app.active_tab
 }
 
-fn app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
 /// The spacing in use: the grid's, and the snap engine's beside it.
-fn live(app: &OpenCADStudio) -> ViewSpacing {
+fn live(app: &ThryvoCADStudio) -> ViewSpacing {
     let spacing = app.drafting_settings.spacing;
     assert_eq!(
         [app.snapper.snap_spacing_x, app.snapper.snap_spacing_y],
@@ -36,7 +36,7 @@ fn live(app: &OpenCADStudio) -> ViewSpacing {
     spacing
 }
 
-fn open_dialog(app: &mut OpenCADStudio) {
+fn open_dialog(app: &mut ThryvoCADStudio) {
     let _ = app.update(Message::Drafting(DraftingMsg::OpenDraftingSettings(
         DraftingSettingsTab::SnapAndGrid,
     )));
@@ -103,7 +103,7 @@ fn a_drawing_made_active_in_another_way_gets_its_spacing_too() {
 }
 
 /// The drawing of the active tab as a save writes it.
-fn saved_bytes(app: &mut OpenCADStudio, ext: &str) -> Vec<u8> {
+fn saved_bytes(app: &mut ThryvoCADStudio, ext: &str) -> Vec<u8> {
     let i = app.active_tab;
     app.sync_view_state_for_save(i);
     let doc = app.tabs[i].document_for_save();
@@ -111,7 +111,7 @@ fn saved_bytes(app: &mut OpenCADStudio, ext: &str) -> Vec<u8> {
 }
 
 /// The drawing of the active tab, saved as `ext` and opened in a new tab.
-fn save_and_open(app: &mut OpenCADStudio, ext: &str) {
+fn save_and_open(app: &mut ThryvoCADStudio, ext: &str) {
     let bytes = saved_bytes(app, ext);
     let opened = crate::io::load_bytes(&format!("drawing.{ext}"), bytes).unwrap();
     let i = new_drawing(app);

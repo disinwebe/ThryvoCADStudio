@@ -131,15 +131,15 @@ jobs:
           mkdir -p AppDir/usr/share/applications
           mkdir -p AppDir/usr/share/icons/hicolor/256x256/apps
           mkdir -p AppDir/usr/share/metainfo
-          cp target/release/OpenCADStudio AppDir/usr/bin/OpenCADStudio
+          cp target/release/ThryvoCADStudio AppDir/usr/bin/ThryvoCADStudio
           if [ -d plugins/opencad-lisp-and-ide ]; then
             bash plugins/opencad-lisp-and-ide/tools/stage-bundled.sh \
               "AppDir/usr/bin/plugins/opencad.lisp_and_ide"
           fi
-          cp packaging/OpenCADStudio.desktop AppDir/usr/share/applications/io.github.HakanSeven12.OpenCadStudio.desktop
-          cp packaging/io.github.HakanSeven12.OpenCadStudio.metainfo.xml AppDir/usr/share/metainfo/
+          cp packaging/ThryvoCADStudio.desktop AppDir/usr/share/applications/com.thryvo.ThryvoCADStudio.desktop
+          cp packaging/com.thryvo.ThryvoCADStudio.metainfo.xml AppDir/usr/share/metainfo/
           convert assets/app-icon.png -resize 256x256 \
-            AppDir/usr/share/icons/hicolor/256x256/apps/io.github.HakanSeven12.OpenCadStudio.png
+            AppDir/usr/share/icons/hicolor/256x256/apps/com.thryvo.ThryvoCADStudio.png
 
       - name: Pack shared Linux payload
         if: matrix.arch == 'x86_64'
@@ -175,14 +175,14 @@ jobs:
           ARCH: ${{ matrix.arch }}
         run: |
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
-          ASSET="OpenCADStudio-${RELEASE_TAG:-dev}-linux-${ARCH}.AppImage"
-          UPDATE_INFO="gh-releases-zsync|${GITHUB_REPOSITORY_OWNER}|${REPO_NAME}|latest|OpenCADStudio-*-linux-${ARCH}.AppImage.zsync"
+          ASSET="ThryvoCADStudio-${RELEASE_TAG:-dev}-linux-${ARCH}.AppImage"
+          UPDATE_INFO="gh-releases-zsync|${GITHUB_REPOSITORY_OWNER}|${REPO_NAME}|latest|ThryvoCADStudio-*-linux-${ARCH}.AppImage.zsync"
           export OUTPUT="$ASSET" LDAI_OUTPUT="$ASSET"
           export UPDATE_INFORMATION="$UPDATE_INFO" LDAI_UPDATE_INFORMATION="$UPDATE_INFO"
           ./linuxdeploy-"${ARCH}".AppImage \
             --appdir AppDir \
-            --desktop-file AppDir/usr/share/applications/io.github.HakanSeven12.OpenCadStudio.desktop \
-            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/io.github.HakanSeven12.OpenCadStudio.png \
+            --desktop-file AppDir/usr/share/applications/com.thryvo.ThryvoCADStudio.desktop \
+            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/com.thryvo.ThryvoCADStudio.png \
             --output appimage
           test -f "$ASSET"
           test -f "$ASSET.zsync" || echo "::warning::no $ASSET.zsync produced"
@@ -193,7 +193,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ARCH: ${{ matrix.arch }}
         run: |
-          ASSET="OpenCADStudio-${RELEASE_TAG}-linux-${ARCH}.AppImage"
+          ASSET="ThryvoCADStudio-${RELEASE_TAG}-linux-${ARCH}.AppImage"
           FILES=("$ASSET")
           [ -f "$ASSET.zsync" ] && FILES+=("$ASSET.zsync")
           gh release upload "$RELEASE_TAG" "${FILES[@]}" --clobber --repo "$GITHUB_REPOSITORY"
@@ -206,7 +206,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           INFO=$(ls -t target/release/build/ocs_plugin_api-*/out/version_info.json | head -1)
-          ASSET="OpenCADStudio-${RELEASE_TAG}-plugin-compat.json"
+          ASSET="ThryvoCADStudio-${RELEASE_TAG}-plugin-compat.json"
           cp "$INFO" "$ASSET"
           gh release upload "$RELEASE_TAG" "$ASSET" --clobber --repo "$GITHUB_REPOSITORY"
 
@@ -265,7 +265,7 @@ jobs:
           SNAP: ${{ steps.snapcraft.outputs.snap }}
           VERSION: ${{ steps.package.outputs.version }}
         run: |
-          PACKAGE="OpenCADStudio-v${VERSION}-linux-x86_64.snap"
+          PACKAGE="ThryvoCADStudio-v${VERSION}-linux-x86_64.snap"
           mv "$SNAP" "$PACKAGE"
           echo "snap=$PACKAGE" >> "$GITHUB_OUTPUT"
 
@@ -280,7 +280,7 @@ jobs:
         if: env.RELEASE_TAG == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: OpenCADStudio-v${{ steps.package.outputs.version }}-linux-x86_64-snap
+          name: ThryvoCADStudio-v${{ steps.package.outputs.version }}-linux-x86_64-snap
           path: ${{ steps.snap_package.outputs.snap }}
           if-no-files-found: error
 
@@ -368,7 +368,7 @@ jobs:
           cargo build --locked --release --target "$TARGET" -p dwg-thumbnailer-win
           # Later steps read the build from the host layout.
           mkdir -p target/release
-          cp "target/$TARGET/release/OpenCADStudio.exe" target/release/
+          cp "target/$TARGET/release/ThryvoCADStudio.exe" target/release/
           cp "target/$TARGET/release/dwg_thumbnailer_win.dll" target/release/
           if [ -d plugins/opencad-lisp-and-ide ]; then
             bash plugins/opencad-lisp-and-ide/tools/stage-bundled.sh \
@@ -389,7 +389,7 @@ jobs:
           endpoint: ${{ secrets.AZURE_ENDPOINT }}
           signing-account-name: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
           certificate-profile-name: ${{ secrets.AZURE_CERTIFICATE_PROFILE_NAME }}
-          files: ${{ github.workspace }}\target\release\OpenCADStudio.exe
+          files: ${{ github.workspace }}\target\release\ThryvoCADStudio.exe
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
@@ -459,7 +459,7 @@ jobs:
             Where-Object { $_.DirectoryName -match 'x64' } |
             Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
           if (-not $signtool) { throw "signtool.exe not found in the Windows SDK" }
-          $filesToSign = @("target\release\OpenCADStudio.exe", "target\release\dwg_thumbnailer_win.dll")
+          $filesToSign = @("target\release\ThryvoCADStudio.exe", "target\release\dwg_thumbnailer_win.dll")
           foreach ($bundled in @(
             "target\release\plugins\opencad.lisp_and_ide\opencad.lisp_and_ide.dll",
             "target\release\plugins\opencad.lisp_and_ide\opencad_lisp_ide.exe"
@@ -493,7 +493,7 @@ jobs:
           $version = $env:MSI_VERSION
           $candle = Join-Path $env:WIX "bin\candle.exe"
           $light  = Join-Path $env:WIX "bin\light.exe"
-          $exePath  = (Resolve-Path target\release\OpenCADStudio.exe).Path
+          $exePath  = (Resolve-Path target\release\ThryvoCADStudio.exe).Path
           $iconPath = (Resolve-Path packaging\windows\AppIcon.ico).Path
           # GPL-3 license RTF shown on the installer's EULA page.
           $licensePath = (Resolve-Path packaging\windows\License.rtf).Path
@@ -505,7 +505,7 @@ jobs:
           # candle writes one .wixobj per source into this directory (the
           # trailing slash tells it -out is a folder, not a single file).
           $objDir   = Join-Path $PWD "packaging\windows\"
-          $msiPath  = Join-Path $PWD "OpenCADStudio.msi"
+          $msiPath  = Join-Path $PWD "ThryvoCADStudio.msi"
           $candleArgs = @(
             "-arch", $env:WIX_ARCH,
             "-dVersion=$version",
@@ -539,7 +539,7 @@ jobs:
           endpoint: ${{ secrets.AZURE_ENDPOINT }}
           signing-account-name: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
           certificate-profile-name: ${{ secrets.AZURE_CERTIFICATE_PROFILE_NAME }}
-          files: ${{ github.workspace }}\OpenCADStudio.msi
+          files: ${{ github.workspace }}\ThryvoCADStudio.msi
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
@@ -556,7 +556,7 @@ jobs:
           if (-not $signtool) { throw "signtool.exe not found in the Windows SDK" }
           & $signtool sign /fd SHA256 /tr https://timestamp.digicert.com /td SHA256 `
             /f (Join-Path $env:RUNNER_TEMP "signing.pfx") /p $env:WINDOWS_PFX_PASSWORD `
-            (Resolve-Path OpenCADStudio.msi).Path
+            (Resolve-Path ThryvoCADStudio.msi).Path
           if ($LASTEXITCODE -ne 0) { throw "signtool failed for the MSI" }
 
       - name: Note unsigned MSI
@@ -574,10 +574,10 @@ jobs:
         run: |
           $tag = $env:RELEASE_TAG
           $arch = $env:ARCH
-          $exe = "OpenCADStudio-$tag-windows-$arch-portable.exe"
-          $msi = "OpenCADStudio-$tag-windows-$arch-installer.msi"
-          Move-Item target\release\OpenCADStudio.exe $exe
-          Move-Item OpenCADStudio.msi $msi
+          $exe = "ThryvoCADStudio-$tag-windows-$arch-portable.exe"
+          $msi = "ThryvoCADStudio-$tag-windows-$arch-installer.msi"
+          Move-Item target\release\ThryvoCADStudio.exe $exe
+          Move-Item ThryvoCADStudio.msi $msi
           gh release upload $tag `
             $exe $msi `
             --clobber --repo $env:GITHUB_REPOSITORY
@@ -641,17 +641,17 @@ jobs:
 
       - name: Build macOS app .icns
         run: |
-          mkdir -p OpenCADStudio.iconset
+          mkdir -p ThryvoCADStudio.iconset
           # Render all the sizes Apple expects in an .icns.
           for SIZE in 16 32 64 128 256 512 1024; do
-            sips -z "$SIZE" "$SIZE" assets/app-icon.png --out "OpenCADStudio.iconset/icon_${SIZE}x${SIZE}.png" >/dev/null
+            sips -z "$SIZE" "$SIZE" assets/app-icon.png --out "ThryvoCADStudio.iconset/icon_${SIZE}x${SIZE}.png" >/dev/null
           done
           # @2x retina variants (half-size base name)
           for BASE in 16 32 128 256 512; do
             DOUBLE=$((BASE * 2))
-            cp OpenCADStudio.iconset/icon_${DOUBLE}x${DOUBLE}.png OpenCADStudio.iconset/icon_${BASE}x${BASE}@2x.png
+            cp ThryvoCADStudio.iconset/icon_${DOUBLE}x${DOUBLE}.png ThryvoCADStudio.iconset/icon_${BASE}x${BASE}@2x.png
           done
-          iconutil -c icns OpenCADStudio.iconset -o AppIcon.icns
+          iconutil -c icns ThryvoCADStudio.iconset -o AppIcon.icns
 
       - name: Build DWG/DXF document .icns from the same SVG sources
         run: |
@@ -700,13 +700,13 @@ jobs:
           WORKFLOW_SHA: ${{ github.workflow_sha }}
           VERSION: ${{ steps.version.outputs.cargo }}
         run: |
-          APP=OpenCADStudio.app
+          APP=ThryvoCADStudio.app
           rm -rf "$APP"
           mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/PlugIns"
           # Finder opens the launcher, which relays files to the sibling GUI.
-          cp "target/$TARGET/release/ocs_launcher" "$APP/Contents/MacOS/OpenCADStudio"
-          cp "target/$TARGET/release/OpenCADStudio" "$APP/Contents/MacOS/OpenCADStudio-App"
-          chmod +x "$APP/Contents/MacOS/OpenCADStudio" "$APP/Contents/MacOS/OpenCADStudio-App"
+          cp "target/$TARGET/release/ocs_launcher" "$APP/Contents/MacOS/ThryvoCADStudio"
+          cp "target/$TARGET/release/ThryvoCADStudio" "$APP/Contents/MacOS/ThryvoCADStudio-App"
+          chmod +x "$APP/Contents/MacOS/ThryvoCADStudio" "$APP/Contents/MacOS/ThryvoCADStudio-App"
           cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
           cp DWG.icns DXF.icns "$APP/Contents/Resources/"
           # First-party Python scripting plugin. It remains out of process and
@@ -737,20 +737,20 @@ jobs:
 
       - name: Ad-hoc code-sign the bundle
         run: |
-          codesign --force --sign - --timestamp=none OpenCADStudio.app/Contents/MacOS/OpenCADStudio-App
-          codesign --force --sign - --timestamp=none OpenCADStudio.app/Contents/Resources/plugins/opencad.python/libopencad_python.dylib
-          if [ -d OpenCADStudio.app/Contents/Resources/plugins/opencad.lisp_and_ide ]; then
-            codesign --force --sign - --timestamp=none OpenCADStudio.app/Contents/Resources/plugins/opencad.lisp_and_ide/opencad.lisp_and_ide.dylib
-            codesign --force --sign - --timestamp=none OpenCADStudio.app/Contents/Resources/plugins/opencad.lisp_and_ide/opencad_lisp_ide
+          codesign --force --sign - --timestamp=none ThryvoCADStudio.app/Contents/MacOS/ThryvoCADStudio-App
+          codesign --force --sign - --timestamp=none ThryvoCADStudio.app/Contents/Resources/plugins/opencad.python/libopencad_python.dylib
+          if [ -d ThryvoCADStudio.app/Contents/Resources/plugins/opencad.lisp_and_ide ]; then
+            codesign --force --sign - --timestamp=none ThryvoCADStudio.app/Contents/Resources/plugins/opencad.lisp_and_ide/opencad.lisp_and_ide.dylib
+            codesign --force --sign - --timestamp=none ThryvoCADStudio.app/Contents/Resources/plugins/opencad.lisp_and_ide/opencad_lisp_ide
           fi
           codesign --force --sign - --timestamp=none \
             --entitlements crates/dwg-thumbnailer/macos/entitlements.plist \
-            OpenCADStudio.app/Contents/PlugIns/DWGThumbnail.appex
-          codesign --force --sign - --timestamp=none OpenCADStudio.app
-          codesign --verify --deep --strict --verbose=2 OpenCADStudio.app
+            ThryvoCADStudio.app/Contents/PlugIns/DWGThumbnail.appex
+          codesign --force --sign - --timestamp=none ThryvoCADStudio.app
+          codesign --verify --deep --strict --verbose=2 ThryvoCADStudio.app
           # --xml keeps newer codesign builds from prefixing text headers,
           # which made the entitlements parse fail with InvalidFileException.
-          codesign -d --entitlements - --xml OpenCADStudio.app/Contents/PlugIns/DWGThumbnail.appex \
+          codesign -d --entitlements - --xml ThryvoCADStudio.app/Contents/PlugIns/DWGThumbnail.appex \
             | python3 -c 'import io, plistlib, sys; ent = plistlib.load(io.BytesIO(sys.stdin.buffer.read())); print("entitlements:", ent); assert ent.get("com.apple.security.app-sandbox") is True'
 
       # The check script comes from the workflow's own commit, so rebuilding
@@ -773,7 +773,7 @@ jobs:
           # Rosetta translates the Intel build on its first start, which
           # takes far longer than a native start.
           OCS_HANDSHAKE_TIMEOUT: ${{ matrix.arch == 'x86_64' && '180' || '10' }}
-        run: python3 ci-scripts/docs/automation/mcp_handshake.py OpenCADStudio.app/Contents/MacOS/OpenCADStudio
+        run: python3 ci-scripts/docs/automation/mcp_handshake.py ThryvoCADStudio.app/Contents/MacOS/ThryvoCADStudio
 
       # Stage the app beside an /Applications symlink so the mounted image
       # offers drag-to-install (#769), matching packaging/build_macos_signed.sh.
@@ -781,40 +781,40 @@ jobs:
         run: |
           rm -rf dmg-staging
           mkdir dmg-staging
-          cp -R OpenCADStudio.app dmg-staging/
+          cp -R ThryvoCADStudio.app dmg-staging/
           ln -s /Applications dmg-staging/Applications
           set +e
           for attempt in 1 2 3 4 5; do
-            hdiutil detach "/Volumes/Open CAD Studio" >/dev/null 2>&1 || true
-            rm -f OpenCADStudio.dmg
+            hdiutil detach "/Volumes/ThryvoCAD Studio" >/dev/null 2>&1 || true
+            rm -f ThryvoCADStudio.dmg
             hdiutil create \
-              -volname "Open CAD Studio" \
+              -volname "ThryvoCAD Studio" \
               -srcfolder dmg-staging \
               -ov -format UDZO \
-              OpenCADStudio.dmg && break
+              ThryvoCADStudio.dmg && break
             echo "hdiutil create failed (attempt $attempt) — retrying in 5s"
             sleep 5
           done
           set -e
-          test -f OpenCADStudio.dmg
+          test -f ThryvoCADStudio.dmg
           rm -rf dmg-staging
 
       - name: Verify .dmg layout
         run: |
           MNT=$(mktemp -d)
-          hdiutil attach -readonly -nobrowse -mountpoint "$MNT" OpenCADStudio.dmg
+          hdiutil attach -readonly -nobrowse -mountpoint "$MNT" ThryvoCADStudio.dmg
           ls -la "$MNT"
-          test -d "$MNT/OpenCADStudio.app"
+          test -d "$MNT/ThryvoCADStudio.app"
           test "$(readlink "$MNT/Applications")" = /Applications
-          codesign --verify --deep --strict "$MNT/OpenCADStudio.app"
+          codesign --verify --deep --strict "$MNT/ThryvoCADStudio.app"
           hdiutil detach "$MNT"
 
       - name: Upload .dmg as workflow artifact
         if: env.RELEASE_TAG == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: OpenCADStudio-macos-${{ matrix.arch }}-dmg
-          path: OpenCADStudio.dmg
+          name: ThryvoCADStudio-macos-${{ matrix.arch }}-dmg
+          path: ThryvoCADStudio.dmg
           if-no-files-found: error
 
       - name: Upload .dmg to release
@@ -823,8 +823,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ARCH: ${{ matrix.arch }}
         run: |
-          ASSET="OpenCADStudio-${RELEASE_TAG}-macos-${ARCH}.dmg"
-          mv OpenCADStudio.dmg "$ASSET"
+          ASSET="ThryvoCADStudio-${RELEASE_TAG}-macos-${ARCH}.dmg"
+          mv ThryvoCADStudio.dmg "$ASSET"
           gh release upload "$RELEASE_TAG" "$ASSET" --clobber --repo "$GITHUB_REPOSITORY"
 
       - name: Emit Homebrew cask sha256
@@ -833,7 +833,7 @@ jobs:
           ARCH: ${{ matrix.arch }}
         run: |
           VERSION="${RELEASE_TAG#v}"
-          SHA=$(shasum -a 256 "OpenCADStudio-${RELEASE_TAG}-macos-${ARCH}.dmg" | awk '{print $1}')
+          SHA=$(shasum -a 256 "ThryvoCADStudio-${RELEASE_TAG}-macos-${ARCH}.dmg" | awk '{print $1}')
           {
             echo "## Homebrew cask bump ($ARCH)"
             echo "Update \`packaging/homebrew/open-cad-studio.rb\` (or run \`python3 scripts/release.py sync-homebrew --tag \"$RELEASE_TAG\" --arm-sha <arm> --intel-sha <intel>\`):"
@@ -897,7 +897,7 @@ jobs:
           else
             echo "::warning::ANDROID_KEYSTORE_BASE64 is not set; the APK is signed with a throwaway key"
             keytool -genkeypair -keystore "$RUNNER_TEMP/release.keystore" -storepass android \
-              -alias release -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Open CAD Studio"
+              -alias release -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ThryvoCAD Studio"
           fi
 
       - name: Build
@@ -907,21 +907,21 @@ jobs:
         run: |
           export ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME"
           android/build-apk.sh aarch64-linux-android
-          mv target/release/apk/OpenCADStudio.apk "OpenCADStudio-${RELEASE_TAG:-dev}-android-arm64.apk"
+          mv target/release/apk/ThryvoCADStudio.apk "ThryvoCADStudio-${RELEASE_TAG:-dev}-android-arm64.apk"
 
       - name: Upload APK artifact
         if: env.RELEASE_TAG == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: OpenCADStudio-android-arm64-apk
-          path: OpenCADStudio-dev-android-arm64.apk
+          name: ThryvoCADStudio-android-arm64-apk
+          path: ThryvoCADStudio-dev-android-arm64.apk
           if-no-files-found: error
 
       - name: Upload APK to release
         if: env.RELEASE_TAG != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "$RELEASE_TAG" "OpenCADStudio-${RELEASE_TAG}-android-arm64.apk" --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$RELEASE_TAG" "ThryvoCADStudio-${RELEASE_TAG}-android-arm64.apk" --clobber --repo "$GITHUB_REPOSITORY"
 
   verify:
     needs: [build-appimage, build-snap, build-windows, build-macos, build-android]

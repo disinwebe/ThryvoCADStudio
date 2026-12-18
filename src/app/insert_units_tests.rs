@@ -2,7 +2,7 @@
 //! reference is converted when it is added to the drawing, so what the
 //! placement shows and where the picked base point lands have to use the
 //! converted size too.
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use document::types::Vector3;
 use document::EntityType;
 use glam::DVec3;
@@ -12,8 +12,8 @@ const METERS: i16 = 6;
 
 /// A millimetre drawing holding `METRE_LINE`: a line from 0,0 to 10,0 in a
 /// block whose units are metres.
-fn drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = MILLIMETERS;
@@ -35,7 +35,7 @@ fn drawing() -> OpenCADStudio {
     app
 }
 
-fn placed(app: &OpenCADStudio) -> document::entities::Insert {
+fn placed(app: &ThryvoCADStudio) -> document::entities::Insert {
     let i = app.active_tab;
     app.tabs[i]
         .scene

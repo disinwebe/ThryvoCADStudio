@@ -1,4 +1,4 @@
-use super::{tab_document::DocumentTab, Message, OpenCADStudio};
+use super::{tab_document::DocumentTab, Message, ThryvoCADStudio};
 use document::entities::{AttributeEntity, Entity, Insert};
 use document::EntityType;
 use iced::Task;
@@ -10,7 +10,7 @@ pub(super) struct BlockTestSession {
     pub baseline: std::sync::Arc<document::Document>,
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn refuse_block_test_save(&mut self, i: usize) -> bool {
         if self.tabs[i].block_test.is_none() {
             return false;

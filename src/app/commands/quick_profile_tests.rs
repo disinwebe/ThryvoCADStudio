@@ -1,4 +1,4 @@
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::command::CmdResult;
 use crate::ui::dock::PanelId;
 use crate::ui::message::Message;
@@ -10,8 +10,8 @@ use document::{EntityType, Handle};
 /// A new drawing at survey coordinates with a surface rising at 5 % to a
 /// ridge at E 500,040 and falling at 10 % after it, and a 3D kerb line
 /// across it at E 500,020.
-fn app() -> (OpenCADStudio, usize, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> (ThryvoCADStudio, usize, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let (e, n) = (500_000.0, 6_000_000.0);
@@ -28,14 +28,14 @@ fn app() -> (OpenCADStudio, usize, Handle) {
 }
 
 /// What the drawing holds, to compare before and after.
-fn drawing(app: &OpenCADStudio, i: usize) -> (Vec<String>, usize, bool) {
+fn drawing(app: &ThryvoCADStudio, i: usize) -> (Vec<String>, usize, bool) {
     let tab = &app.tabs[i];
     let entities = tab.scene.session.document.entities().map(|e| format!("{e:?}")).collect();
     (entities, tab.history.undo_stack.len(), tab.dirty)
 }
 
 /// Runs QUICKPROFILE and hands the command `pick`.
-fn quick_profile(app: &mut OpenCADStudio, i: usize, pick: impl FnOnce(&mut dyn crate::command::CadCommand) -> CmdResult) {
+fn quick_profile(app: &mut ThryvoCADStudio, i: usize, pick: impl FnOnce(&mut dyn crate::command::CadCommand) -> CmdResult) {
     let _ = app.dispatch_command("QUICKPROFILE");
     let command = app.tabs[i].active_cmd.as_mut().expect("QUICKPROFILE runs");
     let result = pick(command.as_mut());
@@ -80,7 +80,7 @@ fn two_clicks_open_the_pallet_with_the_section_and_leave_the_drawing_alone() {
     assert_eq!(drawing(&app, i), before);
 }
 
-fn section_handle(app: &OpenCADStudio) -> u64 {
+fn section_handle(app: &ThryvoCADStudio) -> u64 {
     app.palettes.quick_profile.section.as_ref().unwrap().surfaces[0].handle.value()
 }
 

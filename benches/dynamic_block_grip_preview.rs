@@ -1,4 +1,4 @@
-//! OpenCADStudio dynamic block grip-preview benchmark suite.
+//! ThryvoCADStudio dynamic block grip-preview benchmark suite.
 //!
 //! Measures the production preview paths for dynamic block grip dragging:
 //! 1. Stretch grip preview (`evaluate_value` + `reference_document_preview`)
@@ -11,7 +11,7 @@ use std::hint::black_box;
 use std::time::Instant;
 
 use glam::DVec3;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 const BACKGROUND_LINES: usize = 2_000;
 const BACKGROUND_HATCHES: usize = 20;
@@ -89,7 +89,7 @@ fn bench_flip(scene: &mut Scene, insert: document::types::Handle, flip_param: do
 }
 
 fn bench_alignment(scene: &Scene, insert: document::types::Handle) {
-    let mut cmd = OpenCADStudio::modules::block_editor::bench_start_alignment_command(scene, insert)
+    let mut cmd = ThryvoCADStudio::modules::block_editor::bench_start_alignment_command(scene, insert)
         .expect("alignment command");
     let mut samples = Vec::with_capacity(RUNS);
     let mut sink = 0usize;

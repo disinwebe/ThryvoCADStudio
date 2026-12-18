@@ -5,7 +5,7 @@ use super::raw_adapter::{EditError, Kind, SourceIndex};
 use super::raw_edit::editor_document;
 use super::raw_operations::{apply_patches, TextEdit};
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use std::ops::Range;
 pub use crate::ui::messages::FractionPart;
 
@@ -189,7 +189,7 @@ impl MTextEditorState {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn stack_error(&mut self, error: EditError) {
         self.command_line
             .push_error(crate::t!(error.to_string()).as_ref());

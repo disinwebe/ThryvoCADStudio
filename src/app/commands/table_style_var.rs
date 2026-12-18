@@ -2,7 +2,7 @@
 //! name; `SETVAR CTABLESTYLE name` sets it. The name must be a table style
 //! of the drawing (any case); it is kept spelled as the style is.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::StyleKey;
 use iced::Task;
 
@@ -12,7 +12,7 @@ inventory::submit!(crate::modules::registry::VariableNames(|| vec!["CTABLESTYLE"
 
 const NAME: &str = "CTABLESTYLE";
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn dispatch_table_style_var(
         &mut self,
         cmd: &str,

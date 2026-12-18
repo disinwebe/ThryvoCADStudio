@@ -1050,7 +1050,7 @@ fn parse_xy(text: &str) -> Option<[f64; 2]> {
     Some([x.trim().parse().ok()?, y.trim().parse().ok()?])
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// `-LAYER`, `-PURGE`, `-STYLE`, `-DIMSTYLE`, `-LAYOUT`, `-PLOT`: bare,
     /// they start the prompt sequence; with the answers they finish it.
     pub(super) fn dispatch_dash(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
@@ -2642,12 +2642,12 @@ inventory::submit!(crate::app::commands::AppCommandFamily {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
 
     /// Script lines in the reference prompt order run unchanged.
     #[test]
     fn reference_script_lines_run() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         for line in [
             "-LAYER M SCANTEST C 1 SCANTEST",
@@ -2762,7 +2762,7 @@ mod typed_unit_tests {
     /// The `?` list shows a style's values the way the prompts do.
     #[test]
     fn the_style_list_follows_the_drawing_units() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let doc = &mut app.tabs[i].scene.session.document;

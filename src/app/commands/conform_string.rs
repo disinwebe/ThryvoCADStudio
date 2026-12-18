@@ -16,7 +16,7 @@ use iced::Task;
 use ocs_survey::conform::{self, string};
 
 use super::conform_surface::{alignments, civil, point_id, safe, today, units};
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::civil::conform_string::{parse, Request, Road, NAME};
 
 /// A design string the drawing holds.
@@ -102,7 +102,7 @@ fn default_file(current: Option<&std::path::Path>, string: &str) -> Option<Strin
     Some(path.with_file_name(format!("{} {} conformance.txt", safe(&stem), safe(string))).to_string_lossy().into_owned())
 }
 
-fn start_conformstring(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_conformstring(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let request = match parse(command_text) {
         Ok(r) => r,
         Err(e) => {
@@ -156,10 +156,10 @@ fn start_conformstring(app: &mut OpenCADStudio, command_text: &str, i: usize) ->
     Some(Task::none())
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Writes the string conformance report `request` asks for.
     fn conform_string(&mut self, i: usize, request: &Request) {
-        let fail = |app: &mut OpenCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
+        let fail = |app: &mut ThryvoCADStudio, message: String| app.command_line.push_error(&format!("{NAME}: {message}"));
         let doc = &self.tabs[i].scene.session.document;
         let all = candidates(doc);
         let Some(name) = request.string.clone().or_else(|| (all.len() == 1).then(|| all[0].key.clone())) else {

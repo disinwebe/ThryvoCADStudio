@@ -1,4 +1,4 @@
-//! OpenCADStudio associative-dimension refresh benchmark suite.
+//! ThryvoCADStudio associative-dimension refresh benchmark suite.
 //!
 //! Every geometry edit runs `refresh_associative_dimensions` so dimensions
 //! whose sources moved are re-measured. The refresh starts by walking every
@@ -31,7 +31,7 @@ use std::time::Instant;
 use document::entities::{EntityType, Line};
 use document::objects::{ObjectType, XRecord};
 use document::types::{Handle, Vector3};
-use OpenCADStudio::scene::{ChangeKind, Scene};
+use ThryvoCADStudio::scene::{ChangeKind, Scene};
 
 const OBJECTS: usize = 20_000;
 const ITERATIONS: usize = 200;

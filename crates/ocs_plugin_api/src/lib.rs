@@ -1,7 +1,7 @@
-//! # Open CAD Studio plugin API
+//! # ThryvoCAD Studio plugin API
 //!
 //! The stable, semver-versioned contract an add-on package targets instead of
-//! the `OpenCADStudio` binary internals. It is intentionally **dependency
+//! the `ThryvoCADStudio` binary internals. It is intentionally **dependency
 //! free** (no `iced`, no `document`) so engine crates and external tooling can
 //! depend on it cheaply.
 //!

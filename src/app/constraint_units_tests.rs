@@ -1,6 +1,6 @@
 //! Dimensional constraints read unit names, and show their values in the
 //! drawing's units at the prompt, on the dimension and on the constraint mark.
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::command::StepInput;
 use crate::scene::parametric_constraints::{
     ConstraintId, ParametricConstraintSet, ParametricScope,
@@ -11,8 +11,8 @@ use glam::DVec3;
 
 /// A drawing in the given INSUNITS, LUNITS and AUNITS with the objects that
 /// `commands` draw, in that order.
-fn drawing(units: (i16, i16, i16), commands: &[&str]) -> (OpenCADStudio, usize, Vec<Handle>) {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing(units: (i16, i16, i16), commands: &[&str]) -> (ThryvoCADStudio, usize, Vec<Handle>) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     for command in commands {
         let _ = app.automation_op(&format!(r#"{{"op":"run","cmd":"{command}"}}"#));
@@ -41,44 +41,44 @@ fn drawing(units: (i16, i16, i16), commands: &[&str]) -> (OpenCADStudio, usize, 
 }
 
 /// DCLINEAR on a whole line, up to the value prompt.
-fn linear_prompt(app: &mut OpenCADStudio, line: Handle) {
+fn linear_prompt(app: &mut ThryvoCADStudio, line: Handle) {
     let _ = app.dispatch_command("DCLINEAR");
     let _ = app.feed_command(StepInput::Enter);
     let _ = app.feed_command(StepInput::EntityPick(line, DVec3::new(5.0, 0.0, 0.0)));
     let _ = app.feed_command(StepInput::Point(DVec3::new(5.0, -5.0, 0.0)));
 }
 
-fn angular_prompt(app: &mut OpenCADStudio, lines: &[Handle]) {
+fn angular_prompt(app: &mut ThryvoCADStudio, lines: &[Handle]) {
     let _ = app.dispatch_command("DCANGULAR");
     let _ = app.feed_command(StepInput::EntityPick(lines[0], DVec3::new(25.0, 0.0, 0.0)));
     let _ = app.feed_command(StepInput::EntityPick(lines[1], DVec3::new(15.0, 15.0, 0.0)));
     let _ = app.feed_command(StepInput::Point(DVec3::new(40.0, 20.0, 0.0)));
 }
 
-fn prompt(app: &OpenCADStudio, i: usize) -> String {
+fn prompt(app: &ThryvoCADStudio, i: usize) -> String {
     let command = app.tabs[i].active_cmd.as_ref();
     command.map(|c| c.prompt()).expect("the value prompt")
 }
 
-fn source(app: &OpenCADStudio, i: usize, name: &str) -> Option<String> {
+fn source(app: &ThryvoCADStudio, i: usize, name: &str) -> Option<String> {
     let table = app.tabs[i].scene.named_parameters();
     table.get(name).map(|parameter| parameter.source.clone())
 }
 
-fn set(app: &OpenCADStudio, i: usize) -> &ParametricConstraintSet {
+fn set(app: &ThryvoCADStudio, i: usize) -> &ParametricConstraintSet {
     app.tabs[i]
         .scene
         .parametric_constraint_set(ParametricScope::ModelSpace)
         .expect("the constraint")
 }
 
-fn only_dimension(app: &OpenCADStudio, i: usize) -> (ConstraintId, Handle) {
+fn only_dimension(app: &ThryvoCADStudio, i: usize) -> (ConstraintId, Handle) {
     let (id, handle) = set(app, i).dimensions.iter().next().expect("a dimension");
     (*id, *handle)
 }
 
 /// What the constraint's dimension says.
-fn label(app: &OpenCADStudio, i: usize) -> String {
+fn label(app: &ThryvoCADStudio, i: usize) -> String {
     let (_, handle) = only_dimension(app, i);
     let entity = app.tabs[i].scene.session.document.get_entity(handle);
     let dimension = entity.and_then(crate::entities::dimension::as_dimension);
@@ -116,7 +116,7 @@ fn a_linear_constraint_reads_and_shows_feet_and_inches() {
 #[test]
 fn a_value_with_a_unit_moves_the_geometry_and_enter_keeps_the_exact_size() {
     let (mut app, i, drawn) = drawing((4, 2, 0), &["CIRCLE 0,0 12.34567"]);
-    let place = |app: &mut OpenCADStudio| {
+    let place = |app: &mut ThryvoCADStudio| {
         let _ = app.dispatch_command("DCRADIUS");
         let _ = app.feed_command(StepInput::EntityPick(
             drawn[0],

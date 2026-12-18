@@ -3,7 +3,7 @@ name = "ocs_session"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open CAD Studio's drawing session: the document being edited and the layout and viewport the user works in, without the renderer, the commands or the UI."
+description = "ThryvoCAD Studio's drawing session: the document being edited and the layout and viewport the user works in, without the renderer, the commands or the UI."
 publish = false
 
 [features]

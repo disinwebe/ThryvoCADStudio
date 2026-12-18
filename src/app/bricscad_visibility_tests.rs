@@ -11,8 +11,8 @@ use crate::ui::messages::HistoryMsg;
 
 /// The BricsCAD drawing in `tests/fixtures/bricscad` (see its README), opened
 /// the way the application opens a file.
-fn opened() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn opened() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let path = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/tests/fixtures/bricscad/visibility-states.dwg"
@@ -31,7 +31,7 @@ fn opened() -> OpenCADStudio {
     app
 }
 
-fn select(app: &mut OpenCADStudio, references: &[u64]) {
+fn select(app: &mut ThryvoCADStudio, references: &[u64]) {
     let i = app.active_tab;
     app.tabs[i].scene.session.selection_set.selected.clear();
     for (index, &reference) in references.iter().enumerate() {
@@ -44,7 +44,7 @@ fn select(app: &mut OpenCADStudio, references: &[u64]) {
 }
 
 /// The visibility rows as label, shown state and states, with their keys.
-fn visibility_rows(app: &OpenCADStudio) -> Vec<(String, String, Vec<String>, BlockParameterKey)> {
+fn visibility_rows(app: &ThryvoCADStudio) -> Vec<(String, String, Vec<String>, BlockParameterKey)> {
     app.tabs[app.active_tab]
         .properties
         .sections
@@ -70,7 +70,7 @@ fn visibility_rows(app: &OpenCADStudio) -> Vec<(String, String, Vec<String>, Blo
         .collect()
 }
 
-fn shown(app: &OpenCADStudio) -> Vec<(String, String)> {
+fn shown(app: &ThryvoCADStudio) -> Vec<(String, String)> {
     visibility_rows(app)
         .into_iter()
         .map(|(label, state, ..)| (label, state))
@@ -83,7 +83,7 @@ fn pairs(list: &[(&str, &str)]) -> Vec<(String, String)> {
         .collect()
 }
 
-fn block_name(app: &OpenCADStudio) -> String {
+fn block_name(app: &ThryvoCADStudio) -> String {
     let row = app.tabs[app.active_tab]
         .properties
         .sections
@@ -98,7 +98,7 @@ fn block_name(app: &OpenCADStudio) -> String {
 }
 
 /// Pick `state` in the list of `parameter`, as a click in Properties does.
-fn pick(app: &mut OpenCADStudio, parameter: &str, state: &str) {
+fn pick(app: &mut ThryvoCADStudio, parameter: &str, state: &str) {
     let (_, _, options, key) = visibility_rows(app)
         .into_iter()
         .find(|(label, ..)| label == parameter)

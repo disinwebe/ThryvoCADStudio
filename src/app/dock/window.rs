@@ -26,7 +26,7 @@
 //! it is there (see `tool_windows::can_drag_dock`).
 
 use crate::app::tool_windows::{Detached, WindowPlacement};
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::dock::{DockDrag, DockMsg, DragSource, DropTarget, PanelId};
 use iced::{Point, Size, Task, Vector};
 
@@ -35,7 +35,7 @@ use iced::{Point, Size, Task, Vector};
 const WINDOW_DRAG_THRESHOLD: f32 = 5.0;
 
 /// MIME type used for Wayland drag-and-drop of detached dock pallets.
-pub(crate) const PANEL_DRAG_MIME: &str = "application/x-opencadstudio-panel";
+pub(crate) const PANEL_DRAG_MIME: &str = "application/x-thryvocadstudio-panel";
 
 pub(crate) fn encode_panel_drag(panel: PanelId) -> Vec<u8> {
     serde_json::to_vec(&panel).unwrap_or_default()
@@ -138,7 +138,7 @@ pub(crate) fn screen_to_main(
     )
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The dock messages of a pallet's window of its own.
     pub(super) fn on_pallet_window(&mut self, m: DockMsg) -> Task<Message> {
         match m {
@@ -853,7 +853,7 @@ impl OpenCADStudio {
 
 // ── Dragging a pallet out of the main window ────────────────────────────────
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The window whose raw pointer feeds the dock: a pallet's window while
     /// its title bar is held, the main window while a single pallet is
     /// dragged in it (to see the pointer leave it) or was torn out of it.

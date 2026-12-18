@@ -1,4 +1,4 @@
-//! OpenCADStudio TDS material group indexing benchmark suite.
+//! ThryvoCADStudio TDS material group indexing benchmark suite.
 //!
 //! A 3D Studio file's meshes carry material groups: each group names a
 //! material and the faces it covers. The importer collects the materials a
@@ -26,7 +26,7 @@ use std::collections::HashMap;
 use std::hint::black_box;
 use std::time::Instant;
 
-use OpenCADStudio::io::tds_import::{self, LayerMode, TdsImport, TdsOptions, TdsStep};
+use ThryvoCADStudio::io::tds_import::{self, LayerMode, TdsImport, TdsOptions, TdsStep};
 
 const MATERIALS: usize = 100;
 const OBJECTS: usize = 5;

@@ -5,7 +5,7 @@ use document::classes::civil as c3d;
 use document::types::Vector3;
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, KeywordCommand};
 
 /// The point file formats: each letter a column (Point number, Northing,
@@ -77,7 +77,7 @@ fn parse(text: &str, format: &str) -> (Vec<FilePoint>, usize) {
     (points, skipped)
 }
 
-fn start_importpoints(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_importpoints(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     // Not trimmed at the end: a bare Enter at the file name step leaves an
     // empty name, which ends the command.
     let mut words = command_text.trim_start().splitn(3, char::is_whitespace);
@@ -126,7 +126,7 @@ fn start_importpoints(app: &mut OpenCADStudio, command_text: &str, i: usize) -> 
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The points of the file at `path` in `format` as COGO points on the
     /// point creation layer; a number the drawing has already takes the
     /// next free one.

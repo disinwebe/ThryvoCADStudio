@@ -36,7 +36,7 @@
 // never silently names another row after the drawing moved.
 
 use super::HostSession;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::plugin::ops::OpContext;
 use ocs_plugin_api::dialog::{DialogControl, DialogValue, HostTableChild, HostTableColumn};
 use ocs_plugin_api::ops::{
@@ -1525,7 +1525,7 @@ impl<'a> HostSession<'a> {
 
 /// The revision a table's served rows were read at is carried in the row
 /// lookup above. The helper below serves the cell text only.
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The host-side state of one host-paged table.
     pub(crate) fn host_table_state(
         &self,

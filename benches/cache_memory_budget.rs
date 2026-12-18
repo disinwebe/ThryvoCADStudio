@@ -27,10 +27,10 @@ use document::types::Vector3;
 use document::{Document, EntityType, Handle};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use OpenCADStudio::scene::model::image_model::{self, ImageModel};
-use OpenCADStudio::scene::model::material_model;
-use OpenCADStudio::scene::model::pdf_raster::{self, PageAdjust};
-use OpenCADStudio::scene::model::point_cloud;
+use ThryvoCADStudio::scene::model::image_model::{self, ImageModel};
+use ThryvoCADStudio::scene::model::material_model;
+use ThryvoCADStudio::scene::model::pdf_raster::{self, PageAdjust};
+use ThryvoCADStudio::scene::model::point_cloud;
 
 struct CountingAllocator;
 static LIVE: AtomicUsize = AtomicUsize::new(0);
@@ -180,7 +180,7 @@ impl Probe {
             }
             .into(),
             logical_cpus: std::thread::available_parallelism().map_or(1, usize::from),
-            workload_sha256: OpenCADStudio::io::recovery::hex_digest(workload.finalize()),
+            workload_sha256: ThryvoCADStudio::io::recovery::hex_digest(workload.finalize()),
             cache_budgets_bytes: cache_budgets(),
             scenario: scenario.into(),
             baseline_live_bytes: self.baseline,

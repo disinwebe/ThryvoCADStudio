@@ -10,4 +10,4 @@ related: TEXTFILL
 Any whole number is accepted.
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet.
+- Stored with the drawing; it does not change anything in ThryvoCAD Studio yet.

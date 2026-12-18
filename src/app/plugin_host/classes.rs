@@ -301,7 +301,7 @@ pub(in crate::app) struct PluginClassInstanceBinding {
 /// staging wrote them; a stale schema refuses (the record layer stays
 /// authoritative — the stamp re-stages instead of rendering).
 pub(in crate::app) fn resolve_plugin_class_binding(
-    app: &OpenCADStudio,
+    app: &ThryvoCADStudio,
     tab: usize,
     handle: document::Handle,
 ) -> Result<PluginClassInstanceBinding, String> {
@@ -360,7 +360,7 @@ pub(in crate::app) fn resolve_plugin_class_binding(
 /// path, so the resolver searches rather than invents a layout. Returns the
 /// dictionary path (usable by the XRecord update) and the entries.
 pub(in crate::app) fn find_design_record_entries(
-    app: &OpenCADStudio,
+    app: &ThryvoCADStudio,
     tab: usize,
     _handle: document::Handle,
     name: &str,

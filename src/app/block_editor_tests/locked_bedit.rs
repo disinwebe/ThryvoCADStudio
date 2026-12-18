@@ -3,7 +3,7 @@ use crate::ui::messages::BlockEditMsg;
 
 #[test]
 fn locked_bedit_no_selection_opens_edit_block_definition_dialog() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].scene.define_block_raw(
@@ -38,7 +38,7 @@ fn locked_bedit_no_selection_opens_edit_block_definition_dialog() {
 
 #[test]
 fn locked_bedit_dialog_select_existing_block() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab]
@@ -69,7 +69,7 @@ fn locked_bedit_dialog_select_existing_block() {
 
 #[test]
 fn locked_bedit_dialog_name_validation() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].scene.session.deselect_all();
@@ -104,7 +104,7 @@ fn locked_bedit_dialog_name_validation() {
 
 #[test]
 fn locked_bedit_dialog_create_new_block_closes_without_saving() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].scene.session.deselect_all();
@@ -141,7 +141,7 @@ fn locked_bedit_dialog_create_new_block_closes_without_saving() {
 
 #[test]
 fn locked_bedit_dialog_create_new_block_discard_dirty_leaves_no_block() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].scene.session.deselect_all();
@@ -173,7 +173,7 @@ fn locked_bedit_dialog_create_new_block_discard_dirty_leaves_no_block() {
 
 #[test]
 fn locked_bedit_dialog_create_new_block_save_persists_and_undoes() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].scene.session.deselect_all();

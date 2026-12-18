@@ -3,7 +3,7 @@ use super::*;
 #[test]
 fn a_plugin_image_of_a_region_decoded_format_takes_the_decoders_size() {
     ocs_model::media::region_decoder::PatternDecoder::install();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -34,7 +34,7 @@ fn a_plugin_image_of_a_region_decoded_format_takes_the_decoders_size() {
 
 #[test]
 fn add_entities_batch_assigns_handles_and_publishes_once() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -62,7 +62,7 @@ fn add_entities_batch_assigns_handles_and_publishes_once() {
 
 #[test]
 fn update_entity_replaces_in_place_preserving_handle() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let h = host.add_entity(EntityType::Point(Point::at(document::types::Vector3::new(
@@ -103,7 +103,7 @@ fn reference_test_line(end_x: f64, y: f64, handle: Handle) -> EntityType {
 
 #[test]
 fn reference_only_refusals_record_no_undo_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     // Marking an absent entity refuses.
@@ -146,7 +146,7 @@ fn reference_only_refusals_record_no_undo_step() {
 
 #[test]
 fn reference_only_designation_composes_undo_like_entity_writes() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let handle = host.add_entity(reference_test_line(10.0, 0.0, Handle::NULL));
@@ -198,7 +198,7 @@ fn reference_only_designation_composes_undo_like_entity_writes() {
 
 #[test]
 fn reference_only_designation_is_not_written_to_dwg_or_dxf() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let handle = host.add_entity(reference_test_line(10.0, 0.0, Handle::NULL));
@@ -268,7 +268,7 @@ fn reference_only_designation_is_not_written_to_dwg_or_dxf() {
 
 #[test]
 fn erasing_a_designated_entity_undoes_designation_with_it() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let handle = host.add_entity(reference_test_line(10.0, 0.0, Handle::NULL));
@@ -301,7 +301,7 @@ fn erasing_a_designated_entity_undoes_designation_with_it() {
 
 #[test]
 fn user_paths_refuse_and_plugin_paths_write_reference_only_entities() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let handle = host.add_entity(reference_test_line(10.0, 0.0, Handle::NULL));
@@ -385,7 +385,7 @@ fn user_paths_refuse_and_plugin_paths_write_reference_only_entities() {
 
 #[test]
 fn select_all_visible_skips_reference_only_entities() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let handle = host.add_entity(reference_test_line(10.0, 0.0, Handle::NULL));
@@ -402,7 +402,7 @@ fn add_and_update_auto_register_novel_layers_with_real_handles() {
     // A plugin adds/edits an entity naming a layer no LAYER command ever
     // created. The layer must gain a real table entry (non-null handle) so
     // it survives a DWG save instead of collapsing to layer 0 (#252, #67).
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -440,7 +440,7 @@ fn add_and_update_auto_register_novel_layers_with_real_handles() {
 
 #[test]
 fn remove_entity_deletes_and_clears_caches() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let h = host.add_entity(EntityType::Point(Point::at(document::types::Vector3::new(
@@ -459,7 +459,7 @@ fn remove_entity_deletes_and_clears_caches() {
 
 #[test]
 fn update_entity_refreshes_selected_grips() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let handle = {
         let mut host = HostSession::new(&mut app, 0);
@@ -513,7 +513,7 @@ fn update_entity_refreshes_selected_grips() {
 
 #[test]
 fn update_entities_transaction_refreshes_selected_grips() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let handle = {
         let mut host = HostSession::new(&mut app, 0);
@@ -553,7 +553,7 @@ fn update_entities_transaction_refreshes_selected_grips() {
 
 #[test]
 fn remove_entity_clears_selected_grips_of_removed_entity() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let handle = {
         let mut host = HostSession::new(&mut app, 0);
@@ -578,7 +578,7 @@ fn remove_entity_clears_selected_grips_of_removed_entity() {
 
 #[test]
 fn update_entity_without_selection_keeps_grip_cache_empty() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let handle = {
         let mut host = HostSession::new(&mut app, 0);
@@ -604,7 +604,7 @@ fn update_entity_without_selection_keeps_grip_cache_empty() {
 
 #[test]
 fn background_tab_update_leaves_active_grips_untouched() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let _handle = {
         let mut host = HostSession::new(&mut app, 0);
@@ -649,7 +649,7 @@ fn background_tab_update_leaves_active_grips_untouched() {
 #[test]
 fn a_scripted_hatch_gets_the_lines_of_its_pattern() {
     use document::entities::{Hatch, HatchPattern, HatchPatternType};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let named = |name: &str| {
@@ -694,7 +694,7 @@ fn a_scripted_hatch_gets_the_lines_of_its_pattern() {
 fn a_scripted_hatch_may_wait_for_its_boundary() {
     use document::entities::{Hatch, HatchPattern};
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let mut hatch = Hatch::new();
@@ -745,7 +745,7 @@ fn a_scripted_hatch_may_wait_for_its_boundary() {
 
 #[test]
 fn update_entities_batch_applies_valid_skips_unknown_and_locked_with_single_bump() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -817,7 +817,7 @@ fn update_entities_batch_applies_valid_skips_unknown_and_locked_with_single_bump
 
 #[test]
 fn remove_entities_batch_erases_valid_skips_locked_and_duplicates() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -866,7 +866,7 @@ fn a_scripted_ole_frame_move_keeps_its_header_corners_on_the_frame() {
         },
         other => panic!("expected the OLE frame, got {other:?}"),
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let mut ole = Ole2Frame::new();

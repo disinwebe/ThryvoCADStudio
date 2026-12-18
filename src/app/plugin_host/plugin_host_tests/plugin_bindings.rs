@@ -97,7 +97,7 @@ fn declared_quad_entries_join_the_quad_feed_with_their_kinds() {
 /// the model's own filter matches a declared command's applies_to kinds.
 #[test]
 fn the_quad_selection_target_carries_the_selections_kinds() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let handle = {
         let doc = &mut app.tabs[0].scene.session.document;
@@ -151,7 +151,7 @@ fn the_plugincommand_route_runs_only_where_the_command_applies() {
         "test.commands.plugin",
         TEST_BINDING_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let scheme = "plugincommand:test.commands.plugin:test.make_point";
     // Without a selection of the kinds: refused with the reason, nothing
@@ -209,7 +209,7 @@ fn the_plugincommand_route_answers_unknown_like_unknown() {
         "test.commands.plugin",
         TEST_BINDING_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     for bad in [
         "plugincommand:test.commands.plugin:",
@@ -232,7 +232,7 @@ fn the_plugincommand_route_hands_a_command_kind_to_the_dispatch() {
         "test.commands.plugin",
         TEST_BINDING_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let scheme = "plugincommand:test.commands.plugin:test.adjust";
     app.automation_op(&format!(r#"{{"op":"run","cmd":"{scheme}"}}"#));
@@ -262,7 +262,7 @@ fn the_plugincommand_route_resolves_a_multibyte_id_in_any_letter_case() {
         "test.commands.plugin",
         MULTIBYTE_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     for scheme in [
         "plugincommand:test.commands.plugin:test.café",
@@ -285,7 +285,7 @@ fn declared_ribbon_buttons_follow_the_selections_kinds() {
         "test.commands.plugin",
         TEST_BINDING_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = installed_tab();
     app.ribbon
@@ -325,7 +325,7 @@ fn the_bridge_run_checks_the_applies_to_kinds() {
         "test.commands.plugin",
         TEST_BINDING_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let result = app.automation_op(concat!(
         r#"{"op":"plugin_command","plugin_id":"test.commands.plugin","#,
@@ -365,7 +365,7 @@ fn commands_without_the_stage_keys_read_unchanged() {
         "test.commands.plugin",
         TEST_COMMAND_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let result = app.automation_op(
         r#"{"op":"plugin_commands","plugin_id":"test.commands.plugin"}"#,

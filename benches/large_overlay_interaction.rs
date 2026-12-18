@@ -12,8 +12,8 @@ use document::types::Vector3;
 use document::EntityType;
 use iced::Rectangle;
 
-use OpenCADStudio::scene::pick::interaction_index::InteractionIndex;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::pick::interaction_index::InteractionIndex;
+use ThryvoCADStudio::scene::Scene;
 
 const ENTITY_COUNT: usize = 100_000;
 const SPACING: f64 = 1.0;

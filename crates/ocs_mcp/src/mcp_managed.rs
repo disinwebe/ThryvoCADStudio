@@ -1,7 +1,7 @@
 //! Managed mode for the MCP adapter: with `OPENAEC_BEHEERD=1` every file an
 //! agent names stays inside the work folder `OPENAEC_MAP`.
 //!
-//! The OpenAEC SuperCloud runs Open CAD Studio for one person, with their files
+//! The OpenAEC SuperCloud runs ThryvoCAD Studio for one person, with their files
 //! in one folder. An agent there may read and write those files and nothing
 //! else. The adapter checks each request an agent sends ([`guard`]) before it
 //! reaches the editor, by the rule its op has in [`rule`]:

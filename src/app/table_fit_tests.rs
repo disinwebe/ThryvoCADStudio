@@ -2,7 +2,7 @@
 //! heights, take a typed one, and their grips stop at the text. The table is
 //! like those a drawing brings along: rows of 0.8 with 0.2 text, a style
 //! with a 4.572 text height, and margins made for that height.
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::scene::{ChangeKind, TableCellSelection};
 use document::entities::table::CellStylePropertyFlags as P;
 use document::entities::Table;
@@ -12,8 +12,8 @@ use document::{EntityType, Handle};
 
 const ROW: f64 = 0.8;
 
-fn fixture(margin: f64) -> (OpenCADStudio, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture(margin: f64) -> (ThryvoCADStudio, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let document = &mut app.tabs[i].scene.session.document;
@@ -53,18 +53,18 @@ fn fixture(margin: f64) -> (OpenCADStudio, Handle) {
     (app, handle)
 }
 
-fn table(app: &OpenCADStudio, handle: Handle) -> Table {
+fn table(app: &ThryvoCADStudio, handle: Handle) -> Table {
     match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
         Some(EntityType::Table(table)) => (**table).clone(),
         _ => panic!("TABLE"),
     }
 }
 
-fn heights(app: &OpenCADStudio, handle: Handle) -> Vec<f64> {
+fn heights(app: &ThryvoCADStudio, handle: Handle) -> Vec<f64> {
     table(app, handle).rows.iter().map(|row| row.height).collect()
 }
 
-fn pick(app: &mut OpenCADStudio, handle: Handle, at: (usize, usize)) {
+fn pick(app: &mut ThryvoCADStudio, handle: Handle, at: (usize, usize)) {
     let i = app.active_tab;
     app.tabs[i].scene.select_table_cells(TableCellSelection {
         table: handle,
@@ -75,7 +75,7 @@ fn pick(app: &mut OpenCADStudio, handle: Handle, at: (usize, usize)) {
 }
 
 /// Drags grip `id` of the picked cell by `right` and `down`.
-fn drag(app: &mut OpenCADStudio, handle: Handle, id: usize, right: f64, down: f64) {
+fn drag(app: &mut ThryvoCADStudio, handle: Handle, id: usize, right: f64, down: f64) {
     let i = app.active_tab;
     let from = app.tabs[i]
         .selected_grips

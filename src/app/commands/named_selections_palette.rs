@@ -11,7 +11,7 @@ thread_local! {
     pub(super) static ROW_BUILDS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// NAMEDSELOPEN and NAMEDSELCLOSE.
     pub(super) fn dispatch_named_selections_palette(&mut self, cmd: &str) -> Option<Task<Message>> {
         let verb = cmd.split_whitespace().next()?.to_ascii_uppercase();
@@ -140,7 +140,7 @@ impl OpenCADStudio {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_named_selections(
         &mut self,
         message: crate::ui::window::named_selections::NamedSelectionsMsg,

@@ -5,7 +5,7 @@ use crate::ui::messages::PaneMsg;
 use crate::ui::messages::FramePulseMsg;
 use crate::ui::messages::BackgroundMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_tick(&mut self, t: Instant) -> Task<Message> {
         let i = self.active_tab;
         let perf_started = crate::perf::enabled().then(Instant::now);

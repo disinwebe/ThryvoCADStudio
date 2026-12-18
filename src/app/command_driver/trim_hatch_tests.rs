@@ -1,6 +1,6 @@
 //! Exercise HATCH trimming through the document/command driver, not just geometry.
 
-use super::super::OpenCADStudio;
+use super::super::ThryvoCADStudio;
 use crate::command::{CadCommand, CmdResult};
 use crate::modules::draw::modify::trim::TrimCommand;
 use document::entities::hatch::{BoundaryEdge, BoundaryPath, PolylineEdge};
@@ -22,7 +22,7 @@ struct Fixture {
     protected: Vec<EntityType>,
 }
 
-fn hatch(app: &OpenCADStudio, handle: Handle) -> &Hatch {
+fn hatch(app: &ThryvoCADStudio, handle: Handle) -> &Hatch {
     match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
         Some(EntityType::Hatch(hatch)) => hatch,
         other => panic!("expected HATCH at its original handle {handle:?}, got {other:?}"),
@@ -30,7 +30,7 @@ fn hatch(app: &OpenCADStudio, handle: Handle) -> &Hatch {
 }
 
 fn add_protected(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     protected: &mut Vec<EntityType>,
     entity: EntityType,
 ) -> Handle {
@@ -40,14 +40,14 @@ fn add_protected(
     handle
 }
 
-fn add_divider(app: &mut OpenCADStudio, protected: &mut Vec<EntityType>, x: f64) -> Handle {
+fn add_divider(app: &mut ThryvoCADStudio, protected: &mut Vec<EntityType>, x: f64) -> Handle {
     let mut line = Line::from_points(Vector3::new(x, 0.0, 0.0), Vector3::new(x, 10.0, 0.0));
     line.common.layer = BOUNDARY_LAYER.into();
     add_protected(app, protected, EntityType::Line(line))
 }
 
-fn fixture() -> (OpenCADStudio, Fixture) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (ThryvoCADStudio, Fixture) {
+    let mut app = ThryvoCADStudio::new_for_test();
     assert_eq!(app.automation_op(r#"{"op":"new"}"#)["ok"], true);
     let scene = &mut app.tabs[app.active_tab].scene;
     for layer in [FILL_LAYER, BOUNDARY_LAYER] {
@@ -118,7 +118,7 @@ fn fixture() -> (OpenCADStudio, Fixture) {
     (app, fixture)
 }
 
-fn all_entities(app: &OpenCADStudio) -> Vec<EntityType> {
+fn all_entities(app: &ThryvoCADStudio) -> Vec<EntityType> {
     app.tabs[app.active_tab]
         .scene
         .session.document
@@ -151,7 +151,7 @@ fn assert_metadata(actual: &Hatch, expected: &Hatch) {
     assert_eq!(actual.elevation, expected.elevation);
 }
 
-fn assert_region(app: &OpenCADStudio, fixture: &Fixture, min_x: f64, max_x: f64) {
+fn assert_region(app: &ThryvoCADStudio, fixture: &Fixture, min_x: f64, max_x: f64) {
     let scene = &app.tabs[app.active_tab].scene;
     for entity in &fixture.protected {
         assert_eq!(
@@ -213,7 +213,7 @@ fn assert_region(app: &OpenCADStudio, fixture: &Fixture, min_x: f64, max_x: f64)
     }
 }
 
-fn request(app: &mut OpenCADStudio, id: &str, mut req: Value) -> Value {
+fn request(app: &mut ThryvoCADStudio, id: &str, mut req: Value) -> Value {
     let state = app.control_state();
     req["protocol"] = json!(1);
     req["request_id"] = json!(id);
@@ -225,7 +225,7 @@ fn request(app: &mut OpenCADStudio, id: &str, mut req: Value) -> Value {
     response
 }
 
-fn install_trim(app: &mut OpenCADStudio, command: TrimCommand) {
+fn install_trim(app: &mut ThryvoCADStudio, command: TrimCommand) {
     assert!(command.needs_entity_pick());
     assert!(
         command.entity_pick_options().is_some_and(|c| c.entity_pick_includes_fills()),
@@ -234,7 +234,7 @@ fn install_trim(app: &mut OpenCADStudio, command: TrimCommand) {
     app.tabs[app.active_tab].active_cmd = Some(Box::new(command));
 }
 
-fn apply_trim_pick(app: &mut OpenCADStudio, fixture: &Fixture, x: f64) {
+fn apply_trim_pick(app: &mut ThryvoCADStudio, fixture: &Fixture, x: f64) {
     let result = app.tabs[app.active_tab]
         .active_cmd
         .as_mut()
@@ -297,7 +297,7 @@ fn trim_hatch_quick_interior_pick_preserves_metadata_and_undo_redo() {
     assert_eq!(hatch(&app, fixture.hatch), &trimmed);
 }
 
-fn assert_saved_hatch_once(app: &OpenCADStudio, fixture: &Fixture) {
+fn assert_saved_hatch_once(app: &ThryvoCADStudio, fixture: &Fixture) {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     let bytes = crate::io::save_to_bytes(doc, "dxf", doc.version).unwrap();
     let text = std::str::from_utf8(&bytes).unwrap();

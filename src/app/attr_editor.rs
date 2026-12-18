@@ -5,7 +5,7 @@
 //! back as it was last applied. Picking another block with Select block
 //! continues the same session, and the whole session is one undo step,
 //! labelled EATTEDIT, opened on the first change.
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use crate::modules::draw::modify::attedit::{AtteditCommand, AtteditKind};
 use crate::ui::window::attribute_editor::{
     AttrAnswer, AttrField, AttrFields, AttrRow, AttrTab, AttrValueField,
@@ -216,7 +216,7 @@ impl crate::command::TextEditing for AttrEditorValueCommand {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The rows of a block reference's attributes the window lists: every
     /// attribute but the constant ones. `None` when it is not a block
     /// reference.

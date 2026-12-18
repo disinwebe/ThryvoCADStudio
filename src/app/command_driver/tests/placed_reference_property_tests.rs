@@ -10,7 +10,7 @@ mod placed_reference_visibility_property_tests {
 
     #[test]
     fn the_visibility_property_row_switches_a_placed_reference_state() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let frame = Line::from_points(
@@ -56,7 +56,7 @@ mod placed_reference_visibility_property_tests {
         app.tabs[i].selected_handle = Some(reference);
         app.refresh_properties();
 
-        let row = OpenCADStudio::visibility_property(&app.tabs[i].scene.session.document, reference)
+        let row = ThryvoCADStudio::visibility_property(&app.tabs[i].scene.session.document, reference)
             .expect("the reference exposes its visibility state in Properties");
         let crate::scene::model::object::PropValue::ChoiceWithTooltip { ref options, .. } =
             row.value
@@ -92,7 +92,7 @@ mod placed_reference_visibility_property_tests {
             !other.common().invisible,
             "the state leaves the ungoverned member visible"
         );
-        let chosen = OpenCADStudio::visibility_property(doc, reference)
+        let chosen = ThryvoCADStudio::visibility_property(doc, reference)
             .expect("the row is still offered after the change");
         assert!(
             matches!(&chosen.value, crate::scene::model::object::PropValue::ChoiceWithTooltip { selected, .. } if selected == "WindowHidden"),
@@ -115,7 +115,7 @@ mod placed_reference_lookup_property_tests {
 
     #[test]
     fn the_lookup_property_row_switches_a_placed_reference_choice() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(

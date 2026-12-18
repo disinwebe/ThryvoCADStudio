@@ -5,10 +5,10 @@ use crate::ui::window::layers::LayerMsg;
 use crate::ui::properties::PropMsg;
 use crate::ui::messages::StyleRenameMsg;
 use iced::Task;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::properties::FieldKey;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_prop(&mut self, msg: PropMsg) -> Task<Message> {
         // A property action arriving before the redraw must use the new selection.
         if self.pointer_pulses.properties_refresh_pending == Some(self.active_tab) {
@@ -998,7 +998,7 @@ impl OpenCADStudio {
 // ── prop_commit ──
 // A value typed into a Properties field is applied when the field is left — by Enter, Tab, or a click elsewhere — not only on Enter. Esc still drops it (`command.rs`, the palette-cell revert).
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Apply what was typed into `key`, as Enter on that field would. A field
     /// with nothing typed changes nothing.
     pub(super) fn commit_prop_field(&mut self, key: FieldKey) -> Task<Message> {
@@ -1076,12 +1076,12 @@ mod prop_commit_tests {
     use crate::ui::messages::ViewportMsg;
     use crate::ui::properties::PropMsg;
     use crate::ui::window::shortcuts::ShortcutMsg;
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::ui::properties::FieldKey;
 
     /// A drawing with one line (0,0)–(10,0) selected and shown in the panel.
-    fn line_selected() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn line_selected() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.panels_shown.show_properties = true;
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
@@ -1095,18 +1095,18 @@ mod prop_commit_tests {
         app
     }
 
-    fn start_x(app: &mut OpenCADStudio) -> f64 {
+    fn start_x(app: &mut ThryvoCADStudio) -> f64 {
         let q = app.automation_op(r#"{"op":"query","type":"Line","detail":"geometry"}"#);
         q["entities"][0]["start"][0].as_f64().expect("start x")
     }
 
-    fn undo_len(app: &mut OpenCADStudio) -> usize {
+    fn undo_len(app: &mut ThryvoCADStudio) -> usize {
         app.finish_all_pending_history();
         app.tabs[app.active_tab].history.undo_stack.len()
     }
 
     /// Focus lands on `field` and `value` is typed into it.
-    fn type_into(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+    fn type_into(app: &mut ThryvoCADStudio, field: &'static str, value: &str) {
         let key = FieldKey::Geom(field);
         let _ = app.update(Message::Prop(PropMsg::SyncActive(Some(key.widget_id()))));
         assert_eq!(app.tabs[app.active_tab].properties.active_field, Some(key));

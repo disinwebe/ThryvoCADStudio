@@ -1,11 +1,11 @@
 use super::grip_mtp_tests::{click, hot_line_end, line_end};
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::snap::SnapType;
 use glam::DVec3;
 
 /// Adds a line between two points to the drawing of the active tab.
-fn add_line(app: &mut OpenCADStudio, (x0, y0): (f64, f64), (x1, y1): (f64, f64)) {
+fn add_line(app: &mut ThryvoCADStudio, (x0, y0): (f64, f64), (x1, y1): (f64, f64)) {
     let i = app.active_tab;
     let line = document::entities::Line::from_coords(x0, y0, 0.0, x1, y1, 0.0);
     app.tabs[i]
@@ -14,7 +14,7 @@ fn add_line(app: &mut OpenCADStudio, (x0, y0): (f64, f64), (x1, y1): (f64, f64))
 }
 
 /// Only the asked-for Perpendicular snaps, as after typing `PER`.
-fn ask_for_perpendicular(app: &mut OpenCADStudio) {
+fn ask_for_perpendicular(app: &mut ThryvoCADStudio) {
     app.snapper.snap_enabled = false;
     app.snapper.set_override(SnapType::Perpendicular);
 }
@@ -40,7 +40,7 @@ fn a_stretched_line_end_snaps_perpendicular_from_its_fixed_end() {
 /// runs up x = 60 from y = 40; its perpendicular foot from the origin,
 /// (60,0), lies on its extension, far below the cursor. Line B passes just
 /// beside the cursor with its own foot, (64,48), right next to it.
-fn hot_end_between_two_targets() -> (OpenCADStudio, Handle) {
+fn hot_end_between_two_targets() -> (ThryvoCADStudio, Handle) {
     let (mut app, handle) = hot_line_end();
     add_line(&mut app, (60.0, 40.0), (60.0, 100.0));
     add_line(&mut app, (52.0, 64.0), (76.0, 32.0));

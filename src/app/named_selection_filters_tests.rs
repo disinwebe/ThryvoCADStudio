@@ -1,19 +1,19 @@
 //! Quick Select and FILTER send their matches to a saved selection set.
 
-use crate::app::{Message, OpenCADStudio, QSelectResult, QSelectTarget};
+use crate::app::{Message, ThryvoCADStudio, QSelectResult, QSelectTarget};
 use crate::ui::messages::{FilterMsg, QSelectMsg};
 use document::entities::Line;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
 /// `count` lines; line `n` runs from (0, 5n) to (10, 5n).
-fn add_lines(app: &mut OpenCADStudio, count: usize) -> Vec<Handle> {
+fn add_lines(app: &mut ThryvoCADStudio, count: usize) -> Vec<Handle> {
     let i = app.active_tab;
     (0..count)
         .map(|row| {
@@ -28,11 +28,11 @@ fn add_lines(app: &mut OpenCADStudio, count: usize) -> Vec<Handle> {
         .collect()
 }
 
-fn qselect(app: &mut OpenCADStudio, msg: QSelectMsg) {
+fn qselect(app: &mut ThryvoCADStudio, msg: QSelectMsg) {
     let _ = app.update(Message::QSelect(msg));
 }
 
-fn filter(app: &mut OpenCADStudio, msg: FilterMsg) {
+fn filter(app: &mut ThryvoCADStudio, msg: FilterMsg) {
     let _ = app.update(Message::FilterDialog(msg));
 }
 
@@ -97,7 +97,7 @@ fn each_open_starts_with_the_selection_as_target() {
 use crate::app::{QSelectMode, SetTargetProblem};
 
 /// Two lines and a circle; the circle is selected.
-fn drawing() -> (OpenCADStudio, Vec<Handle>, Handle) {
+fn drawing() -> (ThryvoCADStudio, Vec<Handle>, Handle) {
     let mut app = new_app();
     let lines = add_lines(&mut app, 2);
     let i = app.active_tab;
@@ -113,14 +113,14 @@ fn sorted(mut handles: Vec<Handle>) -> Vec<Handle> {
     handles
 }
 
-fn members(app: &OpenCADStudio, name: &str) -> Option<Vec<Handle>> {
+fn members(app: &ThryvoCADStudio, name: &str) -> Option<Vec<Handle>> {
     app.tabs[app.active_tab]
         .scene
         .named_selection(name)
         .map(|(_, members)| sorted(members))
 }
 
-fn selected(app: &OpenCADStudio) -> Vec<Handle> {
+fn selected(app: &ThryvoCADStudio) -> Vec<Handle> {
     sorted(
         app.tabs[app.active_tab]
             .scene
@@ -140,7 +140,7 @@ fn hex(handles: &[Handle]) -> String {
 }
 
 /// Quick Select for every Line, sent to set `name` with `result`.
-fn quick_select_lines_to(app: &mut OpenCADStudio, name: &str, result: QSelectResult) {
+fn quick_select_lines_to(app: &mut ThryvoCADStudio, name: &str, result: QSelectResult) {
     qselect(app, QSelectMsg::Open);
     qselect(app, QSelectMsg::SetType(Some("Line".into())));
     qselect(app, QSelectMsg::SetTarget(QSelectTarget::Set));
@@ -150,7 +150,7 @@ fn quick_select_lines_to(app: &mut OpenCADStudio, name: &str, result: QSelectRes
 }
 
 /// The same through FILTER (Quick Select's conditions carried by Advanced).
-fn filter_lines_to(app: &mut OpenCADStudio, name: &str, result: QSelectResult) {
+fn filter_lines_to(app: &mut ThryvoCADStudio, name: &str, result: QSelectResult) {
     qselect(app, QSelectMsg::Open);
     qselect(app, QSelectMsg::SetType(Some("Line".into())));
     qselect(app, QSelectMsg::Advanced);
@@ -242,7 +242,7 @@ fn add_or_remove_to_a_set_that_does_not_exist_is_refused() {
 fn a_name_that_is_missing_spaced_or_invalid_is_refused() {
     let (app, _, _) = drawing();
     let i = app.active_tab;
-    let problem = |app: &OpenCADStudio, name: &str| {
+    let problem = |app: &ThryvoCADStudio, name: &str| {
         app.set_target_problem_in(i, QSelectTarget::Set, QSelectResult::New, name)
     };
     assert_eq!(problem(&app, ""), Some(SetTargetProblem::NoName));
@@ -314,7 +314,7 @@ fn the_palette_lists_the_set_saved_from_quick_select() {
         .any(|row| row.name == "S"));
 }
 
-fn quick_select_view_messages(app: &OpenCADStudio, click: &str) -> Vec<Message> {
+fn quick_select_view_messages(app: &ThryvoCADStudio, click: &str) -> Vec<Message> {
     let _one = crate::headless_ui_lock();
     let dialog = app.qselect_dialog().expect("Quick Select is open");
     let mut ui = iced_test::simulator(dialog);
@@ -323,14 +323,14 @@ fn quick_select_view_messages(app: &OpenCADStudio, click: &str) -> Vec<Message> 
     ui.into_messages().collect()
 }
 
-fn quick_select_shows(app: &OpenCADStudio, text: &str) -> bool {
+fn quick_select_shows(app: &ThryvoCADStudio, text: &str) -> bool {
     let _one = crate::headless_ui_lock();
     let dialog = app.qselect_dialog().expect("Quick Select is open");
     let mut ui = iced_test::simulator(dialog);
     ui.find(text).is_ok()
 }
 
-fn filter_shows(app: &OpenCADStudio, text: &str) -> bool {
+fn filter_shows(app: &ThryvoCADStudio, text: &str) -> bool {
     let _one = crate::headless_ui_lock();
     let state = app.dialogs.filter_dialog.as_ref().expect("FILTER is open");
     let mut ui = iced_test::simulator(app.filter_tool_content(state, iced::Vector::ZERO));
@@ -452,7 +452,7 @@ fn no_target_row_for_a_block_dialog() {
     );
 }
 
-fn filter_view_messages(app: &OpenCADStudio, click: &str) -> Vec<Message> {
+fn filter_view_messages(app: &ThryvoCADStudio, click: &str) -> Vec<Message> {
     let _one = crate::headless_ui_lock();
     let state = app.dialogs.filter_dialog.as_ref().expect("FILTER is open");
     let mut ui = iced_test::simulator(app.filter_tool_content(state, iced::Vector::ZERO));

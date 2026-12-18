@@ -3,7 +3,7 @@
 use super::*;
 use crate::ui::window::hatch_dialogs::{BoundaryWarningState, HatchDialogMsg};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// A pick or selection with no closed boundary: the warning window, or
     /// once it is turned off the message; the prompt comes back either way.
     pub(in crate::app) fn hatch_boundary_missed(&mut self, lead: String) {

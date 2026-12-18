@@ -45,7 +45,7 @@ impl DiskOverlayAssets {
     /// 1. `OCS_LOCALE_DIR` environment variable (if set)
     /// 2. `<OCS_PLUGIN_CDYLIB_PATH parent>/locales`
     /// 3. `<current_exe parent>/locales`
-    /// 4. `<config_dir>/OpenCADStudio/plugins/opencad.lisp_and_ide/locales`
+    /// 4. `<config_dir>/ThryvoCADStudio/plugins/opencad.lisp_and_ide/locales`
     pub fn default_paths() -> Self {
         let mut dirs = Vec::new();
         let mut push_unique = |p: PathBuf| {

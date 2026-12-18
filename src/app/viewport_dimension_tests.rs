@@ -1,4 +1,4 @@
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::command::{DimensionAssociationSource, StepInput};
 use crate::entities::dim_override;
 use crate::scene::viewport_ref::{AcceptedSnap, MeasurementScale, ViewportFrame};
@@ -10,8 +10,8 @@ use document::{Document, EntityType};
 use glam::DVec3;
 use crate::ui::messages::SpaceMsg;
 
-fn fixture() -> (OpenCADStudio, Handle, ViewportFrame) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (ThryvoCADStudio, Handle, ViewportFrame) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let mut scene = Scene::new();
     let line = scene.add_entity(EntityType::Line(Line::from_points(
@@ -213,7 +213,7 @@ fn hit_on(frame: Option<ViewportFrame>, source: Handle, model: DVec3) -> SnapRes
     }
 }
 
-fn point(app: &mut OpenCADStudio, frame: ViewportFrame, source: Handle, model: DVec3) {
+fn point(app: &mut ThryvoCADStudio, frame: ViewportFrame, source: Handle, model: DVec3) {
     let i = app.active_tab;
     let hit = hit(frame, source, model);
     let paper = hit.world.with_z(0.0);
@@ -247,7 +247,7 @@ fn displayed(doc: &Document) -> f64 {
     dim.measurement() * MeasurementScale::user_lfac_for_space(factor, true)
 }
 
-pub(super) fn preview_text(app: &OpenCADStudio, entity: &EntityType) -> String {
+pub(super) fn preview_text(app: &ThryvoCADStudio, entity: &EntityType) -> String {
     let EntityType::Dimension(dimension) = entity else {
         panic!("expected dimension")
     };
@@ -257,7 +257,7 @@ pub(super) fn preview_text(app: &OpenCADStudio, entity: &EntityType) -> String {
     crate::entities::dimension::dimension_text_value(dimension, Some(&style)).unwrap()
 }
 
-fn finish_aligned(app: &mut OpenCADStudio, line: Handle, frame: ViewportFrame) {
+fn finish_aligned(app: &mut ThryvoCADStudio, line: Handle, frame: ViewportFrame) {
     let _ = app.dispatch_command("DIMALIGNED");
     point(app, frame, line, DVec3::ZERO);
     point(app, frame, line, DVec3::X * 100.0);
@@ -1425,7 +1425,7 @@ fn start_centerline_dimension(
     paper_first: bool,
     paper_kind: SnapType,
     factor: f64,
-) -> (OpenCADStudio, Handle, Handle, ViewportFrame) {
+) -> (ThryvoCADStudio, Handle, Handle, ViewportFrame) {
     let (mut app, model, frame) = fixture();
     let i = app.active_tab;
     let paper = app.tabs[i]
@@ -1762,7 +1762,7 @@ fn viewport_dimension_through_an_oblique_view_measures_the_apparent_length() {
 /// and follows the solid when it moves.
 #[test]
 fn dimension_on_solid_corners_follows_the_solid() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let body = ocs_solid::model::make_box([0.0; 3], [10.0, 20.0, 30.0]).unwrap();

@@ -1,10 +1,10 @@
 [package]
-name = "OpenCADStudio"
+name = "ThryvoCADStudio"
 version = "2026.51.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 build = "build.rs"
-default-run = "OpenCADStudio"
+default-run = "ThryvoCADStudio"
 autotests = false
 
 [features]
@@ -365,7 +365,7 @@ opt-level = 0
 # The geometry, constraint and solid crates stay at the dev level: their
 # solvers and booleans are what the tests spend their time in.
 [profile.dev.package]
-OpenCADStudio = { opt-level = 0 }
+ThryvoCADStudio = { opt-level = 0 }
 ocs_base = { opt-level = 0 }
 ocs_model = { opt-level = 0 }
 ocs_io = { opt-level = 0 }

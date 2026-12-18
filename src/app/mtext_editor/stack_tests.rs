@@ -1,30 +1,30 @@
 //! Superscript, subscript, Stack and fractions, driven through the editor's
 //! own messages and checked on the source and the rendered cells.
 use super::*;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::messages::MTextMsg;
 
-fn app(raw: &str) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app(raw: &str) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
     app.open_mtext_editor(DVec3::ZERO, None, raw, 2.5, None);
     app
 }
-fn ed(app: &OpenCADStudio) -> &MTextEditorState {
+fn ed(app: &ThryvoCADStudio) -> &MTextEditorState {
     app.mtext_editor.as_ref().unwrap()
 }
-fn select(app: &mut OpenCADStudio, a: usize, b: usize) {
+fn select(app: &mut ThryvoCADStudio, a: usize, b: usize) {
     let ed = app.mtext_editor.as_mut().unwrap();
     ed.sel = Some((a, b));
     ed.sel_anchor = a;
     ed.caret = b;
 }
-fn raw(app: &OpenCADStudio) -> String {
+fn raw(app: &ThryvoCADStudio) -> String {
     ed(app).content.text()
 }
-fn stacks(app: &OpenCADStudio) -> Vec<StackingData> {
+fn stacks(app: &ThryvoCADStudio) -> Vec<StackingData> {
     doc_to_cells(&ed(app).doc)
         .into_iter()
         .filter_map(|c| match c {
@@ -300,6 +300,6 @@ fn a_selected_superscript_takes_a_height() {
     assert_eq!(stacks(&app).len(), 1);
 }
 
-fn raw_len(app: &OpenCADStudio) -> usize {
+fn raw_len(app: &ThryvoCADStudio) -> usize {
     doc_to_cells(&ed(app).doc).len()
 }

@@ -10,7 +10,7 @@ struct PropertyUpdate {
     value: f64,
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Validate every reader before changing the table or opening an undo
     /// step. This includes readers of parameters derived from the edited one.
     fn property_updates(

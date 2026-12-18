@@ -4,14 +4,14 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::draw::draw::hatch::{HatchFill, HatchSettings};
 use crate::modules::hatch_editor::VERB;
 use crate::ui::messages::PanelsMsg;
 use crate::ui::ribbon::hatch_tab;
 use crate::ui::window::hatch_panel::HatchPanelMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The settings of the hatch being made or edited.
     pub(in crate::app) fn running_hatch_settings(&self) -> Option<HatchSettings> {
         self.tabs

@@ -4,14 +4,14 @@
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::list_keys::step;
 use crate::ui::messages::ArrowKey;
 use crate::ui::window::layer_state_manager::{self, LayerStateMsg};
 use crate::ui::window::layout_manager::{self, LayoutManagerMsg};
 use crate::ui::window::rename::{self, RenameMsg};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The names the Layer States Manager lists, in its order.
     pub(super) fn layer_state_rows(&self) -> Vec<String> {
         let states = self.tabs[self.active_tab]

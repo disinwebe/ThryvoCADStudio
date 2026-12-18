@@ -1,17 +1,17 @@
 use super::*;
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use document::entities::Line;
 use document::{EntityType, Handle};
 
-fn app_with_editing_layer() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_editing_layer() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.on_layer_new();
     app
 }
 
-fn rename_layer(app: &mut OpenCADStudio, old_name: &str, new_name: &str) {
+fn rename_layer(app: &mut ThryvoCADStudio, old_name: &str, new_name: &str) {
     let i = app.active_tab;
     assert!(
         app.tabs[i]

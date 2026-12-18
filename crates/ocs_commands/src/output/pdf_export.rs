@@ -1031,7 +1031,7 @@ fn render_pdf_bytes_impl(
 
 /// Write the document information dictionary: `/Title` (when given) and
 /// the creation and modification dates, which printpdf otherwise leaves at
-/// 1970-01-01 under the fixed title "Open CAD Studio Export".
+/// 1970-01-01 under the fixed title "ThryvoCAD Studio Export".
 pub(crate) fn set_document_info(
     doc: &mut lopdf::Document,
     title: Option<&str>,
@@ -1116,7 +1116,7 @@ pub fn render_pdf_document(
 ) -> Result<lopdf::Document, String> {
     // A style the table lacks plots with Normal here; the automation export
     // checks `validate_plot_styles` up front and refuses instead.
-    let mut doc = PdfDocument::new("Open CAD Studio Export");
+    let mut doc = PdfDocument::new("ThryvoCAD Studio Export");
     // Subset-embed one TrueType font per used system family before any page
     // references them (fonts live on the document resource dictionary).
     let fonts = SearchableFontSet::build(&mut doc, pages);
@@ -1984,7 +1984,7 @@ fn append_pdf_page(
                         .entry(name.to_string())
                         .or_insert_with(|| {
                             let mut layer = printpdf::Layer::new(name);
-                            layer.creator = "Open CAD Studio".into();
+                            layer.creator = "ThryvoCAD Studio".into();
                             doc.add_layer(&layer)
                         })
                         .clone();
@@ -3025,7 +3025,7 @@ fn emit_plot_stamp(ops: &mut Vec<Op>) {
     let user = std::env::var("USER")
         .or_else(|_| std::env::var("USERNAME"))
         .unwrap_or_else(|_| "user".into());
-    let label = format!("Open CAD Studio | {user} | {timestamp}");
+    let label = format!("ThryvoCAD Studio | {user} | {timestamp}");
     ops.extend([
         Op::SaveGraphicsState,
         Op::StartTextSection,

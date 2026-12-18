@@ -4,13 +4,13 @@
 //! The settings are shared by the whole process, so these tests only set a
 //! value that equals the default.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::mesh::var;
 use crate::ui::command_line::EntryKind;
 
 /// A new decimal drawing in metres to four places, with angles in grads.
-fn metres() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn metres() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -24,7 +24,7 @@ fn metres() -> OpenCADStudio {
 }
 
 /// The command line output written by the command `text`.
-fn output_of(app: &mut OpenCADStudio, text: &str) -> String {
+fn output_of(app: &mut ThryvoCADStudio, text: &str) -> String {
     let from = app.command_line.history.len();
     let _ = app.dispatch_command(text);
     app.command_line.history[from..]

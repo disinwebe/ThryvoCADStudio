@@ -13,7 +13,7 @@
     var CONFIG = {
         hostname: 'www.opencadstudio.com',
         measurementId: 'G-R1BC55C597',
-        siteName: 'Open CAD Studio',
+        siteName: 'ThryvoCAD Studio',
         publicPaths: true,
         endpoint: 'https://www.google-analytics.com/g/collect'
     };

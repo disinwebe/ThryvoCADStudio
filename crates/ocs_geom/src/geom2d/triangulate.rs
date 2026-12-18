@@ -2377,7 +2377,7 @@ mod tests {
 
     #[test]
     fn a_thin_self_crossing_island_at_survey_coordinates_leaves_the_fill() {
-        // The roof hatch of OpenCADStudio#2549: a 100 x 50 face with an
+        // The roof hatch of ThryvoCADStudio#2549: a 100 x 50 face with an
         // island under four units high whose third edge crosses its first,
         // all half a million units from the origin.
         let (x, y) = (551_000.0, 4_246_500.0);

@@ -1,6 +1,6 @@
 # opencad-python
 
-Python scripting for Open CAD Studio, shipped as a bundled first-party plugin. Embeds
+Python scripting for ThryvoCAD Studio, shipped as a bundled first-party plugin. Embeds
 [RustPython](https://github.com/RustPython/RustPython) and exposes an `ocs`
 module wrapping `HostApi`, so `PY_`-prefixed commands can run Python against
 the open document.
@@ -155,4 +155,4 @@ OCS_BUNDLED_PLUGINS_DIR="$PWD/work/bundled-plugins" cargo run -- --new
 ```
 
 The macOS release and signed packaging scripts perform this staging inside
-`OpenCADStudio.app/Contents/Resources/plugins/opencad.python` automatically.
+`ThryvoCADStudio.app/Contents/Resources/plugins/opencad.python` automatically.

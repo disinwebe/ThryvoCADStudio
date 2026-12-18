@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::entities::entry::{
     entry_conventions, set_entry_conventions, EntryConventions, TrigUnit,
 };
@@ -13,7 +13,7 @@ fn a_typed_numbers_choice_reaches_the_reader_and_is_saved_and_restored() {
         ..EntryConventions::DEFAULT
     };
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     assert_eq!(app.prefs.typed_numbers, EntryConventions::DEFAULT);
     let _ = app.update_root(Message::Options(OptionsMsg::TypedNumbersChanged(radians)));
     assert_eq!(app.prefs.typed_numbers, radians);
@@ -31,7 +31,7 @@ fn a_typed_numbers_choice_reaches_the_reader_and_is_saved_and_restored() {
     assert_eq!(saved.typed_numbers, radians);
 
     set_entry_conventions(EntryConventions::DEFAULT);
-    let mut next = OpenCADStudio::new_for_test();
+    let mut next = ThryvoCADStudio::new_for_test();
     next.apply_settings(&saved);
     assert_eq!(next.prefs.typed_numbers, radians);
     assert_eq!(

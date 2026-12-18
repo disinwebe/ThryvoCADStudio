@@ -18,8 +18,8 @@ const APERTURE_PX: f32 = 12.0;
 
 /// LINE waits for its first point over two angled lines whose start points
 /// are both in the aperture. Only Endpoint is on.
-fn two_lines_app(modes: &[SnapType]) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn two_lines_app(modes: &[SnapType]) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -47,7 +47,7 @@ fn two_lines_app(modes: &[SnapType]) -> OpenCADStudio {
     app
 }
 
-fn screen(app: &OpenCADStudio, point: DVec3) -> Point {
+fn screen(app: &ThryvoCADStudio, point: DVec3) -> Point {
     let p = app.tabs[app.active_tab]
         .scene
         .view_state.camera
@@ -62,13 +62,13 @@ fn screen(app: &OpenCADStudio, point: DVec3) -> Point {
 
 /// One pointer move, with the coalescing gate shut (see
 /// `rapid_drawing_tests::move_to`).
-fn move_to(app: &mut OpenCADStudio, at: Point) {
+fn move_to(app: &mut ThryvoCADStudio, at: Point) {
     app.pointer_pulses.move_pass_due = None;
     let _ = app.update(Message::Viewport(ViewportMsg::Move(at)));
 }
 
 /// The pointer two pixels from P, towards Q.
-fn near_p(app: &OpenCADStudio) -> Point {
+fn near_p(app: &ThryvoCADStudio) -> Point {
     let (p, q) = (screen(app, P), screen(app, Q));
     let d = p.distance(q);
     // More than the 5 px hold margin of a held snap, and in the aperture.
@@ -76,12 +76,12 @@ fn near_p(app: &OpenCADStudio) -> Point {
     Point::new(p.x + (q.x - p.x) * 2.0 / d, p.y + (q.y - p.y) * 2.0 / d)
 }
 
-fn snapped(app: &OpenCADStudio) -> (SnapType, DVec3) {
+fn snapped(app: &ThryvoCADStudio) -> (SnapType, DVec3) {
     let hit = app.tabs[app.active_tab].snap_result.expect("a snap");
     (hit.snap_type, hit.world)
 }
 
-fn assert_at(app: &OpenCADStudio, expected: DVec3, step: &str) {
+fn assert_at(app: &ThryvoCADStudio, expected: DVec3, step: &str) {
     let (kind, world) = snapped(app);
     assert_eq!(kind, SnapType::Endpoint, "{step}");
     assert!(

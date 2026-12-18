@@ -5,8 +5,8 @@ mod copytolayer_tests {
     use document::types::Vector3;
     use glam::DVec3;
 
-    fn fixture() -> (OpenCADStudio, Handle, Handle) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fixture() -> (ThryvoCADStudio, Handle, Handle) {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let scene = &mut app.tabs[app.active_tab].scene;
         scene
@@ -30,7 +30,7 @@ mod copytolayer_tests {
 
     // Like viewport picks / boxes: selection accumulates, and the command receives
     // the WHOLE scene selection, never just the handle picked this time.
-    fn pick(app: &mut OpenCADStudio, handles: &[Handle]) {
+    fn pick(app: &mut ThryvoCADStudio, handles: &[Handle]) {
         let scene = &mut app.tabs[app.active_tab].scene;
         for h in handles {
             scene.select_entity(*h, false);
@@ -38,7 +38,7 @@ mod copytolayer_tests {
         selection_changed(app);
     }
 
-    fn selection_changed(app: &mut OpenCADStudio) {
+    fn selection_changed(app: &mut ThryvoCADStudio) {
         let handles = app.tabs[app.active_tab]
             .scene
             .selected_entities()
@@ -48,19 +48,19 @@ mod copytolayer_tests {
         feed(app, StepInput::SelectionComplete(handles));
     }
 
-    fn feed(app: &mut OpenCADStudio, input: StepInput) {
+    fn feed(app: &mut ThryvoCADStudio, input: StepInput) {
         let _ = app.feed_command(input);
         // Match update(): close history at every GUI message boundary unless
         // the running command groups it across the copy / placement steps.
         app.finish_all_pending_history();
     }
 
-    fn type_token(app: &mut OpenCADStudio, text: &str) {
+    fn type_token(app: &mut ThryvoCADStudio, text: &str) {
         let _ = app.feed_active_cmd(text);
         app.finish_all_pending_history();
     }
 
-    fn copies(app: &OpenCADStudio, originals: &[Handle]) -> Vec<Handle> {
+    fn copies(app: &ThryvoCADStudio, originals: &[Handle]) -> Vec<Handle> {
         app.tabs[app.active_tab]
             .scene
             .session.document
@@ -70,7 +70,7 @@ mod copytolayer_tests {
             .collect()
     }
 
-    fn assert_circle(app: &OpenCADStudio, h: Handle, layer: &str, offset: DVec3) {
+    fn assert_circle(app: &ThryvoCADStudio, h: Handle, layer: &str, offset: DVec3) {
         let e = app.tabs[app.active_tab]
             .scene
             .session.document
@@ -90,7 +90,7 @@ mod copytolayer_tests {
         );
     }
 
-    fn ready() -> (OpenCADStudio, Handle, Handle, Handle) {
+    fn ready() -> (ThryvoCADStudio, Handle, Handle, Handle) {
         let (mut app, src, dest) = fixture();
         pick(&mut app, &[src]);
         let _ = app.dispatch_command("COPYTOLAYER");

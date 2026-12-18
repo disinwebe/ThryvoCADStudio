@@ -8,8 +8,8 @@ use document::Handle;
 use std::time::Duration;
 use crate::ui::messages::ViewportMsg;
 
-fn drawing() -> (OpenCADStudio, Handle, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing() -> (ThryvoCADStudio, Handle, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut line = |a: [f64; 2], b: [f64; 2]| {
@@ -31,7 +31,7 @@ fn drawing() -> (OpenCADStudio, Handle, Handle) {
     (app, inside, away)
 }
 
-fn screen(app: &OpenCADStudio, x: f64, y: f64) -> Point {
+fn screen(app: &ThryvoCADStudio, x: f64, y: f64) -> Point {
     let scene = &app.tabs[app.active_tab].scene;
     let (w, h) = scene.selection.borrow().view.vp_size;
     let b = scene.active_model_tile_bounds(w, h);
@@ -53,7 +53,7 @@ fn screen(app: &OpenCADStudio, x: f64, y: f64) -> Point {
 
 /// Press at `at`, move by `offset` screen pixels after `held_ms` of holding,
 /// release where the cursor ended.
-fn press_move_release(app: &mut OpenCADStudio, at: Point, offset: (f32, f32), held_ms: u64) {
+fn press_move_release(app: &mut ThryvoCADStudio, at: Point, offset: (f32, f32), held_ms: u64) {
     let _ = app.on_viewport_move(at);
     let _ = app.update(Message::Viewport(ViewportMsg::LeftPressAt(at)));
     {
@@ -68,17 +68,17 @@ fn press_move_release(app: &mut OpenCADStudio, at: Point, offset: (f32, f32), he
     let _ = app.update(Message::Viewport(ViewportMsg::LeftRelease));
 }
 
-fn armed_window(app: &OpenCADStudio) -> bool {
+fn armed_window(app: &ThryvoCADStudio) -> bool {
     let sel = app.tabs[app.active_tab].scene.selection.borrow();
     sel.gesture.box_anchor.is_some() && !sel.gesture.poly_active && !sel.input.left_dragging
 }
 
-fn selected(app: &OpenCADStudio, h: Handle) -> bool {
+fn selected(app: &ThryvoCADStudio, h: Handle) -> bool {
     app.tabs[app.active_tab].scene.session.selection_set.selected.contains(&h)
 }
 
 /// The first click wobbles 8 px, the second click closes the window.
-fn wobbly_window(pick_auto: u8) -> (OpenCADStudio, Handle, Handle) {
+fn wobbly_window(pick_auto: u8) -> (ThryvoCADStudio, Handle, Handle) {
     let (mut app, inside, away) = drawing();
     app.prefs.pick_auto = pick_auto;
     app.pick_drag_mode = 2;

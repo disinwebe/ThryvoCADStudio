@@ -27,7 +27,7 @@ fn dgn_failure(error: DgnImportError) -> Value {
     response
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Import a DGN model from named fields, without constructing the
     /// positional -DGNIMPORT command or leaving an interactive prompt active.
     pub(super) fn control_dgn_import(&mut self, req: &Value) -> Result<Task<Message>, Value> {
@@ -234,7 +234,7 @@ mod tests {
         bytes
     }
 
-    fn entity_census(app: &OpenCADStudio) -> (BTreeMap<String, usize>, Vec<Value>) {
+    fn entity_census(app: &ThryvoCADStudio) -> (BTreeMap<String, usize>, Vec<Value>) {
         let scene = &app.tabs[app.active_tab].scene;
         let space = scene.current_layout_block_handle_pub();
         let mut census = BTreeMap::new();
@@ -252,8 +252,8 @@ mod tests {
         (census, serialized)
     }
 
-    fn fresh_drawing() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn fresh_drawing() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let response = app.automation_op(r#"{"op":"new"}"#);
         assert_eq!(response["ok"], true, "{response}");
         app
@@ -365,7 +365,7 @@ mod tests {
             direct_undo + 1
         );
 
-        let atomic_state = |app: &OpenCADStudio| {
+        let atomic_state = |app: &ThryvoCADStudio| {
             let tab = &app.tabs[app.active_tab];
             (
                 app.tabs.len(),
@@ -406,7 +406,7 @@ mod tests {
     }
 
     /// The settled answer of request `id`.
-    fn settled(app: &OpenCADStudio, id: &str) -> Value {
+    fn settled(app: &ThryvoCADStudio, id: &str) -> Value {
         app.control
             .completed
             .iter()
@@ -471,9 +471,9 @@ mod tests {
     /// `meanwhile` change the app while the new drawing is built, then
     /// drives the rest.
     fn build_with(
-        app: &mut OpenCADStudio,
+        app: &mut ThryvoCADStudio,
         task: Task<Message>,
-        meanwhile: impl FnOnce(&mut OpenCADStudio),
+        meanwhile: impl FnOnce(&mut ThryvoCADStudio),
     ) {
         use iced::futures::StreamExt;
         let mut stream = iced_runtime::task::into_stream(task).expect("a task");
@@ -636,7 +636,7 @@ mod tests {
             },
             with_a_reference,
         );
-        let message = OpenCADStudio::first_task_message(task);
+        let message = ThryvoCADStudio::first_task_message(task);
         let on_worker = folder.join("site-Default.dwg").is_file();
         let _ = std::fs::remove_dir_all(&folder);
         let task = app.update(message);

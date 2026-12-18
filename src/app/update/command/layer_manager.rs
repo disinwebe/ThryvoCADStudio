@@ -3,7 +3,7 @@ use super::super::util::*;
 use crate::ui::window::xref_manager::XrefMsg;
 use crate::ui::window::layers::LayerMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_layer_toggle_vp_freeze(
         &mut self,
         layer_idx: usize,

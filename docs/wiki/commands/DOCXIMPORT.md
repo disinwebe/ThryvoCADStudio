@@ -12,7 +12,7 @@ ribbon: Insert tab › Import panel
 
 ## Requirements
 
-LibreOffice Writer must be installed to import the page. OpenCADStudio looks for `soffice` on PATH and in the standard installation locations. Conversion uses a temporary folder and an isolated LibreOffice profile. The resulting page uses the same import settings as [PDFIMPORT](PDFIMPORT-Command), including its raster image settings.
+LibreOffice Writer must be installed to import the page. ThryvoCADStudio looks for `soffice` on PATH and in the standard installation locations. Conversion uses a temporary folder and an isolated LibreOffice profile. The resulting page uses the same import settings as [PDFIMPORT](PDFIMPORT-Command), including its raster image settings.
 
 ## Embed a Word document
 

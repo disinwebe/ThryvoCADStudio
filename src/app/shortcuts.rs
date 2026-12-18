@@ -1,6 +1,6 @@
 //! Editable keyboard shortcut table shared by the CUI dialog and key events.
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use iced::Task;
 use rustc_hash::FxHashMap;
 #[cfg(test)]
@@ -277,7 +277,7 @@ pub(super) const INPUT_ACTIONS: &[&str] = &[
     "PREVLAYOUT",
 ];
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Objects overlap under the cursor where the selection-cycling badge
     /// shows: Shift+Space has something to cycle.
     fn can_cycle_selection(&self) -> bool {
@@ -647,7 +647,7 @@ impl OpenCADStudio {
 #[cfg(test)]
 mod suggestion_tests {
     use crate::ui::window::shortcuts::ShortcutMsg;
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::ui::window::shortcuts::{suggestions, ShortcutField};
 
     /// Rows of the test table: more than the window shows at once.
@@ -659,8 +659,8 @@ mod suggestion_tests {
 
     /// The editor open on a full table, `typed` typed into the Command box
     /// of row `idx`.
-    fn editor_with_typed(idx: usize, typed: &str) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn editor_with_typed(idx: usize, typed: &str) -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.update(Message::ShortcutsPanel(crate::ui::messages::ShortcutsPanelMsg::Open));
         app.shortcut_editor.shortcut_editor_rows = (0..ROWS).map(|row| (key(row), "CIRCLE".to_string())).collect();
         if !typed.is_empty() {
@@ -673,7 +673,7 @@ mod suggestion_tests {
         app
     }
 
-    fn offered(app: &OpenCADStudio, typed: &str) -> Vec<String> {
+    fn offered(app: &ThryvoCADStudio, typed: &str) -> Vec<String> {
         suggestions(
             typed,
             app.command_line.command_names,
@@ -683,7 +683,7 @@ mod suggestion_tests {
     }
 
     /// Where `label` shows in the drawn window, if it shows.
-    fn shown(app: &OpenCADStudio, label: &str) -> Option<iced::Rectangle> {
+    fn shown(app: &ThryvoCADStudio, label: &str) -> Option<iced::Rectangle> {
         let mut ui = iced_test::Simulator::with_size(
             iced::Settings::default(),
             iced::Size::new(1280.0, 900.0),
@@ -696,7 +696,7 @@ mod suggestion_tests {
 
     #[test]
     fn the_list_is_the_command_lines_and_empty_for_a_finished_name() {
-        let app = OpenCADStudio::new_for_test();
+        let app = ThryvoCADStudio::new_for_test();
         let lin = offered(&app, "lin");
         assert_eq!(lin.first().map(String::as_str), Some("LINE"), "{lin:?}");
         assert!(lin.iter().all(|name| name.contains("LIN")), "{lin:?}");
@@ -903,7 +903,7 @@ mod suggestion_tests {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
 
     fn export_text(rows: &[(&str, &str)], ext: &str) -> String {
         let table: Vec<Vec<String>> =
@@ -995,7 +995,7 @@ mod tests {
         assert!(read_shortcut_import(&xlsx[..40]).is_err());
         // Text with a control character anywhere is refused whole.
         assert!(read_shortcut_import(b"F1 HELP\nF2 \x01TEXT\n").is_err());
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.shortcut_editor.shortcut_editor_rows = pairs(&[("F1", "HELP")]);
         app.import_shortcut_rows(&garbage);
         assert_eq!(app.shortcut_editor.shortcut_editor_rows, pairs(&[("F1", "HELP")]));
@@ -1063,7 +1063,7 @@ mod tests {
 
     #[test]
     fn import_goes_to_the_editor_rows_not_the_saved_bindings() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.shortcut_editor.shortcut_editor_rows = pairs(&[("F1", "HELP")]);
         let before = app.shortcut_editor.shortcut_bindings.clone();
         app.import_shortcut_rows(b"F1 LINE\nF9 CIRCLE\nbad\n");
@@ -1081,7 +1081,7 @@ mod tests {
     /// backfills the row (docs/quad-menu.md §3.6).
     #[test]
     fn f12_is_dyn_input_and_shift_f12_is_quad_toggle() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
 
         // Stale table: exact shape of a config saved before the quad existed.
         let mut cfg = crate::app::config::AppConfig::default();
@@ -1106,7 +1106,7 @@ mod tests {
     fn a_settings_file_without_known_defaults_gets_the_new_defaults() {
         let saved = r#"{"shortcuts":{"bindings":{"F1":"LINE","F2":"COMMANDHISTORY"}}}"#;
         let cfg: crate::app::config::AppConfig = serde_json::from_str(saved).unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.apply_config(cfg);
         assert_eq!(
             app.shortcut_editor.shortcut_bindings["F1"], "LINE",
@@ -1132,14 +1132,14 @@ mod tests {
             }
         });
         let cfg: crate::app::config::AppConfig = serde_json::from_value(saved).unwrap();
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.apply_config(cfg);
         assert!(!app.shortcut_editor.shortcut_bindings.contains_key(&key));
     }
 
     #[test]
     fn ctrl_tab_switches_drawings_also_without_a_binding() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"new"}"#);
         let count = app.tabs.len();
@@ -1156,8 +1156,8 @@ mod tests {
 
     /// A new drawing with three paper layouts whose tab order is not their
     /// creation order: the last one made is moved to the front.
-    fn drawing_with_reordered_layouts() -> (OpenCADStudio, Vec<String>) {
-        let mut app = OpenCADStudio::new_for_test();
+    fn drawing_with_reordered_layouts() -> (ThryvoCADStudio, Vec<String>) {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         while app.tabs[i].scene.layout_names().len() < 4 {
@@ -1175,11 +1175,11 @@ mod tests {
         (app, names)
     }
 
-    fn current_layout(app: &OpenCADStudio) -> &str {
+    fn current_layout(app: &ThryvoCADStudio) -> &str {
         &app.tabs[app.active_tab].scene.session.current_layout
     }
 
-    fn press(app: &mut OpenCADStudio, key: &str) {
+    fn press(app: &mut ThryvoCADStudio, key: &str) {
         let _ = app.update(Message::Shortcut(ShortcutMsg::Pressed(format!("{ACCEL}+{key}"))));
     }
 
@@ -1270,10 +1270,10 @@ mod tests {
     /// #2805: Ctrl+Shift+A turns group selection on and off.
     #[test]
     fn ctrl_shift_a_toggles_group_selection() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
-        let style = |app: &OpenCADStudio| app.tabs[i].scene.session.document.header.pick_style;
+        let style = |app: &ThryvoCADStudio| app.tabs[i].scene.session.document.header.pick_style;
         let before = style(&app);
         // Also from a configuration saved before the binding existed.
         let mut cfg = crate::app::config::AppConfig::default();
@@ -1299,11 +1299,11 @@ mod tests {
         assert_eq!(defaults[&format!("{ACCEL}+H")], "TOGGLEGROUPS");
         assert_eq!(defaults[&format!("{ACCEL}+F")], "FIND");
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.apply_config(crate::app::config::AppConfig::default());
         let i = app.active_tab;
-        let style = |app: &OpenCADStudio| app.tabs[i].scene.session.document.header.pick_style;
+        let style = |app: &ThryvoCADStudio| app.tabs[i].scene.session.document.header.pick_style;
         let before = style(&app);
         let key = format!("{ACCEL}+H");
         let _ = app.update(Message::Shortcut(ShortcutMsg::Pressed(key.clone())));
@@ -1316,7 +1316,7 @@ mod tests {
     /// saved table is the user's, and a changed default does not replace it.
     #[test]
     fn a_saved_ctrl_h_binding_is_kept() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let key = format!("{ACCEL}+H");
         let mut cfg = crate::app::config::AppConfig::default();
         cfg.shortcuts
@@ -1331,7 +1331,7 @@ mod tests {
     #[test]
     fn ctrl_r_opens_find_and_replace_in_the_text_editor() {
         use crate::ui::window::mtext_dialogs::MTextDialog;
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.open_mtext_editor(glam::DVec3::ZERO, None, "hello", 2.5, None);
         let _ = app.run_action("NEXTVIEWPORT");
@@ -1346,7 +1346,7 @@ mod tests {
     /// Replace opens.
     #[test]
     fn ctrl_r_outside_the_editor_opens_no_find_and_replace() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let _ = app.run_action("NEXTVIEWPORT");
         assert!(app.mtext_ui.mtext_dialog.is_none());

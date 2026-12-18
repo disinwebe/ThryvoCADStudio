@@ -2,14 +2,14 @@
 //! no such panel, Tab stays the Dynamic Input key. (Properties applies its
 //! fields with a Tab of its own, see `prop_tab`.)
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::dock::{DockMsg, PanelId};
 use crate::ui::panel_focus::{find_focus, panel_focus_id, PanelFocus};
 use crate::ui::properties::PropMsg;
 use crate::ui::window::shortcuts::ShortcutMsg;
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Tab or Shift+Tab for the panel pressed last. `None` leaves the key to
     /// the drawing, at once: only a panel has to ask where the focus is, so
     /// that typing in Dynamic Input never waits for an answer.

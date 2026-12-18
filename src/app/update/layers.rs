@@ -9,7 +9,7 @@ use crate::ui::window::layer_translator::LayerTranslatorMsg;
 // ── layer ──
 // How the application handles `LayerMsg`, the messages of `crate::ui::window::layers`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_layer(&mut self, msg: LayerMsg) -> Task<Message> {
         // A press on a selected row's linetype or lineweight keeps the
         // selection after the release, so the value picked there goes to
@@ -673,7 +673,7 @@ impl OpenCADStudio {
 // ── layer_state ──
 // How the application handles `LayerStateMsg`, the messages of `crate::ui::window::layer_state_manager`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_layer_state(&mut self, msg: LayerStateMsg) -> Task<Message> {
         let Some(msg) = self.layer_manager.layer_state.edit(msg) else {
             return Task::none();
@@ -913,7 +913,7 @@ impl OpenCADStudio {
 // ── layer_translator ──
 // How the application handles `LayerTranslatorMsg`, the messages of `crate::ui::window::layer_translator`.
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn update_layer_translator(&mut self, msg: LayerTranslatorMsg) -> Task<Message> {
         match msg {
             // ── Layer Translator (#624) ──────────────────────────────────

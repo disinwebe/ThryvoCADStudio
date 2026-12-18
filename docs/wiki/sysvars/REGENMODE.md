@@ -13,4 +13,4 @@ related: REGEN, REGENALL
 | 1 | On. |
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet. The display always updates on its own; [`REGEN`](REGEN-Command) and [`REGENALL`](REGENALL-Command) rebuild it on request.
+- Stored with the drawing; it does not change anything in ThryvoCAD Studio yet. The display always updates on its own; [`REGEN`](REGEN-Command) and [`REGENALL`](REGENALL-Command) rebuild it on request.

@@ -11,7 +11,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 sdk=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
 tools=$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)
 jar=$(ls -d "$sdk"/platforms/android-* | sort -V | tail -1)/android.jar
-apk=${CARGO_TARGET_DIR:-$here/../target}/release/apk/OpenCADStudio.apk
+apk=${CARGO_TARGET_DIR:-$here/../target}/release/apk/ThryvoCADStudio.apk
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 

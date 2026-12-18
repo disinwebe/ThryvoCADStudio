@@ -1,4 +1,4 @@
-Synthetic sample for review notes. Written by Open CAD Studio as DWG 2018 with
+Synthetic sample for review notes. Written by ThryvoCAD Studio as DWG 2018 with
 the ignored test `write_review_notes_sample`
 (`OCS_REVIEW_NOTES_SAMPLE=<path> cargo test --lib write_review_notes_sample -- --ignored`).
 It holds no customer drawing content.

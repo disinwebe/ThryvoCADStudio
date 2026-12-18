@@ -8,7 +8,7 @@
 //   await window.ocsControl.request({...})   one control request -> final reply
 //
 // Hosts that intend to automate from the start should set
-// localStorage["opencadstudio.automation"] = "1" before the page loads so the
+// localStorage["thryvocadstudio.automation"] = "1" before the page loads so the
 // startup donation prompt never appears (see docs/automation/web.md).
 (() => {
   if (window.ocsControl) return;

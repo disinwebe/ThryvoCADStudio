@@ -20,27 +20,27 @@ fn register(name: &str, bytes: impl Into<Vec<u8>>) -> String {
     path
 }
 
-fn new_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
 /// Runs the command and the tasks it starts (model files are read on a
 /// worker thread) to the end, as the automation server does.
-fn command(app: &mut OpenCADStudio, cmd: &str) {
+fn command(app: &mut ThryvoCADStudio, cmd: &str) {
     let task = app.update(Message::Command(cmd.to_string()));
     app.drive_headless_task(task)
         .expect("the command runs headless");
 }
 
-fn dialog(app: &mut OpenCADStudio, message: ImportDialogMsg) {
+fn dialog(app: &mut ThryvoCADStudio, message: ImportDialogMsg) {
     let task = app.update(Message::ImportDialog(message));
     app.drive_headless_task(task)
         .expect("the dialog runs headless");
 }
 
-fn last_line(app: &OpenCADStudio) -> String {
+fn last_line(app: &ThryvoCADStudio) -> String {
     app.command_line
         .history_plain_text()
         .lines()
@@ -63,7 +63,7 @@ fn kind(entity: &EntityType) -> String {
     debug.split('(').next().unwrap_or_default().to_string()
 }
 
-fn state(app: &OpenCADStudio) -> State {
+fn state(app: &ThryvoCADStudio) -> State {
     let tab = &app.tabs[app.active_tab];
     let document = &tab.scene.session.document;
     let model = document
@@ -88,7 +88,7 @@ fn state(app: &OpenCADStudio) -> State {
 }
 
 /// The blocks the model-space inserts name, in order.
-fn inserted(app: &OpenCADStudio) -> Vec<String> {
+fn inserted(app: &ThryvoCADStudio) -> Vec<String> {
     let document = &app.tabs[app.active_tab].scene.session.document;
     let model = document.block_records.get("*Model_Space").map(|b| b.handle);
     document
@@ -370,7 +370,7 @@ fn acisin_reads_a_sat_file() {
 }
 
 /// The 3D Studio Import window's rows: name, kind and material count.
-fn rows(app: &OpenCADStudio) -> Vec<(String, &'static str, usize)> {
+fn rows(app: &ThryvoCADStudio) -> Vec<(String, &'static str, usize)> {
     app.dialogs.import_dialogs
         .tds
         .as_ref()
@@ -379,7 +379,7 @@ fn rows(app: &OpenCADStudio) -> Vec<(String, &'static str, usize)> {
 }
 
 /// Checks the window's rows named `names`, then OK.
-fn import_rows(app: &mut OpenCADStudio, names: &[&str]) {
+fn import_rows(app: &mut ThryvoCADStudio, names: &[&str]) {
     for (k, (name, _, _)) in rows(app).iter().enumerate() {
         if names.contains(&name.as_str()) {
             dialog(app, ImportDialogMsg::TdsCheck(k, true));
@@ -388,7 +388,7 @@ fn import_rows(app: &mut OpenCADStudio, names: &[&str]) {
     dialog(app, ImportDialogMsg::TdsOk);
 }
 
-fn layers(app: &OpenCADStudio) -> Vec<String> {
+fn layers(app: &ThryvoCADStudio) -> Vec<String> {
     app.tabs[app.active_tab]
         .scene
         .session.document

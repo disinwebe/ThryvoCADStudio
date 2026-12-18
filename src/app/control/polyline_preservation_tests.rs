@@ -3,14 +3,14 @@
 #[cfg(not(target_arch = "wasm32"))]
 fn ifccad_polyline_supplement_host_grip_history_and_preserving_save() {
     use crate::app::control::tests::request;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::{
         entities::{Polyline2D, Vertex2D},
         ifccad::*,
         Document, EntityType, Vector3,
     };
     use serde_json::json;
-    fn approve_save_notices(app: &mut OpenCADStudio) {
+    fn approve_save_notices(app: &mut ThryvoCADStudio) {
         if app.pending.pending_conversion_save.is_some() {
             // Exercise the existing confirmation action, not an internal loss waiver.
             // Reject new/unexpected losses; preservation is still asserted exactly below.
@@ -37,7 +37,7 @@ fn ifccad_polyline_supplement_host_grip_history_and_preserving_save() {
         assert!(app.pending.pending_conversion_save.is_none());
         assert!(app.pending.pending_ifccad_alpha_save.is_none());
     }
-    fn live(app: &OpenCADStudio) -> &Polyline2D {
+    fn live(app: &ThryvoCADStudio) -> &Polyline2D {
         app.tabs[app.active_tab]
             .scene
             .session
@@ -49,7 +49,7 @@ fn ifccad_polyline_supplement_host_grip_history_and_preserving_save() {
             })
             .expect("restored A")
     }
-    fn drawn_max_x(app: &OpenCADStudio) -> f64 {
+    fn drawn_max_x(app: &ThryvoCADStudio) -> f64 {
         let scene = &app.tabs[app.active_tab].scene;
         scene
             .visible_block_bounds(scene.session.document.header.model_space_block_handle)
@@ -106,8 +106,8 @@ fn ifccad_polyline_supplement_host_grip_history_and_preserving_save() {
     std::fs::write(&input, encode_ifccad_document(&native).unwrap().bytes()).unwrap();
     drop(source);
     drop(native);
-    let mut app = OpenCADStudio::new_for_test();
-    let req = |app: &mut OpenCADStudio, json| {
+    let mut app = ThryvoCADStudio::new_for_test();
+    let req = |app: &mut ThryvoCADStudio, json| {
         let result = request(app, json);
         assert_eq!(result["ok"], true, "{result}");
     };
@@ -235,7 +235,7 @@ fn ifccad_polyline_supplement_host_grip_history_and_preserving_save() {
         .unwrap()
         .records
         .contains(&original_b));
-    let mut reopened = OpenCADStudio::new_for_test();
+    let mut reopened = ThryvoCADStudio::new_for_test();
     req(&mut reopened, json!({"op":"open","path":output}));
     assert_eq!(live(&reopened).vertices[1].location, moved);
     assert_eq!(live(&reopened).common.layer, "Current polyline");

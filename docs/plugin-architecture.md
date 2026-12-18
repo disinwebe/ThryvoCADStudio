@@ -1,11 +1,11 @@
-# Open CAD Studio — Plugin Architecture
+# ThryvoCAD Studio — Plugin Architecture
 
 **Status:** Accepted
-**Author:** Open CAD Studio contributors
+**Author:** ThryvoCAD Studio contributors
 **Date:** June 2026
 
 This document is the **authoritative spec** for how add-on packages integrate
-with Open CAD Studio. The model follows [QGIS](https://plugins.qgis.org/)-style
+with ThryvoCAD Studio. The model follows [QGIS](https://plugins.qgis.org/)-style
 extensibility: a small metadata file, a single entry point, an optional separate
 engine crate, and user-installable packages from a curated index.
 
@@ -23,7 +23,7 @@ engine crate, and user-installable packages from a curated index.
 | Goal | Rationale |
 |------|-----------|
 | **One package, one entry point** | Manifest, ribbon tab and commands ship together in the plugin crate; no edits to the host. |
-| **Stable contract** | Authors target the semver-versioned `ocs_plugin_api` crate, not `OpenCADStudio` internals. |
+| **Stable contract** | Authors target the semver-versioned `ocs_plugin_api` crate, not `ThryvoCADStudio` internals. |
 | **Out-of-tree by default** | Third-party plugins remain independent; selected first-party plugins may build and ship with OCS. |
 | **DWG round-trip** | Domain data lives on entities as XDATA, not in an opaque side database. |
 | **Engine reuse** | A headless `std`-only engine crate can run in WASM/CLI without the CAD host. |
@@ -42,7 +42,7 @@ engine crate, and user-installable packages from a curated index.
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
-│  Layer A — Host (OpenCADStudio)                                     │
+│  Layer A — Host (ThryvoCADStudio)                                     │
 │  iced UI · Scene · Document · Undo · Command line                   │
 │  Core ribbon tabs: Home, Model, View, … (NOT plugins)              │
 │  Generic plugin runtime: discovery, spawn, dispatch                │
@@ -69,7 +69,7 @@ engine crate, and user-installable packages from a curated index.
 **Hard rules**
 
 1. The host (`src/plugin/`) imports no plugin code — it only knows the contract.
-2. Engine crates import neither `iced`, `opencadcodec`, nor `OpenCADStudio`.
+2. Engine crates import neither `iced`, `opencadcodec`, nor `ThryvoCADStudio`.
 3. A plugin never edits host source; it runs entirely from its own crate.
 
 ---
@@ -1303,11 +1303,11 @@ keep matching it.
 
 ## Loading
 
-On startup the host scans `<config>/OpenCADStudio/plugins/<id>/` for a
+On startup the host scans `<config>/ThryvoCADStudio/plugins/<id>/` for a
 `plugin.toml` + native library (`src/plugin/external.rs`):
 
 ```
-<config>/OpenCADStudio/plugins/
+<config>/ThryvoCADStudio/plugins/
   opencad.example/
     plugin.toml
     libocs_example_plugin.so      # any name with the platform extension

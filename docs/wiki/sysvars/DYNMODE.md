@@ -16,5 +16,5 @@ default: 3 (On)
 
 ## Notes
 - The accepted range is -3 to 3.
-- 1, 2 and 3 all turn Dynamic Input on. Open CAD Studio does not handle pointer input and dimension input separately yet.
+- 1, 2 and 3 all turn Dynamic Input on. ThryvoCAD Studio does not handle pointer input and dimension input separately yet.
 - The Dynamic Input button on the status bar switches between the positive and negative value. If the value is 0, turning it on sets 3.

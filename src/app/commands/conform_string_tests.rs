@@ -34,8 +34,8 @@ const N: f64 = 6_000_000.0;
 /// | 11 | (25, 100.012)                 | 50.250 | 25       | -12 (out) | OK  |
 /// | 12 | (45, 99.970)                  | 50.450 | 45       | +30 (in)  | IN  |
 /// | 13 | -45 deg about (50, 120), r 20.010 | 50.750 | 50 + 5 pi = 65.708 | +10 | OK |
-fn app() -> (OpenCADStudio, usize, String) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> (ThryvoCADStudio, usize, String) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let doc = &mut app.tabs[i].scene.session.document;
@@ -69,7 +69,7 @@ fn app() -> (OpenCADStudio, usize, String) {
     (app, i, format!("{:X}", kerb.value()))
 }
 
-fn log(app: &OpenCADStudio) -> String {
+fn log(app: &ThryvoCADStudio) -> String {
     app.command_line.history.iter().map(|e| format!("{}\n", e.text)).collect()
 }
 
@@ -80,7 +80,7 @@ fn folder(name: &str) -> std::path::PathBuf {
 }
 
 /// What the drawing holds, to show the command leaves it alone.
-fn drawing(app: &OpenCADStudio, i: usize) -> (Vec<String>, usize, bool) {
+fn drawing(app: &ThryvoCADStudio, i: usize) -> (Vec<String>, usize, bool) {
     let tab = &app.tabs[i];
     (tab.scene.session.document.entities().map(|e| format!("{e:?}")).collect(), tab.history.undo_stack.len(), tab.dirty)
 }

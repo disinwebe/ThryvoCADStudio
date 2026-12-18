@@ -1,7 +1,7 @@
 //! An associative dimension on polyline vertices is stored the way the file
 //! format names them: an edge (subentity 2) with a one-based marker and its
 //! start (0) or end (1), so other programs re-evaluate it in place (#3502).
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::scene::dimension_assoc::ReferenceStatus;
 use document::{EntityType, Handle};
 
@@ -17,7 +17,7 @@ fn dimension(from: glam::DVec3, to: glam::DVec3) -> EntityType {
 
 #[test]
 fn a_dimension_on_polyline_vertices_names_edges() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.automation_op(r#"{"op":"run","cmd":"PLINE 0,0 6000,0 6000,4500 "}"#);
     let i = app.active_tab;

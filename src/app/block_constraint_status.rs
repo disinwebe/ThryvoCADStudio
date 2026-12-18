@@ -1,7 +1,7 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn reset_block_constraint_display(&mut self, i: usize) {
         self.tabs[i].scene.set_block_constraint_display(
             false,

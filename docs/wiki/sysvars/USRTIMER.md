@@ -12,4 +12,4 @@ default: 1 (On)
 | 1 | Timer on |
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet.
+- Stored with the drawing; it does not change anything in ThryvoCAD Studio yet.

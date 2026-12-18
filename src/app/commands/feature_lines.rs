@@ -9,7 +9,7 @@ use document::{EntityType, Handle};
 use glam::{DVec2, DVec3};
 use iced::Task;
 
-use crate::app::{Message, ModalKind, OpenCADStudio};
+use crate::app::{Message, ModalKind, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::modules::civil::feature_line as fl;
 use crate::ui::window::feature_line_dialogs::{
@@ -236,7 +236,7 @@ fn split_arc(a: DVec2, b: DVec2, bulge: f64, f: f64) -> (DVec2, f64, f64) {
     (c + DVec2::from_angle(at) * r, (sweep * f / 4.0).tan(), (sweep * (1.0 - f) / 4.0).tan())
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn fl_report(&mut self, message: &str) {
         self.command_line.push_info(message);
     }
@@ -1376,7 +1376,7 @@ fn places(doc: &document::Document) -> fl::Places {
     fl::Places { distance: get(p.distance, d.distance), elevation: get(p.elevation, d.elevation), grade: get(p.grade, d.grade), slope: get(p.slope, d.slope) }
 }
 
-fn start_draw(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_draw(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.dialogs.feature_line_dialogs.alignment = None;
     app.open_feature_line_create(FeatureLineForm::Draw);
     Some(app.finish_dispatch(command_text))
@@ -1384,14 +1384,14 @@ fn start_draw(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["DRAWFEATURELINE"], start_draw));
 
-fn start_from_align(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_from_align(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.start_alignment_pick();
     Some(app.finish_dispatch(command_text))
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["CREATEFEATURELINEFROMALIGN"], start_from_align));
 
-fn start_from_corridor(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_from_corridor(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let lines = app.corridor_lines();
     if lines.is_empty() {
         // Measured: a message box.
@@ -1410,7 +1410,7 @@ fn start_from_corridor(app: &mut OpenCADStudio, command_text: &str, _i: usize) -
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["FEATURELINESFROMCORRIDOR"], start_from_corridor));
 
-fn start_offset(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_offset(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let i = app.active_tab;
     let doc = &app.tabs[i].scene.session.document;
     let paths = doc
@@ -1431,7 +1431,7 @@ fn start_offset(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Optio
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(&["OFFSETFEATURE"], start_offset));
 
-fn draw_done(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn draw_done(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let i = app.active_tab;
     app.tabs[i].active_cmd = None;
     let body = command_text[fl::DRAW_DONE.len()..].trim();
@@ -1455,7 +1455,7 @@ fn draw_done(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<T
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: fl::DRAW_DONE, start: draw_done });
 
-fn align_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn align_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let i = app.active_tab;
     app.tabs[i].active_cmd = None;
     let rest = command_text[fl::ALIGNMENT_PICKED.len()..].trim();
@@ -1478,7 +1478,7 @@ fn align_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Optio
 
 inventory::submit!(crate::app::commands::AppCommandPrefix { prefix: fl::ALIGNMENT_PICKED, start: align_picked });
 
-fn corridor_picked(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn corridor_picked(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let i = app.active_tab;
     app.tabs[i].active_cmd = None;
     app.corridor_picked(&command_text[fl::CORRIDOR_PICKED.len()..]);

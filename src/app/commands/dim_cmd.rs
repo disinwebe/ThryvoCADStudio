@@ -1,14 +1,14 @@
 //! DIM and the steps it hands to the app (Layer, Baseline, Continue,
 //! aliGn, Distribute, Undo).
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::modules::annotate::dim_baseline::DimBaselineCommand;
 use crate::modules::annotate::dim_cmd::DimCommand;
 use crate::modules::annotate::dim_continue::DimContinueCommand;
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// The layer DIM shows at its Layer prompt.
     fn dim_layer_label(&self, i: usize) -> String {
         crate::io::drawing_variable(&self.tabs[i].scene.session.document, "DIMLAYER")

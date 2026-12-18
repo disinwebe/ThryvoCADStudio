@@ -1,7 +1,7 @@
 //! DIMLAYER: the layer new dimensions go on. Kept in the drawing's variable
 //! dictionary; "." (or empty) means the current layer.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::Task;
 
 // The system variables answered here, for HELP, the `VAR` badge and
@@ -10,7 +10,7 @@ inventory::submit!(crate::modules::registry::VariableNames(|| vec!["DIMLAYER"]))
 
 const NAME: &str = "DIMLAYER";
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// DIMLAYER of drawing `i`, `None` for the current layer.
     pub(crate) fn dim_layer(&self, i: usize) -> Option<String> {
         crate::io::drawing_variable(&self.tabs[i].scene.session.document, NAME)

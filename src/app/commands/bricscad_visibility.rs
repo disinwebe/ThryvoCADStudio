@@ -2,7 +2,7 @@
 //! visibility states of a BricsCAD parametric block, in model space of the
 //! block's own drawing (see `scene::bricscad_parameters::author`).
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::modules::draw::modify::visibilitystates::{VisibilityStatesCommand, SEP};
 use crate::scene::bricscad_parameters::{self as bricscad, Action};
@@ -14,7 +14,7 @@ use std::rc::Rc;
 /// Marks the step that runs after the objects are picked.
 const PICKED: &str = "PICKED";
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Model space, the block of a BricsCAD block drawing. A block definition
     /// is left alone: the anonymous copies its references show would keep the
     /// states it had.
@@ -262,7 +262,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_visibility_states_panel_open(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_visibility_states_panel_open(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.set_bricscad_visibility_panel(true);
     Some(Task::none())
 }
@@ -272,7 +272,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_visibility_states_panel_open
 ));
 
-fn start_visibility_states_panel_close(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_visibility_states_panel_close(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     app.set_bricscad_visibility_panel(false);
     Some(Task::none())
 }
@@ -284,7 +284,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// VISIBILITYSTATES: the states of the visibility parameters of the block
 /// the selection or the Block Editor names.
-fn start_visibility_states(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_visibility_states(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     let Some(owner) = app.visibility_states_owner(i) else {
         return Some(Task::none());
     };
@@ -303,7 +303,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 
 /// `_VISIBILITYSTATES<SEP>parameter<SEP>state<SEP>action[<SEP>PICKED]`: the
 /// states panel's actions; anything else is not this command's.
-fn start_visibility_states_action(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_visibility_states_action(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let fields = cmd.strip_prefix("_VISIBILITYSTATES")?;
     let fields: Vec<&str> = fields.strip_prefix(SEP)?.split(SEP).collect();

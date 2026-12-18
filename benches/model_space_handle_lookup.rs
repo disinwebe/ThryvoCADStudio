@@ -1,4 +1,4 @@
-//! OpenCADStudio model-space block handle lookup benchmark suite.
+//! ThryvoCADStudio model-space block handle lookup benchmark suite.
 //!
 //! `Scene::model_space_block_handle` answers "which block record owns model
 //! space?". It first looks for a Layout object named "Model" (DWG files
@@ -36,7 +36,7 @@ use std::hint::black_box;
 use std::time::Instant;
 
 use document::objects::{ObjectType, XRecord};
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 const OBJECTS: usize = 20_000;
 const PAPER_LAYOUTS: usize = 8;

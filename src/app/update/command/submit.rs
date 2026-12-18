@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_command_submit(&mut self) -> Task<Message> {
         // Only while the step still reads one spaced entry: a mark left by a
         // cancelled entry must not keep a later pasted line whole.

@@ -8,7 +8,7 @@
 use document::{Document, EntityType, Handle};
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 
 /// One table row: number or name, easting, northing, elevation, description.
 type Row = (String, f64, f64, f64, String);
@@ -45,7 +45,7 @@ fn rows_of(entity: &EntityType, doc: &Document, next: &mut usize, out: &mut Vec<
     }
 }
 
-fn place_point_table(app: &mut OpenCADStudio, i: usize, rest: &str) {
+fn place_point_table(app: &mut ThryvoCADStudio, i: usize, rest: &str) {
     let (point, handles) = rest.split_once(' ').unwrap_or((rest, ""));
     let p: Vec<f64> = point.split(',').filter_map(|v| v.trim().parse().ok()).collect();
     if p.len() != 3 {
@@ -103,7 +103,7 @@ fn place_point_table(app: &mut OpenCADStudio, i: usize, rest: &str) {
     }
 }
 
-fn start_point_table(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_point_table(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     use crate::command::CadCommand;
     use crate::modules::annotate::point_table_cmd::PointTableCommand;
 
@@ -119,7 +119,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_point_table
 ));
 
-fn start_point_table_place(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_point_table_place(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let rest = command_text.split_once(' ').map_or("", |(_, rest)| rest);
     place_point_table(app, i, rest);
     Some(Task::none())
@@ -132,14 +132,14 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::entities::{LwPolyline, LwVertex, Point};
     use document::types::{Vector2, Vector3};
     use document::EntityType;
 
     #[test]
     fn point_table_lists_points_and_vertices() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         let mut point = Point::new();

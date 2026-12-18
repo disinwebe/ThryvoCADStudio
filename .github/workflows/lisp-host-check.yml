@@ -37,11 +37,11 @@ jobs:
           - name: linux
             os: ubuntu-22.04
             library: opencad.lisp_and_ide.so
-            exe: OpenCADStudio
+            exe: ThryvoCADStudio
           - name: windows
             os: windows-latest
             library: opencad.lisp_and_ide.dll
-            exe: OpenCADStudio.exe
+            exe: ThryvoCADStudio.exe
     defaults:
       run:
         shell: bash
@@ -82,7 +82,7 @@ jobs:
         run: bash plugins/opencad-lisp-and-ide/tools/stage-bundled.sh "$PWD/work/plugins/opencad.lisp_and_ide" --debug
 
       - name: Build the application (the plugin runner)
-        run: cargo build --locked --bin OpenCADStudio
+        run: cargo build --locked --bin ThryvoCADStudio
 
       - name: Host tests over real IPC
         env:

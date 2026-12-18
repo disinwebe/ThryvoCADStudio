@@ -1,7 +1,7 @@
 //! LIST and DBLIST report points in the current UCS and numbers in the
 //! drawing's units, as ID does.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, CmdResult};
 use crate::ui::command_line::{CommandLineMsg, EntryKind};
 use document::entities::{Arc, Circle, Ellipse, Insert, Line, LwPolyline, MText, Spline, Text};
@@ -11,8 +11,8 @@ use document::{EntityType, Handle};
 /// A new drawing in architectural units to 1/16" (LUNITS 4, LUPREC 4) and
 /// whole decimal degrees (AUNITS 0, AUPREC 0), with a UCS at (12,24,0) turned
 /// 90° about Z: its X axis is the world Y axis.
-fn app() -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> (ThryvoCADStudio, usize) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -30,13 +30,13 @@ fn app() -> (OpenCADStudio, usize) {
 
 /// A line typed at the command line and ended with Enter, so the drawing's
 /// units are in force as they are for the user.
-fn type_line(app: &mut OpenCADStudio, text: &str) {
+fn type_line(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
 
 /// The command line output written after entry `from`.
-fn output_since(app: &OpenCADStudio, from: usize) -> String {
+fn output_since(app: &ThryvoCADStudio, from: usize) -> String {
     app.command_line.history[from..]
         .iter()
         .filter(|entry| matches!(entry.kind, EntryKind::Output))
@@ -46,7 +46,7 @@ fn output_since(app: &OpenCADStudio, from: usize) -> String {
 }
 
 /// LIST on the preselected `handle`, and what it wrote.
-fn list(app: &mut OpenCADStudio, i: usize, handle: Handle) -> String {
+fn list(app: &mut ThryvoCADStudio, i: usize, handle: Handle) -> String {
     app.tabs[i].scene.select_entities(&[handle]);
     let from = app.command_line.history.len();
     type_line(app, "LIST");

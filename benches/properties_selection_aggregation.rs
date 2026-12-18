@@ -1,4 +1,4 @@
-//! OpenCADStudio properties selection aggregation benchmark suite.
+//! ThryvoCADStudio properties selection aggregation benchmark suite.
 //!
 //! Aggregating an N-entity selection used to cost O(N × sections × props²)
 //! with per-entity i18n plus clone churn.
@@ -40,9 +40,9 @@ use std::time::Instant;
 
 use document::entities::{Circle, EntityType, Line};
 use document::types::{Color, Handle, LineWeight, Vector3};
-use OpenCADStudio::scene::model::object::PropSection;
-use OpenCADStudio::scene::view::dispatch;
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::model::object::PropSection;
+use ThryvoCADStudio::scene::view::dispatch;
+use ThryvoCADStudio::scene::Scene;
 
 const RUNS: usize = 5;
 const ITERATIONS: usize = 5;
@@ -170,7 +170,7 @@ fn run_scenario(label: &str, n: usize, identical: bool) {
     let calls = WARMUP + RUNS * ITERATIONS;
 
     for _ in 0..WARMUP {
-        let sections = OpenCADStudio::app::aggregate_selection(
+        let sections = ThryvoCADStudio::app::aggregate_selection(
             black_box(&selected),
             black_box(&text_style_names),
         );
@@ -182,7 +182,7 @@ fn run_scenario(label: &str, n: usize, identical: bool) {
         let mut acc_ms = 0.0;
         for _ in 0..ITERATIONS {
             let start = Instant::now();
-            let sections = OpenCADStudio::app::aggregate_selection(
+            let sections = ThryvoCADStudio::app::aggregate_selection(
                 black_box(&selected),
                 black_box(&text_style_names),
             );

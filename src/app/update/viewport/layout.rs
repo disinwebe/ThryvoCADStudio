@@ -1,7 +1,7 @@
 use super::*;
 use super::super::util::*;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(crate) fn on_layout_switch(&mut self, name: String) -> Task<Message> {
         if self.tabs[self.active_tab].active_block_edit.is_some() {
             return self.request_block_edit_close(

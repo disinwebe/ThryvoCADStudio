@@ -1,7 +1,7 @@
 //! Named parameters read unit names and show their values in the drawing's
 //! units, on the command line, in Properties and in the Named Parameters
 //! dialog.
-use super::OpenCADStudio;
+use super::ThryvoCADStudio;
 use crate::scene::model::object::PropValue;
 use crate::scene::named_parameters::DrivingValue;
 use crate::scene::parametric_constraints::{ConstraintKind, ParametricRef, ParametricScope};
@@ -11,8 +11,8 @@ use document::{EntityType, Handle};
 
 /// A drawing in the given INSUNITS and LUNITS with a 10 long line that the
 /// parameter `d1` drives.
-fn drawing(insunits: i16, lunits: i16) -> (OpenCADStudio, usize, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn drawing(insunits: i16, lunits: i16) -> (ThryvoCADStudio, usize, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
     let i = app.active_tab;
@@ -41,12 +41,12 @@ fn drawing(insunits: i16, lunits: i16) -> (OpenCADStudio, usize, Handle) {
     (app, i, line)
 }
 
-fn source(app: &OpenCADStudio, i: usize, name: &str) -> Option<String> {
+fn source(app: &ThryvoCADStudio, i: usize, name: &str) -> Option<String> {
     let table = app.tabs[i].scene.named_parameters();
     table.get(name).map(|parameter| parameter.source.clone())
 }
 
-fn length(app: &OpenCADStudio, i: usize, line: Handle) -> f64 {
+fn length(app: &ThryvoCADStudio, i: usize, line: Handle) -> f64 {
     match app.tabs[i].scene.session.document.get_entity(line) {
         Some(EntityType::Line(line)) => {
             (line.end.x - line.start.x).hypot(line.end.y - line.start.y)
@@ -56,7 +56,7 @@ fn length(app: &OpenCADStudio, i: usize, line: Handle) -> f64 {
 }
 
 /// The value the Parameters section of Properties shows for `name`.
-fn shown_in_properties(app: &mut OpenCADStudio, i: usize, name: &str) -> String {
+fn shown_in_properties(app: &mut ThryvoCADStudio, i: usize, name: &str) -> String {
     app.refresh_properties();
     app.tabs[i]
         .properties

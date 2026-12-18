@@ -1,4 +1,4 @@
-// OpenCADStudio hatch pattern catalog — built from `assets/patterns/OpenCADStudio.pat`.
+// ThryvoCADStudio hatch pattern catalog — built from `assets/patterns/ThryvoCADStudio.pat`.
 //
 // Each `PatternEntry` wraps a parsed PAT pattern with:
 //   - `gpu`       — `HatchPattern::Pattern(families)` for the shader

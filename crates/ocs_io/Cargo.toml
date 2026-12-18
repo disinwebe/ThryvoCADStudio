@@ -3,7 +3,7 @@ name = "ocs_io"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open CAD Studio's file code: drawings, their references, imports, exports and the platform file plumbing, on the drawing model and without the renderer."
+description = "ThryvoCAD Studio's file code: drawings, their references, imports, exports and the platform file plumbing, on the drawing model and without the renderer."
 publish = false
 
 [features]

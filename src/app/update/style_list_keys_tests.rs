@@ -1,6 +1,6 @@
 //! Up and Down in the lists of the style managers and of the Scale List.
 
-use crate::app::{ArrowKey, Message, ModalKind, OpenCADStudio, StyleKind};
+use crate::app::{ArrowKey, Message, ModalKind, ThryvoCADStudio, StyleKind};
 use crate::ui::list_keys::ListView;
 use crate::ui::messages::StyleRenameMsg;
 use crate::ui::style::dimstyle::{DsMsg, OVERRIDES};
@@ -20,7 +20,7 @@ const WINDOWS: [ModalKind; 6] = [
     ModalKind::ScaleManager,
 ];
 
-fn arrow(app: &mut OpenCADStudio, direction: ArrowKey) {
+fn arrow(app: &mut ThryvoCADStudio, direction: ArrowKey) {
     let _ = app.update(Message::ArrowKeyPressed {
         direction,
         shortcut: String::new(),
@@ -30,8 +30,8 @@ fn arrow(app: &mut OpenCADStudio, direction: ArrowKey) {
 
 /// A drawing with the styles Alpha, Beta and Gamma of each kind and the
 /// window `kind` open.
-fn open(kind: ModalKind) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn open(kind: ModalKind) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     for name in ["Beta", "Gamma", "Alpha"] {
         for command in ["STYLE", "TABLESTYLE", "MLEADERSTYLE", "MLSTYLE"] {
@@ -55,7 +55,7 @@ fn open(kind: ModalKind) -> OpenCADStudio {
     app
 }
 
-fn click(app: &mut OpenCADStudio, kind: ModalKind, name: &str) {
+fn click(app: &mut ThryvoCADStudio, kind: ModalKind, name: &str) {
     let name = name.to_string();
     let _ = app.update(match kind {
         ModalKind::TextStyle => Message::TextStyle(TextStyleMsg::DialogSelect(name)),
@@ -67,7 +67,7 @@ fn click(app: &mut OpenCADStudio, kind: ModalKind, name: &str) {
     });
 }
 
-fn selected(app: &OpenCADStudio, kind: ModalKind) -> String {
+fn selected(app: &ThryvoCADStudio, kind: ModalKind) -> String {
     match kind {
         ModalKind::TextStyle => app.text_style_manager.textstyle_selected.clone(),
         ModalKind::DimStyle if app.style_dialogs.dsd.overrides_selected => OVERRIDES.into(),
@@ -79,12 +79,12 @@ fn selected(app: &OpenCADStudio, kind: ModalKind) -> String {
     }
 }
 
-fn rows(app: &OpenCADStudio, kind: ModalKind) -> Vec<String> {
+fn rows(app: &ThryvoCADStudio, kind: ModalKind) -> Vec<String> {
     app.style_list_rows(kind).expect("the window has a list").0
 }
 
 /// Where the list is scrolled, as the keys know it.
-fn offset(app: &OpenCADStudio, kind: ModalKind) -> f32 {
+fn offset(app: &ThryvoCADStudio, kind: ModalKind) -> f32 {
     app.style_manager.list_keys[&kind].view.unwrap().offset
 }
 

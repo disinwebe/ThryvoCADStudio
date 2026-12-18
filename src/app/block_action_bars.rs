@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::scene::block_action_bars::{self as bars, EntryKind, Group};
 use document::Handle;
 use iced::{Point, Rectangle, Size, Task, Vector};
@@ -48,7 +48,7 @@ fn stack_clear(natural: Point, width: f32, bounds: Rectangle, placed: &[Rectangl
     Point::new(natural.x, natural.y.clamp(bounds.y, lowest))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn action_bar_error(&self) -> Option<&'static str> {
         let tab = &self.tabs[self.active_tab];
         if tab.active_block_edit_session().is_none() {

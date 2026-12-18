@@ -1,4 +1,4 @@
-//! Streamable HTTP for the MCP adapter: `OpenCADStudio --mcp --http [HOST:]PORT`.
+//! Streamable HTTP for the MCP adapter: `ThryvoCADStudio --mcp --http [HOST:]PORT`.
 //!
 //! For the OpenAEC SuperCloud, where the MCP client is another process in or
 //! beside the container. Every `POST /mcp` carries one JSON-RPC message and
@@ -87,13 +87,13 @@ pub fn run(host: Option<&str>, port: u16) -> i32 {
         None => token.clone(),
     };
     if let Err(message) = may_listen(&host, initial_token.as_deref()) {
-        eprintln!("OpenCADStudio --mcp --http: {message}");
+        eprintln!("ThryvoCADStudio --mcp --http: {message}");
         return 2;
     }
     let listener = match TcpListener::bind((host.as_str(), port)) {
         Ok(listener) => listener,
         Err(error) => {
-            eprintln!("OpenCADStudio --mcp --http: cannot listen on {host}:{port}: {error}");
+            eprintln!("ThryvoCADStudio --mcp --http: cannot listen on {host}:{port}: {error}");
             return 1;
         }
     };
@@ -117,7 +117,7 @@ pub fn run(host: Option<&str>, port: u16) -> i32 {
     let workers = match ConnectionWorkers::new("ocs-mcp-http", MAX_CONNECTIONS) {
         Ok(workers) => workers,
         Err(error) => {
-            eprintln!("OpenCADStudio --mcp --http: cannot start connection workers: {error}");
+            eprintln!("ThryvoCADStudio --mcp --http: cannot start connection workers: {error}");
             return 1;
         }
     };
@@ -127,7 +127,7 @@ pub fn run(host: Option<&str>, port: u16) -> i32 {
         host.clone()
     };
     let port = bound.map_or(port, |address| address.port());
-    eprintln!("OpenCADStudio MCP on http://{shown}:{port}/mcp");
+    eprintln!("ThryvoCADStudio MCP on http://{shown}:{port}/mcp");
     let (inbox, messages) = std::sync::mpsc::channel();
     let sessions: Arc<Mutex<HashMap<String, Instant>>> = Arc::new(Mutex::new(HashMap::new()));
     let hub = NotificationHub::new();

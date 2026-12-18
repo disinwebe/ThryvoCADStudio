@@ -1,6 +1,6 @@
 # Importing AutoCAD command aliases (.pgp)
 
-1. Run `ALIASEDIT` in OpenCADStudio.
+1. Run `ALIASEDIT` in ThryvoCADStudio.
 2. Choose **Import PGP…** and select an AutoCAD or OpenCAD `.pgp` file.
 3. Review the working rows. Supported imported aliases override matching
    existing aliases; other existing aliases are retained.

@@ -1,4 +1,4 @@
-//! Open CAD Studio's scene and renderer: the scene the drawing is shown
+//! ThryvoCAD Studio's scene and renderer: the scene the drawing is shown
 //! through (tessellation, the render caches, previews, highlights and the
 //! view), the GPU pipeline, the graphics backend choice and object snaps.
 //! It depends on the drawing model and the session and knows nothing of

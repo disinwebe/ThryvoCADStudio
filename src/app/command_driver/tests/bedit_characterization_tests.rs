@@ -8,7 +8,7 @@ mod bedit_characterization_tests {
     /// Fresh document with one block definition `BLK` (one line) and one
     /// model-space INSERT referencing it. Returns the INSERT handle and the
     /// definition's member handles.
-    fn setup_block_and_insert(app: &mut OpenCADStudio) -> (Handle, Vec<Handle>) {
+    fn setup_block_and_insert(app: &mut ThryvoCADStudio) -> (Handle, Vec<Handle>) {
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         app.tabs[tab].scene.define_block_raw(
@@ -31,7 +31,7 @@ mod bedit_characterization_tests {
         (insert, members)
     }
 
-    fn block_members(app: &OpenCADStudio, name: &str) -> Vec<Handle> {
+    fn block_members(app: &ThryvoCADStudio, name: &str) -> Vec<Handle> {
         app.tabs[app.active_tab]
             .scene
             .session.document
@@ -43,7 +43,7 @@ mod bedit_characterization_tests {
 
     /// Definition state as (handle, Debug form) in member order. The Debug
     /// form stands in for PartialEq, which EntityType does not provide.
-    fn definition_state(app: &OpenCADStudio, name: &str) -> Vec<(Handle, String)> {
+    fn definition_state(app: &ThryvoCADStudio, name: &str) -> Vec<(Handle, String)> {
         let tab = app.active_tab;
         block_members(app, name)
             .into_iter()
@@ -54,11 +54,11 @@ mod bedit_characterization_tests {
             .collect()
     }
 
-    fn undo_depth(app: &OpenCADStudio) -> usize {
+    fn undo_depth(app: &ThryvoCADStudio) -> usize {
         app.tabs[app.active_tab].history.undo_stack.len()
     }
 
-    fn begin_bedit(app: &mut OpenCADStudio, insert: Handle) {
+    fn begin_bedit(app: &mut ThryvoCADStudio, insert: Handle) {
         let _ = app.dispatch_command(&format!("BEDIT_BEGIN:{}", insert.value()));
         assert!(
             app.tabs[app.active_tab].active_block_edit.is_some(),
@@ -66,7 +66,7 @@ mod bedit_characterization_tests {
         );
     }
 
-    fn add_circle_in_bedit(app: &mut OpenCADStudio) -> Handle {
+    fn add_circle_in_bedit(app: &mut ThryvoCADStudio) -> Handle {
         let tab = app.active_tab;
         app.tabs[tab]
             .scene
@@ -78,7 +78,7 @@ mod bedit_characterization_tests {
     /// Locked: save keeps the entity added inside the session.
     #[test]
     fn locked_save_keeps_entity_added_in_session() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         begin_bedit(&mut app, insert);
         add_circle_in_bedit(&mut app);
@@ -96,7 +96,7 @@ mod bedit_characterization_tests {
     /// (same handles, same geometry, same order).
     #[test]
     fn locked_discard_restores_definition_to_entry_state() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         let entry = definition_state(&app, "BLK");
         begin_bedit(&mut app, insert);
@@ -110,7 +110,7 @@ mod bedit_characterization_tests {
     /// Locked: refusals. A non-INSERT is rejected and no session opens.
     #[test]
     fn locked_bedit_refuses_non_insert_object() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         let line = app.tabs[tab]
@@ -130,7 +130,7 @@ mod bedit_characterization_tests {
     /// REFEDIT session is active and no BEDIT session opens.
     #[test]
     fn locked_bedit_picker_refused_while_refedit_active() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         let tab = app.active_tab;
         let _ = app.dispatch_command(&format!("REFEDIT_BEGIN:{}", insert.value()));
@@ -146,7 +146,7 @@ mod bedit_characterization_tests {
     /// Every entry point must refuse while REFEDIT is active.
     #[test]
     fn locked_bedit_begin_refuses_active_refedit() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         let tab = app.active_tab;
         let _ = app.dispatch_command(&format!("REFEDIT_BEGIN:{}", insert.value()));
@@ -161,7 +161,7 @@ mod bedit_characterization_tests {
     /// Locked: refusal. An xref definition cannot be edited.
     #[test]
     fn locked_bedit_refuses_xref_definition() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         let tab = app.active_tab;
         app.tabs[tab]
@@ -182,7 +182,7 @@ mod bedit_characterization_tests {
     /// the refusal pushes no undo entry and starts no command.
     #[test]
     fn locked_deny_list_refuses_while_session_open() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         let tab = app.active_tab;
         let _ = app.dispatch_command(&format!("BEDIT_BEGIN:{}", insert.value()));
@@ -238,7 +238,7 @@ mod bedit_characterization_tests {
     /// deny hook sits before the running-command teardown.
     #[test]
     fn locked_deny_list_does_not_cancel_a_running_command() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         let tab = app.active_tab;
         let _ = app.dispatch_command(&format!("BEDIT_BEGIN:{}", insert.value()));
@@ -268,7 +268,7 @@ mod bedit_characterization_tests {
     #[test]
     fn locked_deny_list_leaves_v7_allowed_commands_alone() {
         for verb in ["XREF", "NEW", "OPEN", "SAVEAS", "BEDIT"] {
-            let mut app = OpenCADStudio::new_for_test();
+            let mut app = ThryvoCADStudio::new_for_test();
             let (insert, _) = setup_block_and_insert(&mut app);
             let tab = app.active_tab;
             let _ = app.dispatch_command(&format!("BEDIT_BEGIN:{}", insert.value()));
@@ -291,7 +291,7 @@ mod bedit_characterization_tests {
     /// Discard removes local before-images before drawing undo resumes.
     #[test]
     fn locked_modify_discard_then_undo_does_not_restore_local_edits() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, members) = setup_block_and_insert(&mut app);
         let line = members[0];
         let entry = definition_state(&app, "BLK");
@@ -332,7 +332,7 @@ mod bedit_characterization_tests {
     /// Local undo restores both the entity store and block membership.
     #[test]
     fn locked_session_undo_restores_membership_without_crossing_entry() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         begin_bedit(&mut app, insert);
         let tab = app.active_tab;
@@ -362,7 +362,7 @@ mod bedit_characterization_tests {
     /// Opening starts an empty local history; undo cannot cross entry.
     #[test]
     fn locked_session_entry_has_no_undo_step() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         let tab = app.active_tab;
         begin_bedit(&mut app, insert);
@@ -380,7 +380,7 @@ mod bedit_characterization_tests {
     /// Switching a clean block replaces the single session.
     #[test]
     fn locked_clean_switch_replaces_the_session() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         let tab = app.active_tab;
         app.tabs[tab].scene.define_block_raw(
@@ -411,7 +411,7 @@ mod bedit_characterization_tests {
     /// No-change Save and Discard leave the drawing history untouched.
     #[test]
     fn locked_clean_save_and_discard_leave_history_unchanged() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let (insert, _) = setup_block_and_insert(&mut app);
         begin_bedit(&mut app, insert);
         app.finish_pending_history(app.active_tab);
@@ -438,7 +438,7 @@ mod bedit_characterization_tests {
     /// earlier behaviour.
     #[test]
     fn picklocked_off_makes_locked_layer_objects_unselectable() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
         let free = app.tabs[tab]
@@ -490,7 +490,7 @@ mod bedit_characterization_tests {
     fn locked_layer_selection_rejection() {
         use crate::command::{CadCommand, CmdResult};
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let tab = app.active_tab;
 

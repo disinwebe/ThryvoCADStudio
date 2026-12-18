@@ -85,7 +85,7 @@ fn main() {
     // Bounded selection UI construction exceeds the 1 MiB default in release;
     // link every profile explicitly because rustflags may be overridden/bypassed.
     if std::env::var("TARGET").is_ok_and(|t| t.ends_with("-pc-windows-msvc")) {
-        println!("cargo:rustc-link-arg-bin=OpenCADStudio=/STACK:16777216");
+        println!("cargo:rustc-link-arg-bin=ThryvoCADStudio=/STACK:16777216");
     }
     let mut features: Vec<String> = std::env::vars()
         .filter_map(|(name, value)| {

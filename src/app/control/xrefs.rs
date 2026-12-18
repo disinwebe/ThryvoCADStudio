@@ -5,7 +5,7 @@
 //! and calls into the same engine paths used by XREF and its palette.
 
 use crate::app::control::ref_status_name;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::io::xref_model::{Pathtype, RefKind, RefStatus, RefType, ReferenceEntry};
 use document::{Document, Handle};
 use iced::Task;
@@ -209,7 +209,7 @@ fn path_failure(error: crate::io::xref::ApplyPathtypeError) -> Value {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn fresh_reference_entries(&mut self, i: usize) -> Vec<ReferenceEntry> {
         self.refresh_xref_report(i)
     }
@@ -930,7 +930,7 @@ mod tests {
         Scratch(dir)
     }
 
-    fn envelope(app: &OpenCADStudio, mut request: Value) -> Value {
+    fn envelope(app: &ThryvoCADStudio, mut request: Value) -> Value {
         request["protocol"] = json!(1);
         request["document_id"] = json!(app.tabs[app.active_tab].id);
         if request.get("request_id").is_none() {
@@ -943,12 +943,12 @@ mod tests {
         request
     }
 
-    fn call(app: &mut OpenCADStudio, request: Value) -> Value {
+    fn call(app: &mut ThryvoCADStudio, request: Value) -> Value {
         let request = envelope(app, request);
         app.automation_op(&request.to_string())
     }
 
-    fn list(app: &mut OpenCADStudio) -> Vec<Value> {
+    fn list(app: &mut ThryvoCADStudio) -> Vec<Value> {
         let response = call(app, json!({"op":"xrefs"}));
         assert_eq!(response["ok"], true, "{response}");
         response["xrefs"].as_array().expect("xref rows").clone()
@@ -969,8 +969,8 @@ mod tests {
         path
     }
 
-    fn app_in(dir: &Path) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app_in(dir: &Path) -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let opened = app.automation_op(r#"{"op":"new"}"#);
         assert_eq!(opened["ok"], true, "{opened}");
         let i = app.active_tab;
@@ -982,7 +982,7 @@ mod tests {
     /// Build a placed source reference without opening history. The structured
     /// attach operation is intentionally withheld until its commit can report
     /// insertion failure atomically.
-    fn placed_reference(app: &mut OpenCADStudio, source: &Path) -> (String, String) {
+    fn placed_reference(app: &mut ThryvoCADStudio, source: &Path) -> (String, String) {
         let request = crate::modules::insert::xattach::XrefAttachRequest {
             path: source.to_string_lossy().into_owned(),
             overlay: false,
@@ -1011,11 +1011,11 @@ mod tests {
         (format!("{id:X}"), format!("{:X}", insert.value()))
     }
 
-    fn history_depth(app: &OpenCADStudio) -> usize {
+    fn history_depth(app: &ThryvoCADStudio) -> usize {
         app.tabs[app.active_tab].history.undo_stack.len()
     }
 
-    fn assert_quiet_rejection(app: &mut OpenCADStudio, request: Value, code: &str) {
+    fn assert_quiet_rejection(app: &mut ThryvoCADStudio, request: Value, code: &str) {
         let i = app.active_tab;
         let before = (
             app.tabs[i].edit_revision,

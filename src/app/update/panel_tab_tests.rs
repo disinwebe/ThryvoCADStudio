@@ -2,7 +2,7 @@
 //! panel; without one, Tab stays the key of the drawing.
 
 use super::Message;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::ui::dock::{DockMsg, PanelId};
 use crate::ui::messages::ViewportMsg;
 use crate::ui::panel_focus::panel_focus_id;
@@ -75,7 +75,7 @@ impl Fields {
 
 /// Runs `task`: its widget operations on `fields`, its messages in the app.
 /// Returns whether a field the focus left was told to apply its text.
-fn run(app: &mut OpenCADStudio, task: iced::Task<Message>, fields: &mut Fields) -> bool {
+fn run(app: &mut ThryvoCADStudio, task: iced::Task<Message>, fields: &mut Fields) -> bool {
     let mut applied = false;
     let mut tasks = vec![task];
     while let Some(task) = tasks.pop() {
@@ -105,14 +105,14 @@ fn run(app: &mut OpenCADStudio, task: iced::Task<Message>, fields: &mut Fields) 
     applied
 }
 
-fn press(app: &mut OpenCADStudio, key: &str, fields: &mut Fields) -> bool {
+fn press(app: &mut ThryvoCADStudio, key: &str, fields: &mut Fields) -> bool {
     let task = app.update_root(Message::Shortcut(ShortcutMsg::Pressed(key.into())));
     run(app, task, fields)
 }
 
 /// An app with [`PANEL`] open and pressed.
-fn with_panel_pressed() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn with_panel_pressed() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let _ = app.dock_set_open(PANEL, true);
     assert!(app.dock_panel_on_screen(PANEL));
@@ -244,7 +244,7 @@ fn tab_in_a_panels_own_window_steps_through_it() {
 
 /// The stops of `panel` as it is drawn, in the order of Tab: the bounds of
 /// each, and whether it is a text field.
-fn stops(app: &OpenCADStudio, panel: PanelId) -> Vec<(Rectangle, bool)> {
+fn stops(app: &ThryvoCADStudio, panel: PanelId) -> Vec<(Rectangle, bool)> {
     use iced_test::selector::Candidate;
     use std::sync::{Arc, Mutex};
     let mut ui = iced_test::Simulator::with_size(
@@ -274,7 +274,7 @@ fn stops(app: &OpenCADStudio, panel: PanelId) -> Vec<(Rectangle, bool)> {
 /// The Layer Manager's stops that are no text field, with `layers` layers
 /// beside layer 0.
 fn layer_manager_buttons(layers: usize) -> usize {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let doc = &mut app.tabs[i].scene.session.document;

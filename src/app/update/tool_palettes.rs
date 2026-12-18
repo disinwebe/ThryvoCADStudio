@@ -1,7 +1,7 @@
 //! Update handlers and workflow logic for the dockable Tool Palettes panel
 //! (`PanelId::ToolPalettes`, `TOOLPALETTES` / `TP` and `TOOLPALETTESCLOSE`).
 
-use crate::app::{ClipboardDeps, Message, OpenCADStudio};
+use crate::app::{ClipboardDeps, Message, ThryvoCADStudio};
 use crate::command::CadCommand;
 use crate::modules::insert::insert_block::InsertBlockCommand;
 use crate::ui::window::block_palette::BlockPreview;
@@ -14,7 +14,7 @@ use document::EntityType;
 use iced::Task;
 use std::rc::Rc;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Open or close the dockable Tool Palettes panel.
     pub(in crate::app) fn set_tool_palettes_open(&mut self, open: bool) -> Task<Message> {
         let id = crate::ui::dock::PanelId::ToolPalettes;

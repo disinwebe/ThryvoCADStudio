@@ -5,7 +5,7 @@
 use std::path::{Path, PathBuf};
 
 use crate::app::settings::PaletteBlockRef;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, CmdResult, InputKind};
 use crate::modules::insert::insert_block::{BlockCatalog, InsertBlockCommand};
 use crate::ui::window::block_palette::{
@@ -90,7 +90,7 @@ fn is_drawing(path: &Path) -> bool {
         .is_some_and(|e| e.eq_ignore_ascii_case("dwg") || e.eq_ignore_ascii_case("dxf"))
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn on_block_palette(&mut self, m: BlockPaletteMsg) -> Task<Message> {
         let Some(m) = self.block_dialogs.block_palette.edit(m) else {
             return Task::none();
@@ -1374,16 +1374,16 @@ fn drawn_thumbnail(path: &Path) -> Option<iced::widget::image::Handle> {
 
 #[cfg(test)]
 mod typed_unit_tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::ui::window::block_palette::{BlockPaletteMsg, OptionMsg};
 
-    fn send(app: &mut OpenCADStudio, option: OptionMsg) {
+    fn send(app: &mut ThryvoCADStudio, option: OptionMsg) {
         let _ = app.update(Message::BlockPalette(BlockPaletteMsg::Option(option)));
     }
 
     #[test]
     fn the_insert_options_read_scales_as_factors_and_the_angle_in_degrees() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         // A drawing that shows grads: the option angle is still degrees.
         let i = app.active_tab;

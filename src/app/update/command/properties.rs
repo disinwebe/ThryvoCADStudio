@@ -2,7 +2,7 @@ use super::*;
 use super::super::util::*;
 use crate::ui::properties::PropMsg;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn on_ribbon_layer_changed(&mut self, layer: String) -> Task<Message> {
         let i = self.active_tab;
         self.ribbon.close_dropdown();

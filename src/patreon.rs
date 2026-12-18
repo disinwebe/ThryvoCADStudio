@@ -45,7 +45,7 @@ pub fn fetch_patrons() -> Result<Vec<(String, i64)>, String> {
         .get(SUPPORTERS_URL)
         .header(
             "User-Agent",
-            concat!("OpenCADStudio/", env!("OCS_APP_VERSION")),
+            concat!("ThryvoCADStudio/", env!("OCS_APP_VERSION")),
         )
         .call()
         .map_err(|e| e.to_string())?

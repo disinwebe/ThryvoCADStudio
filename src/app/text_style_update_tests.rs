@@ -10,8 +10,8 @@ use crate::ui::style::textstyle::TextStyleMsg;
 use crate::ui::messages::HistoryMsg;
 
 /// A clean drawing with the style "Notes" (height 2.5, width 1).
-fn app_with_notes() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app_with_notes() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let doc = &mut app.tabs[app.active_tab].scene.session.document;
     let mut style = TextStyle::new("Notes");
@@ -21,7 +21,7 @@ fn app_with_notes() -> OpenCADStudio {
     app
 }
 
-fn add_text(app: &mut OpenCADStudio, height: f64, width: f64, owner: Option<Handle>) -> Handle {
+fn add_text(app: &mut ThryvoCADStudio, height: f64, width: f64, owner: Option<Handle>) -> Handle {
     let mut text = Text::with_value("A", Vector3::ZERO);
     text.style = "Notes".to_string();
     text.height = height;
@@ -33,7 +33,7 @@ fn add_text(app: &mut OpenCADStudio, height: f64, width: f64, owner: Option<Hand
     doc.add_entity(EntityType::Text(text)).unwrap()
 }
 
-fn add_mtext(app: &mut OpenCADStudio, value: &str, height: f64) -> Handle {
+fn add_mtext(app: &mut ThryvoCADStudio, value: &str, height: f64) -> Handle {
     let mut mtext = MText::with_value(value, Vector3::ZERO);
     mtext.style = "Notes".to_string();
     mtext.height = height;
@@ -42,7 +42,7 @@ fn add_mtext(app: &mut OpenCADStudio, value: &str, height: f64) -> Handle {
 }
 
 /// A block definition record; `xref` makes it an attached reference.
-fn add_block(app: &mut OpenCADStudio, name: &str, xref: bool) -> Handle {
+fn add_block(app: &mut ThryvoCADStudio, name: &str, xref: bool) -> Handle {
     let doc = &mut app.tabs[app.active_tab].scene.session.document;
     let mut block = BlockRecord::new(name);
     block.handle = doc.allocate_handle();
@@ -52,7 +52,7 @@ fn add_block(app: &mut OpenCADStudio, name: &str, xref: bool) -> Handle {
     handle
 }
 
-fn text(app: &OpenCADStudio, handle: Handle) -> (f64, f64) {
+fn text(app: &ThryvoCADStudio, handle: Handle) -> (f64, f64) {
     match app.tabs[app.active_tab].scene.session.document.get_entity(handle) {
         Some(EntityType::Text(t)) => (t.height, t.width_factor),
         Some(EntityType::MText(t)) => (t.height, 0.0),
@@ -60,7 +60,7 @@ fn text(app: &OpenCADStudio, handle: Handle) -> (f64, f64) {
     }
 }
 
-fn edit(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+fn edit(app: &mut ThryvoCADStudio, field: &'static str, value: &str) {
     let _ = app.update(Message::TextStyle(TextStyleMsg::DialogOpen));
     let _ = app.update(Message::TextStyle(TextStyleMsg::DialogSelect("Notes".to_string())));
     let _ = app.update(Message::TextStyle(TextStyleMsg::Edit {
@@ -86,7 +86,7 @@ fn a_new_height_leaves_the_texts_and_one_undo_takes_the_style_back() {
     let doc = &mut app.tabs[app.active_tab].scene.session.document;
     let insert = doc.add_entity(EntityType::Insert(insert)).unwrap();
     let attribute_height =
-        |app: &OpenCADStudio| match app.tabs[app.active_tab].scene.session.document.get_entity(insert) {
+        |app: &ThryvoCADStudio| match app.tabs[app.active_tab].scene.session.document.get_entity(insert) {
             Some(EntityType::Insert(insert)) => insert.attributes[0].height,
             other => panic!("not an insert: {other:?}"),
         };
@@ -141,7 +141,7 @@ fn a_new_width_reaches_only_mtext_without_its_own() {
     }
 }
 
-fn stored_handle(app: &OpenCADStudio) -> Handle {
+fn stored_handle(app: &ThryvoCADStudio) -> Handle {
     let doc = &app.tabs[app.active_tab].scene.session.document;
     doc.text_styles.get("Notes").unwrap().handle
 }

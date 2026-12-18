@@ -5,7 +5,7 @@
 //! opening for the first time is fitted to its page. The opened file's
 //! `Layout1` is another layout: it has been opened and saved with its own view.
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use document::EntityType;
 
 const SAVED_CENTER: (f64, f64) = (1000.0, 2000.0);
@@ -15,7 +15,7 @@ const SAVED_HEIGHT: f64 = 50.0;
 /// `SAVED_HEIGHT` high: far from its page, which `Layout1` of a new drawing
 /// has at the origin.
 fn drawing_saved_on_layout1(path: &std::path::Path) {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let scene = &mut app.tabs[i].scene;
@@ -40,7 +40,7 @@ fn drawing_saved_on_layout1(path: &std::path::Path) {
 }
 
 /// Open `path` the way the File > Open worker hands a parsed drawing over.
-fn open(app: &mut OpenCADStudio, path: &std::path::Path) {
+fn open(app: &mut ThryvoCADStudio, path: &std::path::Path) {
     app.file_jobs.opening = Some(crate::app::OpenProgress {
         id: 11,
         name: "saved_on_layout1.dxf".to_string(),
@@ -80,7 +80,7 @@ fn a_drawing_opened_over_the_starting_drawing_keeps_its_layout_view() {
     drawing_saved_on_layout1(&path);
 
     // The app's starting drawing, whose Layout1 was never opened.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     open(&mut app, &path);
     let _ = std::fs::remove_file(&path);

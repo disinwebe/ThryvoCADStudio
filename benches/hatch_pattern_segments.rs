@@ -7,7 +7,7 @@
 use std::sync::Arc;
 use std::time::Instant;
 
-use OpenCADStudio::scene::model::hatch_model::{HatchModel, HatchPattern, PatFamily};
+use ThryvoCADStudio::scene::model::hatch_model::{HatchModel, HatchPattern, PatFamily};
 
 const RUNS: usize = 5;
 const WARMUP: usize = 1;

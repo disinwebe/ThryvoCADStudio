@@ -1,4 +1,4 @@
-//! OpenCADStudio Performance Benchmarking Suite
+//! ThryvoCADStudio Performance Benchmarking Suite
 //!
 //! Measures latency, percentiles, throughput, and memory metrics across core CAD subsystems:
 //! 1. Scene Entity Ingestion & Population
@@ -45,26 +45,26 @@ use document::{Document, DxfReader, DxfWriter, EntityType};
 use glam::{DVec3, Mat4, Vec3};
 use iced::{Color, Point, Rectangle};
 
-use OpenCADStudio::scene::parametric_constraints::{
+use ThryvoCADStudio::scene::parametric_constraints::{
     ConstraintKind, ParametricRef, ParametricScope,
 };
-use OpenCADStudio::scene::pick::hit_test::{box_hit, click_hit};
-use OpenCADStudio::scene::pick::interaction_index::InteractionIndex;
-use OpenCADStudio::scene::pick::selection_state::{
+use ThryvoCADStudio::scene::pick::hit_test::{box_hit, click_hit};
+use ThryvoCADStudio::scene::pick::interaction_index::InteractionIndex;
+use ThryvoCADStudio::scene::pick::selection_state::{
     SelectionGesture, SelectionState, SelectionView,
 };
-use OpenCADStudio::scene::pipeline::wire_arena::partition_wires;
-use OpenCADStudio::scene::view::camera::Camera;
-use OpenCADStudio::scene::{ChangeKind, Scene};
-use OpenCADStudio::snap::Snapper;
-use OpenCADStudio::ui::icons::{self, CHECK};
-use OpenCADStudio::ui::overlay::{
+use ThryvoCADStudio::scene::pipeline::wire_arena::partition_wires;
+use ThryvoCADStudio::scene::view::camera::Camera;
+use ThryvoCADStudio::scene::{ChangeKind, Scene};
+use ThryvoCADStudio::snap::Snapper;
+use ThryvoCADStudio::ui::icons::{self, CHECK};
+use ThryvoCADStudio::ui::overlay::{
     grid_segments, selection_overlay, CrosshairOptions, GridCanvasState, GridKey, GridParams,
     GridStyle, GripMarker, NavCursor, OstTrackPoint, SelectionVisualOptions, UcsIconParams,
 };
-use OpenCADStudio::ui::properties::LinetypeItem;
-use OpenCADStudio::ui::ribbon::{LayerInfo, Ribbon};
-use OpenCADStudio::ui::style::plotstyle::build_layer_usage;
+use ThryvoCADStudio::ui::properties::LinetypeItem;
+use ThryvoCADStudio::ui::ribbon::{LayerInfo, Ribbon};
+use ThryvoCADStudio::ui::style::plotstyle::build_layer_usage;
 #[path = "support/harness.rs"]
 mod harness;
 
@@ -1281,7 +1281,7 @@ fn bench_ui_statusbar_derived_data(runner: &mut BenchmarkRunner) {
 //
 // NOTE: the budget step below calls the real `apply_grip_budget`
 // (app/properties.rs) with the real `MAX_SELECTED_GRIPS` (app/settings.rs),
-// re-exported via `OpenCADStudio::app` so this external bench crate can reach
+// re-exported via `ThryvoCADStudio::app` so this external bench crate can reach
 // them (both modules are otherwise private/`pub(crate)`).
 // Projection is measured with the real `grips_to_screen` on the capped set,
 // which bounds the per-frame cost by construction: uncapped it is O(vertices),
@@ -1292,9 +1292,9 @@ fn bench_ui_grip_budget(runner: &mut BenchmarkRunner) {
         return;
     }
 
-    use OpenCADStudio::app::{apply_grip_budget, MAX_SELECTED_GRIPS};
-    use OpenCADStudio::scene::model::object::{GripDef, GripShape};
-    use OpenCADStudio::scene::pick::grip::grips_to_screen;
+    use ThryvoCADStudio::app::{apply_grip_budget, MAX_SELECTED_GRIPS};
+    use ThryvoCADStudio::scene::model::object::{GripDef, GripShape};
+    use ThryvoCADStudio::scene::pick::grip::grips_to_screen;
 
     // Fixture: one dense polyline's grips — 2 per vertex (vertex + midpoint),
     // i.e. ~200K grips for a 100K-vertex polyline in full mode. Midpoint grips
@@ -1556,11 +1556,11 @@ fn bench_ui_selection_overlay(runner: &mut BenchmarkRunner) {
 
 fn build_selection_overlay_element(
     n_grips: usize,
-) -> iced::Element<'static, OpenCADStudio::app::Message> {
-    use OpenCADStudio::app::{CursorType, IsoPlane};
-    use OpenCADStudio::scene::model::object::GripShape;
-    use OpenCADStudio::scene::parametric_constraints::GlyphEntry;
-    use OpenCADStudio::snap::SnapType;
+) -> iced::Element<'static, ThryvoCADStudio::app::Message> {
+    use ThryvoCADStudio::app::{CursorType, IsoPlane};
+    use ThryvoCADStudio::scene::model::object::GripShape;
+    use ThryvoCADStudio::scene::parametric_constraints::GlyphEntry;
+    use ThryvoCADStudio::snap::SnapType;
 
     let selection = Arc::new(std::cell::RefCell::new(SelectionState::default()));
     let grips: Vec<GripMarker> = (0..n_grips)
@@ -1651,7 +1651,7 @@ fn build_selection_overlay_element(
         None,
         vec![],
         vec![],
-        OpenCADStudio::ui::overlay::authoring::AuthoringVisualOptions {
+        ThryvoCADStudio::ui::overlay::authoring::AuthoringVisualOptions {
             action: iced::Color::WHITE,
             parameter: iced::Color::WHITE,
             grip: iced::Color::WHITE,
@@ -2294,7 +2294,7 @@ fn bench_navigation_latency_and_coalescing(runner: &mut BenchmarkRunner) {
     let mut inc_samples = Vec::with_capacity(runs);
     for _ in 0..runs {
         let t0 = Instant::now();
-        let mut tree = OpenCADStudio::scene::pick::quadtree::QuadTree::new(tree_bounds);
+        let mut tree = ThryvoCADStudio::scene::pick::quadtree::QuadTree::new(tree_bounds);
         for &(handle, aabb) in &tree_items {
             tree.insert(handle, aabb);
         }
@@ -2315,7 +2315,7 @@ fn bench_navigation_latency_and_coalescing(runner: &mut BenchmarkRunner) {
 // ── Main Entrypoint ─────────────────────────────────────────────────────────
 
 fn main() {
-    println!("\nInitializing OpenCADStudio Performance Benchmarks...");
+    println!("\nInitializing ThryvoCADStudio Performance Benchmarks...");
     let mut runner = BenchmarkRunner::new(
         "                                      OPENCADSTUDIO PERFORMANCE BENCHMARK REPORT                                        ",
         "cad_performance_metrics.json",

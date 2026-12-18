@@ -197,7 +197,7 @@ impl MTextEditorState {
     }
 }
 
-impl crate::app::OpenCADStudio {
+impl crate::app::ThryvoCADStudio {
     /// The status bar's box-width field: kept as typed; a positive number
     /// sets the box width, as the command's box does.
     pub(in crate::app) fn mtext_rect_width_field(&mut self, value: String) {
@@ -591,19 +591,19 @@ impl crate::app::OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::ui::messages::MTextMsg;
     use document::{EntityType, Handle, MText};
     use glam::DVec3;
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.tabs
             .push(crate::app::tab_document::DocumentTab::new_drawing(1));
         app.active_tab = 1;
         app
     }
-    fn with_text(raw: &str) -> (OpenCADStudio, Handle) {
+    fn with_text(raw: &str) -> (ThryvoCADStudio, Handle) {
         let mut app = app();
         let mut mt = MText::with_value(raw, document::types::Vector3::new(0., 0., 0.));
         mt.common.color = document::types::Color::Index(5);
@@ -616,13 +616,13 @@ mod tests {
         app.open_mtext_editor(DVec3::ZERO, Some(h), raw, 2.5, None);
         (app, h)
     }
-    fn mt_of(app: &OpenCADStudio, h: Handle) -> &MText {
+    fn mt_of(app: &ThryvoCADStudio, h: Handle) -> &MText {
         let Some(EntityType::MText(mt)) = app.tabs[1].scene.session.document.get_entity(h) else {
             panic!()
         };
         mt
     }
-    fn mtexts(app: &OpenCADStudio) -> usize {
+    fn mtexts(app: &ThryvoCADStudio) -> usize {
         app.tabs[1]
             .scene
             .session.document

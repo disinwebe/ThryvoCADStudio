@@ -1,7 +1,7 @@
 //! MLEADERLAYER: the layer new multileaders go on. Kept in the drawing's
 //! variable dictionary; "." (or empty) means the current layer.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::Task;
 
 // The system variables answered here, for HELP, the `VAR` badge and
@@ -10,7 +10,7 @@ inventory::submit!(crate::modules::registry::VariableNames(|| vec!["MLEADERLAYER
 
 const NAME: &str = "MLEADERLAYER";
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// MLEADERLAYER of drawing `i`, `None` for the current layer.
     pub(crate) fn mleader_layer(&self, i: usize) -> Option<String> {
         crate::io::drawing_variable(&self.tabs[i].scene.session.document, NAME)

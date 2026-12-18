@@ -4,11 +4,11 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 use super::failure;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use iced::Task;
 use serde_json::{json, Value};
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     #[cfg(target_arch = "wasm32")]
     pub(super) fn control_plugins(&mut self) -> (Value, Task<Message>) {
         (
@@ -158,7 +158,7 @@ impl OpenCADStudio {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Ask every loaded plugin for its AI tools; a plugin that fails to
     /// answer simply offers none.
     pub(in crate::app) fn refresh_plugin_tools(&mut self) {

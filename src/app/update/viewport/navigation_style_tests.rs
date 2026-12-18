@@ -4,8 +4,8 @@ use super::*;
 use crate::app::settings::{NavAction, NavButtons, NavigationStyle};
 use crate::ui::messages::ViewportMsg;
 
-fn app(style: NavigationStyle) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app(style: NavigationStyle) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.selection.borrow_mut().view.vp_size = (800.0, 600.0);
@@ -14,7 +14,7 @@ fn app(style: NavigationStyle) -> OpenCADStudio {
     app
 }
 
-fn rotation(app: &OpenCADStudio) -> glam::Quat {
+fn rotation(app: &ThryvoCADStudio) -> glam::Quat {
     app.tabs[app.active_tab].scene.view_state.camera.borrow().rotation
 }
 

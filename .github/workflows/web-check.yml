@@ -32,4 +32,4 @@ jobs:
 
       # The app and the parse worker that trunk's post-build hook compiles.
       - name: cargo check (wasm32)
-        run: cargo check --locked --target wasm32-unknown-unknown -p OpenCADStudio -p ocs_web_worker
+        run: cargo check --locked --target wasm32-unknown-unknown -p ThryvoCADStudio -p ocs_web_worker

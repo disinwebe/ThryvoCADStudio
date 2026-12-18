@@ -1,14 +1,14 @@
 //! A Properties number row that cannot read its text keeps the text, says
 //! why, and leaves the object and the undo history as they were.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::properties::{FieldKey, PropMsg};
 use document::entities::Circle;
 use document::EntityType;
 
 /// A new millimetre drawing with one circle of radius 5, selected.
-fn circle_selected() -> (OpenCADStudio, document::Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn circle_selected() -> (ThryvoCADStudio, document::Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.session.document.header.insertion_units = 4;
@@ -24,7 +24,7 @@ fn circle_selected() -> (OpenCADStudio, document::Handle) {
     (app, handle)
 }
 
-fn commit(app: &mut OpenCADStudio, field: &'static str, value: &str) {
+fn commit(app: &mut ThryvoCADStudio, field: &'static str, value: &str) {
     let _ = app.update(Message::Prop(PropMsg::GeomInput {
         field,
         value: value.into(),
@@ -32,7 +32,7 @@ fn commit(app: &mut OpenCADStudio, field: &'static str, value: &str) {
     let _ = app.update(Message::Prop(PropMsg::GeomCommit(field)));
 }
 
-fn radius(app: &OpenCADStudio, handle: document::Handle) -> f64 {
+fn radius(app: &ThryvoCADStudio, handle: document::Handle) -> f64 {
     match app.tabs[app.active_tab]
         .scene
         .session
@@ -44,7 +44,7 @@ fn radius(app: &OpenCADStudio, handle: document::Handle) -> f64 {
     }
 }
 
-fn typed(app: &OpenCADStudio, field: &'static str) -> Option<String> {
+fn typed(app: &ThryvoCADStudio, field: &'static str) -> Option<String> {
     app.tabs[app.active_tab]
         .properties
         .edit_buf

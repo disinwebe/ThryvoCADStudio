@@ -2,9 +2,9 @@
 <Wix xmlns='http://schemas.microsoft.com/wix/2006/wi'>
   <Product
     Id='*'
-    Name='Open CAD Studio'
-    UpgradeCode='bd6bceab-6c7a-4ce2-a62d-6ef06a92f8b1'
-    Manufacturer='Hakan Seven'
+    Name='ThryvoCAD Studio'
+    UpgradeCode='c22b64e8-47f6-4210-bf7c-a5e5dce8eeda'
+    Manufacturer='Thryvo'
     Language='1033'
     Codepage='1252'
     Version='$(var.Version)'>
@@ -13,7 +13,7 @@
       Id='*'
       Keywords='!(loc.Installer)'
       Description='!(loc.InstallerDescription)'
-      Manufacturer='Hakan Seven'
+      Manufacturer='Thryvo'
       InstallerVersion='500'
       Languages='1033'
       Compressed='yes'
@@ -41,12 +41,12 @@
 
     <Directory Id='TARGETDIR' Name='SourceDir'>
       <Directory Id='ProgramFiles64Folder'>
-        <Directory Id='APPLICATIONROOTDIRECTORY' Name='Open CAD Studio'>
+        <Directory Id='APPLICATIONROOTDIRECTORY' Name='ThryvoCAD Studio'>
 
-          <Component Id='MainExecutable' Guid='2900c116-e9a5-4650-8a4c-48c0987d1a33' Win64='yes'>
+          <Component Id='MainExecutable' Guid='4c3c5088-e239-4069-89de-b88d954a3e45' Win64='yes'>
             <File
-              Id='OpenCADStudioEXE'
-              Name='OpenCADStudio.exe'
+              Id='ThryvoCADStudioEXE'
+              Name='ThryvoCADStudio.exe'
               DiskId='1'
               Source='$(var.Source)'
               KeyPath='yes' />
@@ -58,52 +58,52 @@
               DiskId='1'
               Source='$(var.ThumbDll)' />
             <ProgId
-              Id='OpenCADStudio.DWG'
+              Id='ThryvoCADStudio.DWG'
               Description='!(loc.DwgDrawing)'
               Icon='DwgIco'
               IconIndex='0'>
               <Extension Id='dwg' ContentType='image/vnd.dwg'>
-                <Verb Id='open' Command='!(loc.Open)' TargetFile='OpenCADStudioEXE' Argument='"%1"' />
+                <Verb Id='open' Command='!(loc.Open)' TargetFile='ThryvoCADStudioEXE' Argument='"%1"' />
               </Extension>
             </ProgId>
 
             <ProgId
-              Id='OpenCADStudio.DXF'
+              Id='ThryvoCADStudio.DXF'
               Description='!(loc.DxfDrawing)'
               Icon='DxfIco'
               IconIndex='0'>
               <Extension Id='dxf' ContentType='image/vnd.dxf'>
-                <Verb Id='open' Command='!(loc.Open)' TargetFile='OpenCADStudioEXE' Argument='"%1"' />
+                <Verb Id='open' Command='!(loc.Open)' TargetFile='ThryvoCADStudioEXE' Argument='"%1"' />
               </Extension>
             </ProgId>
           </Component>
-          <Component Id='DefaultPrograms' Guid='6f3e9b2a-1c4d-4f8a-9b7e-2d5a8c1f0e63' Win64='yes'>
+          <Component Id='DefaultPrograms' Guid='81f0115f-753c-425f-aec0-4e2d1fec70bc' Win64='yes'>
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\OpenCADStudio.exe\DefaultIcon'
+              Key='SOFTWARE\Classes\Applications\ThryvoCADStudio.exe\DefaultIcon'
               Type='string'
-              Value='[APPLICATIONROOTDIRECTORY]OpenCADStudio.exe,0'
+              Value='[APPLICATIONROOTDIRECTORY]ThryvoCADStudio.exe,0'
               KeyPath='yes' />
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\OpenCADStudio.exe'
+              Key='SOFTWARE\Classes\Applications\ThryvoCADStudio.exe'
               Name='FriendlyAppName'
               Type='string'
-              Value='Open CAD Studio' />
+              Value='ThryvoCAD Studio' />
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\OpenCADStudio.exe\shell\open\command'
+              Key='SOFTWARE\Classes\Applications\ThryvoCADStudio.exe\shell\open\command'
               Type='string'
-              Value='"[APPLICATIONROOTDIRECTORY]OpenCADStudio.exe" "%1"' />
+              Value='"[APPLICATIONROOTDIRECTORY]ThryvoCADStudio.exe" "%1"' />
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\OpenCADStudio.exe\SupportedTypes'
+              Key='SOFTWARE\Classes\Applications\ThryvoCADStudio.exe\SupportedTypes'
               Name='.dwg'
               Type='string'
               Value='' />
             <RegistryValue
               Root='HKLM'
-              Key='SOFTWARE\Classes\Applications\OpenCADStudio.exe\SupportedTypes'
+              Key='SOFTWARE\Classes\Applications\ThryvoCADStudio.exe\SupportedTypes'
               Name='.dxf'
               Type='string'
               Value='' />
@@ -111,52 +111,52 @@
             <RegistryValue
               Root='HKLM'
               Key='SOFTWARE\Classes\.dwg\OpenWithProgids'
-              Name='OpenCADStudio.DWG'
+              Name='ThryvoCADStudio.DWG'
               Type='string'
               Value='' />
             <!-- Offer the ProgId (with its icon) in "Open with" instead of the bare exe. -->
             <RegistryValue
               Root='HKLM'
               Key='SOFTWARE\Classes\.dxf\OpenWithProgids'
-              Name='OpenCADStudio.DXF'
+              Name='ThryvoCADStudio.DXF'
               Type='string'
               Value='' />
             <RegistryValue
               Root='HKLM'
-              Key='Software\Open CAD Studio\Capabilities'
+              Key='Software\ThryvoCAD Studio\Capabilities'
               Name='ApplicationName'
               Type='string'
-              Value='Open CAD Studio' />
+              Value='ThryvoCAD Studio' />
             <RegistryValue
               Root='HKLM'
-              Key='Software\Open CAD Studio\Capabilities'
+              Key='Software\ThryvoCAD Studio\Capabilities'
               Name='ApplicationDescription'
               Type='string'
               Value='!(loc.ApplicationDescription)' />
             <RegistryValue
               Root='HKLM'
-              Key='Software\Open CAD Studio\Capabilities\FileAssociations'
+              Key='Software\ThryvoCAD Studio\Capabilities\FileAssociations'
               Name='.dwg'
               Type='string'
-              Value='OpenCADStudio.DWG' />
+              Value='ThryvoCADStudio.DWG' />
             <RegistryValue
               Root='HKLM'
-              Key='Software\Open CAD Studio\Capabilities\FileAssociations'
+              Key='Software\ThryvoCAD Studio\Capabilities\FileAssociations'
               Name='.dxf'
               Type='string'
-              Value='OpenCADStudio.DXF' />
+              Value='ThryvoCADStudio.DXF' />
             <RegistryValue
               Root='HKLM'
               Key='Software\RegisteredApplications'
-              Name='Open CAD Studio'
+              Name='ThryvoCAD Studio'
               Type='string'
-              Value='Software\Open CAD Studio\Capabilities' />
+              Value='Software\ThryvoCAD Studio\Capabilities' />
           </Component>
 
           <?ifdef LispPluginDir ?>
           <Directory Id='BundledPluginsDir' Name='plugins'>
             <Directory Id='LispPluginInstallDir' Name='opencad.lisp_and_ide'>
-              <Component Id='LispPluginCore' Guid='7b9f4e21-8c3d-4a62-b5f0-1d4e9a2c8b73' Win64='yes'>
+              <Component Id='LispPluginCore' Guid='ee6cccf4-a036-4f55-b1b6-110bbfa97265' Win64='yes'>
                 <File
                   Id='LispPluginManifest'
                   Name='plugin.toml'
@@ -175,7 +175,7 @@
                   Source='$(var.LispPluginDir)\opencad_lisp_ide.exe' />
               </Component>
               <Directory Id='LispTutorialsInstallDir' Name='tutorials'>
-                <Component Id='LispPluginTutorials' Guid='c4e82a19-5f1b-4d70-9a3e-6b2c8f4d1e95' Win64='yes'>
+                <Component Id='LispPluginTutorials' Guid='79fcd0b6-1869-4741-87f7-63eff6e6ef20' Win64='yes'>
                   <File
                     Id='LispTutorialIndex'
                     Name='index.html'
@@ -206,21 +206,21 @@
            code, so once an upgrade removed the old product, Start and
            taskbar pins made from it no longer resolved and dropped out
            (#3593). It sits in Programs itself rather than the old
-           "Open CAD Studio" folder, so removing the previous version's
+           "ThryvoCAD Studio" folder, so removing the previous version's
            advertised shortcut there cannot take this one along. -->
       <Directory Id='ProgramMenuFolder'>
-        <Component Id='StartMenuShortcutComp' Guid='0d6a3f8e-5b27-4c91-a4e6-8f1b2c7d9e40'>
+        <Component Id='StartMenuShortcutComp' Guid='9a003aed-e22d-48fd-81e0-61ff815e4fe2'>
           <Shortcut
             Id='StartMenuShortcut'
-            Name='Open CAD Studio'
+            Name='ThryvoCAD Studio'
             Description='!(loc.Launch)'
-            Target='[APPLICATIONROOTDIRECTORY]OpenCADStudio.exe'
+            Target='[APPLICATIONROOTDIRECTORY]ThryvoCADStudio.exe'
             WorkingDirectory='APPLICATIONROOTDIRECTORY'
             Icon='AppIcon.ico'
             IconIndex='0' />
           <RegistryValue
             Root='HKCU'
-            Key='Software\Open CAD Studio'
+            Key='Software\ThryvoCAD Studio'
             Name='start_menu_shortcut'
             Type='integer'
             Value='1'
@@ -228,18 +228,18 @@
         </Component>
       </Directory>
       <Directory Id='DesktopFolder' Name='!(loc.Desktop)'>
-        <Component Id='DesktopShortcutComp' Guid='c5c7f1c4-3d8a-4efd-b049-4662d9143dcd'>
+        <Component Id='DesktopShortcutComp' Guid='658a8a8f-fbad-4e33-9e1f-f47b530f2b7c'>
           <Shortcut
             Id='DesktopShortcut'
-            Name='Open CAD Studio'
+            Name='ThryvoCAD Studio'
             Description='!(loc.Launch)'
-            Target='[APPLICATIONROOTDIRECTORY]OpenCADStudio.exe'
+            Target='[APPLICATIONROOTDIRECTORY]ThryvoCADStudio.exe'
             WorkingDirectory='APPLICATIONROOTDIRECTORY'
             Icon='AppIcon.ico'
             IconIndex='0' />
           <RegistryValue
             Root='HKCU'
-            Key='Software\Open CAD Studio'
+            Key='Software\ThryvoCAD Studio'
             Name='desktop_shortcut'
             Type='integer'
             Value='1'
@@ -250,7 +250,7 @@
 
     <Feature
       Id='Complete'
-      Title='Open CAD Studio'
+      Title='ThryvoCAD Studio'
       Level='1'
       Display='expand'
       ConfigurableDirectory='APPLICATIONROOTDIRECTORY'>
@@ -270,7 +270,7 @@
         <ComponentRef Id='DesktopShortcutComp' />
       </Feature>
     </Feature>
-    <UIRef Id='OpenCADStudioUI' />
+    <UIRef Id='ThryvoCADStudioUI' />
 
   </Product>
 </Wix>

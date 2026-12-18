@@ -16,8 +16,8 @@ const N: f64 = 6_000_000.0;
 /// - a feature line "KB02" east from (0, 100) to (50, 100), then a quarter
 ///   circle turning left (radius 20 about (50, 120)) to (70, 120);
 /// - a 3D polyline on layer "KERB" north from (10, 0) to (10, 50).
-fn app() -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> (ThryvoCADStudio, usize) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let doc = &mut app.tabs[i].scene.session.document;
@@ -53,7 +53,7 @@ fn app() -> (OpenCADStudio, usize) {
     (app, i)
 }
 
-fn log(app: &OpenCADStudio) -> String {
+fn log(app: &ThryvoCADStudio) -> String {
     app.command_line.history.iter().map(|e| format!("{}\n", e.text)).collect()
 }
 
@@ -63,7 +63,7 @@ fn folder(name: &str) -> std::path::PathBuf {
     dir
 }
 
-fn run(app: &mut OpenCADStudio, i: usize, line: &str) {
+fn run(app: &mut ThryvoCADStudio, i: usize, line: &str) {
     let _ = start_mcexport(app, line, i);
 }
 

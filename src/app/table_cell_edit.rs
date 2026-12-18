@@ -1,5 +1,5 @@
 //! Table editing owns an MText draft and a read-only picture preview.
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::command::CadCommand;
 use document::{EntityType, Handle};
 use glam::DVec3;
@@ -57,7 +57,7 @@ impl CellCanvas {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn open_table_cell_editor(
         &mut self,
         handle: Handle,

@@ -20,7 +20,7 @@ fn listener(event: iced::mouse::Event, status: iced::event::Status) -> Option<Me
 fn a_click_that_closes_the_tab_menu_does_not_leave_a_lasso_running() {
     use iced::event::Status;
     use iced::mouse::{Button, Event as Mouse};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.prefs.pick_auto |= 4; // lasso on

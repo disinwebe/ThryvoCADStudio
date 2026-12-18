@@ -9,7 +9,7 @@ use std::sync::Arc;
 use glam::DVec3;
 use iced::{Element, Task};
 
-use super::{DocumentTab, Message, OpenCADStudio};
+use super::{DocumentTab, Message, ThryvoCADStudio};
 use crate::calc::{CalcContext, SysVar, SysVars};
 use crate::command::CadCommand;
 use crate::modules::draw::inquiry::calc_pick::{CalcPickCommand, PickKind};
@@ -135,7 +135,7 @@ pub(super) fn sysvars(tab: &DocumentTab) -> SysVars {
 /// What the typed-entry reader's `$name`, `ans` and `getvar(...)` read:
 /// QuickCalc's variables and last answer, and the drawing's numeric system
 /// variables. The reader runs where the app is not at hand, so it reads this
-/// copy, which [`OpenCADStudio::refresh_entry_lookups`] keeps current.
+/// copy, which [`ThryvoCADStudio::refresh_entry_lookups`] keeps current.
 struct EntryLookups {
     variables: HashMap<String, f64>,
     ans: Option<f64>,
@@ -214,7 +214,7 @@ fn copy_to_clipboard(text: String) -> Task<Message> {
     }
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn quick_calc_view<'a>(
         &'a self,
         tab: &'a DocumentTab,
@@ -462,21 +462,21 @@ mod tests {
     use crate::ui::window::quick_calc::{Flyout, KeypadMode, MemoryOp};
 
     /// A millimetre drawing with the pallet open.
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.session.document.header.insertion_units = 4;
         app
     }
 
-    fn send(app: &mut OpenCADStudio, msgs: impl IntoIterator<Item = QuickCalcMsg>) {
+    fn send(app: &mut ThryvoCADStudio, msgs: impl IntoIterator<Item = QuickCalcMsg>) {
         for msg in msgs {
             let _ = app.on_quick_calc(msg);
         }
     }
 
-    fn enter(app: &mut OpenCADStudio, input: &str) {
+    fn enter(app: &mut ThryvoCADStudio, input: &str) {
         send(
             app,
             [QuickCalcMsg::Input(input.into()), QuickCalcMsg::Submit],

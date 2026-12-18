@@ -118,7 +118,7 @@ fn rotation_parameter_accepts_a_base_angle_option() {
     begin(&mut app, reference);
     let i = app.active_tab;
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-    let prompt = |app: &OpenCADStudio| {
+    let prompt = |app: &ThryvoCADStudio| {
         app.tabs[i]
             .active_cmd
             .as_ref()
@@ -127,7 +127,7 @@ fn rotation_parameter_accepts_a_base_angle_option() {
             .to_string()
     };
     let near = |value: Vector3, x: f64, y: f64| (value - Vector3::new(x, y, 0.0)).length() < 1e-9;
-    let parameter = |app: &OpenCADStudio, index: usize| {
+    let parameter = |app: &ThryvoCADStudio, index: usize| {
         let mut all = crate::scene::block_orientation_parameter::parameters(
             &app.tabs[i].scene.session.document,
             definition,
@@ -285,7 +285,7 @@ fn rotation_parameter_takes_a_label_location_and_a_grip_count() {
     begin(&mut app, reference);
     let i = app.active_tab;
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-    let prompt = |app: &OpenCADStudio| {
+    let prompt = |app: &ThryvoCADStudio| {
         app.tabs[i]
             .active_cmd
             .as_ref()
@@ -293,7 +293,7 @@ fn rotation_parameter_takes_a_label_location_and_a_grip_count() {
             .prompt()
             .to_string()
     };
-    let placed = |app: &OpenCADStudio| {
+    let placed = |app: &ThryvoCADStudio| {
         crate::scene::block_orientation_parameter::parameters(
             &app.tabs[i].scene.session.document,
             definition,

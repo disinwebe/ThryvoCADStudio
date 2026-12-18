@@ -2,7 +2,7 @@
 use crate::ui::window::shortcuts::ShortcutMsg;
 
     use super::Message;
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use crate::ui::window::shortcuts::command_input_id;
     use iced::futures::StreamExt;
     use iced::widget::text_input::{cursor, Value};
@@ -11,7 +11,7 @@ use crate::ui::window::shortcuts::ShortcutMsg;
 
     #[test]
     fn picking_a_suggestion_puts_the_caret_after_the_name() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.shortcut_editor.shortcut_editor_rows = vec![
             ("CTRL+L".to_owned(), "LIN".to_owned()),
             ("CTRL+D".to_owned(), "DI".to_owned()),

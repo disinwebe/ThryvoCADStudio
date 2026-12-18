@@ -20,7 +20,7 @@
 
 **Current layer.** The layer new objects are placed on.
 
-**DWG / DXF.** The drawing file formats Open CAD Studio reads and writes. DWG is binary and compact; DXF is a text exchange format.
+**DWG / DXF.** The drawing file formats ThryvoCAD Studio reads and writes. DWG is binary and compact; DXF is a text exchange format.
 
 **Dynamic block.** A block whose references change shape through grips: stretch, flip, show different states.
 

@@ -4,8 +4,8 @@ use document::entities::{AttributeEntity, Insert, Line};
 use document::tables::{BlockRecord, Layer};
 use document::{EntityType, Handle, Vector3};
 
-fn fixture() -> (OpenCADStudio, [Handle; 3]) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (ThryvoCADStudio, [Handle; 3]) {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let mut handles = [Handle::NULL; 3];
@@ -18,7 +18,7 @@ fn fixture() -> (OpenCADStudio, [Handle; 3]) {
     (app, handles)
 }
 
-fn prompt(app: &OpenCADStudio) -> String {
+fn prompt(app: &ThryvoCADStudio) -> String {
     app.tabs[app.active_tab]
         .active_cmd
         .as_ref()
@@ -26,17 +26,17 @@ fn prompt(app: &OpenCADStudio) -> String {
         .prompt()
 }
 
-fn start(app: &mut OpenCADStudio) {
+fn start(app: &mut ThryvoCADStudio) {
     let _ = app.dispatch_command("LAYMRG");
     app.finish_pending_history(app.active_tab);
 }
 
-fn text(app: &mut OpenCADStudio, value: &str) {
+fn text(app: &mut ThryvoCADStudio, value: &str) {
     let _ = app.feed_active_cmd(value);
     app.finish_pending_history(app.active_tab);
 }
 
-fn pick(app: &mut OpenCADStudio, handle: Handle) {
+fn pick(app: &mut ThryvoCADStudio, handle: Handle) {
     let i = app.active_tab;
     // Match the viewport: each click adds to the scene, then sends ALL handles.
     app.tabs[i].scene.select_entity(handle, false);
@@ -51,7 +51,7 @@ fn pick(app: &mut OpenCADStudio, handle: Handle) {
     app.finish_pending_history(i);
 }
 
-fn layer(app: &OpenCADStudio, handle: Handle) -> &str {
+fn layer(app: &ThryvoCADStudio, handle: Handle) -> &str {
     &app.tabs[app.active_tab]
         .scene
         .session.document
@@ -61,7 +61,7 @@ fn layer(app: &OpenCADStudio, handle: Handle) -> &str {
         .layer
 }
 
-fn sources_gone(app: &OpenCADStudio) {
+fn sources_gone(app: &ThryvoCADStudio) {
     let document = &app.tabs[app.active_tab].scene.session.document;
     assert!(
         !document.layers.contains("Source A"),
@@ -160,7 +160,7 @@ fn laymrg_accumulated_picks_merge_all_spaces_and_undo_once() {
     for handle in [a, b, member, paper] {
         assert_eq!(layer(&app, handle), "Target T");
     }
-    let attribute_layer = |app: &OpenCADStudio| {
+    let attribute_layer = |app: &ThryvoCADStudio| {
         let EntityType::Insert(insert) = app.tabs[i].scene.session.document.get_entity(insert).unwrap()
         else {
             panic!("insert missing")

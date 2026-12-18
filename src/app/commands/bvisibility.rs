@@ -1,7 +1,7 @@
 //! BVSTATE, BVHIDE and BVSHOW: the visibility states of the block open in
 //! the Block Editor (see `scene::block_visibility`).
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::scene::block_visibility as visibility;
 use document::{Document, EntityType, Handle};
 use iced::Task;
@@ -13,7 +13,7 @@ use crate::modules::draw::modify::bvstate::{BvStateCommand, SEP};
 // `SETVAR ?` (`modules::registry::VariableNames`).
 inventory::submit!(crate::modules::registry::VariableNames(|| vec!["BVMODE"]));
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn handle_place_block_orientation_parameter(
         &mut self,
         result: crate::command::CmdResult,
@@ -739,7 +739,7 @@ impl OpenCADStudio {
     }
 }
 
-fn start_bparameterset_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bparameterset_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let label = cmd.strip_prefix("BPARAMETERSET").unwrap().trim();
     let Some(set) = crate::modules::block_editor::parameter_set::get(label) else {
@@ -790,7 +790,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_bparameterset_args,
 });
 
-fn start_bactionbar_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_bactionbar_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     Some(app.start_action_bar_command(cmd.strip_prefix("BACTIONBAR").unwrap().trim()))
 }
@@ -805,7 +805,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_bactionbar_args,
 });
 
-fn start_blookuptable_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_blookuptable_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     Some(app.open_lookup_table(cmd.strip_prefix("BLOOKUPTABLE").unwrap().trim()))
 }
@@ -820,7 +820,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_blookuptable_args,
 });
 
-fn start_bparameter_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bparameter_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     let Some(block) = app.visibility_block(i, "BPARAMETER") else {
         return Some(Task::none());
@@ -957,7 +957,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_bparameter_args,
 });
 
-fn start_resetblock(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_resetblock(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     Some(app.reset_selected_block_references(cmd == "RESETBLOCK APPLY"))
 }
@@ -967,7 +967,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_resetblock
 ));
 
-fn start_bvstate_dialog(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_bvstate_dialog(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     if let Some(context) = app.block_visibility_context() {
         return Some(app.handle_block_visibility(
             crate::ui::window::block_visibility::Action::Open(context.target),
@@ -984,7 +984,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bvstate_dialog
 ));
 
-fn start_bvstate(app: &mut OpenCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bvstate(app: &mut ThryvoCADStudio, _command_text: &str, i: usize) -> Option<Task<Message>> {
     if app.bv_placement_refused(i) {
         return Some(Task::none());
     }
@@ -1014,7 +1014,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bvstate
 ));
 
-fn start_bvhide_2(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bvhide_2(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.bv_placement_refused(i) {
         return Some(Task::none());
@@ -1045,7 +1045,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bvhide_2
 ));
 
-fn start_bvhide(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bvhide(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.bv_placement_refused(i) {
         return Some(Task::none());
@@ -1087,7 +1087,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::internal(
     start_bvhide
 ));
 
-fn start_bvstate_args(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_bvstate_args(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     if app.bv_placement_refused(i) {
         return Some(Task::none());
@@ -1149,7 +1149,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_bvstate_args,
 });
 
-fn start_bactionset(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_bactionset(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.start_block_action_set())
 }
 
@@ -1158,7 +1158,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bactionset
 ));
 
-fn start_bassociate(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_bassociate(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.start_block_action_association())
 }
 
@@ -1167,7 +1167,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
     start_bassociate
 ));
 
-fn start_baction_args(app: &mut OpenCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_baction_args(app: &mut ThryvoCADStudio, command_text: &str, _i: usize) -> Option<Task<Message>> {
     let cmd = command_text;
     Some(
         app.start_block_action(if cmd == "BARRAY" || cmd.starts_with("BARRAY ") {
@@ -1198,7 +1198,7 @@ inventory::submit!(crate::app::commands::AppCommandPrefix {
     start: start_baction_args,
 });
 
-fn start_bpropertiestable_args(app: &mut OpenCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
+fn start_bpropertiestable_args(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
     Some(app.open_block_properties_table())
 }
 

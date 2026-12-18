@@ -2,7 +2,7 @@
 //! adds the picked items to the active one through the paste's record and
 //! block merge (`merge_named_content`), so they come with what they need.
 
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::ui::list_keys::ListKeys;
 use crate::ui::window::design_center::{DesignCenterMsg, Source, State, KINDS};
 use document::TableEntry;
@@ -101,7 +101,7 @@ fn probe(doc: &document::Document, kind: &str, name: &str) -> Option<document::E
     Some(entity)
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn open_design_center(&mut self) {
         let mut sources: Vec<(String, Source)> = self
             .tabs

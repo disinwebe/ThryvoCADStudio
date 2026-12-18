@@ -1,4 +1,4 @@
-//! Span-annotated expression AST shared by all Open CAD Studio evaluators.
+//! Span-annotated expression AST shared by all ThryvoCAD Studio evaluators.
 
 use std::ops::Range;
 

@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 
 use iced::Task;
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::user_icons;
 use crate::ui::window::cui_transfer::{own_entries, Custom, Msg, Transfer};
 use crate::ui::window::ribbon_customize::{file_to_string, panels_from_str, Msg as WindowMsg};
@@ -67,7 +67,7 @@ fn save(text: String) -> Task<Message> {
     )
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// What the user has: the panels, the own commands, every key and every
     /// alias.
     fn customization(&self) -> Custom {
@@ -206,13 +206,13 @@ impl OpenCADStudio {
 
 #[cfg(test)]
 mod tests {
-    use crate::app::{Message, OpenCADStudio};
+    use crate::app::{Message, ThryvoCADStudio};
     use crate::ui::ribbon::{CustomPanel, RibbonMsg};
     use crate::ui::user_commands::UserCommand;
     use crate::ui::window::cui_transfer::{Group, Msg};
     use crate::ui::window::ribbon_customize::{panels_from_str, Msg as WindowMsg};
 
-    fn send(app: &mut OpenCADStudio, m: Msg) {
+    fn send(app: &mut ThryvoCADStudio, m: Msg) {
         let _ = app.update(Message::RibbonCustomize(WindowMsg::Transfer(m)));
     }
 
@@ -224,8 +224,8 @@ mod tests {
         }
     }
 
-    fn app() -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app() -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.ribbon.set_custom_panels(vec![CustomPanel {
             title: "Mine".into(),
             commands: vec!["LINE".into(), "SPOT".into()],
@@ -277,7 +277,7 @@ mod tests {
         );
         assert!(panels_from_str(&text).is_ok());
 
-        let mut other = OpenCADStudio::new_for_test();
+        let mut other = ThryvoCADStudio::new_for_test();
         let _ = other.update(Message::Ribbon(RibbonMsg::CustomizeOpen));
         send(
             &mut other,

@@ -671,7 +671,7 @@ fn xy_parameter_names_count_the_ones_already_placed() {
     begin(&mut app, reference);
     let i = app.active_tab;
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-    let prompt = |app: &OpenCADStudio| app.tabs[i].active_cmd.as_ref().unwrap().prompt();
+    let prompt = |app: &ThryvoCADStudio| app.tabs[i].active_cmd.as_ref().unwrap().prompt();
 
     for (end, tag) in [("6,2", "<XY>:"), ("8,3", "<XY1>:"), ("10,4", "<XY2>:")] {
         let _ = app.dispatch_command("BPARAMETER XY");
@@ -794,13 +794,13 @@ fn a_linear_asks_for_its_grip_count_after_the_label() {
     begin(&mut app, reference);
     let i = app.active_tab;
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
-    let placed = |app: &OpenCADStudio| {
+    let placed = |app: &ThryvoCADStudio| {
         crate::scene::block_distance_parameter::parameters(&app.tabs[i].scene.session.document, definition)
             .into_iter()
             .map(|parameter| parameter.handle)
             .collect::<Vec<_>>()
     };
-    let prompt = |app: &OpenCADStudio| {
+    let prompt = |app: &ThryvoCADStudio| {
         app.tabs[i]
             .active_cmd
             .as_ref()
@@ -933,7 +933,7 @@ fn a_polar_takes_its_distance_and_angle_labels_at_the_base_prompt() {
     let definition = app.tabs[i].active_block_edit_session().unwrap().br_handle;
     let _ = app.run_command_line("BPARAMETER POLAR 0,0 5,0 2,2");
 
-    let label_sets = |app: &crate::app::OpenCADStudio| {
+    let label_sets = |app: &crate::app::ThryvoCADStudio| {
         crate::scene::block_distance_parameter::parameters(&app.tabs[i].scene.session.document, definition)
             .into_iter()
             .map(|parameter| parameter.labels)
@@ -984,7 +984,7 @@ fn a_polar_takes_its_distance_and_angle_labels_at_the_base_prompt() {
         ]
     );
 
-    let names = |app: &crate::app::OpenCADStudio| {
+    let names = |app: &crate::app::ThryvoCADStudio| {
         crate::scene::block_distance_parameter::parameters(&app.tabs[i].scene.session.document, definition)
             .into_iter()
             .map(|parameter| parameter.native.parameter.element.name.clone())

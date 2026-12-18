@@ -1,13 +1,13 @@
 //! The arrow keys in the Annotation Object Scale list.
 use super::Message;
-use crate::app::{ModalKind, OpenCADStudio};
+use crate::app::{ModalKind, ThryvoCADStudio};
 use crate::ui::style::anno_object_scale::{AnnoObjectMsg, State};
 use crate::ui::window::shortcuts::ShortcutMsg;
 use document::types::Handle;
 
 /// The dialog open on one object with five scales, the first one picked.
-fn opened() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn opened() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let names: Vec<String> = ["1:1", "1:2", "1:5", "1:10", "1:20"]
         .map(String::from)
         .to_vec();
@@ -23,11 +23,11 @@ fn opened() -> OpenCADStudio {
     app
 }
 
-fn key(app: &mut OpenCADStudio, name: &str) {
+fn key(app: &mut ThryvoCADStudio, name: &str) {
     let _ = app.update(Message::Shortcut(ShortcutMsg::Pressed(name.into())));
 }
 
-fn selected(app: &OpenCADStudio) -> Vec<String> {
+fn selected(app: &ThryvoCADStudio) -> Vec<String> {
     app.anno_scale.anno_object_scale.selected_listed()
 }
 
@@ -122,7 +122,7 @@ fn the_list_scrolls_only_when_the_scale_leaves_the_view() {
         height: 75.0,
         content: 5.0 * 23.0 - 1.0,
     })));
-    let offset = |app: &OpenCADStudio| app.anno_scale.anno_object_scale.list_view.unwrap().offset;
+    let offset = |app: &ThryvoCADStudio| app.anno_scale.anno_object_scale.list_view.unwrap().offset;
     key(&mut app, "ARROWDOWN");
     key(&mut app, "ARROWDOWN");
     assert_eq!(offset(&app), 0.0, "1:5 is in view");

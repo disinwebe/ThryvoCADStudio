@@ -29,7 +29,7 @@ fn points(wires: &[WireModel]) -> Vec<[f64; 3]> {
     points
 }
 
-fn setup(family: usize, testing: bool) -> (OpenCADStudio, Handle, Handle, Handle) {
+fn setup(family: usize, testing: bool) -> (ThryvoCADStudio, Handle, Handle, Handle) {
     let (mut app, reference) = fixture();
     begin(&mut app, reference);
     let source = app.active_tab;
@@ -456,7 +456,7 @@ fn setup_point_transport(
     testing: bool,
     chained: bool,
 ) -> (
-    OpenCADStudio,
+    ThryvoCADStudio,
     Handle,
     Handle,
     actions::Parameter,
@@ -822,7 +822,7 @@ fn block_mixed_order_and_parameter_transport_grip_undo_redo() {
         };
         let original = line(&before, other);
         let start = if scale_first { 20. } else { 30. };
-        let base = |app: &OpenCADStudio| {
+        let base = |app: &ThryvoCADStudio| {
             actions::instance::frame(&app.tabs[i].scene.session.document, insert, &point)
                 .unwrap()
                 .base
@@ -1073,7 +1073,7 @@ fn block_action_set_edits_point_targets_and_refreshes_reference_history() {
     assert!(read_line(&app.tabs[i].scene.session.document).distance(original + offset * 2.) < 1e-8);
     let linked = app.tabs[i].scene.session.document.clone();
     let depth = app.tabs[i].history.undo_stack.len();
-    let select_point = |app: &mut OpenCADStudio, mode: &str, entities: Vec<Handle>| {
+    let select_point = |app: &mut ThryvoCADStudio, mode: &str, entities: Vec<Handle>| {
         app.tabs[i].selected_authoring = Some(action);
         let _ = app.dispatch_command("BACTIONSET");
         feed(app, mode);
@@ -1428,7 +1428,7 @@ fn block_move_point_targets_can_be_picked_in_the_viewport() {
         behind,
     )
     .is_none());
-    let click = |app: &mut OpenCADStudio, world: DVec3, shift: bool| {
+    let click = |app: &mut ThryvoCADStudio, world: DVec3, shift: bool| {
         let scene = &app.tabs[app.active_tab].scene;
         let (vw, vh) = scene.selection.borrow().view.vp_size;
         let tile = scene.active_model_tile_bounds(vw, vh);
@@ -1539,7 +1539,7 @@ fn block_move_point_targets_support_window_and_lasso_selection() {
             DVec3::new(5., 10., 0.),
             1600. / 900.,
         );
-        let screen = |app: &OpenCADStudio, world: DVec3| {
+        let screen = |app: &ThryvoCADStudio, world: DVec3| {
             let scene = &app.tabs[app.active_tab].scene;
             let (vw, vh) = scene.selection.borrow().view.vp_size;
             let tile = scene.active_model_tile_bounds(vw, vh);
@@ -1604,7 +1604,7 @@ fn block_move_point_targets_support_window_and_lasso_selection() {
             corners[0].x.max(corners[1].x),
             corners[0].y.max(corners[1].y),
         );
-        let select = |app: &mut OpenCADStudio, shift: bool| {
+        let select = |app: &mut ThryvoCADStudio, shift: bool| {
             app.keys.shift_down = shift;
             if lasso {
                 let mut selection = app.tabs[i].scene.selection.borrow_mut();
@@ -1725,7 +1725,7 @@ fn block_move_marker_click_respects_pickadd_replacement() {
         DVec3::new(6., 10., 0.),
         1600. / 900.,
     );
-    let click = |app: &mut OpenCADStudio, world: DVec3| {
+    let click = |app: &mut ThryvoCADStudio, world: DVec3| {
         let scene = &app.tabs[app.active_tab].scene;
         let (vw, vh) = scene.selection.borrow().view.vp_size;
         let tile = scene.active_model_tile_bounds(vw, vh);
@@ -1867,7 +1867,7 @@ fn block_flip_action_targets_support_commands_and_reference_history() {
     )
     .unwrap()
     .unwrap();
-    let frame = |app: &OpenCADStudio| {
+    let frame = |app: &ThryvoCADStudio| {
         actions::instance::frame(&app.tabs[i].scene.session.document, insert, child).unwrap()
     };
     let reflected = frame(&app);
@@ -2068,7 +2068,7 @@ fn check_move_parameter_targets(flip: bool) {
         .any(|(h, _)| *h == handle)
     );
     drop(camera);
-    let click = |app: &mut OpenCADStudio| {
+    let click = |app: &mut ThryvoCADStudio| {
         let scene = &app.tabs[app.active_tab].scene;
         let (w, h) = scene.selection.borrow().view.vp_size;
         let tile = scene.active_model_tile_bounds(w, h);
@@ -2155,7 +2155,7 @@ fn block_move_linear_target_choices_reject_ambiguity_and_stale_names() {
             Vector3::new(7., 12., 0.),
         )
         .unwrap();
-        let rename = |app: &mut OpenCADStudio, name: &str| {
+        let rename = |app: &mut ThryvoCADStudio, name: &str| {
             let document::objects::ObjectType::DynamicBlock(object) =
                 app.tabs[i].scene.session.document.objects.get_mut(&linear).unwrap()
             else {
@@ -2167,7 +2167,7 @@ fn block_move_linear_target_choices_reject_ambiguity_and_stale_names() {
             };
             parameter.distance_name = name.to_owned();
         };
-        let start = |app: &mut OpenCADStudio| {
+        let start = |app: &mut ThryvoCADStudio| {
             if creation {
                 let _ = app.dispatch_command("BACTION MOVE");
                 feed(app, &root.name);

@@ -1,4 +1,4 @@
-//! OpenCADStudio dynamic block visibility-state switch benchmark.
+//! ThryvoCADStudio dynamic block visibility-state switch benchmark.
 //!
 //! Measures switching a dynamic block's visibility state followed by the
 //! next-frame `Scene::entity_wires()` rebuild on a large drawing.
@@ -8,7 +8,7 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::Scene;
 
 const BACKGROUND_LINES: usize = 10_000;
 const OTHER_BLOCKS: usize = 40;

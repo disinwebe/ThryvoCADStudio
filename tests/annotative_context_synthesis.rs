@@ -7,8 +7,8 @@ use document::entities::{EntityType, MText};
 use document::objects::{Dictionary, ObjectContextKind, ObjectType, Scale};
 use document::types::Vector3;
 use document::{Document, DxfVersion, Handle};
-use OpenCADStudio::io;
-use OpenCADStudio::scene::annotative;
+use ThryvoCADStudio::io;
+use ThryvoCADStudio::scene::annotative;
 
 #[test]
 fn empty_annotation_scales_is_not_annotative() {
@@ -242,7 +242,7 @@ fn object_scale_membership_add_remove_roundtrips() {
 fn dimension_context_fit_overrides_reach_the_drawn_dimension() {
     use document::entities::{Dimension, DimensionLinear};
     use document::xdata::XDataValue;
-    use OpenCADStudio::entities::dim_override as ov;
+    use ThryvoCADStudio::entities::dim_override as ov;
 
     let mut doc = Document::with_version(DxfVersion::AC1032);
     let dim = DimensionLinear::new(Vector3::new(0.0, 0.0, 0.0), Vector3::new(150.0, 0.0, 0.0));
@@ -296,7 +296,7 @@ fn dimension_context_fit_overrides_reach_the_drawn_dimension() {
 fn default_mtext_context_uses_entity_placement_and_alternate_scales_use_context() {
     use document::entities::MText;
     use document::objects::ObjectContextKind;
-    use OpenCADStudio::entities::transform::EntityTransform;
+    use ThryvoCADStudio::entities::transform::EntityTransform;
 
     let mut doc = Document::with_version(DxfVersion::AC1032);
     let mut mtext = MText::new();
@@ -353,7 +353,7 @@ fn default_mtext_context_uses_entity_placement_and_alternate_scales_use_context(
     let delta = glam::DVec3::new(10.0, 20.0, 0.0);
     let xform = EntityTransform::Translate(delta);
     if let Some(entity) = doc.get_entity_mut(ent) {
-        OpenCADStudio::entities::dispatch::apply_transform(entity, &xform);
+        ThryvoCADStudio::entities::dispatch::apply_transform(entity, &xform);
     }
     assert!(annotative::transform_annotation_contexts(&mut doc, ent, &xform));
 

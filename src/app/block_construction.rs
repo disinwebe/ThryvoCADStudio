@@ -1,4 +1,4 @@
-use super::{Message, OpenCADStudio};
+use super::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, CmdResult};
 use crate::modules::block_editor::construction::{ConstructionCommand, Operation};
 use iced::Task;
@@ -17,7 +17,7 @@ inventory::submit!(crate::app::commands::AppTransparentFamily {
     },
 });
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn start_block_construction(&mut self, args: &str) -> Task<Message> {
         let i = self.active_tab;
         let Some(definition) = self.tabs[i]

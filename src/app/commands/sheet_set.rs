@@ -3,7 +3,7 @@
 //! dialogs, the drawing's sheet link written on save and located on open.
 
 use crate::app::server_prompt::Subject;
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::command::{CadCommand, CmdOption, CmdResult};
 use crate::scene::model::wire_model::WireModel;
 use crate::ui::window::sheet_set::{
@@ -670,7 +670,7 @@ fn sheet_folder_of(db: &SheetSetDatabase, component: &str) -> String {
     db.path.as_deref().map(folder_of).unwrap_or_default()
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn dispatch_sheet_set(&mut self, cmd: &str, i: usize) -> Option<Task<Message>> {
         let upper = cmd.trim().to_ascii_uppercase();
         let (verb, arg) = match upper.split_once(char::is_whitespace) {
@@ -3643,7 +3643,7 @@ mod place_view_read_tests {
     use serde_json::json;
 
     /// A sheet set action through the automation protocol, its tasks driven.
-    fn sheet(app: &mut OpenCADStudio, value: &str) -> serde_json::Value {
+    fn sheet(app: &mut ThryvoCADStudio, value: &str) -> serde_json::Value {
         static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
         let state = app.control_state();
         let id = NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
@@ -3662,13 +3662,13 @@ mod place_view_read_tests {
 
     /// An app with a saved model drawing (one line, 10 by 5) and an open
     /// sheet of a new set at its layout; the model drawing's path.
-    fn sheet_and_model(stem: &str) -> (OpenCADStudio, String) {
+    fn sheet_and_model(stem: &str) -> (ThryvoCADStudio, String) {
         let dir = std::env::temp_dir().join(format!("ocs-ss-place-{stem}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let _ = std::fs::create_dir_all(&dir);
         let folder = dir.display().to_string().replace('\\', "/");
         let model = format!("{folder}/model.dwg");
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let _ = app.automation_op(r#"{"op":"new"}"#);
         let _ = app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,5"}"#);
         let _ = app.automation_op(&format!(r#"{{"op":"save","path":"{model}"}}"#));
@@ -3698,7 +3698,7 @@ mod place_view_read_tests {
 
     /// The entities that the sheet's reference to `model.dwg` holds (`None`:
     /// no such reference).
-    fn reference_content(app: &OpenCADStudio) -> Option<usize> {
+    fn reference_content(app: &ThryvoCADStudio) -> Option<usize> {
         let scene = &app.tabs[app.active_tab].scene;
         let record = scene
             .session.document
@@ -3722,7 +3722,7 @@ mod place_view_read_tests {
     }
 
     /// Pick the view's insertion point at the origin.
-    fn pick(app: &mut OpenCADStudio) {
+    fn pick(app: &mut ThryvoCADStudio) {
         let task = app.feed_active_cmd("0,0");
         app.drive_headless_task(task).unwrap();
     }
@@ -3738,7 +3738,7 @@ mod place_view_read_tests {
             app.sheet_sets.sheet_set.placing.is_none(),
             "no point prompt during the read"
         );
-        let message = OpenCADStudio::first_task_message(task);
+        let message = ThryvoCADStudio::first_task_message(task);
         assert!(
             matches!(
                 &message,
@@ -3777,7 +3777,7 @@ mod place_view_read_tests {
         let task = app.start_place_view_with(model, None, None, |_, _| {
             panic!("reader panic in the view reference read")
         });
-        let message = OpenCADStudio::first_task_message(task);
+        let message = ThryvoCADStudio::first_task_message(task);
         assert!(
             matches!(message, Message::Background(crate::ui::messages::BackgroundMsg::BackgroundTaskFailed { .. })),
             "{message:?}"
@@ -3805,7 +3805,7 @@ mod place_view_read_tests {
             app.sheet_sets.sheet_set.placing.is_none(),
             "no point prompt with that read"
         );
-        let message = OpenCADStudio::first_task_message(task);
+        let message = ThryvoCADStudio::first_task_message(task);
         let Message::SheetSet(SheetSetMsg::ViewReferenceRead(_, _, host, _)) = &message else {
             panic!("{message:?}");
         };

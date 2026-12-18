@@ -61,7 +61,7 @@ csp_spec.loader.exec_module(stamp_web_csp)
 with tempfile.TemporaryDirectory() as directory:
     output = Path(directory)
     (output / 'app').mkdir()
-    sample_module = '\nimport init, * as bindings from "/app/OpenCADStudio-deadbeef.js";\nwindow.wasmBindings = bindings;\n'
+    sample_module = '\nimport init, * as bindings from "/app/ThryvoCADStudio-deadbeef.js";\nwindow.wasmBindings = bindings;\n'
     (output / 'app/index.html').write_text(
         '<html><head>'
         '<meta content="default-src \'self\'; script-src \'self\' \'wasm-unsafe-eval\'; object-src \'none\'" http-equiv="Content-Security-Policy" />'
@@ -165,7 +165,7 @@ with tempfile.TemporaryDirectory() as directory:
     assert (output / 'index.html').read_bytes() == (output / 'en-US/index.html').read_bytes()
     homepage_schemas = [json.loads(value) for value in re.findall(r'<script type="application/ld\+json">(.*?)</script>', (output / 'index.html').read_text())]
     website = next(schema for schema in homepage_schemas if schema['@type'] == 'WebSite')
-    assert website['url'] == 'https://www.opencadstudio.com/' and 'OpenCADStudio' in website['alternateName']
+    assert website['url'] == 'https://www.opencadstudio.com/' and 'ThryvoCADStudio' in website['alternateName']
     subprocess.run(['node', 'scripts/test_site.cjs', str(output / 'site.js')], cwd=ROOT, check=True)
     subprocess.run(['node', 'scripts/test_analytics.cjs', str(output / 'analytics.js')], cwd=ROOT, check=True)
     subprocess.run(['node', 'scripts/test_web_locales.cjs'], cwd=ROOT, check=True)

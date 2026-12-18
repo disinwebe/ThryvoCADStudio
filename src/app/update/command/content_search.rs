@@ -4,14 +4,14 @@
 //! layer or style becomes current, a block is inserted, HATCH starts with a
 //! pattern and a view is restored.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::modules::view::visual_style::{mode_for_style_name, VISUAL_STYLES};
 use crate::modules::StyleKey;
 use crate::ui::command_line::{ranked_content, ContentKind, ContentMatch};
 use document::entities::ViewportRenderMode as Mode;
 use iced::Task;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Find the drawing names for the typed text. While a command runs,
     /// there are none.
     pub(in crate::app) fn refresh_content_suggestions(&mut self) {

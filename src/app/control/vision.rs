@@ -1,4 +1,4 @@
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use serde_json::{json, Value};
 
 /// 5x7 bitmapped font glyphs for digits '0' through '9'
@@ -367,7 +367,7 @@ pub(crate) fn compute_aspect_fit_dimensions(
 }
 
 pub(crate) fn compute_grounding(
-    app: &OpenCADStudio,
+    app: &ThryvoCADStudio,
     vp_logical_width: f32,
     vp_logical_height: f32,
     image_width: u32,
@@ -861,7 +861,7 @@ mod tests {
 
     #[test]
     fn compute_grounding_identifies_visible_entities() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"CIRCLE 0,0 5"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE -10,-10 10,10"}"#);
@@ -922,7 +922,7 @@ mod tests {
 
     #[test]
     fn grounding_names_the_space_each_visible_entity_is_drawn_in() {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 20,0 30,0"}"#);
@@ -969,7 +969,7 @@ mod tests {
             ConstraintKind, ParametricRef, ParametricScope,
         };
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         app.automation_op(r#"{"op":"run","cmd":"LINE 0,0 10,0"}"#);
         let line = app.automation_op(r#"{"op":"query","type":"Line","detail":"summary"}"#)
@@ -1046,7 +1046,7 @@ mod tests {
         use document::entities::{EntityType, Insert, Line};
         use document::types::Vector3;
 
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         app.automation_op(r#"{"op":"new"}"#);
         let i = app.active_tab;
         app.tabs[i].scene.define_block_raw(

@@ -61,7 +61,7 @@ fn description(
     })
 }
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(in crate::app) fn dynamic_grip_tip(&self, handle: Handle, id: usize) -> Option<String> {
         if !self.prefs.block_editor.grip_tips {
             return None;

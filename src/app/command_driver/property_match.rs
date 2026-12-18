@@ -1,7 +1,7 @@
 use super::*;
 use crate::command::CadCommand;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     pub(super) fn handle_match_entity_layer(&mut self, dest: Vec<Handle>, src: Handle, copy: bool) {
         let i = self.active_tab;
         self.tabs[i].active_cmd = None;

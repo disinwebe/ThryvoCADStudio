@@ -359,7 +359,7 @@ pub fn install_handoff() {
     let opener_win: web_sys::Window = opener.clone().unchecked_into();
     let message = |kind: &str, fields: &[(&str, JsValue)]| {
         let obj = js_sys::Object::new();
-        let _ = js_sys::Reflect::set(&obj, &"source".into(), &"opencadstudio-embed".into());
+        let _ = js_sys::Reflect::set(&obj, &"source".into(), &"thryvocadstudio-embed".into());
         let _ = js_sys::Reflect::set(&obj, &"type".into(), &kind.into());
         for (key, value) in fields {
             let _ = js_sys::Reflect::set(&obj, &(*key).into(), value);
@@ -383,7 +383,7 @@ pub fn install_handoff() {
             }
             let data = event.data();
             let get = |key: &str| js_sys::Reflect::get(&data, &key.into()).ok();
-            if get("source").and_then(|v| v.as_string()).as_deref() != Some("opencadstudio-host")
+            if get("source").and_then(|v| v.as_string()).as_deref() != Some("thryvocadstudio-host")
                 || get("type").and_then(|v| v.as_string()).as_deref() != Some("ocs:open")
             {
                 return;

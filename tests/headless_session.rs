@@ -51,7 +51,7 @@ fn headless_session_serves_the_bridge() {
     // The configuration directory follows HOME / XDG_CONFIG_HOME, or the
     // temporary directory in a test-isolated build: all point into `home`.
     let mut session = Session(
-        Command::new(env!("CARGO_BIN_EXE_OpenCADStudio"))
+        Command::new(env!("CARGO_BIN_EXE_ThryvoCADStudio"))
             .args(["--headless-session", "--read-only"])
             .env("HOME", home.path())
             .env("XDG_CONFIG_HOME", home.path().join("config"))

@@ -2,7 +2,7 @@
 
 use super::quad::quad_item_icon;
 use super::*;
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::entities::traits::RenderConvertible;
 use document::entities::{Line, Point};
 use document::xdata::XDataValue;
@@ -24,7 +24,7 @@ fn linetype_operations_follow_the_shared_rules() {
         from: from.to_owned(),
         to: to.to_owned(),
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -77,13 +77,13 @@ fn linetype_operations_follow_the_shared_rules() {
 
 /// Saves the drawing as DXF, opens the file in a new app and returns the
 /// stored size of the paper of layout `name`.
-fn reopened_paper(app: &mut OpenCADStudio, name: &str) -> (f64, f64) {
+fn reopened_paper(app: &mut ThryvoCADStudio, name: &str) -> (f64, f64) {
     use document::objects::ObjectType;
     let dir = tempfile::tempdir().expect("a temporary directory");
     let path = dir.path().join("page.dxf").to_string_lossy().to_string();
     let saved = app.automation_op(&serde_json::json!({"op":"save","path":path}).to_string());
     assert_eq!(saved["ok"], true, "the save reported success: {saved}");
-    let mut reopened = OpenCADStudio::new_for_test();
+    let mut reopened = ThryvoCADStudio::new_for_test();
     let opened = reopened.automation_op(&serde_json::json!({"op":"open","path":path}).to_string());
     assert_eq!(opened["ok"], true, "the open reported success: {opened}");
     let i = reopened.active_tab;
@@ -107,7 +107,7 @@ fn reopened_paper(app: &mut OpenCADStudio, name: &str) -> (f64, f64) {
 #[test]
 fn plugin_page_setup_of_an_unopened_layout_survives_a_save() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     assert!(app.tabs[tab].scene.layout_setup.unopened_layouts.contains("Layout1"));
@@ -122,7 +122,7 @@ fn plugin_page_setup_of_an_unopened_layout_survives_a_save() {
     drop(host);
     assert_eq!(reopened_paper(&mut app, "Layout1"), (123.0, 77.0), "LayoutSetPage");
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     let mut host = HostSession::new(&mut app, tab);
@@ -145,17 +145,17 @@ fn plugin_page_setup_of_a_layout_read_from_dxf_survives_a_dxf_save() {
     use ocs_plugin_api::host::TableOperation as Op;
     let dir = tempfile::tempdir().expect("a temporary directory");
     let file = |name: &str| dir.path().join(name).to_string_lossy().to_string();
-    let save = |app: &mut OpenCADStudio, path: &str| {
+    let save = |app: &mut ThryvoCADStudio, path: &str| {
         let saved = app.automation_op(&serde_json::json!({"op":"save","path":path}).to_string());
         assert_eq!(saved["ok"], true, "the save reported success: {saved}");
     };
     let open = |path: &str| {
-        let mut app = OpenCADStudio::new_for_test();
+        let mut app = ThryvoCADStudio::new_for_test();
         let opened = app.automation_op(&serde_json::json!({"op":"open","path":path}).to_string());
         assert_eq!(opened["ok"], true, "the open reported success: {opened}");
         app
     };
-    let sheet = |app: &OpenCADStudio| {
+    let sheet = |app: &ThryvoCADStudio| {
         app.tabs[app.active_tab]
             .scene
             .session
@@ -170,7 +170,7 @@ fn plugin_page_setup_of_a_layout_read_from_dxf_survives_a_dxf_save() {
             })
             .expect("a paper-space layout")
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     let name = sheet(&app).name.clone();
     // Opening the layout gives it a page setup, so the file has one to repeat.
@@ -210,9 +210,9 @@ fn plugin_page_setup_of_a_layout_read_from_dxf_survives_a_dxf_save() {
 #[test]
 fn plugin_layout_changes_reach_the_layout_tab_bar() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
-    let tabs = |app: &OpenCADStudio| app.tabs[0].scene.cached_layout_names().to_vec();
+    let tabs = |app: &ThryvoCADStudio| app.tabs[0].scene.cached_layout_names().to_vec();
     let before = tabs(&app);
     assert!(!before.iter().any(|n| n == "Plugin Sheet"));
 
@@ -255,9 +255,9 @@ fn plugin_layout_changes_reach_the_layout_tab_bar() {
 fn plugin_sets_custom_properties_in_one_undo_step() {
     use document::entities::{EntityType, MText};
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
-    let props = |app: &OpenCADStudio| {
+    let props = |app: &ThryvoCADStudio| {
         app.tabs[0]
             .scene
             .session.document
@@ -342,7 +342,7 @@ fn plugin_sets_custom_properties_in_one_undo_step() {
 fn plugin_sets_block_units_in_one_undo_step() {
     use document::entities::{EntityType, Line};
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let line = app.tabs[0]
         .scene
@@ -361,7 +361,7 @@ fn plugin_sets_block_units_in_one_undo_step() {
     .unwrap();
     drop(host);
     app.finish_pending_history(0);
-    let units = |app: &OpenCADStudio| app.tabs[0].scene.session.document.block_records.get("Panel").unwrap().units;
+    let units = |app: &ThryvoCADStudio| app.tabs[0].scene.session.document.block_records.get("Panel").unwrap().units;
     let set = |name: &str, units: i16| Op::BlockUnitsSet { name: name.into(), units };
     assert_eq!(units(&app), 0);
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -394,7 +394,7 @@ fn plugin_sets_a_visibility_state_on_one_reference() {
     use document::entities::{EntityType, Insert, Line};
     use document::types::Vector3;
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let line = |y: f64| {
         EntityType::Line(Line::from_points(
@@ -443,7 +443,7 @@ fn plugin_sets_a_visibility_state_on_one_reference() {
             .filter(|h| doc.get_entity(**h).is_some_and(|e| e.common().invisible))
             .count()
     };
-    let set = |app: &mut OpenCADStudio, insert: Handle, state: &str| {
+    let set = |app: &mut ThryvoCADStudio, insert: Handle, state: &str| {
         let mut host = HostSession::new(app, 0);
         let result = host.table_operation(Op::BlockVisibilitySet {
             insert,
@@ -453,7 +453,7 @@ fn plugin_sets_a_visibility_state_on_one_reference() {
         app.finish_pending_history(0);
         result
     };
-    let depth = |app: &OpenCADStudio| app.tabs[0].history.undo_stack.len();
+    let depth = |app: &ThryvoCADStudio| app.tabs[0].history.undo_stack.len();
     let before = depth(&app);
 
     assert!(set(&mut app, first, "Ajar").is_err(), "no such state");
@@ -505,7 +505,7 @@ fn plugin_sets_a_visibility_state_on_one_reference() {
 #[test]
 fn plugin_sets_drawing_properties_in_one_undo_step() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let pairs = |p: &[(&str, &str)]| -> Vec<(String, String)> {
         p.iter().map(|(n, v)| ((*n).to_owned(), (*v).to_owned())).collect()
@@ -529,7 +529,7 @@ fn plugin_sets_drawing_properties_in_one_undo_step() {
     let before = document.summary_info.clone();
     app.finish_pending_history(0);
     let undo_before = app.tabs[0].history.undo_stack.len();
-    let info = |app: &OpenCADStudio| app.tabs[0].scene.session.document.summary_info.clone();
+    let info = |app: &ThryvoCADStudio| app.tabs[0].scene.session.document.summary_info.clone();
 
     let mut host = HostSession::new(&mut app, 0);
     assert!(
@@ -566,9 +566,9 @@ fn plugin_sets_drawing_properties_in_one_undo_step() {
 #[test]
 fn plugin_sets_the_layout_tab_order_in_one_undo_step() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
-    let tabs = |app: &OpenCADStudio| app.tabs[0].scene.cached_layout_names().to_vec();
+    let tabs = |app: &ThryvoCADStudio| app.tabs[0].scene.cached_layout_names().to_vec();
     let mut host = HostSession::new(&mut app, 0);
     for name in ["Sheet A", "Sheet B"] {
         host.layout_operation(Op::LayoutCreate {
@@ -627,7 +627,7 @@ fn plugin_sets_the_layout_tab_order_in_one_undo_step() {
 
 #[test]
 fn selection_query_is_live_and_replacement_is_validated() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let a = host.add_entity(EntityType::Point(Point::new()));
@@ -644,7 +644,7 @@ fn selection_query_is_live_and_replacement_is_validated() {
 
 #[test]
 fn nested_insert_attribute_crud_uses_parent_storage_and_undo() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let (insert_handle, attribute_handle);
     {
@@ -752,7 +752,7 @@ fn nested_insert_attribute_crud_uses_parent_storage_and_undo() {
 
 #[test]
 fn scripted_selection_does_not_expand_linked_leader_annotation() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let annotation = host.add_entity(EntityType::Text(document::entities::Text::default()));
@@ -765,7 +765,7 @@ fn scripted_selection_does_not_expand_linked_leader_annotation() {
 
 #[test]
 fn entity_transaction_validates_before_mutation_and_undoes_as_one_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let (first, second);
     {
@@ -858,9 +858,9 @@ fn run_mesh_lifecycle(case: &MeshCase) {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built ThryvoCADStudio executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -1819,7 +1819,7 @@ fn audit_python_ole2frame_creation_rules_over_real_ipc() {
     picture.save(&jpeg).unwrap();
     picture.save(&tiff).unwrap();
     std::fs::write(&text, "not a picture").unwrap();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -1960,7 +1960,7 @@ fn audit_python_viewport_ids_and_scale_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let paper = host
@@ -2205,7 +2205,7 @@ fn modify_wrappers_audit_body() {
     // The array assertions below check loose copies; ARRAYRECT/ARRAYPOLAR
     // build associative arrays by default (thread-local, this thread only).
     crate::modules::draw::defaults::set_array_assoc(0.0);
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -2616,7 +2616,7 @@ fn audit_python_nested_input_is_validated_over_real_ipc() {
     let Some(plugin_path) = std::env::var_os("OCS_TEST_PYTHON_PLUGIN") else {
         return;
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -2704,10 +2704,10 @@ fn audit_python_nested_input_is_validated_over_real_ipc() {
 #[test]
 fn script_commands_setting_gates_the_runner() {
     use ocs_plugin_api::host::CommandRequest as R;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     assert!(app.prefs.script_commands, "scripts may run commands by default");
-    let run = |app: &mut OpenCADStudio, line: &str| {
+    let run = |app: &mut ThryvoCADStudio, line: &str| {
         HostSession::new(app, 0).run_command(R::Run { line: line.into() })
     };
     assert!(run(&mut app, "LINE 0,0 10,0").is_ok());
@@ -2753,7 +2753,7 @@ fn script_commands_setting_gates_the_runner() {
 #[allow(unused_must_use)]
 fn spike_command_runner_prompts() {
     use ocs_plugin_api::host::CommandRequest as R;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let show = |label: &str, r: &Result<ocs_plugin_api::host::CommandOutcome, String>| match r {
@@ -2818,7 +2818,7 @@ fn audit_python_raster_image_definition_linkage_over_real_ipc() {
     image::RgbaImage::from_pixel(6, 6, image::Rgba([90, 9, 9, 255]))
         .save(&b)
         .unwrap();
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -2961,9 +2961,9 @@ fn staged_python_point_pick_and_cancel_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built ThryvoCADStudio executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let process = {
         let mut host = HostSession::new(&mut app, 0);
@@ -2979,7 +2979,7 @@ fn staged_python_point_pick_and_cancel_over_real_ipc() {
             .expect("spawn staged Python plugin"),
         )
     };
-    let request = |app: &mut OpenCADStudio, prompt: &str, entity: bool| {
+    let request = |app: &mut ThryvoCADStudio, prompt: &str, entity: bool| {
         let mut started = None;
         {
             let mut host = HostSession::new(app, 0);
@@ -3117,7 +3117,7 @@ fn staged_python_drag_previews_and_resumes_the_script_over_real_ipc() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built ThryvoCADStudio executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let script = std::env::temp_dir().join(format!("ocs_py_drag_{}.py", std::process::id()));
     std::fs::write(
@@ -3136,7 +3136,7 @@ else:
     )
     .unwrap();
     let script_path = script.to_string_lossy().replace('\\', "/");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let process = {
         let mut host = HostSession::new(&mut app, 0);
@@ -3152,7 +3152,7 @@ else:
             .expect("spawn staged Python plugin"),
         )
     };
-    let history = |app: &OpenCADStudio| {
+    let history = |app: &ThryvoCADStudio| {
         app.command_line
             .history
             .iter()
@@ -3186,7 +3186,7 @@ else:
     );
     // A point is a deferred step (`PluginStep`) the app runs with the drawing
     // behind it, as the command driver does.
-    let on_point = |app: &mut OpenCADStudio, point: glam::DVec3| {
+    let on_point = |app: &mut ThryvoCADStudio, point: glam::DVec3| {
         let result = app.tabs[0].active_cmd.as_mut().unwrap().on_point(point);
         if matches!(result, crate::command::CmdResult::PluginStep) {
             app.run_plugin_step(0)
@@ -3254,7 +3254,7 @@ fn staged_python_typed_line_leaves_the_requested_point_prompt_open() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built ThryvoCADStudio executable");
     assert!(std::path::Path::new(&runner_path).is_file());
     let _serial = crate::plugin::external::PROCESS_TESTS_LOCK
         .lock()
@@ -3266,7 +3266,7 @@ fn staged_python_typed_line_leaves_the_requested_point_prompt_open() {
     )
     .unwrap();
     let script_path = script.to_string_lossy().replace('\\', "/");
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let id = {
         let mut host = HostSession::new(&mut app, 0);
@@ -3307,9 +3307,9 @@ fn staged_python_tabs_isolate_tokens_and_notifications() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built ThryvoCADStudio executable");
     assert!(std::path::Path::new(&runner_path).is_file());
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(2));
@@ -3450,7 +3450,7 @@ fn staged_python_tabs_isolate_tokens_and_notifications() {
     // Notifications are best-effort and consumed by the runner's reader
     // thread before its next Dispatch. Give that thread a bounded handoff.
     std::thread::sleep(std::time::Duration::from_millis(50));
-    let poll_events_until = |app: &mut OpenCADStudio, tab: usize, epoch: &str| {
+    let poll_events_until = |app: &mut ThryvoCADStudio, tab: usize, epoch: &str| {
         let mut output = String::new();
         for _ in 0..10 {
             {
@@ -3547,7 +3547,7 @@ fn staged_python_tabs_isolate_tokens_and_notifications() {
 
 #[test]
 fn unmapped_canvas_kind_layer_change_undoes() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let handle;
     {
@@ -3580,7 +3580,7 @@ fn unmapped_canvas_kind_layer_change_undoes() {
 
 #[test]
 fn insert_transform_transaction_undoes_without_changing_block_identity() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let handle;
     {
@@ -3611,7 +3611,7 @@ fn insert_transform_transaction_undoes_without_changing_block_identity() {
 
 #[test]
 fn a_plugin_reads_the_current_model_viewport() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     assert_eq!(
         HostSession::new(&mut app, 0).system_variable("CVPORT"),
@@ -3627,7 +3627,7 @@ fn a_plugin_reads_the_current_model_viewport() {
 
 #[test]
 fn system_variables_change_without_command_reentry() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     assert_eq!(
@@ -3687,7 +3687,7 @@ fn system_variables_change_without_command_reentry() {
 
 #[test]
 fn view_system_variables_follow_the_view() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let mut camera = app.tabs[0].scene.view_state.camera.borrow_mut();
@@ -3712,7 +3712,7 @@ fn view_system_variables_follow_the_view() {
 
 #[test]
 fn xdata_record_round_trips_and_registers_appid() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let mut host = HostSession::new(&mut app, 0);
     let h = host.add_entity(EntityType::Point(Point::new()));
 
@@ -3741,7 +3741,7 @@ fn xdata_record_round_trips_and_registers_appid() {
 
 #[test]
 fn rewriting_a_record_keeps_its_place() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let mut host = HostSession::new(&mut app, 0);
     let h = host.add_entity(EntityType::Point(Point::new()));
     for app_name in ["APP_A", "APP_B", "APP_A", "APP_C"] {
@@ -3765,7 +3765,7 @@ fn rewriting_a_record_keeps_its_place() {
 #[test]
 fn plugin_state_round_trips_through_hostapi_trait() {
     use ocs_plugin_api::host::{self, HostApi};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let mut session = HostSession::new(&mut app, 0);
     let host: &mut dyn HostApi = &mut session;
 
@@ -3787,7 +3787,7 @@ fn plugin_state_round_trips_through_hostapi_trait() {
 #[test]
 fn ensure_plugin_state_type_mismatch_does_not_panic() {
     use ocs_plugin_api::host::{self, HostApi};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     let mut session = HostSession::new(&mut app, 0);
     let host: &mut dyn HostApi = &mut session;
     let _ = host::ensure_plugin_state(host, "opencad.demo", || 7u32);
@@ -3833,7 +3833,7 @@ impl ocs_plugin_api::host::InteractiveCommand for PlacePoint {
 
 #[test]
 fn plugin_interactive_command_drives_host_flow() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let mut host = HostSession::new(&mut app, 0);
@@ -3872,7 +3872,7 @@ impl ocs_plugin_api::host::InteractiveCommand for PlaceTaggedLine {
 /// A plugin command's entity keeps its xdata, and the application name is listed in the drawing.
 #[test]
 fn plugin_committed_entity_keeps_xdata_and_lists_its_application() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let mut host = HostSession::new(&mut app, 0);
@@ -3917,10 +3917,10 @@ impl ocs_plugin_api::host::InteractiveCommand for CollectPoints {
 fn app_collecting_two_points(
     steps_back: bool,
 ) -> (
-    OpenCADStudio,
+    ThryvoCADStudio,
     std::sync::Arc<std::sync::Mutex<Vec<[f64; 3]>>>,
 ) {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     {
         let mut host = HostSession::new(&mut app, 0);
@@ -4050,7 +4050,7 @@ impl ocs_plugin_api::host::InteractiveCommand for PreviewArc {
 
 #[test]
 fn plugin_cursor_move_preview_wires() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
 
     // 1. Polyline default color (None -> CYAN)
@@ -4154,7 +4154,7 @@ impl ocs_plugin_api::host::InteractiveCommand for PickThenMark {
 
 #[test]
 fn plugin_object_pick_routes_to_command() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let target = {
         let mut host = HostSession::new(&mut app, 0);
@@ -4179,7 +4179,7 @@ fn plugin_object_pick_routes_to_command() {
 #[test]
 fn host_document_reader_sees_entities() {
     use ocs_plugin_api::host::ReaderEntityKind;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     host.add_entity(document::EntityType::Point(document::entities::Point::at(
@@ -4194,7 +4194,7 @@ fn host_document_reader_sees_entities() {
 
 #[test]
 fn host_document_view_publish_and_read_shared() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let info = host.document_view().unwrap();
@@ -4216,7 +4216,7 @@ fn host_document_view_publish_and_read_shared() {
 /// handle, read it back, and remove it.
 #[test]
 fn document_reader_to_xdata_roundtrip() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let h = host.add_entity(EntityType::Point(Point::at(document::types::Vector3::new(
@@ -4247,7 +4247,7 @@ fn document_reader_to_xdata_roundtrip() {
 /// memory, then write and read-back XDATA through the normal HostApi RPCs.
 #[test]
 fn shared_document_view_read_then_write_xdata_roundtrip() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let info = host.document_view().unwrap();
@@ -4282,7 +4282,7 @@ mod layer_management;
 
 #[test]
 fn entity_creation_with_novel_layer_refreshes_gui() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
 
     // Verify DYNAMIC_PLUGIN_LINES does not exist initially
@@ -4365,7 +4365,7 @@ fn entity_creation_with_novel_layer_refreshes_gui() {
 
 #[test]
 fn plugin_execute_command() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -4505,7 +4505,7 @@ fn staging_plan_chain() -> ocs_plugin_api::host::ParametricChain {
 
 #[test]
 fn parametric_staging_is_reference_only_in_one_undo_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let chain = staging_plan_chain();
     let handles;
@@ -4547,7 +4547,7 @@ fn parametric_staging_is_reference_only_in_one_undo_step() {
 
 #[test]
 fn parametric_staging_refusals_change_nothing_and_record_no_steps() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut broken = staging_plan_chain();
     let mut host = HostSession::new(&mut app, 0);
@@ -4614,7 +4614,7 @@ fn traverse_instance_for(tolerance: f64) -> ocs_plugin_api::host::PluginClassIns
 
 #[test]
 fn parametric_sample_is_a_pure_read() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let chain = staging_profile_chain();
     {
@@ -4639,7 +4639,7 @@ fn parametric_sample_is_a_pure_read() {
 
 #[test]
 fn parametric_validation_is_pure_and_rejects_a_hard_corner() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let chain = staging_profile_chain();
     let mut hard_corner = chain.clone();
@@ -4693,7 +4693,7 @@ fn parametric_validation_is_pure_and_rejects_a_hard_corner() {
 
 #[test]
 fn parametric_staging_joins_a_plugin_scope() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let plan = staging_plan_chain();
     let profile = staging_profile_chain();
@@ -4776,7 +4776,7 @@ fn grip_edit_restage_updates_the_display_set_in_place() {
     // handle and the write never touches it), and the XDATA identity
     // stamp survives because the honest lane bases the replacement on
     // the stamped clone and patches only geometry — no re-stamping.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let handles;
@@ -4990,7 +4990,7 @@ fn plugin_class_parameters_read_write_and_refuse() {
     // parameter writes through the record's (name, value) pair in ONE
     // undo step; unknown names, read-only rows, and unparseable values
     // refuse before any change.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let handles;
@@ -5133,7 +5133,7 @@ fn plugin_class_parameters_panel_binds_and_commits() {
     // The panel surface (API v14): a stamped selectable entity (the
     // v10/v12 lane's own anchor) rides its class's declared rows, and
     // the commit route writes the record row through the session pair.
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     install_class_owner();
     let handle;
@@ -5227,7 +5227,7 @@ fn plugin_class_parameters_panel_binds_and_commits() {
     }
 
     // A selection without a registered class stamp renders no section.
-    let mut plain = OpenCADStudio::new_for_test();
+    let mut plain = ThryvoCADStudio::new_for_test();
     plain.tabs[0].is_start = false;
     {
         let mut host = HostSession::new(&mut plain, 0);
@@ -5249,7 +5249,7 @@ fn plugin_class_parameters_panel_binds_and_commits() {
 
 #[test]
 fn undo_group_keeps_execute_command_and_entity_writes_in_one_step() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app.finish_all_pending_history();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -5311,7 +5311,7 @@ fn undo_group_keeps_execute_command_and_entity_writes_in_one_step() {
 fn undo_group_keeps_push_undo_snapshot_and_layer_commands_in_one_step() {
     use ocs_plugin_api::host::{LayerConfig, TableOperation};
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app.finish_all_pending_history();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -5393,7 +5393,7 @@ fn undo_group_keeps_push_undo_snapshot_and_layer_commands_in_one_step() {
 fn undo_group_survives_refused_block_table_operation() {
     use ocs_plugin_api::host::TableOperation;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app.finish_all_pending_history();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -5455,7 +5455,7 @@ fn undo_group_keeps_interactive_plugin_command_commit_in_one_step() {
         }
     }
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app.finish_all_pending_history();
     let undo_before = app.tabs[0].history.undo_stack.len();
@@ -5513,7 +5513,7 @@ fn undo_group_keeps_interactive_plugin_command_commit_in_one_step() {
 fn script_command_bypasses_are_blocked() {
     use ocs_plugin_api::host::CommandRequest;
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
 
     for blocked in [
@@ -5547,11 +5547,11 @@ fn script_command_bypasses_are_blocked() {
         assert!(!executed, "execute_command must reject `{blocked}`");
     }
 
-    assert!(OpenCADStudio::is_valid_py_resume_script("PY_RESUME 7 /tmp/a.py"));
-    assert!(!OpenCADStudio::is_valid_py_resume_script(
+    assert!(ThryvoCADStudio::is_valid_py_resume_script("PY_RESUME 7 /tmp/a.py"));
+    assert!(!ThryvoCADStudio::is_valid_py_resume_script(
         "PY_RESUME 7 /tmp/a.py\nQUIT"
     ));
-    assert!(!OpenCADStudio::is_valid_py_resume_script("QUIT"));
+    assert!(!ThryvoCADStudio::is_valid_py_resume_script("QUIT"));
 
     // CommandStep::Dispatch / CmdResult::Script coming from an active PLUGIN command
     // must be blocked even on denied verbs or when SCRIPTCOMMANDS = 0.
@@ -5597,7 +5597,7 @@ fn bundled_lisp_plugin_discovers_spawns_and_evaluates() {
         return;
     };
     let runner_path = std::env::var_os("OCS_PLUGIN_RUNNER_EXE")
-        .expect("set OCS_PLUGIN_RUNNER_EXE to the built OpenCADStudio executable");
+        .expect("set OCS_PLUGIN_RUNNER_EXE to the built ThryvoCADStudio executable");
     assert!(std::path::Path::new(&runner_path).is_file());
 
     let plugin_path = std::path::Path::new(&plugin_path);
@@ -5616,7 +5616,7 @@ fn bundled_lisp_plugin_discovers_spawns_and_evaluates() {
         assert!(entry.lib_present, "bundled LISP plugin library should be detected");
     }
 
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let process = ocs_plugin_api::process::PluginProcess::spawn(
@@ -5723,12 +5723,12 @@ mod language_restart;
 #[test]
 fn plugin_opens_or_switches_to_a_drawing_by_path() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let dir = tempfile::tempdir().expect("a temporary directory");
     let path = dir.path().join("sheet.dwg");
     crate::io::save(&app.tabs[0].scene.session.document, &path).expect("write the drawing");
-    let open = |app: &mut OpenCADStudio, layout: Option<&str>| {
+    let open = |app: &mut ThryvoCADStudio, layout: Option<&str>| {
         let active = app.active_tab;
         let mut host = HostSession::new(app, active);
         let result = host.table_operation(Op::DrawingOpen {
@@ -5760,7 +5760,7 @@ fn plugin_opens_or_switches_to_a_drawing_by_path() {
 fn api_v40_cone_sweep_linetype_load_and_xdata_limit() {
     use document::types::Vector3;
     use ocs_plugin_api::host::{SolidOperation, SolidPrimitive, TableOperation};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
 
@@ -5840,17 +5840,17 @@ fn api_v40_cone_sweep_linetype_load_and_xdata_limit() {
 #[test]
 fn plugin_makes_and_extends_a_named_group() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
-    let add_line = |app: &mut OpenCADStudio, x: f64| {
+    let add_line = |app: &mut ThryvoCADStudio, x: f64| {
         let mut line = Line::default();
         line.end.x = x;
         app.tabs[0].scene.add_entity(EntityType::Line(line))
     };
     let (a, b, c) = (add_line(&mut app, 1.0), add_line(&mut app, 2.0), add_line(&mut app, 3.0));
     app.finish_pending_history(0);
-    let depth = |app: &OpenCADStudio| app.tabs[0].history.undo_stack.len();
-    let members = |app: &OpenCADStudio, name: &str| {
+    let depth = |app: &ThryvoCADStudio| app.tabs[0].history.undo_stack.len();
+    let members = |app: &ThryvoCADStudio, name: &str| {
         app.tabs[0]
             .scene
             .session
@@ -5858,7 +5858,7 @@ fn plugin_makes_and_extends_a_named_group() {
             .find(|g| g.name == name)
             .map(|g| g.entities.clone())
     };
-    let run = |app: &mut OpenCADStudio, op: Op| {
+    let run = |app: &mut ThryvoCADStudio, op: Op| {
         let mut host = HostSession::new(app, 0);
         let result = host.table_operation(op);
         drop(host);
@@ -5895,17 +5895,17 @@ fn plugin_makes_and_extends_a_named_group() {
 #[test]
 fn plugin_removes_from_and_deletes_a_named_group() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
-    let add_line = |app: &mut OpenCADStudio, x: f64| {
+    let add_line = |app: &mut ThryvoCADStudio, x: f64| {
         let mut line = Line::default();
         line.end.x = x;
         app.tabs[0].scene.add_entity(EntityType::Line(line))
     };
     let (a, b, c) = (add_line(&mut app, 1.0), add_line(&mut app, 2.0), add_line(&mut app, 3.0));
     app.finish_pending_history(0);
-    let depth = |app: &OpenCADStudio| app.tabs[0].history.undo_stack.len();
-    let members = |app: &OpenCADStudio, name: &str| {
+    let depth = |app: &ThryvoCADStudio| app.tabs[0].history.undo_stack.len();
+    let members = |app: &ThryvoCADStudio, name: &str| {
         app.tabs[0]
             .scene
             .session
@@ -5913,10 +5913,10 @@ fn plugin_removes_from_and_deletes_a_named_group() {
             .find(|g| g.name == name)
             .map(|g| g.entities.clone())
     };
-    let linked = |app: &OpenCADStudio, entity: Handle, group: Handle| {
+    let linked = |app: &ThryvoCADStudio, entity: Handle, group: Handle| {
         app.tabs[0].scene.session.document.get_entity(entity).unwrap().common().reactors.contains(&group)
     };
-    let run = |app: &mut OpenCADStudio, op: Op| {
+    let run = |app: &mut ThryvoCADStudio, op: Op| {
         let mut host = HostSession::new(app, 0);
         let result = host.table_operation(op);
         drop(host);
@@ -5952,7 +5952,7 @@ fn plugin_removes_from_and_deletes_a_named_group() {
 #[test]
 fn plugin_saves_the_drawing_under_a_new_name() {
     use ocs_plugin_api::host::TableOperation as Op;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut line = Line::default();
     line.end.x = 5.0;
@@ -5980,7 +5980,7 @@ fn plugin_saves_the_drawing_under_a_new_name() {
 fn op_invoke_describe_answers_the_kind_catalog_and_refuses_an_unknown_kind() {
     use ocs_plugin_api::ipc::protocol::{PluginRequest, PluginResponse};
     use ocs_plugin_api::ops::{OpApply, OpItem, OpItemOutcome, OpRequest, OP_DESCRIBE};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let request = |items: Vec<OpItem>| OpRequest {
@@ -6073,7 +6073,7 @@ fn op_invoke_entity_reads_serve_real_civil_data_under_their_caps() {
     use ocs_plugin_api::ops::{
         OpApply, OpFieldError, OpItem, OpItemOutcome, OpRequest, OP_GET, OP_PAGE, OP_RESOLVE,
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
@@ -6158,7 +6158,7 @@ fn op_invoke_entity_reads_serve_real_civil_data_under_their_caps() {
              \"range\":{{\"limit\":200}},\"where\":{{\"field\":\"{field}\",\"eq\":{value}}}}}"
         )
     };
-    let answer = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let answer = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         let mut host = HostSession::new(app, tab);
         let request = OpRequest {
             request_id: 23,
@@ -6183,7 +6183,7 @@ fn op_invoke_entity_reads_serve_real_civil_data_under_their_caps() {
             other => panic!("an OpInvoke is answered with OpResult, got {other:?}"),
         }
     };
-    let applied = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let applied = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         let response = answer(app, op_id, args);
         let OpItemOutcome::Applied { summary_json } = &response.results[0].outcome else {
             panic!(
@@ -6193,7 +6193,7 @@ fn op_invoke_entity_reads_serve_real_civil_data_under_their_caps() {
         };
         serde_json::from_str::<serde_json::Value>(summary_json).expect("summary JSON")
     };
-    let rejected = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let rejected = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         let response = answer(app, op_id, args);
         match &response.results[0].outcome {
             OpItemOutcome::Rejected {
@@ -6280,7 +6280,7 @@ fn op_invoke_entity_reads_serve_real_civil_data_under_their_caps() {
 
     // page: two rows at a time through the six elements, in natural order,
     // the cursor bound to the revision.
-    let page = |app: &mut OpenCADStudio, args: &str| applied(app, OP_PAGE, args);
+    let page = |app: &mut ThryvoCADStudio, args: &str| applied(app, OP_PAGE, args);
     let first = page(&mut app, &page_args("/civil/elements", r#"{"limit":2}"#));
     assert_eq!(first["rows"].as_array().unwrap().len(), 2);
     assert_eq!(first["rows"][0], elements[0]);
@@ -6379,7 +6379,7 @@ fn op_invoke_aggregate_and_dependents_serve_real_civil_data_under_their_caps() {
     use ocs_plugin_api::ops::{
         OpApply, OpItem, OpItemOutcome, OpRequest, OP_AGGREGATE, OP_DEPENDENTS,
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
@@ -6420,7 +6420,7 @@ fn op_invoke_aggregate_and_dependents_serve_real_civil_data_under_their_caps() {
     };
     let handle = format!("{:X}", alignment.value());
     let revision = app.tabs[tab].edit_revision;
-    let answer = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let answer = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         let mut host = HostSession::new(app, tab);
         let request = OpRequest {
             request_id: 24,
@@ -6445,7 +6445,7 @@ fn op_invoke_aggregate_and_dependents_serve_real_civil_data_under_their_caps() {
             other => panic!("an OpInvoke is answered with OpResult, got {other:?}"),
         }
     };
-    let applied = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let applied = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         let response = answer(app, op_id, args);
         let OpItemOutcome::Applied { summary_json } = &response.results[0].outcome else {
             panic!(
@@ -6455,7 +6455,7 @@ fn op_invoke_aggregate_and_dependents_serve_real_civil_data_under_their_caps() {
         };
         serde_json::from_str::<serde_json::Value>(summary_json).expect("summary JSON")
     };
-    let rejected = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let rejected = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         let response = answer(app, op_id, args);
         match &response.results[0].outcome {
             OpItemOutcome::Rejected { code, message, .. } => (code.clone(), message.clone()),
@@ -6582,7 +6582,7 @@ fn op_invoke_entity_list_serves_real_civil_data_under_its_caps() {
     use document::types::Vector2;
     use ocs_plugin_api::ipc::protocol::{PluginRequest, PluginResponse};
     use ocs_plugin_api::ops::{OpApply, OpFieldError, OpItem, OpItemOutcome, OpRequest, OP_LIST};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
@@ -6685,7 +6685,7 @@ fn op_invoke_entity_list_serves_real_civil_data_under_its_caps() {
         summary["grant_id"].as_str().expect("a grant id").to_owned()
     };
     let granted = |args: &str| format!(r#"{{"grant_id":"{grant_id}",{}"#, &args[1..]);
-    let answer = |app: &mut OpenCADStudio, args: &str| {
+    let answer = |app: &mut ThryvoCADStudio, args: &str| {
         let mut host = HostSession::new(app, tab);
         let request = OpRequest {
             request_id: 25,
@@ -6710,14 +6710,14 @@ fn op_invoke_entity_list_serves_real_civil_data_under_its_caps() {
             other => panic!("an OpInvoke is answered with OpResult, got {other:?}"),
         }
     };
-    let applied = |app: &mut OpenCADStudio, args: &str| {
+    let applied = |app: &mut ThryvoCADStudio, args: &str| {
         let response = answer(app, args);
         let OpItemOutcome::Applied { summary_json } = &response.results[0].outcome else {
             panic!("the list {args} is applied, got {:?}", response.results[0].outcome);
         };
         serde_json::from_str::<serde_json::Value>(summary_json).expect("summary JSON")
     };
-    let rejected = |app: &mut OpenCADStudio, args: &str| -> (String, String, Vec<OpFieldError>) {
+    let rejected = |app: &mut ThryvoCADStudio, args: &str| -> (String, String, Vec<OpFieldError>) {
         let response = answer(app, args);
         match &response.results[0].outcome {
             OpItemOutcome::Rejected {
@@ -6864,7 +6864,7 @@ fn op_invoke_read_grants_bound_the_object_data_reads_of_one_caller() {
     use ocs_plugin_api::ops::{
         OpApply, OpItem, OpItemOutcome, OpRequest, OP_LIST, OP_PAGE, OP_READ_GRANT,
     };
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
@@ -6887,7 +6887,7 @@ fn op_invoke_read_grants_bound_the_object_data_reads_of_one_caller() {
     let handle = format!("{:X}", alignment.value());
     // One dispatch per call: every call is its own session, so whatever
     // the ledger keeps across these calls is what a reconnect keeps.
-    let answer = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let answer = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         let mut host = HostSession::new(app, tab);
         let request = OpRequest {
             request_id: 26,
@@ -6912,10 +6912,10 @@ fn op_invoke_read_grants_bound_the_object_data_reads_of_one_caller() {
             other => panic!("an OpInvoke is answered with OpResult, got {other:?}"),
         }
     };
-    let outcome_of = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let outcome_of = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         answer(app, op_id, args).results[0].outcome.clone()
     };
-    let summary_of = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let summary_of = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         match &outcome_of(app, op_id, args) {
             OpItemOutcome::Applied { summary_json } => {
                 serde_json::from_str::<serde_json::Value>(summary_json).expect("summary JSON")
@@ -6923,7 +6923,7 @@ fn op_invoke_read_grants_bound_the_object_data_reads_of_one_caller() {
             other => panic!("{op_id} {args} is applied, got {other:?}"),
         }
     };
-    let rejection_of = |app: &mut OpenCADStudio, op_id: &str, args: &str| {
+    let rejection_of = |app: &mut ThryvoCADStudio, op_id: &str, args: &str| {
         match &outcome_of(app, op_id, args) {
             OpItemOutcome::Rejected {
                 code,
@@ -7054,7 +7054,7 @@ fn op_invoke_dependents_token_binds_its_result_over_real_civil_data() {
     use document::types::Vector2;
     use ocs_plugin_api::ipc::protocol::{PluginRequest, PluginResponse};
     use ocs_plugin_api::ops::{OpApply, OpItem, OpItemOutcome, OpRequest, OP_DEPENDENTS};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
@@ -7088,7 +7088,7 @@ fn op_invoke_dependents_token_binds_its_result_over_real_civil_data() {
         .expect("the test profile is created");
         (alignment, profile)
     };
-    let answer = |app: &mut OpenCADStudio, args: &str| {
+    let answer = |app: &mut ThryvoCADStudio, args: &str| {
         let mut host = HostSession::new(app, tab);
         let request = OpRequest {
             request_id: 27,
@@ -7143,14 +7143,14 @@ fn op_invoke_dependents_token_binds_its_result_over_real_civil_data() {
         let summary: serde_json::Value = serde_json::from_str(summary_json).unwrap();
         summary["grant_id"].as_str().expect("a grant id").to_owned()
     };
-    let summary_of = |app: &mut OpenCADStudio, args: &str| {
+    let summary_of = |app: &mut ThryvoCADStudio, args: &str| {
         let response = answer(app, args);
         let OpItemOutcome::Applied { summary_json } = &response.results[0].outcome else {
             panic!("the dependents {args} is applied, got {:?}", response.results[0].outcome);
         };
         serde_json::from_str::<serde_json::Value>(summary_json).expect("summary JSON")
     };
-    let rejection_of = |app: &mut OpenCADStudio, args: &str| {
+    let rejection_of = |app: &mut ThryvoCADStudio, args: &str| {
         let response = answer(app, args);
         match &response.results[0].outcome {
             OpItemOutcome::Rejected { code, message, .. } => (code.clone(), message.clone()),
@@ -7242,7 +7242,7 @@ fn op_invoke_page_pages_an_alignment_whole_in_bounded_pages() {
         OpApply, OpItem, OpItemOutcome, OpRequest, MAX_OP_JSON_BYTES, OP_PAGE,
     };
     use serde_json::Value;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
@@ -7255,7 +7255,7 @@ fn op_invoke_page_pages_an_alignment_whole_in_bounded_pages() {
         c3d::add_alignment(doc, "AL-BIG", &points, None)
             .expect("the 255-element alignment is created")
     };
-    let answer = |app: &mut OpenCADStudio, handle: u64, collection: &str, cursor: &str| {
+    let answer = |app: &mut ThryvoCADStudio, handle: u64, collection: &str, cursor: &str| {
         // The page is a budget read: the caller's grant rides every item,
         // acquired on the same tab before the page runs (each call is its
         // own session — the grant persists across them).
@@ -7326,7 +7326,7 @@ fn op_invoke_page_pages_an_alignment_whole_in_bounded_pages() {
     // Pages a collection whole: at most 200 rows per page, each answer
     // under the byte cap, every row exactly once, in natural order. The
     // order reads at `field` (`None`: the row is the value itself).
-    let page_whole = |app: &mut OpenCADStudio,
+    let page_whole = |app: &mut ThryvoCADStudio,
                           handle: u64,
                           collection: &str,
                           total: usize,
@@ -7391,7 +7391,7 @@ fn op_invoke_page_pages_an_alignment_whole_in_bounded_pages() {
 fn op_invoke_serves_the_catalog_and_refuses_an_unknown_op() {
     use ocs_plugin_api::ipc::protocol::{PluginRequest, PluginResponse};
     use ocs_plugin_api::ops::{OpApply, OpItem, OpItemOutcome, OpRequest, OP_CATALOG};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let request = |op_id: &str| OpRequest {
@@ -7458,7 +7458,7 @@ fn op_invoke_entity_create_makes_a_point_and_a_group_in_one_undo_step() {
             r#","entity.write.point_group@1","entity.write.tin_surface@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -7628,7 +7628,7 @@ fn op_invoke_entity_create_refuses_a_caller_without_the_capability() {
     let _limited = crate::plugin::writes::install_test_declarations(
         "test.limited.plugin",
         r#"{"capabilities":["entity.write.tin_surface@1"]}"#,
-    );    let mut app = OpenCADStudio::new_for_test();
+    );    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -7707,7 +7707,7 @@ fn op_invoke_entity_create_refuses_bad_field_keys_and_an_all_refused_request() {
         "test.civil.plugin",
         r#"{"capabilities":["entity.write.cogo_point@1","entity.write.tin_surface@1"]}"#,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -7891,7 +7891,7 @@ fn op_invoke_entity_create_text_fields_survive_multi_byte_text() {
             r#","entity.write.point_group@1","entity.write.tin_surface@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let answer = |host: &mut HostSession<'_>, request: &OpRequest| {
@@ -8075,7 +8075,7 @@ fn op_invoke_entity_create_refuses_a_mixed_request_and_rolls_a_failed_apply_back
             r#","entity.write.point_group@1","entity.write.tin_surface@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -8217,7 +8217,7 @@ fn op_invoke_entity_create_refuses_a_mixed_request_and_rolls_a_failed_apply_back
 /// unchanged and the redo stack untouched.
 #[test]
 fn op_invoke_entity_create_rollback_leaves_a_foreign_step_alone() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     // The user's own last step: a line, one finished undo entry.
     app.push_undo_snapshot(0, "User line");
@@ -8266,7 +8266,7 @@ fn op_invoke_entity_create_step_redo_brings_the_objects_back() {
             r#","entity.write.tin_surface@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -8355,7 +8355,7 @@ fn op_invoke_entity_update_changes_a_point_and_a_group_in_one_undo_step() {
             r#","entity.write.point_group@1","entity.write.tin_surface@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -8624,7 +8624,7 @@ fn op_invoke_entity_update_refuses_every_rule_before_anything_applies() {
         "test.limited.plugin",
         r#"{"capabilities":["entity.write.tin_surface@1"]}"#,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -9045,7 +9045,7 @@ fn op_invoke_entity_update_and_delete_cross_item_claims_are_refused_per_item() {
             r#","entity.write.point_group@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -9251,7 +9251,7 @@ fn op_invoke_entity_delete_serves_a_point_with_its_group_check_and_cascade() {
             r#","entity.write.point_group@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -9520,7 +9520,7 @@ fn op_invoke_entity_update_and_delete_text_fields_survive_multi_byte_text() {
             r#","entity.write.point_group@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let answer_with =
@@ -9818,7 +9818,7 @@ fn op_invoke_entity_update_step_undo_and_redo_restore_every_field() {
             r#","entity.write.point_group@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let answer = |host: &mut HostSession<'_>, op_id: &'static str, items: Vec<OpItem>| {
@@ -10022,7 +10022,7 @@ fn op_invoke_entity_delete_cascade_step_undo_and_redo_restore_the_group() {
             r#","entity.write.point_group@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let answer = |host: &mut HostSession<'_>, op_id: &'static str, items: Vec<OpItem>| {
@@ -10197,7 +10197,7 @@ fn op_invoke_entity_update_refuses_a_renumber_that_would_empty_a_group() {
             r#","entity.write.point_group@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -10352,7 +10352,7 @@ fn op_invoke_entity_update_renumber_and_group_list_refused_or_applied_by_the_rul
             r#","entity.write.point_group@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -10562,7 +10562,7 @@ fn op_invoke_entity_update_and_delete_rollback_leaves_no_step_behind() {
             r#","entity.write.point_group@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let answer = |host: &mut HostSession<'_>, op_id: &'static str, items: Vec<OpItem>| {
@@ -10685,7 +10685,7 @@ fn op_invoke_entity_update_no_op_writes_open_no_undo_step() {
             r#","entity.write.point_group@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -10858,7 +10858,7 @@ fn op_invoke_teardown_closes_an_open_plugin_group() {
             r#","entity.write.point_group@1","entity.write.tin_surface@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -11047,7 +11047,7 @@ fn op_invoke_command_end_closes_a_left_open_plugin_group() {
             r#","entity.write.point_group@1","entity.write.tin_surface@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -11201,7 +11201,7 @@ fn op_invoke_grouped_pipelined_requests_land_exactly_one_undo_step() {
             r#","entity.write.point_group@1","entity.write.tin_surface@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -11430,7 +11430,7 @@ fn op_invoke_grouped_best_effort_bulk_lands_exactly_one_undo_step() {
             r#","entity.write.point_group@1","entity.write.tin_surface@1"]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let mut host = HostSession::new(&mut app, 0);
@@ -11636,7 +11636,7 @@ fn op_invoke_commands_read_answers_the_declared_commands() {
         "test.commands.plain",
         r#"{"capabilities":[]}"#,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let answer = |host: &mut HostSession<'_>, plugin_id: &str| {
@@ -11695,7 +11695,7 @@ fn op_invoke_plugin_commands_bridge_lists_declared_commands() {
         "test.commands.plugin",
         TEST_COMMAND_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let listed = app.automation_op(r#"{"op":"plugin_commands"}"#);
     assert_eq!(listed["ok"], true);
@@ -11728,7 +11728,7 @@ fn op_invoke_plugin_commands_bridge_skips_a_disabled_plugin() {
         "test.commands.plugin",
         TEST_COMMAND_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     app.plugin_ui
         .disabled_plugins
@@ -11764,7 +11764,7 @@ fn op_invoke_plugin_command_runs_a_declared_hostop_under_the_plugins_identity() 
         "test.commands.plugin",
         TEST_COMMAND_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let result = app.automation_op(concat!(
@@ -11810,7 +11810,7 @@ fn op_invoke_plugin_command_refuses_a_caller_without_the_capability() {
             r#""undo_label": "Plugin point" } ]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let result = app.automation_op(concat!(
         r#"{"op":"plugin_command","plugin_id":"test.commands.plugin","#,
@@ -11828,7 +11828,7 @@ fn op_invoke_plugin_command_refuses_invalid_arguments_per_field() {
         "test.commands.plugin",
         TEST_COMMAND_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let result = app.automation_op(concat!(
         r#"{"op":"plugin_command","plugin_id":"test.commands.plugin","#,
@@ -11850,7 +11850,7 @@ fn op_invoke_plugin_command_refuses_a_command_kind_with_the_route() {
         "test.commands.plugin",
         TEST_COMMAND_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let result = app.automation_op(concat!(
         r#"{"op":"plugin_command","plugin_id":"test.commands.plugin","#,
@@ -11881,7 +11881,7 @@ fn op_invoke_plugin_command_refuses_a_disabled_plugin() {
         "test.commands.plugin",
         TEST_COMMAND_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     app.plugin_ui
         .disabled_plugins
@@ -11915,7 +11915,7 @@ fn op_invoke_plugin_command_refuses_a_disabled_plugin() {
 /// declarations stand in for a live one.
 #[test]
 fn op_invoke_plugin_command_refuses_a_plugin_that_is_not_running() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let result = app.automation_op(concat!(
         r#"{"op":"plugin_command","plugin_id":"test.commands.gone","#,
@@ -12111,7 +12111,7 @@ fn op_invoke_plugin_commands_bridge_lists_multi_byte_text_exactly() {
         "test.unicode.plugin",
         TEST_MULTIBYTE_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let listed = app.automation_op(r#"{"op":"plugin_commands"}"#);
     assert_eq!(listed["ok"], true);
@@ -12134,7 +12134,7 @@ fn op_invoke_plugin_command_carries_multi_byte_text_through_the_run() {
         "test.unicode.plugin",
         TEST_MULTIBYTE_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let result = app.automation_op(concat!(
@@ -12193,7 +12193,7 @@ fn op_invoke_plugin_command_runs_under_the_named_plugins_identity_only() {
             r#""undo_label": "B step" } ]}"#,
         ),
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let undo_before = app.tabs[0].history.undo_stack.len();
     let result = app.automation_op(concat!(
@@ -12260,7 +12260,7 @@ fn op_invoke_commands_read_bounds_an_answer_that_would_exceed_the_response_cap()
         "test.commands.small",
         TEST_COMMAND_DECLARATIONS,
     );
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs[0].is_start = false;
     let mut host = HostSession::new(&mut app, 0);
     let read = |host: &mut HostSession<'_>, plugin_id: &str| {
@@ -12334,7 +12334,7 @@ fn a_pick_on_a_registered_alignment_answers_its_kind_and_element_slot() {
     use document::classes::civil as c3d;
     use document::types::Vector2;
     use ocs_plugin_api::ipc::protocol::InteractiveEvent;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
@@ -12349,7 +12349,7 @@ fn a_pick_on_a_registered_alignment_answers_its_kind_and_element_slot() {
         ];
         c3d::add_alignment(doc, "AL-PICK", &points, None).expect("the alignment is created")
     };
-    let answer = |app: &OpenCADStudio, pt: [f64; 3]| {
+    let answer = |app: &ThryvoCADStudio, pt: [f64; 3]| {
         pick_reference(
             &app.tabs[tab].scene.session.document,
             alignment,
@@ -12396,7 +12396,7 @@ fn a_pick_on_a_registered_surface_answers_the_triangle_slot() {
     use crate::app::plugin::picks::pick_reference;
     use document::classes::civil as c3d;
     use document::types::Vector3;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
@@ -12466,11 +12466,11 @@ fn plugin_stage_and_discard_never_touch_the_drawing() {
     use ocs_plugin_api::ipc::protocol::{PluginRequest, PluginResponse};
     use ocs_plugin_api::ops::{OpApply, OpItem, OpItemOutcome, OpRequest, OP_STAGE, OP_STAGE_DISCARD};
     use ocs_plugin_api::host::PreviewWire;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
-    let answer = |app: &mut OpenCADStudio, op_id: &str, items: Vec<OpItem>| {
+    let answer = |app: &mut ThryvoCADStudio, op_id: &str, items: Vec<OpItem>| {
         let request = OpRequest {
             request_id: 31,
             op_id: op_id.to_owned(),
@@ -12497,7 +12497,7 @@ fn plugin_stage_and_discard_never_touch_the_drawing() {
         item_id: next_item.replace(next_item.get() + 1),
         args_json: args_json.to_owned(),
     };
-    let state = |app: &OpenCADStudio| {
+    let state = |app: &ThryvoCADStudio| {
         (
             app.tabs[tab].edit_revision,
             app.tabs[tab].scene.session.document.entities().count(),
@@ -12655,7 +12655,7 @@ fn an_applied_stage_answer_repeats_no_internal_carrier() {
     use ocs_plugin_api::host::PreviewWire;
     use ocs_plugin_api::ipc::protocol::{PluginRequest, PluginResponse};
     use ocs_plugin_api::ops::{OpApply, OpItem, OpItemOutcome, OpRequest, OP_STAGE};
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;
@@ -12719,7 +12719,7 @@ fn an_applied_stage_answer_repeats_no_internal_carrier() {
 #[test]
 fn plugin_stage_teardown_on_the_deadline_and_at_plugin_death() {
     use ocs_plugin_api::host::PreviewWire;
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let tab = app.active_tab;
     app.tabs[tab].is_start = false;

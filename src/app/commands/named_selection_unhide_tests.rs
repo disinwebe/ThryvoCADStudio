@@ -1,20 +1,20 @@
 //! The Selection Sets palette's Unhide and Unisolate.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::scene::NamedSelectionVisibility as Visibility;
 use crate::ui::window::named_selections::NamedSelectionsMsg as Msg;
 use document::entities::Line;
 use document::types::Vector3;
 use document::{EntityType, Handle};
 
-fn new_app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn new_app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let _ = app.automation_op(r#"{"op":"new"}"#);
     app
 }
 
 /// `count` lines in the current space; line `n` runs from (0, 5n) to (10, 5n).
-fn add_lines(app: &mut OpenCADStudio, count: usize) -> Vec<Handle> {
+fn add_lines(app: &mut ThryvoCADStudio, count: usize) -> Vec<Handle> {
     let i = app.active_tab;
     (0..count)
         .map(|row| {
@@ -37,11 +37,11 @@ fn hex(handles: &[Handle]) -> String {
         .join(" ")
 }
 
-fn send(app: &mut OpenCADStudio, msg: Msg) {
+fn send(app: &mut ThryvoCADStudio, msg: Msg) {
     let _ = app.update(Message::NamedSelections(msg));
 }
 
-fn pick(app: &mut OpenCADStudio, name: &str) {
+fn pick(app: &mut ThryvoCADStudio, name: &str) {
     send(
         app,
         Msg::Pick {
@@ -51,18 +51,18 @@ fn pick(app: &mut OpenCADStudio, name: &str) {
     );
 }
 
-fn hidden(app: &OpenCADStudio, handle: Handle) -> bool {
+fn hidden(app: &ThryvoCADStudio, handle: Handle) -> bool {
     app.tabs[app.active_tab]
         .scene
         .entity_temporarily_hidden(handle)
 }
 
-fn state(app: &OpenCADStudio) -> Visibility {
+fn state(app: &ThryvoCADStudio) -> Visibility {
     app.palettes.named_selections.picked_visibility
 }
 
 /// Four lines; set A holds 0 and 1, set B holds 2 and 3; the palette is open.
-fn two_sets() -> (OpenCADStudio, Vec<Handle>) {
+fn two_sets() -> (ThryvoCADStudio, Vec<Handle>) {
     let mut app = new_app();
     let lines = add_lines(&mut app, 4);
     let _ = app.dispatch_command(&format!("NAMEDSEL SAVE A {}", hex(&lines[..2])));
@@ -211,7 +211,7 @@ fn chrome() -> crate::ui::dock::Chrome {
 }
 
 /// The palette messages a click on `label` sends.
-fn clicked(app: &OpenCADStudio, label: &str) -> Vec<Msg> {
+fn clicked(app: &ThryvoCADStudio, label: &str) -> Vec<Msg> {
     let _one = crate::headless_ui_lock();
     let view = crate::ui::window::named_selections::view(&app.palettes.named_selections, 280.0, chrome());
     let mut ui = iced_test::simulator(view);
@@ -225,7 +225,7 @@ fn clicked(app: &OpenCADStudio, label: &str) -> Vec<Msg> {
         .collect()
 }
 
-fn shows(app: &OpenCADStudio, label: &str) -> bool {
+fn shows(app: &ThryvoCADStudio, label: &str) -> bool {
     let _one = crate::headless_ui_lock();
     let view = crate::ui::window::named_selections::view(&app.palettes.named_selections, 280.0, chrome());
     let mut ui = iced_test::simulator(view);
@@ -288,7 +288,7 @@ fn undo_and_redo_after_unhide_keep_each_step() {
 
 /// Line 1 of set A on a new layer `name` with the flags `flags`.
 fn second_member_on_layer(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     lines: &[Handle],
     name: &str,
     flags: impl FnOnce(&mut document::tables::Layer),

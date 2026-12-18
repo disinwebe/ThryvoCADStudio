@@ -10,7 +10,7 @@ use crate::ui::messages::BlockWindowsMsg;
 
 /// A definition the manager is open on, left in the editor so a test can answer
 /// a cell the way the panel does.
-fn open(commands: &[&str], attributes: &[&str]) -> (OpenCADStudio, usize, Handle) {
+fn open(commands: &[&str], attributes: &[&str]) -> (ThryvoCADStudio, usize, Handle) {
     let (mut app, reference) = fixture();
     begin(&mut app, reference);
     let i = app.active_tab;
@@ -26,13 +26,13 @@ fn open(commands: &[&str], attributes: &[&str]) -> (OpenCADStudio, usize, Handle
 }
 
 /// Type into one row's cell and press Enter, as the panel's field does.
-fn answer(app: &mut OpenCADStudio, name: &str, cell: Cell, typed: &str) {
+fn answer(app: &mut ThryvoCADStudio, name: &str, cell: Cell, typed: &str) {
     let _ = app.update(Message::Parameters(ParametersMsg::ManagerEdit(name.to_owned(), cell)));
     let _ = app.update(Message::Parameters(ParametersMsg::ManagerInput(typed.to_owned())));
     let _ = app.update(Message::Parameters(ParametersMsg::ManagerCommit));
 }
 
-fn printed(app: &OpenCADStudio, tab: usize, definition: Handle, name: &str) -> manager::Row {
+fn printed(app: &ThryvoCADStudio, tab: usize, definition: Handle, name: &str) -> manager::Row {
     row(
         &manager::rows(&app.tabs[tab].scene.session.document, definition),
         name,
@@ -57,7 +57,7 @@ fn edited(commands: &[&str], attributes: &[&str]) -> Vec<manager::Row> {
 }
 
 /// The parameter a row belongs to, read back off the definition.
-fn endpoints(app: &OpenCADStudio, tab: usize, definition: Handle) -> (glam::DVec3, glam::DVec3) {
+fn endpoints(app: &ThryvoCADStudio, tab: usize, definition: Handle) -> (glam::DVec3, glam::DVec3) {
     let parameter =
         &crate::scene::block_actions::all_parameters(&app.tabs[tab].scene.session.document, definition)[0];
     (parameter.base, parameter.end)
@@ -731,7 +731,7 @@ fn a_manager_edit_runs_the_actions_attached_to_the_parameter() {
     .unwrap();
     app.apply_action_document(tab, staged);
     begin(&mut app, reference);
-    let copy = |app: &OpenCADStudio| {
+    let copy = |app: &ThryvoCADStudio| {
         let doc = &app.tabs[tab].scene.session.document;
         let document::EntityType::Insert(native) = doc.get_entity(reference).unwrap() else {
             panic!("the reference is no longer an insert");
@@ -1637,7 +1637,7 @@ fn the_two_fields_narrow_the_list_and_the_count_follows() {
         ],
         &["TAG1"],
     );
-    let count = |app: &OpenCADStudio| {
+    let count = |app: &ThryvoCADStudio| {
         let panel = &app.tabs[tab].parameters_panel;
         let rows = manager::rows(&app.tabs[tab].scene.session.document, definition);
         let shown = manager::displayed(
@@ -2053,7 +2053,7 @@ fn an_uneditable_graph_keeps_the_lookup_it_holds_listed() {
 #[test]
 fn an_uneditable_graph_keeps_the_component_rows_it_holds_listed() {
     let (mut app, tab, definition) = open(&["BPARAMETER POLAR 0,0 10,0 5,2"], &[]);
-    let table = |app: &OpenCADStudio| {
+    let table = |app: &ThryvoCADStudio| {
         manager::rows(&app.tabs[tab].scene.session.document, definition)
             .into_iter()
             .map(|row| (row.name, row.type_name, row.value))

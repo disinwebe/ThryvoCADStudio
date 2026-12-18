@@ -2,10 +2,10 @@
 //! settings) and REVCLOUDAPPROXARCLEN (kept in the drawing), with the
 //! reference's prompts and checks.
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::entities::revcloud;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// `REVCLOUD… [value]`: report, check and store one of the revision
     /// cloud variables; a rejected value is reported and asked for again.
     /// `false` when `name` is not one of them.

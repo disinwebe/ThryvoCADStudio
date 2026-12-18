@@ -26,8 +26,8 @@ use std::time::Instant;
 use document::entities::{Insert, Line};
 use document::types::Vector3;
 use document::EntityType;
-use OpenCADStudio::scene::pick::interaction_index::{InteractionCandidates, InteractionIndex};
-use OpenCADStudio::scene::Scene;
+use ThryvoCADStudio::scene::pick::interaction_index::{InteractionCandidates, InteractionIndex};
+use ThryvoCADStudio::scene::Scene;
 
 const PLAIN_COLS: usize = 400;
 const PLAIN_ROWS: usize = 120;

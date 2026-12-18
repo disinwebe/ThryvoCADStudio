@@ -1,12 +1,12 @@
 use super::*;
 
-use crate::app::OpenCADStudio;
+use crate::app::ThryvoCADStudio;
 use crate::io::MTextTargetLoss::{BoxHeight, Columns};
 use document::{DxfVersion, EntityType};
 
 /// A tab holding one MTEXT with columns and a defined box height.
-fn app() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn app() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.tabs
         .push(crate::app::tab_document::DocumentTab::new_drawing(1));
     app.active_tab = 1;
@@ -23,7 +23,7 @@ fn app() -> OpenCADStudio {
     app
 }
 
-fn save(app: &mut OpenCADStudio, name: &str, version: DxfVersion) {
+fn save(app: &mut ThryvoCADStudio, name: &str, version: DxfVersion) {
     let dir = std::env::temp_dir().join(format!("ocs_mtext_loss_{}", std::process::id()));
     let _ = app.queue_native_save(
         1,

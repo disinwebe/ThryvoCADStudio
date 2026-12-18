@@ -18,7 +18,7 @@ dist
 
 # Flatpak
 flatpak/cargo-sources.json
-flatpak/io.github.HakanSeven12.OpenCadStudio.local.yml
+flatpak/com.thryvo.ThryvoCADStudio.local.yml
 .flatpak-builder/
 build-dir/
 
@@ -53,3 +53,5 @@ docs/plugin-template-v2/Cargo.lock
 /benches/local_measurements/*
 !/benches/local_measurements/README.md
 android/runtime_libs
+
+/dist/

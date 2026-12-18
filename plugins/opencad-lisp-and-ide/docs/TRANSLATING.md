@@ -19,7 +19,7 @@ locales/<tag>/opencad_lisp.ftl   Additional languages (BCP 47 tags such as de-DE
 You can drop a translated `.ftl` file directly into your installed plugin's `locales/<tag>/` folder:
 
 ```text
-%APPDATA%\OpenCADStudio\plugins\opencad.lisp_and_ide\locales\<tag>\opencad_lisp.ftl
+%APPDATA%\ThryvoCADStudio\plugins\opencad.lisp_and_ide\locales\<tag>\opencad_lisp.ftl
 ```
 
 (Or set `OCS_LOCALE_DIR` to a custom directory containing `<tag>/opencad_lisp.ftl`.) External `.ftl` files override embedded catalogs and appear automatically in OCIDE's **Interface Language** dropdown.

@@ -1,4 +1,4 @@
-use super::{Message, ModalKind, OpenCADStudio};
+use super::{Message, ModalKind, ThryvoCADStudio};
 use document::entities::{Insert, Line};
 use document::types::Vector3;
 use document::{EntityType, Handle};
@@ -11,8 +11,8 @@ use crate::ui::messages::BlockEditMsg;
 use crate::ui::messages::TabMsg;
 use crate::ui::messages::BlockStatePickMsg;
 
-fn fixture() -> (OpenCADStudio, usize, Handle) {
-    let mut app = OpenCADStudio::new_for_test();
+fn fixture() -> (ThryvoCADStudio, usize, Handle) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     app.tabs[i].scene.define_block_raw(
@@ -183,7 +183,7 @@ fn block_test_initial_extents_include_dynamic_action_grips() {
 #[test]
 fn block_test_keytips_follow_context_and_offer_close() {
     let (mut app, source, _) = fixture();
-    let tab_tip = |app: &OpenCADStudio, target: &str| {
+    let tab_tip = |app: &ThryvoCADStudio, target: &str| {
         app.ribbon.keytips_json(false)["tips"]
             .as_array()
             .unwrap()
@@ -304,7 +304,7 @@ fn block_test_parent_close_cancel_keeps_test_and_discard_removes_it() {
 
 #[test]
 fn block_test_no_editor_is_refused() {
-    let mut app = OpenCADStudio::new_for_test();
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let count = app.tabs.len();
     let _ = app.open_block_test(app.active_tab);
@@ -383,7 +383,7 @@ fn block_test_unsaved_visibility_states_work_without_changing_the_editor() {
 /// A door, a window frame and a cat in `SAMPLE`, edited in a block test, with
 /// a `WindowHidden` state controlling only the frame. Returns the test tab,
 /// its model-space reference and the hidden state's index.
-fn visibility_reference() -> (OpenCADStudio, usize, Handle, usize) {
+fn visibility_reference() -> (ThryvoCADStudio, usize, Handle, usize) {
     let (mut app, source, _) = fixture();
     let doc = &mut app.tabs[source].scene.session.document;
     let owner = doc.block_records.get("SAMPLE").unwrap().handle;
@@ -557,7 +557,7 @@ fn block_test_visibility_state_hides_only_the_controlled_member() {
                 selected, options, ..
             },
         ..
-    }) = OpenCADStudio::visibility_property(doc, reference)
+    }) = ThryvoCADStudio::visibility_property(doc, reference)
     else {
         panic!("a visibility row for the reference")
     };
@@ -964,7 +964,7 @@ fn block_test_close_others_discards_the_test_without_prompting() {
 }
 
 /// A Test Block whose properties panel carries a live Lookup choice row.
-fn lookup_choice_tab() -> (OpenCADStudio, usize) {
+fn lookup_choice_tab() -> (ThryvoCADStudio, usize) {
     use crate::scene::{block_actions, block_distance_parameter as distance, block_lookup};
 
     let (mut app, source, _) = fixture();
@@ -1026,7 +1026,7 @@ fn lookup_choice_tab() -> (OpenCADStudio, usize) {
 }
 
 fn lookup_choice_key(
-    app: &OpenCADStudio,
+    app: &ThryvoCADStudio,
     tab: usize,
 ) -> crate::scene::model::object::BlockParameterKey {
     use crate::scene::model::object::PropValue;
@@ -1043,7 +1043,7 @@ fn lookup_choice_key(
 }
 
 fn open_lookup_list(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     tab: usize,
 ) -> crate::scene::model::object::BlockParameterKey {
     let key = lookup_choice_key(app, tab);

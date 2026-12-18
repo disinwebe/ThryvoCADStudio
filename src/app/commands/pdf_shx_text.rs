@@ -9,7 +9,7 @@ use crate::ui::window::pdf_shx_dialog::{ShxDialogMsg, ShxSettingsState};
 
 const INTRO: &str = "Select geometry to convert to text...";
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     fn drawing_path(&self, i: usize) -> Option<String> {
         self.tabs[i]
             .current_path
@@ -351,7 +351,7 @@ impl OpenCADStudio {
 }
 
 /// PDFSHXTEXT and the steps its settings and selection prompts send back.
-fn start_pdf_shx_text_step(app: &mut OpenCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
+fn start_pdf_shx_text_step(app: &mut ThryvoCADStudio, command_text: &str, i: usize) -> Option<Task<Message>> {
     app.dispatch_pdf_shx_text(command_text, i)
         .then(|| app.finish_dispatch(command_text))
 }

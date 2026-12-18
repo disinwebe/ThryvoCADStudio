@@ -1,4 +1,4 @@
-//! OpenCADStudio on Solidcore: B-rep records read from and written to ACIS, and what the app
+//! ThryvoCADStudio on Solidcore: B-rep records read from and written to ACIS, and what the app
 //! asks of Solidcore beside its modelling calls.
 
 pub mod acis;

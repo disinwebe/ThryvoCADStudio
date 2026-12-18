@@ -2,13 +2,13 @@
 //! units: a length in LUNITS and LUPREC, a scale or other real with every
 //! place of LUPREC. The lengths read a typed value with units.
 
-use crate::app::{Message, OpenCADStudio};
+use crate::app::{Message, ThryvoCADStudio};
 use crate::ui::command_line::EntryKind;
 
 /// A new drawing in architectural units to 1/16" (LUNITS 4, LUPREC 4), with
 /// this thread's unit context read from it.
-fn architectural() -> (OpenCADStudio, usize) {
-    let mut app = OpenCADStudio::new_for_test();
+fn architectural() -> (ThryvoCADStudio, usize) {
+    let mut app = ThryvoCADStudio::new_for_test();
     app.automation_op(r#"{"op":"new"}"#);
     let i = app.active_tab;
     let header = &mut app.tabs[i].scene.session.document.header;
@@ -21,7 +21,7 @@ fn architectural() -> (OpenCADStudio, usize) {
 
 /// The command line output written by the command `text`, without the
 /// marks that a translated prompt puts around each value.
-fn output_of(app: &mut OpenCADStudio, text: &str) -> String {
+fn output_of(app: &mut ThryvoCADStudio, text: &str) -> String {
     let from = app.command_line.history.len();
     let _ = app.dispatch_command(text);
     app.command_line.history[from..]
@@ -34,7 +34,7 @@ fn output_of(app: &mut OpenCADStudio, text: &str) -> String {
 }
 
 /// A value the drawing keeps as text, read as a number.
-fn drawing_number(app: &OpenCADStudio, i: usize, name: &str) -> Option<f64> {
+fn drawing_number(app: &ThryvoCADStudio, i: usize, name: &str) -> Option<f64> {
     crate::io::drawing_variable(&app.tabs[i].scene.session.document, name)
         .and_then(|value| value.trim().parse().ok())
 }

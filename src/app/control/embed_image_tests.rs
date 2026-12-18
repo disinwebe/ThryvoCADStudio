@@ -2,15 +2,15 @@
 use super::*;
 use document::EntityType;
 
-fn fresh_drawing() -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn fresh_drawing() -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let response = app.automation_op(r#"{"op":"new"}"#);
     assert_eq!(response["ok"], true, "{response}");
     app
 }
 
 /// The settled response of request `id`.
-fn settled(app: &OpenCADStudio, id: &str) -> Value {
+fn settled(app: &ThryvoCADStudio, id: &str) -> Value {
     app.control
         .completed
         .iter()
@@ -30,7 +30,7 @@ fn picture(stem: &str) -> String {
     path.display().to_string()
 }
 
-fn frames(app: &OpenCADStudio, i: usize) -> usize {
+fn frames(app: &ThryvoCADStudio, i: usize) -> usize {
     app.tabs[i]
         .scene
         .session.document
@@ -40,7 +40,7 @@ fn frames(app: &OpenCADStudio, i: usize) -> usize {
 }
 
 /// The request for `path`, 8 units wide at the origin.
-fn embed(app: &mut OpenCADStudio, id: &str, path: &str) -> Task<Message> {
+fn embed(app: &mut ThryvoCADStudio, id: &str, path: &str) -> Task<Message> {
     let document_id = app.tabs[app.active_tab].id;
     let (response, task) = app.control_request(json!({
         "protocol":1,"op":"embed_image","request_id":id,

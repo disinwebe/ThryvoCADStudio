@@ -99,11 +99,11 @@ jobs:
         uses: michidk/run-komac@b5627eaf2c8b839aa3be7580be1e2e5b72c13f91 # v2
         with:
           args: >-
-            update HakanSeven.OpenCADStudio
+            update Thryvo.ThryvoCADStudio
             --version ${{ steps.version.outputs.msi }}
             --urls
-            https://github.com/${{ github.repository }}/releases/download/${{ steps.version.outputs.tag }}/OpenCADStudio-${{ steps.version.outputs.tag }}-windows-x86_64-installer.msi
-            https://github.com/${{ github.repository }}/releases/download/${{ steps.version.outputs.tag }}/OpenCADStudio-${{ steps.version.outputs.tag }}-windows-arm64-installer.msi
+            https://github.com/${{ github.repository }}/releases/download/${{ steps.version.outputs.tag }}/ThryvoCADStudio-${{ steps.version.outputs.tag }}-windows-x86_64-installer.msi
+            https://github.com/${{ github.repository }}/releases/download/${{ steps.version.outputs.tag }}/ThryvoCADStudio-${{ steps.version.outputs.tag }}-windows-arm64-installer.msi
             --submit
         env:
           GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}

@@ -9,18 +9,18 @@ pub fn run() -> iced::Result {
     crate::sys::ui_font::apply(crate::sys::ui_font::detect().as_ref());
     crate::sys::startup_times::mark("run: ui_font applied");
     #[cfg(not(target_os = "android"))]
-    let view = OpenCADStudio::view;
+    let view = ThryvoCADStudio::view;
     #[cfg(target_os = "android")]
     let view = view_below_status_bar;
-    let daemon = iced::daemon(OpenCADStudio::boot, OpenCADStudio::update_root, view);
+    let daemon = iced::daemon(ThryvoCADStudio::boot, ThryvoCADStudio::update_root, view);
     #[cfg(target_os = "windows")]
     let daemon = daemon.executor::<WindowsExecutor>();
     daemon.settings(iced::Settings {
         power_preference: iced::backend::PowerPreference::HighPerformance,
         ..iced::Settings::default()
     })
-    .subscription(OpenCADStudio::subscription)
-    .scale_factor(|state: &OpenCADStudio, _| {
+    .subscription(ThryvoCADStudio::subscription)
+    .scale_factor(|state: &ThryvoCADStudio, _| {
         let scale = f32::from(state.prefs.ui_scale_percent) / 100.0;
         // Icons fit their art to the physical pixels iced draws at: the
         // window's scale times this one. Noted where iced reads it, so the
@@ -30,7 +30,7 @@ pub fn run() -> iced::Result {
         crate::ui::title_bar::windows::set_ui_scale(scale);
         scale
     })
-    .title(|state: &OpenCADStudio, window_id: window::Id| {
+    .title(|state: &ThryvoCADStudio, window_id: window::Id| {
         // A tool dialog or pallet in a window of its own carries its name.
         if let Some(title) = state.os_window_title(window_id) {
             return title;
@@ -39,16 +39,16 @@ pub fn run() -> iced::Result {
             let dot = if tab.dirty { "● " } else { "" };
             let name = tab.tab_display_name();
             format!(
-                "{}Open CAD Studio {} - {}",
+                "{}ThryvoCAD Studio {} - {}",
                 dot,
                 env!("OCS_APP_VERSION"),
                 name
             )
         } else {
-            concat!("Open CAD Studio ", env!("OCS_APP_VERSION")).to_string()
+            concat!("ThryvoCAD Studio ", env!("OCS_APP_VERSION")).to_string()
         }
     })
-    .theme(|state: &OpenCADStudio, _| {
+    .theme(|state: &ThryvoCADStudio, _| {
         crate::ui::style::readable::set_exact_icon_accents(state.theme.ui_theme.exact_icon_colors);
         crate::ui::style::panel_look::follow_theme(&state.theme.active_theme);
         state.theme.active_theme.clone()
@@ -116,7 +116,7 @@ impl iced::Executor for WindowsExecutor {
 
 /// The window spans the status bar; the view starts below it.
 #[cfg(target_os = "android")]
-fn view_below_status_bar(state: &OpenCADStudio, window: window::Id) -> iced::Element<'_, Message> {
+fn view_below_status_bar(state: &ThryvoCADStudio, window: window::Id) -> iced::Element<'_, Message> {
     iced::widget::column![
         iced::widget::Space::new().height(iced::android::top_inset()),
         state.view(window),
@@ -130,7 +130,7 @@ fn view_below_status_bar(state: &OpenCADStudio, window: window::Id) -> iced::Ele
 pub(crate) static RESTART_AFTER_EXIT: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
 
-impl Drop for OpenCADStudio {
+impl Drop for ThryvoCADStudio {
     fn drop(&mut self) {
         #[cfg(target_arch = "wasm32")]
         crate::io::host_bridge::report_unsaved_changes(false);
@@ -168,15 +168,15 @@ pub fn run_web() -> iced::Result {
         });
     }
     iced::application(
-        OpenCADStudio::boot_web,
-        OpenCADStudio::update_root,
-        OpenCADStudio::view_main,
+        ThryvoCADStudio::boot_web,
+        ThryvoCADStudio::update_root,
+        ThryvoCADStudio::view_main,
     )
-    .subscription(OpenCADStudio::subscription)
-    .title(|_state: &OpenCADStudio| {
-        concat!("Open CAD Studio ", env!("OCS_APP_VERSION")).to_string()
+    .subscription(ThryvoCADStudio::subscription)
+    .title(|_state: &ThryvoCADStudio| {
+        concat!("ThryvoCAD Studio ", env!("OCS_APP_VERSION")).to_string()
     })
-    .theme(|state: &OpenCADStudio| {
+    .theme(|state: &ThryvoCADStudio| {
         crate::ui::style::readable::set_exact_icon_accents(state.theme.ui_theme.exact_icon_colors);
         crate::ui::style::panel_look::follow_theme(&state.theme.active_theme);
         state.theme.active_theme.clone()

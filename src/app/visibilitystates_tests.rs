@@ -7,8 +7,8 @@ use document::Handle;
 use crate::ui::command_line::CommandLineMsg;
 use crate::ui::messages::HistoryMsg;
 
-fn opened(name: &str) -> OpenCADStudio {
-    let mut app = OpenCADStudio::new_for_test();
+fn opened(name: &str) -> ThryvoCADStudio {
+    let mut app = ThryvoCADStudio::new_for_test();
     let path = format!(
         "{}/tests/fixtures/bricscad/{name}",
         env!("CARGO_MANIFEST_DIR")
@@ -17,7 +17,7 @@ fn opened(name: &str) -> OpenCADStudio {
     app
 }
 
-fn feed(app: &mut OpenCADStudio, text: &str) {
+fn feed(app: &mut ThryvoCADStudio, text: &str) {
     let _ = app.update(Message::CommandInput(text.to_string()));
     let _ = app.update(Message::CommandLine(CommandLineMsg::Submit));
 }
@@ -25,7 +25,7 @@ fn feed(app: &mut OpenCADStudio, text: &str) {
 /// One run of the command: the lines by number are selected first, as an
 /// operator picks them before or when the command asks.
 fn visibility_states(
-    app: &mut OpenCADStudio,
+    app: &mut ThryvoCADStudio,
     parameter: &str,
     state: &str,
     action: &str,
@@ -182,11 +182,11 @@ mod palette {
     use crate::scene::bricscad_parameters::author_tests::LINES;
     use crate::ui::window::bricscad_visibility::VisMsg;
 
-    fn send(app: &mut OpenCADStudio, message: VisMsg) {
+    fn send(app: &mut ThryvoCADStudio, message: VisMsg) {
         let _ = app.update(Message::BricscadVisibility(message));
     }
 
-    fn states(app: &OpenCADStudio) -> Vec<(String, Vec<String>, usize)> {
+    fn states(app: &ThryvoCADStudio) -> Vec<(String, Vec<String>, usize)> {
         let i = app.active_tab;
         let model = app
             .bricscad_visibility_model(&app.tabs[i])
@@ -200,7 +200,7 @@ mod palette {
             .collect()
     }
 
-    fn shown_in(app: &OpenCADStudio, parameter: &str, state: &str) -> Vec<u64> {
+    fn shown_in(app: &ThryvoCADStudio, parameter: &str, state: &str) -> Vec<u64> {
         let i = app.active_tab;
         let model = app.bricscad_visibility_model(&app.tabs[i]).unwrap();
         let p = model

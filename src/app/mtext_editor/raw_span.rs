@@ -115,7 +115,7 @@ pub(super) fn number(value: f64) -> String {
     crate::entities::common::without_negative_zero(text.to_string())
 }
 
-impl crate::app::OpenCADStudio {
+impl crate::app::ThryvoCADStudio {
     /// Height, oblique angle, width factor or tracking of the selection.
     pub(in crate::app) fn raw_span_number(&mut self, field: &str, value: f64) {
         let range = match self.mtext_editor.as_ref() {
@@ -352,28 +352,28 @@ impl crate::app::OpenCADStudio {
 #[cfg(test)]
 mod tests {
     use crate::app::mtext_editor::{Cell, ParaAlign, ParaNumber};
-    use crate::app::OpenCADStudio;
+    use crate::app::ThryvoCADStudio;
     use document::entities::mtext_format::{MTextColor, MTextParagraphAlignment, SpanProperties};
     use glam::DVec3;
 
-    fn app(raw: &str) -> OpenCADStudio {
-        let mut app = OpenCADStudio::new_for_test();
+    fn app(raw: &str) -> ThryvoCADStudio {
+        let mut app = ThryvoCADStudio::new_for_test();
         app.tabs
             .push(crate::app::tab_document::DocumentTab::new_drawing(1));
         app.active_tab = 1;
         app.open_mtext_editor(DVec3::ZERO, None, raw, 2.5, None);
         app
     }
-    fn raw(app: &OpenCADStudio) -> String {
+    fn raw(app: &ThryvoCADStudio) -> String {
         app.mtext_editor.as_ref().unwrap().content.text()
     }
-    fn select(app: &mut OpenCADStudio, a: usize, b: usize) {
+    fn select(app: &mut ThryvoCADStudio, a: usize, b: usize) {
         let ed = app.mtext_editor.as_mut().unwrap();
         ed.sel = Some((a, b));
         ed.sel_anchor = a;
         ed.caret = b;
     }
-    fn props(app: &OpenCADStudio, n: usize) -> SpanProperties {
+    fn props(app: &ThryvoCADStudio, n: usize) -> SpanProperties {
         match &super::doc_to_cells(&app.mtext_editor.as_ref().unwrap().doc)[n] {
             Cell::Char(_, p) => p.clone(),
             _ => panic!("char"),

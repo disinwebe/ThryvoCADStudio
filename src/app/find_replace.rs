@@ -2,7 +2,7 @@
 //! Find, Replace and Replace All do with them. The window is
 //! `ui::window::find_replace`.
 
-use super::{FindMatchKey, FindPart, FindResult, Message, OpenCADStudio};
+use super::{FindMatchKey, FindPart, FindResult, Message, ThryvoCADStudio};
 use crate::scene::{FindZoom, Scene};
 use crate::ui::window::find_replace::{
     FindAnswer, FindKind, FindMsg, FindNotice, FindOptions, FindPrompt, FindScope, LockChoice,
@@ -14,7 +14,7 @@ use iced::Task;
 /// How many earlier texts each history keeps.
 const HISTORY: usize = 20;
 
-impl OpenCADStudio {
+impl ThryvoCADStudio {
     /// Open the window. The texts, history and options stay from the last
     /// time; where to look starts again from the whole drawing.
     pub(super) fn open_find_replace(&mut self) -> Task<Message> {

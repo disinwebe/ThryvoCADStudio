@@ -3,7 +3,7 @@ name = "ocs_ifc"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open CAD Studio's IFC plan adapter: loads an IFC model through open-bim-drawing and turns a storey cut into drawing lines with their IFC source XDATA. Headless: no windowing, GPU or solid modelling."
+description = "ThryvoCAD Studio's IFC plan adapter: loads an IFC model through open-bim-drawing and turns a storey cut into drawing lines with their IFC source XDATA. Headless: no windowing, GPU or solid modelling."
 publish = false
 
 [features]

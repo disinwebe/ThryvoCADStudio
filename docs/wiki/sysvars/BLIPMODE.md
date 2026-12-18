@@ -12,4 +12,4 @@ default: 0 (Off)
 | 1 | On |
 
 ## Notes
-- Stored with the drawing; it does not change anything in Open CAD Studio yet.
+- Stored with the drawing; it does not change anything in ThryvoCAD Studio yet.
