@@ -6269,6 +6269,20 @@ fn start_page_content<'a>(
         discussions: shown.discussions && UPSTREAM_COMMUNITY,
         ..shown
     };
+    // ThryvoCAD Studio: the launchpad layout (sidebar + recent drawings).
+    if !UPSTREAM_COMMUNITY {
+        return launchpad_page(
+            recents,
+            pinned,
+            thumbs,
+            recent_limit,
+            recent_limit_input,
+            recent_view,
+            avail_w,
+            templates,
+            shown.recent,
+        );
+    }
     let show_recent = shown.recent;
     // With Recent Documents in the middle, the left column is as narrow as
     // the Supporters column (#4919), so the headline steps down to fit it.
@@ -7089,6 +7103,292 @@ fn start_page_content<'a>(
         .into()
 }
 
+// ── ThryvoCAD launchpad Start page ────────────────────────────────────────
+//
+// A sidebar with the product mark and the start actions (New, Open, From
+// template; Options, Plugins, Send feedback), beside the recent drawings
+// shown as a grid of previews. Narrow windows stack the sidebar on top.
+const LAUNCHPAD_SIDEBAR_W: f32 = 236.0;
+const LAUNCHPAD_STACK_BELOW_W: f32 = 640.0;
+
+fn launchpad_card_style(theme: &Theme) -> container::Style {
+    container::Style {
+        background: Some(Background::Color(crate::ui::style::chrome::panel(theme))),
+        border: Border {
+            color: crate::ui::style::chrome::border(theme),
+            width: crate::ui::style::kit_metrics::line(),
+            radius: 10.0.into(),
+        },
+        ..Default::default()
+    }
+}
+
+fn launchpad_outline_style(theme: &Theme, status: button::Status) -> button::Style {
+    let hovered = matches!(status, button::Status::Hovered | button::Status::Pressed);
+    button::Style {
+        background: Some(Background::Color(if hovered {
+            crate::ui::style::chrome::hover(theme)
+        } else {
+            crate::ui::style::chrome::page(theme)
+        })),
+        text_color: crate::ui::style::chrome::text(theme),
+        border: Border {
+            color: if hovered {
+                crate::ui::style::chrome::hover_border(theme)
+            } else {
+                crate::ui::style::chrome::border(theme)
+            },
+            width: crate::ui::style::kit_metrics::line(),
+            radius: 6.0.into(),
+        },
+        ..Default::default()
+    }
+}
+
+fn launchpad_ghost_style(theme: &Theme, status: button::Status) -> button::Style {
+    button::Style {
+        background: matches!(status, button::Status::Hovered | button::Status::Pressed)
+            .then_some(Background::Color(crate::ui::style::chrome::hover(theme))),
+        text_color: crate::ui::style::readable::muted_text(theme),
+        border: Border {
+            radius: 6.0.into(),
+            ..Default::default()
+        },
+        ..Default::default()
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn launchpad_page<'a>(
+    recents: &'a [std::path::PathBuf],
+    pinned: usize,
+    thumbs: &'a std::collections::HashMap<std::path::PathBuf, Option<iced::widget::image::Handle>>,
+    recent_limit: usize,
+    recent_limit_input: &'a str,
+    recent_view: super::RecentView,
+    avail_w: f32,
+    templates: Option<&'a [std::path::PathBuf]>,
+    show_recent: bool,
+) -> Element<'a, Message> {
+    let stacked = avail_w < LAUNCHPAD_STACK_BELOW_W;
+    let action_text = crate::ui::style::start_metrics::ACTION_TEXT;
+
+    // A full-width sidebar action: icon, then label.
+    let action = |icon: &'static [u8], label: String, msg: Message| {
+        button(
+            row![
+                crate::ui::icons::themed(icon, 16.0),
+                text(label).size(action_text),
+            ]
+            .spacing(10)
+            .align_y(iced::Center),
+        )
+        .on_press(msg)
+        .width(Fill)
+        .padding([9, 12])
+        .style(launchpad_outline_style)
+    };
+    // A quiet text row for the secondary actions at the sidebar's foot.
+    let ghost = |icon: &'static [u8], label: String, msg: Message| {
+        button(
+            row![
+                crate::ui::icons::themed_secondary(icon, 14.0),
+                text(label).size(crate::ui::style::text::UI_LARGE),
+            ]
+            .spacing(10)
+            .align_y(iced::Center),
+        )
+        .on_press(msg)
+        .width(Fill)
+        .padding([6, 12])
+        .style(launchpad_ghost_style)
+    };
+
+    let brand = row![
+        crate::ui::icons::logo(false, 40.0, 40.0),
+        column![
+            text("ThryvoCAD Studio").size(17).style(start_primary_style),
+            text(format!("Version {}", env!("OCS_APP_VERSION")))
+                .size(crate::ui::style::text::UI_SMALL)
+                .style(start_muted_style),
+        ]
+        .spacing(2),
+    ]
+    .spacing(12)
+    .align_y(iced::Center);
+
+    // The one filled call to action.
+    let new_drawing = button(
+        container(text(crate::tr!("start", "new-drawing")).size(action_text)).center_x(Fill),
+    )
+    .on_press(Message::Tab(TabMsg::New))
+    .width(Fill)
+    .padding([10, 12])
+    .style(|theme: &Theme, status| {
+        let mut style = button::primary(theme, status);
+        style.border.radius = 6.0.into();
+        style
+    });
+
+    // From template: the template folder's files in a drop-down, then
+    // Browse (NEW asks for a .dwt, .dwg or .dxf); straight to NEW without one.
+    let from_template: Element<'a, Message> = {
+        let head = action(
+            crate::ui::icons::GRID,
+            crate::tr!("start", "new-from-template"),
+            Message::StartPage(StartPageMsg::StartTemplates(templates.is_none())),
+        );
+        match templates {
+            Some(templates) => {
+                let mut list = column![].spacing(1);
+                for path in templates {
+                    let name = path
+                        .file_stem()
+                        .map(|stem| stem.to_string_lossy().into_owned())
+                        .unwrap_or_default();
+                    list = list.push(
+                        button(text(name).size(crate::ui::style::text::UI_TITLE))
+                            .on_press(Message::DocumentFile(DocumentFileMsg::NewFromTemplate(Some(
+                                path.clone(),
+                            ))))
+                            .style(crate::ui::kit::dropdown_row_style)
+                            .padding(crate::ui::style::start_metrics::ROW_PAD)
+                            .width(Fill),
+                    );
+                }
+                list = list.push(
+                    button(text(crate::t!("Browse...")).size(crate::ui::style::text::UI_TITLE))
+                        .on_press(Message::Ribbon(RibbonMsg::ToolClick {
+                            tool_id: "NEW".to_string(),
+                            event: crate::modules::ModuleEvent::Command("NEW".to_string()),
+                        }))
+                        .style(crate::ui::kit::dropdown_row_style)
+                        .padding(crate::ui::style::start_metrics::ROW_PAD)
+                        .width(Fill),
+                );
+                let height = ((templates.len() + 1) as f32
+                    * crate::ui::style::start_metrics::TEMPLATE_ROW_H)
+                    .min(360.0);
+                let popup = container(scrollable(list).height(height))
+                    .style(crate::ui::kit::menu::frame_style)
+                    .padding(2);
+                crate::ui::drop_down_fit::drop_down_fit(
+                    iced_aw::DropDown::new(head, popup, true)
+                        .width(iced::Length::Fixed(
+                            crate::ui::style::start_metrics::TEMPLATE_LIST_W,
+                        ))
+                        .alignment(iced_aw::drop_down::Alignment::Bottom)
+                        .offset(2.0)
+                        .on_dismiss(Message::StartPage(StartPageMsg::StartTemplates(false))),
+                )
+            }
+            None => head.into(),
+        }
+    };
+
+    let get_started = column![
+        text("Get started")
+            .size(crate::ui::style::text::UI_SMALL)
+            .style(start_muted_style),
+        new_drawing,
+        action(
+            crate::ui::icons::FOLDER_OPEN,
+            crate::tr!("start", "open-file"),
+            Message::FileOpen(FileOpenMsg::OpenFile),
+        ),
+        from_template,
+    ]
+    .spacing(8);
+
+    let footer = column![
+        ghost(
+            crate::ui::icons::GEAR,
+            crate::tr!("action", "options"),
+            Message::Options(OptionsMsg::Open),
+        ),
+        ghost(
+            crate::ui::icons::PLUGIN_PANEL,
+            crate::tr!("action", "plugins"),
+            Message::Plugin(PluginMsg::ManagerOpen),
+        ),
+        ghost(
+            crate::ui::icons::HELP,
+            crate::tr!("start", "send-feedback"),
+            Message::Ribbon(RibbonMsg::ToolClick {
+                tool_id: "REPORT".to_string(),
+                event: crate::modules::ModuleEvent::Command("REPORT".to_string()),
+            }),
+        ),
+    ]
+    .spacing(2);
+
+    let sidebar_body = if stacked {
+        column![brand, get_started, footer].spacing(18)
+    } else {
+        column![
+            brand,
+            get_started,
+            Space::new().height(Fill),
+            footer
+        ]
+        .spacing(22)
+    };
+    let sidebar = container(sidebar_body)
+        .padding(18)
+        .width(if stacked {
+            Fill
+        } else {
+            iced::Length::Fixed(LAUNCHPAD_SIDEBAR_W)
+        })
+        .height(if stacked { iced::Length::Shrink } else { Fill })
+        .style(launchpad_card_style);
+
+    // The main area: recent drawings, or a welcome when Options hides them.
+    // The recent panel draws its own card.
+    let main: Element<'a, Message> = if show_recent {
+        recent_files_panel(
+            recents,
+            pinned,
+            thumbs,
+            recent_limit,
+            recent_limit_input,
+            recent_view,
+            Fill,
+        )
+    } else {
+        container(
+            column![
+                crate::ui::icons::logo(false, 96.0, 96.0),
+                text("ThryvoCAD Studio").size(28).style(start_primary_style),
+                text("2D drafting and 3D modeling")
+                    .size(crate::ui::style::text::UI_LARGE)
+                    .style(start_muted_style),
+            ]
+            .spacing(10)
+            .align_x(iced::alignment::Horizontal::Center),
+        )
+        .center(Fill)
+        .style(launchpad_card_style)
+        .into()
+    };
+
+    let body: Element<'a, Message> = if stacked {
+        column![sidebar, main].spacing(12).width(Fill).height(Fill).into()
+    } else {
+        row![sidebar, main].spacing(16).width(Fill).height(Fill).into()
+    };
+
+    container(body)
+        .style(|theme: &Theme| container::Style {
+            background: Some(Background::Color(crate::ui::style::chrome::page(theme))),
+            ..Default::default()
+        })
+        .padding(16)
+        .width(Fill)
+        .height(Fill)
+        .into()
+}
+
 // ── Recent Documents panel (Start tab left rail) ──────────────────────────
 //
 // Slots into the same `row![properties_el, viewport_stack]` position the
@@ -7352,12 +7652,20 @@ pub(super) fn recent_files_panel<'a>(
     .align_y(iced::Center);
 
     let body: Element<'a, Message> = if recents.is_empty() {
+        // An invitation rather than a bare line: icon, heading, hint.
         container(
-            text(crate::tr!("start", "no-recent-files"))
-                .size(crate::ui::style::text::UI_LARGE)
-                .style(start_muted_style),
+            column![
+                crate::ui::icons::themed_secondary(crate::ui::icons::DOC, 40.0),
+                text("No recent drawings yet").size(crate::ui::style::start_metrics::SECTION_TITLE),
+                text(crate::tr!("start", "no-recent-files"))
+                    .size(crate::ui::style::text::UI_LARGE)
+                    .style(start_muted_style)
+                    .align_x(iced::alignment::Horizontal::Center),
+            ]
+            .spacing(10)
+            .align_x(iced::alignment::Horizontal::Center),
         )
-        .height(Fill)
+        .center(Fill)
         .into()
     } else if view != RecentView::List {
         iced::widget::scrollable(

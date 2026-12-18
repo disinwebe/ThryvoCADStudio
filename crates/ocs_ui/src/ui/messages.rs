@@ -430,9 +430,9 @@ pub enum PasteFocus {
 /// How the Start page lists recent files.
 #[derive(Clone, Copy, PartialEq, Eq, Default, Debug, serde::Serialize, serde::Deserialize)]
 pub enum RecentView {
-    #[default]
     List,
     Icons,
+    #[default]
     Preview,
 }
 
