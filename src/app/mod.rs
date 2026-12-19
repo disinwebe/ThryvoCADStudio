@@ -4585,16 +4585,10 @@ impl ThryvoCADStudio {
             Task::done(Message::Platform(crate::ui::messages::PlatformMsg::PollWebFonts)),
             Task::done(Message::Platform(crate::ui::messages::PlatformMsg::ApplyWebFont(primary_font))),
         ]);
-        // Web can't reach the Patreon API directly (CORS); fetch the CI-built
-        // supporters.json served on the same origin instead.
-        let patrons = Task::perform(crate::patreon::fetch_patrons_web(), |v0| Message::StartPage(StartPageMsg::PatronsFetched(v0)));
-        s.start_feeds.videos_loading = true;
-        let videos = Task::perform(crate::videos::fetch_playlist_web(), |v0| Message::StartPage(StartPageMsg::VideosFetched(v0)));
-        s.start_feeds.discussions_loading = true;
-        let discussions = Task::perform(
-            crate::discussions::fetch_discussions_web(),
-            |v0| Message::StartPage(StartPageMsg::DiscussionsFetched(v0)),
-        );
+        // ThryvoCAD Studio hosts no community feeds; the start page hides them.
+        let patrons = Task::none();
+        let videos = Task::none();
+        let discussions = Task::none();
         let thumbs_fetch = if embed_mode {
             Task::none()
         } else {
@@ -4683,8 +4677,6 @@ use crate::ui::messages::TabMsg;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::ui::messages::FileOpenMsg;
 use crate::command::result::DocumentEdit;
-#[cfg(target_arch = "wasm32")]
-use crate::ui::messages::StartPageMsg;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::ui::messages::ScriptMsg;
 

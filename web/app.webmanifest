@@ -1,6 +1,6 @@
 {
   "name": "ThryvoCAD Studio",
-  "short_name": "OCS",
+  "short_name": "ThryvoCAD",
   "description": "A free CAD editor for DWG and DXF drawings.",
   "start_url": "./",
   "scope": "./",

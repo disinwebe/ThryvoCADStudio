@@ -74,16 +74,7 @@ with tempfile.TemporaryDirectory() as directory:
     catalogs = {p.stem: json.loads(p.read_text()) for p in (ROOT / 'site/locales').glob('*.json')}
     supported = set(re.findall(r'#\[serde\(rename = "([a-z]{2}-[A-Z]{2})"\)\]', (ROOT / 'crates/ocs_base/src/i18n.rs').read_text()))
     assert catalogs.keys() == supported
-    spec = importlib.util.spec_from_file_location('charts', ROOT / 'scripts/generate-star-history.py')
-    charts = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(charts)
-    date = datetime(2026, 1, 1, tzinfo=timezone.utc)
     for locale, messages in catalogs.items():
-        for chart in ('stars', 'downloads'):
-            svg = charts.render_svg('HakanSeven12/OpenCADStudio', [date], [('v1', date, 10)], 'dark', chart, messages)
-            tree = ET.fromstring(svg)
-            assert tree.find('{http://www.w3.org/2000/svg}title').text == messages['stars' if chart == 'stars' else 'downloads']
-            (output / ('' if locale == 'en-US' else locale) / f'{chart[:-1]}-history-dark.svg').write_text(svg)
         html = (output / locale / 'index.html').read_text()
         assert '{{' not in html and '{count}' not in html, locale
         page = Page(html)
@@ -93,7 +84,7 @@ with tempfile.TemporaryDirectory() as directory:
         assert {link['href'] for link in links if link.get('rel') == 'icon'} == {'/favicon.ico', '/favicon.png', '/favicon.svg'}
         assert {link['hreflang'] for link in links if link.get('rel') == 'alternate'} == supported | {'x-default'}
         expected_path = '/' if locale == 'en-US' else f'/{locale}/'
-        assert next(link['href'] for link in links if link.get('rel') == 'canonical') == f'https://www.opencadstudio.com{expected_path}'
+        assert next(link['href'] for link in links if link.get('rel') == 'canonical') == f'https://www.thryvoprints.cc{expected_path}'
         choices = [attrs for tag, attrs in page.tags if tag == 'a' and 'hreflang' in attrs]
         assert {choice['hreflang'] for choice in choices} == supported
         assert [choice['hreflang'] for choice in choices if choice.get('aria-current') == 'page'] == [locale]
@@ -120,15 +111,15 @@ with tempfile.TemporaryDirectory() as directory:
         page = Page(download)
         assert_strict_csp(page)
         links = [attrs for tag, attrs in page.tags if tag == 'link']
-        assert next(link['href'] for link in links if link.get('rel') == 'canonical') == f'https://www.opencadstudio.com{expected_path}download/'
+        assert next(link['href'] for link in links if link.get('rel') == 'canonical') == f'https://www.thryvoprints.cc{expected_path}download/'
         assert {link['href'] for link in links if link.get('rel') == 'alternate'} == {
-            f'https://www.opencadstudio.com{"/" if lang == "en-US" else f"/{lang}/"}download/' for lang in supported
-        } | {'https://www.opencadstudio.com/download/'}
+            f'https://www.thryvoprints.cc{"/" if lang == "en-US" else f"/{lang}/"}download/' for lang in supported
+        } | {'https://www.thryvoprints.cc/download/'}
         choices = [attrs for tag, attrs in page.tags if tag == 'a' and 'hreflang' in attrs]
         assert {choice['href'] for choice in choices} == {
             f'{"/" if lang == "en-US" else f"/{lang}/"}download/' for lang in supported
         }
-        assert sum(1 for tag, attrs in page.tags if 'data-suffix' in attrs) == 10
+        assert sum(1 for tag, attrs in page.tags if 'data-suffix' in attrs) == 2
         for tag, attrs in page.tags:
             target = attrs.get('href', '') or attrs.get('src', '')
             if target.startswith('/'):
@@ -154,19 +145,17 @@ with tempfile.TemporaryDirectory() as directory:
     icon = next(attrs['href'] for tag, attrs in app_page.tags if attrs.get('type') == 'image/svg+xml')
     assert icon == '/favicon.svg'
     assert (output / icon.lstrip('/')).read_bytes() == (ROOT / 'site/favicon.svg').read_bytes()
-    assert (output / 'analytics.js').read_bytes() == (ROOT / 'site/analytics.js').read_bytes()
     sitemap = ET.parse(output / 'sitemap.xml')
     locations = {url[0].text for url in sitemap.getroot()}
     assert len(locations) == 2 * len(supported)
-    assert 'https://www.opencadstudio.com/download/' in locations
+    assert 'https://www.thryvoprints.cc/download/' in locations
     assert (output / 'download/index.html').read_bytes() == (output / 'en-US/download/index.html').read_bytes()
-    assert 'https://www.opencadstudio.com/' in locations
-    assert 'https://www.opencadstudio.com/en-US/' not in locations
+    assert 'https://www.thryvoprints.cc/' in locations
+    assert 'https://www.thryvoprints.cc/en-US/' not in locations
     assert (output / 'index.html').read_bytes() == (output / 'en-US/index.html').read_bytes()
     homepage_schemas = [json.loads(value) for value in re.findall(r'<script type="application/ld\+json">(.*?)</script>', (output / 'index.html').read_text())]
     website = next(schema for schema in homepage_schemas if schema['@type'] == 'WebSite')
-    assert website['url'] == 'https://www.opencadstudio.com/' and 'ThryvoCADStudio' in website['alternateName']
+    assert website['url'] == 'https://www.thryvoprints.cc/' and 'ThryvoCADStudio' in website['alternateName']
     subprocess.run(['node', 'scripts/test_site.cjs', str(output / 'site.js')], cwd=ROOT, check=True)
-    subprocess.run(['node', 'scripts/test_analytics.cjs', str(output / 'analytics.js')], cwd=ROOT, check=True)
     subprocess.run(['node', 'scripts/test_web_locales.cjs'], cwd=ROOT, check=True)
-print(f'All {len(supported)} translations, metadata, local links, charts, manifests, CSP, analytics and icons passed')
+print(f'All {len(supported)} translations, metadata, local links, manifests, CSP and icons passed')

@@ -11,7 +11,6 @@ assert.equal(
   'web-app.html must not contain inline scripts',
 );
 assert.match(page, /<script[^>]*\bsrc="app-boot\.js"/);
-assert.match(page, /<script[^>]*\bsrc="analytics\.js"/);
 assert.doesNotMatch(page, /open-aec\.com|googletagmanager\.com/i);
 const script = fs.readFileSync(path.join(root, 'web/app-boot.js'), 'utf8');
 const labels = JSON.parse(fs.readFileSync(path.join(root, 'web/locale-labels.json'), 'utf8'));
@@ -23,7 +22,7 @@ async function visit(languages, saved, blocked = false) {
   vm.runInNewContext(script, {
     self: { origin: 'null' }, document, navigator: { languages, language: languages[0] }, Intl,
     localStorage: { getItem(key) {
-      assert.equal(key, 'opencadstudio.settings');
+      assert.equal(key, 'thryvocadstudio.settings');
       if (blocked) throw new Error('Storage disabled');
       return saved;
     } },

@@ -11,8 +11,8 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://www.opencadstudio.com"
-REPO = "https://github.com/HakanSeven12/OpenCADStudio"
+BASE = "https://www.thryvoprints.cc"
+REPO = "https://github.com/disinwebe/ThryvoCADStudio"
 
 
 def _load_csp_stamper():
@@ -78,9 +78,6 @@ def build(output):
     script = "const SITE_LOCALES = " + json.dumps(list(catalogs)) + ";\n" + (ROOT / "site/site.js").read_text()
     (output / "site.js").write_text(script, encoding="utf-8")
     js_version = hashlib.sha256(script.encode()).hexdigest()[:12]
-    analytics_source = ROOT / "site/analytics.js"
-    shutil.copyfile(analytics_source, output / "analytics.js")
-    analytics_version = hashlib.sha256(analytics_source.read_bytes()).hexdigest()[:12]
     def alternates_for(page=""):
         links = '\n'.join(f'<link rel="alternate" hreflang="{lang}" href="{BASE}{public_path(lang)}{page}" />' for lang in catalogs)
         return links + f'\n<link rel="alternate" hreflang="x-default" href="{BASE}/{page}" />'
@@ -99,14 +96,14 @@ def build(output):
             "@context": "https://schema.org", "@type": "SoftwareApplication",
             "name": "ThryvoCAD Studio", "url": BASE + path, "inLanguage": locale,
             "description": messages["description"], "applicationCategory": "DesignApplication",
-            "operatingSystem": "Windows, Linux, macOS, Web", "isAccessibleForFree": True,
+            "operatingSystem": "Windows, Web", "isAccessibleForFree": True,
             "license": "https://www.gnu.org/licenses/gpl-3.0.html", "codeRepository": REPO,
             "downloadUrl": BASE + "/download/", "installUrl": BASE + "/app/",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         }
         website_schema = {
             "@context": "https://schema.org", "@type": "WebSite",
-            "name": "ThryvoCAD Studio", "alternateName": ["ThryvoCADStudio", "opencadstudio.com"],
+            "name": "ThryvoCAD Studio", "alternateName": ["ThryvoCADStudio", "ThryvoCAD"],
             "url": BASE + "/",
         }
         values = {key: escape(value) for key, value in messages.items()}
@@ -114,7 +111,7 @@ def build(output):
                       path=path, url=BASE + path, og_locale=locale.replace("-", "_"),
                       logo=logo, workspace=workspace, modeling=modeling, icons=icons,
                       css_version=css_version, js_version=js_version,
-                      analytics_version=analytics_version, alternates=alternates,
+                      alternates=alternates,
                       languages=escape(messages["languages"].format(count=len(catalogs))),
                       language_links=language_links,
                       website_schema=(f'<script type="application/ld+json">{json.dumps(website_schema)}</script>'
