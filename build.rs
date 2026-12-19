@@ -105,8 +105,10 @@ fn main() {
     );
 
     // Release builds generate the icon before compiling.
+    // `cfg(windows)` is the build host; the icon only belongs in Windows targets
+    // (a wasm build on a Windows PC must skip it).
     #[cfg(windows)]
-    {
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         if Path::new("packaging/windows/AppIcon.ico").exists() {
             println!("cargo:rerun-if-changed=packaging/windows/AppIcon.ico");
             let mut res = winresource::WindowsResource::new();
