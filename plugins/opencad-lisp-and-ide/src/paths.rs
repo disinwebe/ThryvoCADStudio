@@ -1,4 +1,4 @@
-//! Centralized path resolution for OpenCAD LISP & IDE plugin data files.
+//! Centralized path resolution for ThryvoCAD LISP & IDE plugin data files.
 //!
 //! All plugin-owned state and configuration files live inside the plugin's own
 //! directory (`<config_dir>/ThryvoCADStudio/plugins/opencad.lisp_and_ide/`):
@@ -21,7 +21,7 @@ pub const PLUGIN_ID: &str = "opencad.lisp_and_ide";
 #[cfg(test)]
 pub(crate) static TEST_ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
-/// Returns the OpenCAD Studio configuration directory (matching `plugin::external::plugins_dir`):
+/// Returns the ThryvoCAD Studio configuration directory (matching `plugin::external::plugins_dir`):
 /// - Windows: `%APPDATA%\ThryvoCADStudio`
 /// - macOS: `~/Library/Application Support/ThryvoCADStudio`
 /// - Linux: `$XDG_CONFIG_HOME/ThryvoCADStudio` or `~/.config/ThryvoCADStudio`

@@ -115,7 +115,7 @@ fn argument_test(expected: &str) -> &'static str {
     }
 }
 
-/// Represents a single user-function (`defun` / `lambda`) frame in an OpenCAD LISP call stack.
+/// Represents a single user-function (`defun` / `lambda`) frame in an ThryvoCAD LISP call stack.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ErrorFrame {
     pub func_name: String,
@@ -123,7 +123,7 @@ pub struct ErrorFrame {
     pub defun_source: String,
 }
 
-/// Rich diagnostic context captured when an OpenCAD LISP error occurs.
+/// Rich diagnostic context captured when an ThryvoCAD LISP error occurs.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ErrorDiagnostic {
     pub error: LispError,
@@ -414,7 +414,7 @@ pub fn is_function_traced(name: &str) -> bool {
     })
 }
 
-/// Stepping mode for the OpenCAD LISP S-expression debugger.
+/// Stepping mode for the ThryvoCAD LISP S-expression debugger.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum DebugStepMode {
     #[default]

@@ -19,14 +19,14 @@ pub fn register_all(env: &mut Env) {
     io::register(env);
     clipboard::register(env);
 
-    // Standard OpenCAD LISP version query
+    // Standard ThryvoCAD LISP version query
     env.def_subr("VER", |_, _| {
-        Ok(Value::Str("OpenCAD LISP 2026 (opencad-lisp-engine native Rust engine v0.2.0)".into()))
+        Ok(Value::Str("ThryvoCAD LISP 2026 (opencad-lisp-engine native Rust engine v0.2.0)".into()))
     });
     // Names of the loaded extension modules: none here, so a routine that looks for one skips it.
     env.def_subr("ARX", |_, _| Ok(Value::Nil));
     env.def_subr("VL-VERSION", |_, _| {
-        Ok(Value::Str("OpenCAD LISP 2026 (opencad-lisp-engine native Rust engine v0.2.0)".into()))
+        Ok(Value::Str("ThryvoCAD LISP 2026 (opencad-lisp-engine native Rust engine v0.2.0)".into()))
     });
     env.def_subr("LISP-IMPLEMENTATION-TYPE", |_, _| {
         Ok(Value::Str("opencad-lisp-engine (Rust)".into()))
@@ -47,6 +47,6 @@ pub fn register_all(env: &mut Env) {
     env.def_subr("EXIT", |_, _| Err(crate::error::LispError::UserExit));
     env.def_subr("QUIT", |_, _| Err(crate::error::LispError::UserExit));
 
-    // OpenCAD LISP predefined symbols
+    // ThryvoCAD LISP predefined symbols
     env.set_local(crate::ast::Symbol::new("PAUSE"), Value::Str("\\".into()));
 }

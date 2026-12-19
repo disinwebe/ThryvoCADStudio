@@ -1,13 +1,13 @@
-//! Localization runtime for OpenCAD LISP & IDE (Project Fluent `.ftl` catalogs).
+//! Localization runtime for ThryvoCAD LISP & IDE (Project Fluent `.ftl` catalogs).
 //!
-//! Uses the same Fluent + `i18n-embed` stack as OpenCAD Studio:
+//! Uses the same Fluent + `i18n-embed` stack as ThryvoCAD Studio:
 //! - Source catalog: `locales/en-US/opencad_lisp.ftl` (embedded in the DLL/EXE).
-//! - Host language: inherited from OpenCAD Studio via `OCS_LANGUAGE`
+//! - Host language: inherited from ThryvoCAD Studio via `OCS_LANGUAGE`
 //!   (`ocs_plugin_api::host_language()`), falling back to the OS locale and then `en-US`.
 //! - OCIDE override: optional explicit BCP 47 tag in `ocide_settings.json`.
 //! - External `.ftl` overrides: optional `locales/<tag>/opencad_lisp.ftl` on disk
 //!   (via `OCS_LOCALE_DIR`, next to the plugin DLL / IDE executable, or in the
-//!   OpenCAD Studio plugin folder) so translators can test edits without compiling Rust.
+//!   ThryvoCAD Studio plugin folder) so translators can test edits without compiling Rust.
 
 use std::borrow::Cow;
 use std::collections::BTreeSet;
@@ -228,7 +228,7 @@ pub fn loader() -> &'static FluentLanguageLoader {
     })
 }
 
-/// Initialize or refresh the process-wide language from OpenCAD Studio (`OCS_LANGUAGE`)
+/// Initialize or refresh the process-wide language from ThryvoCAD Studio (`OCS_LANGUAGE`)
 /// or the operating system locale.
 pub fn init_from_host_or_system() {
     let _ = set_language(None);
@@ -240,7 +240,7 @@ pub fn init_for_ide(override_tag: Option<&str>) {
     let _ = set_language(override_tag);
 }
 
-/// Switch the active UI language at runtime (`None` = follow OpenCAD Studio / System).
+/// Switch the active UI language at runtime (`None` = follow ThryvoCAD Studio / System).
 pub fn set_language(
     override_tag: Option<&str>,
 ) -> Result<Vec<LanguageIdentifier>, I18nEmbedError> {

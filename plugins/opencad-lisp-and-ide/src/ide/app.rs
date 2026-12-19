@@ -1454,7 +1454,7 @@ impl IdeApp {
                 };
                 let mode_str = match self.repl_mode {
                     crate::ide::protocol::ReplMode::Python => "Python",
-                    crate::ide::protocol::ReplMode::Lisp => "OpenCAD LISP",
+                    crate::ide::protocol::ReplMode::Lisp => "ThryvoCAD LISP",
                 };
                 let msg = crate::i18n::tr_args("console-repl-mode-switched", &[("mode", mode_str.into())]);
                 self.append_to_console(&format!("{msg}\n"));
@@ -1464,7 +1464,7 @@ impl IdeApp {
                 self.repl_mode = mode;
                 let mode_str = match self.repl_mode {
                     crate::ide::protocol::ReplMode::Python => "Python",
-                    crate::ide::protocol::ReplMode::Lisp => "OpenCAD LISP",
+                    crate::ide::protocol::ReplMode::Lisp => "ThryvoCAD LISP",
                 };
                 let msg = crate::i18n::tr_args("console-repl-mode-switched", &[("mode", mode_str.into())]);
                 self.append_to_console(&format!("{msg}\n"));
@@ -2997,7 +2997,7 @@ impl IdeApp {
                                 let picked = rfd::FileDialog::new()
                                     .set_directory(&start_dir)
                                     .set_file_name(&file_name)
-                                    .add_filter("OpenCAD LISP Routine (*.lsp, *.lisp)", &["lsp", "lisp"])
+                                    .add_filter("ThryvoCAD LISP Routine (*.lsp, *.lisp)", &["lsp", "lisp"])
                                     .add_filter("All Files (*.*)", &["*"])
                                     .save_file();
                                 if let Some(path) = picked {
@@ -3760,7 +3760,7 @@ mod tests {
     #[test]
     fn test_debug_paused_scroll_synchronization_long_document() {
         let (mut app, _) = IdeApp::new();
-        // Generate a 1,000-line OpenCAD LISP document
+        // Generate a 1,000-line ThryvoCAD LISP document
         let mut long_code = String::new();
         for i in 1..=1000 {
             long_code.push_str(&format!("(defun func_{i} () (princ {i}))\n"));
@@ -3926,7 +3926,7 @@ mod tests {
         let _ = app.update(IdeMessage::AddWatch("CH_WIDTH".to_string()));
         assert_eq!(app.watch_vars.len(), 1);
 
-        // When paused with uppercase symbol binding from OpenCAD LISP engine
+        // When paused with uppercase symbol binding from ThryvoCAD LISP engine
         let _ = app.update(IdeMessage::PluginEvent(PluginToIde::DebugEvt(
             DebugEvent::Paused {
                 filename: "untitled.lsp".to_string(),

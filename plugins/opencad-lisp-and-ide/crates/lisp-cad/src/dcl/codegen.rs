@@ -1,4 +1,4 @@
-//! Idiomatic OpenCAD LISP code generator for translated DCL dialogs and panels.
+//! Idiomatic ThryvoCAD LISP code generator for translated DCL dialogs and panels.
 //!
 //! Uses pure association-list (`alist`) option and property-update conventions
 //! throughout so every generated file is clean, readable, and immediately runnable.

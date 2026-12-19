@@ -1,4 +1,4 @@
-//! One-time DCL (Dialog Control Language) → OpenCAD LISP (`oc-dialog` / `oc-panel-register`)
+//! One-time DCL (Dialog Control Language) → ThryvoCAD LISP (`oc-dialog` / `oc-panel-register`)
 //! translator, and the DCL dialog functions at run time ([`runtime`]).
 
 pub mod codegen;

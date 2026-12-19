@@ -1,4 +1,4 @@
-//! OpenCAD LISP, Extended LISP, Object Model, and OpenCAD Native UI API Reference Catalog.
+//! ThryvoCAD LISP, Extended LISP, Object Model, and ThryvoCAD Native UI API Reference Catalog.
 //!
 //! Provides function signatures, required vs [optional] parameter conventions,
 //! descriptions, snippets, and minimum required DXF group codes for CAD entities.
@@ -179,7 +179,7 @@ pub const API_DOCS: &[ApiDoc] = &[
     ApiDoc {
         name: "getvar",
         signature: "(getvar var-name) -> value",
-        description: "Reads the current value of an OpenCAD Studio system variable (e.g. \"CLAYER\", \"OSMODE\").",
+        description: "Reads the current value of an ThryvoCAD Studio system variable (e.g. \"CLAYER\", \"OSMODE\").",
         snippet: "(setq cur-layer (getvar \"CLAYER\"))\n",
         category: "CAD Commands",
         dxf_summary: None,
@@ -187,7 +187,7 @@ pub const API_DOCS: &[ApiDoc] = &[
     ApiDoc {
         name: "setvar",
         signature: "(setvar var-name value) -> value",
-        description: "Updates an OpenCAD Studio system variable (e.g. \"CLAYER\", \"OSMODE\").",
+        description: "Updates an ThryvoCAD Studio system variable (e.g. \"CLAYER\", \"OSMODE\").",
         snippet: "(setvar \"CLAYER\" \"0\")\n",
         category: "CAD Commands",
         dxf_summary: None,
@@ -1115,7 +1115,7 @@ pub const API_DOCS: &[ApiDoc] = &[
     ApiDoc {
         name: "load",
         signature: "(load filename-str [onfailure]) -> value",
-        description: "Loads and evaluates an OpenCAD LISP file (.lsp).",
+        description: "Loads and evaluates an ThryvoCAD LISP file (.lsp).",
         snippet: "(load \"myscript\")\n",
         category: "Console & Files",
         dxf_summary: None,
@@ -1447,7 +1447,7 @@ pub const API_DOCS: &[ApiDoc] = &[
     ApiDoc {
         name: "vlax-ename->vla-object",
         signature: "(vlax-ename->vla-object ename) -> vla-object",
-        description: "Converts an OpenCAD LISP entity name (ENAME) to a VLA object wrapper.",
+        description: "Converts an ThryvoCAD LISP entity name (ENAME) to a VLA object wrapper.",
         snippet: "(setq obj (vlax-ename->vla-object (entlast)))\n",
         category: "Object Model",
         dxf_summary: None,
@@ -1455,7 +1455,7 @@ pub const API_DOCS: &[ApiDoc] = &[
     ApiDoc {
         name: "vlax-vla-object->ename",
         signature: "(vlax-vla-object->ename vla-obj) -> ename",
-        description: "Converts a VLA object wrapper back to an OpenCAD LISP entity name (ENAME).",
+        description: "Converts a VLA object wrapper back to an ThryvoCAD LISP entity name (ENAME).",
         snippet: "(setq ent (vlax-vla-object->ename obj))\n",
         category: "Object Model",
         dxf_summary: None,
@@ -1788,7 +1788,7 @@ pub const API_DOCS: &[ApiDoc] = &[
         dxf_summary: None,
     },
 
-    // ── 13. OpenCAD Native UI Dialogs & Panels (oc-*) ──────────────────────
+    // ── 13. ThryvoCAD Native UI Dialogs & Panels (oc-*) ──────────────────────
     ApiDoc {
         name: "oc-dialog",
         signature: "(oc-dialog title [options] row1 [row2 ...]) -> dialog-def",
@@ -1881,7 +1881,7 @@ pub const API_DOCS: &[ApiDoc] = &[
     ApiDoc {
         name: "oc-panel-register",
         signature: "(oc-panel-register panel-id title [options] ctrl1 [ctrl2 ...]) -> boolean",
-        description: "Registers a persistent dockable side panel in OpenCAD Studio. Parameters:
+        description: "Registers a persistent dockable side panel in ThryvoCAD Studio. Parameters:
 - panel-id (string | symbol): Unique panel ID
 - title (string | symbol): Header title on panel tab
 - [options] (optional alist): '((width . 260.0) (command . \"MYCMD\") (style . \"palette\")) — style defaults to \"dialog\" / \"form\" (dialog-like form style); pass \"palette\" for the compact Properties-grid style
@@ -2258,7 +2258,7 @@ pub const API_DOCS: &[ApiDoc] = &[
     ApiDoc {
         name: "oc-dcl->lisp",
         signature: "(oc-dcl->lisp dcl-path [options]) -> lisp-code-str",
-        description: "One-time DCL translator: converts a legacy .dcl file into idiomatic OpenCAD LISP (oc-dialog or oc-panel-register), auto-scanning any sibling .lsp file for defaults, list items, and action hints. Parameters:
+        description: "One-time DCL translator: converts a legacy .dcl file into idiomatic ThryvoCAD LISP (oc-dialog or oc-panel-register), auto-scanning any sibling .lsp file for defaults, list items, and action hints. Parameters:
 - dcl-path (string): Path to the source .dcl file
 - [options] (optional alist): '((mode . \"dialog\"|\"panel\") (dialog . \"dlg_name\") (out . \"output.lsp\") (lsp . \"companion.lsp\") (style . \"form\"|\"palette\"))",
         snippet: "(oc-dcl->lisp \"C:/scripts/beam.dcl\" '((mode . \"dialog\") (out . \"C:/scripts/beam_ui.lsp\")))
@@ -2271,7 +2271,7 @@ pub const API_DOCS: &[ApiDoc] = &[
         signature: "(msgbox prompt-str [title-str] [buttons-spec]) -> button-id",
         description: "Displays a native message box dialog. Parameters:
 - prompt-str (string | any): Dialog message text
-- [title-str] (optional string, default \"OpenCAD Studio\"): Title bar text
+- [title-str] (optional string, default \"ThryvoCAD Studio\"): Title bar text
 - [buttons-spec] (optional int, symbol, or alist): \"OK\", \"OKCANCEL\", \"YESNO\", \"RETRYCANCEL\", \"ABORTRETRYIGNORE\", \"YESNOCANCEL\". Returns: 1=OK, 2=Cancel, 3=Abort, 4=Retry, 5=Ignore, 6=Yes, 7=No",
         snippet: "(if (= 6 (msgbox \"Delete entity?\" \"Confirm\" \"YESNO\")) (entdel ent))
 ",
@@ -2283,7 +2283,7 @@ pub const API_DOCS: &[ApiDoc] = &[
         signature: "(oc-msgbox prompt-str [title-str] [buttons-spec]) -> button-id",
         description: "Displays a native message box dialog. Parameters:
 - prompt-str (string | any): Dialog message text
-- [title-str] (optional string, default \"OpenCAD Studio\"): Title bar text
+- [title-str] (optional string, default \"ThryvoCAD Studio\"): Title bar text
 - [buttons-spec] (optional int, symbol, or alist): \"OK\", \"OKCANCEL\", \"YESNO\", \"RETRYCANCEL\", \"ABORTRETRYIGNORE\", \"YESNOCANCEL\", or alist '((buttons . yesno) (title . \"...\") (icon . warning)). Returns: 1=OK, 2=Cancel, 3=Abort, 4=Retry, 5=Ignore, 6=Yes, 7=No",
         snippet: "(if (= 6 (oc-msgbox \"Proceed?\" \"Notice\" \"YESNO\")) (princ \"Confirmed\"))
 ",
@@ -3442,7 +3442,7 @@ pub const API_DOCS: &[ApiDoc] = &[
     },
 ];
 
-/// Tests whether a character is valid in an OpenCAD LISP symbol identifier.
+/// Tests whether a character is valid in an ThryvoCAD LISP symbol identifier.
 pub fn is_lisp_ident_char(c: char) -> bool {
     c.is_alphanumeric()
         || c == '-'
@@ -3463,7 +3463,7 @@ mod tests {
 
     #[test]
     fn test_api_docs_completeness_and_categories() {
-        assert!(API_DOCS.len() >= 90, "Expected at least 90 OpenCAD LISP functions documented, got {}", API_DOCS.len());
+        assert!(API_DOCS.len() >= 90, "Expected at least 90 ThryvoCAD LISP functions documented, got {}", API_DOCS.len());
 
         let categories: std::collections::HashSet<&str> = API_DOCS.iter().map(|d| d.category).collect();
         assert!(categories.contains("CAD Database"));

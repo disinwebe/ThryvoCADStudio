@@ -12,9 +12,6 @@ use std::path::{Path, PathBuf};
 
 use document::Document;
 
-/// The community folder's GitHub contents API (lists name + download URL).
-#[cfg(not(target_arch = "wasm32"))]
-const REPO_API_URL: &str = "https://api.github.com/repos/HakanSeven12/OpenCADStudio/contents/fonts";
 #[cfg(not(target_arch = "wasm32"))]
 const MAX_FONT_BYTES: u64 = 16 * 1024 * 1024;
 
@@ -292,26 +289,9 @@ thread_local! {
         const { std::cell::Cell::new(0) };
 }
 
-/// List the community folder through the GitHub contents API.
-#[cfg(not(target_arch = "wasm32"))]
-fn fetch_repo_fonts() -> Result<Vec<RepoFont>, String> {
-    let agent = crate::network::agent(std::time::Duration::from_secs(15));
-    let mut response = agent
-        .get(REPO_API_URL)
-        .header("User-Agent", crate::network::USER_AGENT)
-        .header("Accept", "application/vnd.github+json")
-        .call()
-        .map_err(|e| format!("Could not reach the font repository: {e}"))?;
-    let body = response
-        .body_mut()
-        .read_to_string()
-        .map_err(|e| format!("Could not read the font repository listing: {e}"))?;
-    parse_contents(&body)
-}
-
 /// Parse the GitHub contents-API response:
 /// `[{"name":"romans.shx","download_url":"https://…"}, …]`.
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(test, not(target_arch = "wasm32")))]
 fn parse_contents(body: &str) -> Result<Vec<RepoFont>, String> {
     let value: serde_json::Value =
         serde_json::from_str(body).map_err(|e| format!("Unexpected font listing: {e}"))?;
@@ -342,8 +322,14 @@ pub fn download_fonts(
     if missing.is_empty() {
         return Ok(Vec::new());
     }
-    let repo = match source {
-        FontSource::Community => Some(fetch_repo_fonts()?),
+    let repo: Option<Vec<RepoFont>> = match source {
+        // ThryvoCAD Studio: the community folder is the upstream project's
+        // repository, so it is not used; only a folder the user names is.
+        FontSource::Community => {
+            return Err(
+                "Enter the address of a font folder to download from.".to_string(),
+            );
+        }
         FontSource::Custom(_) => None,
     };
     let dir = fonts_dir().ok_or_else(|| "Could not resolve the fonts folder.".to_string())?;

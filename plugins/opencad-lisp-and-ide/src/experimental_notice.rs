@@ -2,7 +2,7 @@
 //! `APPLOAD` or `OCIDE`.
 //!
 //! Design guarantees:
-//! - Shared across both the OpenCAD Studio plugin DLL (`APPLOAD`) and the
+//! - Shared across both the ThryvoCAD Studio plugin DLL (`APPLOAD`) and the
 //!   standalone `opencad_lisp_ide` binary (`OCIDE`) via a single JSON file in
 //!   the plugin directory (`opencad_lisp_notice.json`).
 //! - Uses a process-wide latch (`CLAIMED_IN_PROCESS`) in addition to the local
@@ -21,10 +21,12 @@ use ocs_plugin_api::dialog::{
 use ocs_plugin_api::host::{CommandStep, InteractiveCommand};
 use serde::{Deserialize, Serialize};
 
-pub const ISSUES_URL: &str = "https://github.com/HakanSeven12/OpenCADStudio/issues";
+/// Where problems are reported. ThryvoCAD Studio has no public issue tracker
+/// yet, so the notice shows no link while this is empty.
+pub const ISSUES_URL: &str = "";
 pub const OPEN_ISSUES_CONTROL_ID: &str = "open_issues_url";
 
-/// Process-local latch so an already-running OpenCAD Studio or OCIDE session
+/// Process-local latch so an already-running ThryvoCAD Studio or OCIDE session
 /// never re-prompts across midnight until the process is restarted.
 static CLAIMED_IN_PROCESS: AtomicBool = AtomicBool::new(false);
 
@@ -146,6 +148,9 @@ pub fn claim_daily_notice() -> bool {
 
 /// Open the repository's GitHub Issues page in the user's default web browser.
 pub fn open_issues_url() -> std::io::Result<()> {
+    if ISSUES_URL.is_empty() {
+        return Ok(());
+    }
     #[cfg(windows)]
     {
         std::process::Command::new("cmd")
@@ -178,9 +183,9 @@ pub fn open_issues_url() -> std::io::Result<()> {
     }
 }
 
-/// Build the single-button OpenCAD Studio plugin modal dialog for the daily experimental notice.
+/// Build the single-button ThryvoCAD Studio plugin modal dialog for the daily experimental notice.
 pub fn build_plugin_notice_dialog() -> DialogDef {
-    DialogDef::new(crate::i18n::tr("experimental-notice-title"))
+    let dialog = DialogDef::new(crate::i18n::tr("experimental-notice-title"))
         .width(520.0)
         .submit_label(crate::i18n::tr("experimental-notice-btn-dismiss"))
         .cancel_label("")
@@ -193,7 +198,11 @@ pub fn build_plugin_notice_dialog() -> DialogDef {
             text: crate::i18n::tr("experimental-notice-body"),
             style: TextStyle::Normal,
             align_h: Some(HorizontalAlign::Left),
-        })
+        });
+    if ISSUES_URL.is_empty() {
+        return dialog;
+    }
+    dialog
         .with_control(DialogControl::StyledText {
             text: crate::i18n::tr("experimental-notice-issues-label"),
             style: TextStyle::Muted,
@@ -348,9 +357,10 @@ mod tests {
                     if id == OPEN_ISSUES_CONTROL_ID && label == ISSUES_URL && action.is_none()
             )
         });
-        assert!(
+        assert_eq!(
             has_clickable_url,
-            "Dialog must include a clickable GitHub issues control with action=None"
+            !ISSUES_URL.is_empty(),
+            "The issues control appears exactly when an issues URL is set"
         );
     }
 

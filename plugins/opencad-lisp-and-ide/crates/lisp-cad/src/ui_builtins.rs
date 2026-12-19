@@ -958,7 +958,7 @@ pub fn lisp_to_row(val: &Value) -> Result<DialogRow, LispError> {
 /// Convert a Lisp dialog structure into a DialogDef.
 pub fn lisp_to_dialog_def(val: &Value) -> Result<DialogDef, LispError> {
     let title = extract_str(&lookup_alist("title", val).unwrap_or(Value::Nil))
-        .unwrap_or_else(|| "OpenCAD Studio".to_string());
+        .unwrap_or_else(|| "ThryvoCAD Studio".to_string());
     let mut def = DialogDef::new(title);
 
     if let Some(w) = lookup_alist("width", val).as_ref().and_then(extract_num) {
@@ -1419,7 +1419,7 @@ pub fn register_ui_builtins(env: &mut Env, bridge: Arc<Mutex<dyn CadBridge>>) {
                 other => other.to_string(),
             })
         } else {
-            Some("OpenCAD Studio".to_string())
+            Some("ThryvoCAD Studio".to_string())
         };
 
         let mut buttons = if args.len() >= 3 {
@@ -1465,7 +1465,7 @@ pub fn register_ui_builtins(env: &mut Env, bridge: Arc<Mutex<dyn CadBridge>>) {
                 other => other.to_string(),
             })
         } else {
-            Some("OpenCAD Studio".to_string())
+            Some("ThryvoCAD Studio".to_string())
         };
 
         let mut buttons = 0;

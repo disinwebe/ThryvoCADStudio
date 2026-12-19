@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tutorial 1: Side Panel — OpenCAD LISP</title>
+  <title>Tutorial 1: Side Panel — ThryvoCAD LISP</title>
   <style>
     :root {
       --bg: #0f1419;
@@ -64,10 +64,10 @@
     </nav>
 
     <h1>Tutorial 1: Programming a Side Panel</h1>
-    <p>This tutorial builds a dockable OpenCAD LISP side panel where users enter X/Y coordinates, add them to a table, pick a color and entity type (<strong>Lines</strong> or <strong>Circles</strong>), and draw them into the active drawing.</p>
+    <p>This tutorial builds a dockable ThryvoCAD LISP side panel where users enter X/Y coordinates, add them to a table, pick a color and entity type (<strong>Lines</strong> or <strong>Circles</strong>), and draw them into the active drawing.</p>
 
     <h2>Step 1: Register the Panel Layout</h2>
-    <p>Use <code>oc-panel-register</code> to define the panel ID, title, options (such as <code>width</code>, <code>command</code>, and optional <code>style</code>), and controls. OpenCAD LISP panels render in the dialog-like form style by default (pass <code>(style . "palette")</code> in the options alist if you want the compact Properties-grid style). Each button uses an explicit <code>'((action . "(func)"))</code> so clicking it evaluates a regular OpenCAD LISP <code>defun</code> directly.</p>
+    <p>Use <code>oc-panel-register</code> to define the panel ID, title, options (such as <code>width</code>, <code>command</code>, and optional <code>style</code>), and controls. ThryvoCAD LISP panels render in the dialog-like form style by default (pass <code>(style . "palette")</code> in the options alist if you want the compact Properties-grid style). Each button uses an explicit <code>'((action . "(func)"))</code> so clicking it evaluates a regular ThryvoCAD LISP <code>defun</code> directly.</p>
 <pre><code>(defun c:coordpanel ()
   (oc-panel-register "coord_panel" "Coordinate Drawer"
     '((width . 320) (command . "COORDPANEL"))
@@ -99,7 +99,7 @@
 )</code></pre>
 
     <div class="note">
-      <strong>Why use <code>'((action . "(coord-panel-add)"))</code>?</strong> Side panel buttons with an S-expression <code>action</code> dispatch straight to OpenCAD LISP, allowing any normal <code>defun</code> to run without creating extra global <code>c:</code> commands.
+      <strong>Why use <code>'((action . "(coord-panel-add)"))</code>?</strong> Side panel buttons with an S-expression <code>action</code> dispatch straight to ThryvoCAD LISP, allowing any normal <code>defun</code> to run without creating extra global <code>c:</code> commands.
     </div>
 
     <h2>Step 2: Add Coordinates to the Table</h2>

@@ -66,7 +66,7 @@ pub fn view_window<'a>(
         column![
             text(crate::t!("Missing fonts")).size(20),
             text(crate::t!(
-                "This drawing uses fonts that are not installed on this machine. ThryvoCADStudio can download any redistributable fonts that exist in the selected repository; unavailable fonts will keep using a substitute."
+                "This drawing uses fonts that are not installed on this machine. ThryvoCAD Studio can download any of them found in a font folder you name below; fonts it cannot find keep using a substitute."
             ))
             .size(11)
             .style(muted_style),
@@ -84,7 +84,7 @@ pub fn view_window<'a>(
                 .height(content_height)
                 .style(container::bordered_box),
             column![
-                text(crate::t!("Font source — leave empty for the community repository, or point at any folder (e.g. your company's font server):"))
+                text(crate::t!("Font source — the address of a folder holding the fonts (e.g. your company's font server):"))
                     .size(10)
                     .style(muted_style),
                 text_input(

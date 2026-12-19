@@ -274,9 +274,9 @@ impl Env {
         root
     }
 
-    /// Sets variable matching OpenCAD LISP `SETQ` semantics:
+    /// Sets variable matching ThryvoCAD LISP `SETQ` semantics:
     /// Walks up the environment chain. If symbol is bound in an ancestor, updates it there;
-    /// otherwise in OpenCAD LISP semantics, undeclared symbols are global, so bind it at the root environment!
+    /// otherwise in ThryvoCAD LISP semantics, undeclared symbols are global, so bind it at the root environment!
     pub fn setq(env_rc: &Rc<RefCell<Env>>, sym: Symbol, val: Value) {
         let is_callable = crate::eval::is_callable_value(&val);
         let target = Self::resolve_setq_target(env_rc, &sym);

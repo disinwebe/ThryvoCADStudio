@@ -562,7 +562,7 @@ fn handle_client(stream: TcpStream) {
                 send_to_stream(&stream_arc, &resp);
             }
             IdeToPlugin::RunScript { title, code } => {
-                eprintln!("[plugin] [OCIDE Server] Running OpenCAD LISP script: {title}");
+                eprintln!("[plugin] [OCIDE Server] Running ThryvoCAD LISP script: {title}");
                 crate::dispatcher::set_last_dispatched_command(None);
                 crate::rust_lisp::store_loaded_script(&title, &code);
 
@@ -570,7 +570,7 @@ fn handle_client(stream: TcpStream) {
                     send_to_stream(
                         &stream_arc,
                         &PluginToIde::ConsoleOutput {
-                            text: "\n[IDE] Python support is currently shelved; only OpenCAD LISP (.lsp) execution is active.\n".to_string(),
+                            text: "\n[IDE] Python support is currently shelved; only ThryvoCAD LISP (.lsp) execution is active.\n".to_string(),
                             is_error: true,
                         },
                     );
@@ -598,7 +598,7 @@ fn handle_client(stream: TcpStream) {
                             send_to_stream(
                                 &stream_clone,
                                 &PluginToIde::ConsoleOutput {
-                                    text: format!("\n[IDE OpenCAD LISP Error] {e}\n"),
+                                    text: format!("\n[IDE ThryvoCAD LISP Error] {e}\n"),
                                     is_error: true,
                                 },
                             );
@@ -612,7 +612,7 @@ fn handle_client(stream: TcpStream) {
                 breakpoints,
                 step_into,
             } => {
-                eprintln!("[plugin] [OCIDE Server] Running/Debugging OpenCAD LISP script: {title} (step_into={step_into}, bps={})", breakpoints.len());
+                eprintln!("[plugin] [OCIDE Server] Running/Debugging ThryvoCAD LISP script: {title} (step_into={step_into}, bps={})", breakpoints.len());
                 crate::dispatcher::set_last_dispatched_command(None);
                 crate::rust_lisp::store_loaded_script(&title, &code);
                 sync_breakpoints_for_file(title.clone(), breakpoints);
@@ -621,7 +621,7 @@ fn handle_client(stream: TcpStream) {
                     send_to_stream(
                         &stream_arc,
                         &PluginToIde::ConsoleOutput {
-                            text: "\n[IDE] Python support is currently shelved; only OpenCAD LISP (.lsp) execution is active.\n".to_string(),
+                            text: "\n[IDE] Python support is currently shelved; only ThryvoCAD LISP (.lsp) execution is active.\n".to_string(),
                             is_error: true,
                         },
                     );
@@ -685,7 +685,7 @@ fn handle_client(stream: TcpStream) {
                                             send_to_stream(
                                                 &stream_clone,
                                                 &PluginToIde::ConsoleOutput {
-                                                    text: format!("\n[IDE OpenCAD LISP Error] {e}\n"),
+                                                    text: format!("\n[IDE ThryvoCAD LISP Error] {e}\n"),
                                                     is_error: true,
                                                 },
                                             );
@@ -711,7 +711,7 @@ fn handle_client(stream: TcpStream) {
                             send_to_stream(
                                 &stream_clone,
                                 &PluginToIde::ConsoleOutput {
-                                    text: format!("\n[IDE OpenCAD LISP Error] {e}\n"),
+                                    text: format!("\n[IDE ThryvoCAD LISP Error] {e}\n"),
                                     is_error: true,
                                 },
                             );
@@ -752,7 +752,7 @@ fn handle_client(stream: TcpStream) {
                                 .map(|opt| opt.unwrap_or_default())
                         }
                         crate::ide::protocol::ReplMode::Python => {
-                            Err("Python support is currently shelved; switch REPL mode to OpenCAD LISP.".to_string())
+                            Err("Python support is currently shelved; switch REPL mode to ThryvoCAD LISP.".to_string())
                         }
                     };
 
@@ -859,7 +859,7 @@ fn handle_client(stream: TcpStream) {
                                 send_to_stream(
                                     &stream_clone,
                                     &PluginToIde::ConsoleOutput {
-                                        text: format!("\n[IDE OpenCAD LISP Error] {e}\n"),
+                                        text: format!("\n[IDE ThryvoCAD LISP Error] {e}\n"),
                                         is_error: true,
                                     },
                                 );

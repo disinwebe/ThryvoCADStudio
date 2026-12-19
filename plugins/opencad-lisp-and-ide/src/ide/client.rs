@@ -64,7 +64,7 @@ impl IdeClient {
                         connected_clone.store(true, Ordering::Release);
                         let _ = resp_tx.send(PluginToIde::ConsoleOutput {
                             text: format!(
-                                "[IDE] Connected to OpenCAD Studio plugin on port {port}.\n"
+                                "[IDE] Connected to ThryvoCAD Studio plugin on port {port}.\n"
                             ),
                             is_error: false,
                         });

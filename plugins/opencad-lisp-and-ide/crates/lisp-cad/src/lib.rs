@@ -43,7 +43,7 @@ pub use ui_types::*;
 
 use lisp_core::{create_default_env, Env};
 
-/// Creates an OpenCAD LISP environment bound to a live CAD bridge.
+/// Creates an ThryvoCAD LISP environment bound to a live CAD bridge.
 pub fn create_cad_env(bridge: Arc<Mutex<dyn CadBridge>>) -> Rc<RefCell<Env>> {
     let mut env = create_default_env();
     register_cad_builtins(&mut env.borrow_mut(), bridge);

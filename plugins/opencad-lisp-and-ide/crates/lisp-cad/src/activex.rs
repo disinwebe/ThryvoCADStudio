@@ -569,7 +569,7 @@ fn vlax_get_property_inner(
         VLA_APP => match prop_upper {
             "ACTIVEDOCUMENT" | "DOCUMENT" => Ok(Value::VlaObject(VLA_DOC)),
             "OBJECTNAME" => Ok(Value::Str("IAcadApplication".into())),
-            "NAME" => Ok(Value::Str("OpenCAD Studio".into())),
+            "NAME" => Ok(Value::Str("ThryvoCAD Studio".into())),
             "VERSION" => Ok(Value::Str("1.0".into())),
             "PREFERENCES" => Ok(Value::VlaObject(activex_prefs::VLA_PREFERENCES)),
             _ => Err(LispError::Cad(format!(

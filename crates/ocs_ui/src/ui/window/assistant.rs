@@ -1,5 +1,5 @@
 //! The Assistant pallet (ASSISTANT): a chat panel for an AI agent that drives
-//! this OpenCAD Studio window.
+//! this ThryvoCAD Studio window.
 //!
 //! The panel is only the face. The agent is an external service on the same
 //! machine (typically an LLM client using the `--mcp` endpoint), reached over
@@ -578,7 +578,7 @@ fn launch_service() -> Result<(), String> {
     let Some(program) = parts.next() else {
         return Err(format!(
             "No assistant service is listening on port {}. Start one, or set \
-             OCS_ASSISTANT_COMMAND so OpenCAD Studio can start it, then press Reconnect.",
+             OCS_ASSISTANT_COMMAND so ThryvoCAD Studio can start it, then press Reconnect.",
             service_port()
         ));
     };
@@ -707,14 +707,14 @@ fn body<'a>(p: &'a AssistantPalette, theme: &'a Theme) -> Element<'a, Message> {
         Link::Connected if p.status.ocs => (
             true,
             if p.status.drawing.is_empty() {
-                "Connected to OpenCAD Studio".to_string()
+                "Connected to ThryvoCAD Studio".to_string()
             } else {
                 p.status.drawing.clone()
             },
         ),
         Link::Connected => (
             false,
-            "Service running, OpenCAD Studio not reached".to_string(),
+            "Service running, ThryvoCAD Studio not reached".to_string(),
         ),
         Link::Connecting(n) => (false, n.clone()),
         Link::Down(why) => (false, why.clone()),

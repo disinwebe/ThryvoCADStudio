@@ -15,9 +15,10 @@ use std::path::{Path, PathBuf};
 use super::external;
 use super::external::{RegistryEntry, ReleaseInfo};
 
-/// The curated registry, read from the ThryvoCADStudio repo's `main` branch.
-pub(crate) const REGISTRY_URL: &str =
-    "https://raw.githubusercontent.com/HakanSeven12/OpenCADStudio/main/plugins/registry.json";
+/// The curated registry. ThryvoCAD Studio has none of its own yet, and the
+/// upstream project's list is not used, so the marketplace stays empty and
+/// plugins are installed from local files.
+pub(crate) const REGISTRY_URL: &str = "";
 
 const MAX_METADATA_BYTES: u64 = 4 * 1024 * 1024;
 const MAX_PACKAGE_BYTES: u64 = 128 * 1024 * 1024;
@@ -154,6 +155,9 @@ fn parse_registry_entries(body: &str) -> Result<Vec<RegistryEntry>, String> {
 
 /// Fetch the curated plugin registry (`plugins/registry.json`).
 pub fn fetch_registry() -> Result<Vec<RegistryEntry>, String> {
+    if REGISTRY_URL.is_empty() {
+        return Ok(Vec::new());
+    }
     let body = download_string(REGISTRY_URL)?;
     parse_registry_entries(&body)
 }

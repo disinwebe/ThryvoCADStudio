@@ -157,7 +157,7 @@ fn route(path: &str, format: Option<usize>) -> Result<Route, String> {
             .find(|f| f.extensions.iter().any(|e| e.eq_ignore_ascii_case(&ext)));
         match named.and_then(|f| unsupported_reason(f.support).map(|r| (f, r))) {
             Some((f, reason)) => format!("{}: {reason}", f.name),
-            None => crate::t!("OpenCAD Studio has no importer for this format.").into_owned(),
+            None => crate::t!("ThryvoCAD Studio has no importer for this format.").into_owned(),
         }
     };
     // Whether the file is a DGN model is found by a read on a worker.

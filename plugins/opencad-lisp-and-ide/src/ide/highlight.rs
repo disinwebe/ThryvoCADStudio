@@ -573,7 +573,7 @@ pub struct LispLineState {
     pub in_string_escape: bool,
 }
 
-/// Custom OpenCAD LISP syntax highlighter implementing `iced::advanced::text::highlighter::Highlighter`.
+/// Custom ThryvoCAD LISP syntax highlighter implementing `iced::advanced::text::highlighter::Highlighter`.
 pub struct LispHighlighter {
     settings: LispHighlightSettings,
     current_line: usize,
@@ -669,7 +669,7 @@ impl iced::advanced::text::highlighter::Highlighter for LispHighlighter {
     }
 }
 
-/// Check if an identifier is a standard OpenCAD LISP keyword or special form.
+/// Check if an identifier is a standard ThryvoCAD LISP keyword or special form.
 pub fn is_lisp_keyword(ident: &str) -> bool {
     let lower = ident.to_ascii_lowercase();
     matches!(
@@ -701,7 +701,7 @@ pub fn is_lisp_keyword(ident: &str) -> bool {
     )
 }
 
-/// Check if an identifier is a native built-in OpenCAD LISP, VL, VLAX, or CAD function.
+/// Check if an identifier is a native built-in ThryvoCAD LISP, VL, VLAX, or CAD function.
 pub fn is_lisp_builtin(ident: &str) -> bool {
     let lower = ident.to_ascii_lowercase();
     if lower.starts_with("vl-")
@@ -747,7 +747,7 @@ pub fn is_lisp_builtin(ident: &str) -> bool {
     )
 }
 
-/// Tokenize a single line of OpenCAD LISP code into highlighting spans.
+/// Tokenize a single line of ThryvoCAD LISP code into highlighting spans.
 pub fn tokenize_lisp_line(
     line: &str,
     in_block_comment: bool,
@@ -763,7 +763,7 @@ pub fn tokenize_lisp_line(
     (tokens, end_state.block_comment_depth > 0)
 }
 
-/// Tokenize a single line of OpenCAD LISP code while tracking nested block comments and multiline strings.
+/// Tokenize a single line of ThryvoCAD LISP code while tracking nested block comments and multiline strings.
 pub fn tokenize_lisp_line_stateful(
     line: &str,
     mut state: LispLineState,

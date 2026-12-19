@@ -254,7 +254,7 @@ pub fn dispatch_command(host: &mut dyn HostApi, cmd: &str) -> bool {
             true
         }
         _ => {
-            // Check if matches a registered OpenCAD LISP command in the active drawing tab (from defun c:NAME)
+            // Check if matches a registered ThryvoCAD LISP command in the active drawing tab (from defun c:NAME)
             if crate::rust_lisp::has_lisp_command_for_tab(host.tab_id(), &primary) {
                 if crate::context::is_in_host_call() {
                     host.push_error(

@@ -421,7 +421,7 @@ const MENUS: &[(&str, &[Entry])] = &[
                     Cmd("Command Aliases", "ALIASEDIT", ""),
                     Cmd("Keyboard Shortcuts", "SHORTCUTS", ""),
                     Cmd("Tool Palettes...", "CUSTOMIZE", ""),
-                    Cmd("Edit Program Parameters (ocad.pgp)", "AI_EDITCUSTFILE", ""),
+                    Cmd("Edit Program Parameters (thryvo.pgp)", "AI_EDITCUSTFILE", ""),
                 ],
             ),
             Cmd("Options...", "OPTIONS", ""),
@@ -716,11 +716,10 @@ const MENUS: &[(&str, &[Entry])] = &[
     (
         "Help",
         &[
-            Cmd("Help", "HELP", "F1"),
+            // ThryvoCAD Studio: online help, feedback and the update check
+            // pointed at the upstream project, so they are left out.
             Cmd("Keyboard Shortcuts", "SHORTCUTS", ""),
-            Cmd("Send Feedback", "FEEDBACK", ""),
             Sep,
-            Cmd("Check for Updates...", "CHECKFORUPDATES", ""),
             Cmd("About ThryvoCAD Studio", "ABOUT", ""),
         ],
     ),

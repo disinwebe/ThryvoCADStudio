@@ -1,11 +1,10 @@
 [plugin]
 id = "opencad.lisp_and_ide"
-name = "OpenCAD LISP & IDE"
+name = "ThryvoCAD LISP & IDE"
 version = "0.6.0"
-description = "Run OpenCAD LISP routines, commands, and OCIDE inside OpenCAD Studio"
+description = "Run ThryvoCAD LISP routines, commands, and OCIDE inside ThryvoCAD Studio"
 author = "OpenCAD Contributor"
 license = "GPL-3.0-only"
-repository = "HakanSeven12/OpenCADStudio"
 
 [opencad]
 api_version = 76

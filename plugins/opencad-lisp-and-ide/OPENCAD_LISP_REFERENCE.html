@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenCAD LISP Function Reference</title>
+    <title>ThryvoCAD LISP Function Reference</title>
     <style>
         :root {
             --bg-body: #131418;
@@ -756,7 +756,7 @@
         <div class="sidebar-header">
             <div class="logo-row">
                 <div class="logo-title">
-                    <span>OpenCAD LISP Reference</span>
+                    <span>ThryvoCAD LISP Reference</span>
                     <span class="cad-badge">v0.2.0</span>
                 </div>
                 <button class="theme-btn" id="theme-toggle" title="Toggle Dark/Light Mode">🌙</button>
@@ -784,7 +784,7 @@
 <option value="cat-10">10. Entity Manipulation (DXF) (5)</option>
 <option value="cat-11">11. Selection Sets (3)</option>
 <option value="cat-12">12. Interactive User Prompts (4)</option>
-<option value="cat-13">13. OpenCAD Native UI (oc-*) — Dialogs &amp; Dockable Panels (17)</option>
+<option value="cat-13">13. ThryvoCAD Native UI (oc-*) — Dialogs &amp; Dockable Panels (17)</option>
 <option value="cat-14">14. Extended LISP (vl-*) Functions (21)</option>
 <option value="cat-15">15. Object Model / VLA (vlax-*) Extensions (12)</option>
                 </select>
@@ -1502,7 +1502,7 @@
         <div class="nav-category" data-cat-id="cat-13">
             <div class="nav-cat-header" onclick="toggleNavCategory('cat-13')">
                 <span class="nav-cat-chevron">▼</span>
-                <span class="nav-cat-title">13. OpenCAD Native UI (oc-*) — Dialogs &amp; Dockable Panels</span>
+                <span class="nav-cat-title">13. ThryvoCAD Native UI (oc-*) — Dialogs &amp; Dockable Panels</span>
                 <span class="nav-cat-count" id="count-cat-13">17</span>
             </div>
             <div class="nav-cat-items" id="items-cat-13">
@@ -1849,7 +1849,7 @@
     <main id="main">
         <div class="content-container">
             <header class="doc-header">
-                <h1 class="doc-title">OpenCAD LISP Function Reference</h1>
+                <h1 class="doc-title">ThryvoCAD LISP Function Reference</h1>
                 <p class="doc-intro">
                     Complete reference manual for all built-in functions, special forms, CAD bridge operations, Extended LISP extensions, and native UI controls implemented in the <strong>opencad-lisp</strong> engine.
                 </p>
@@ -2006,7 +2006,7 @@
                 </div>
                 
                 <div class="summary-body">
-                    <p>Defines a function or CAD command. Prefixing <code>name</code> with <code>c:</code> (e.g., <code>c:mycmd</code>) automatically registers <code>MYCMD</code> as a top-level command in OpenCAD Studio. Symbols after <code>/</code> are scoped as local variables initialized to <code>nil</code>.</p>
+                    <p>Defines a function or CAD command. Prefixing <code>name</code> with <code>c:</code> (e.g., <code>c:mycmd</code>) automatically registers <code>MYCMD</code> as a top-level command in ThryvoCAD Studio. Symbols after <code>/</code> are scoped as local variables initialized to <code>nil</code>.</p>
                 </div>
                 
                 <div class="example-box">
@@ -2420,7 +2420,7 @@
                 </div>
                 
                 <div class="summary-body">
-                    <p>Evaluates <code>expr</code> a second time as an OpenCAD LISP expression.</p>
+                    <p>Evaluates <code>expr</code> a second time as an ThryvoCAD LISP expression.</p>
                 </div>
                 
                 <div class="example-box">
@@ -2549,18 +2549,18 @@
                 </div>
                 
                 <div class="summary-body">
-                    <p>Returns version and implementation strings for the OpenCAD LISP runtime.</p>
+                    <p>Returns version and implementation strings for the ThryvoCAD LISP runtime.</p>
                 </div>
                 
                 <div class="example-box">
                     <div class="example-header">
                         <span class="section-label">EXAMPLE</span>
-                        <button class="copy-btn" onclick="copyExample(this)" data-code="(ver) ; =&gt; &quot;OpenCAD LISP 2026 (opencad-lisp-engine native Rust engine v0.2.0)&quot;">
+                        <button class="copy-btn" onclick="copyExample(this)" data-code="(ver) ; =&gt; &quot;ThryvoCAD LISP 2026 (opencad-lisp-engine native Rust engine v0.2.0)&quot;">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                             Copy
                         </button>
                     </div>
-                    <pre class="example-code"><code><span class="tok-paren">(</span>ver<span class="tok-paren">)</span> <span class="tok-comment">; =&gt; &quot;OpenCAD LISP 2026 (opencad-lisp-engine native Rust engine v0.2.0)&quot;</span></code></pre>
+                    <pre class="example-code"><code><span class="tok-paren">(</span>ver<span class="tok-paren">)</span> <span class="tok-comment">; =&gt; &quot;ThryvoCAD LISP 2026 (opencad-lisp-engine native Rust engine v0.2.0)&quot;</span></code></pre>
                 </div>
                 
             </div>
@@ -4505,7 +4505,7 @@
                 </div>
                 
                 <div class="summary-body">
-                    <p>Writes output to the OpenCAD Studio command line (or <code>file-desc</code>). <code>princ</code> prints strings unquoted; <code>prin1</code> prints strings escaped; <code>print</code> prints a newline followed by <code>prin1</code> and a space. Calling <code>(princ)</code> with no arguments suppresses the final return value echo.</p>
+                    <p>Writes output to the ThryvoCAD Studio command line (or <code>file-desc</code>). <code>princ</code> prints strings unquoted; <code>prin1</code> prints strings escaped; <code>print</code> prints a newline followed by <code>prin1</code> and a space. Calling <code>(princ)</code> with no arguments suppresses the final return value echo.</p>
                 </div>
                 
                 <div class="example-box">
@@ -4662,7 +4662,7 @@
                 </div>
                 
                 <div class="summary-body">
-                    <p>Reads and evaluates an OpenCAD LISP <code>.lsp</code> file. Automatically appends <code>.lsp</code> if omitted. If loading fails and <code>onfailure</code> is provided, returns <code>onfailure</code>.</p>
+                    <p>Reads and evaluates an ThryvoCAD LISP <code>.lsp</code> file. Automatically appends <code>.lsp</code> if omitted. If loading fails and <code>onfailure</code> is provided, returns <code>onfailure</code>.</p>
                 </div>
                 
                 <div class="example-box">
@@ -4867,7 +4867,7 @@
                 </div>
                 
                 <div class="summary-body">
-                    <p>Executes native OpenCAD Studio commands (<code>_.LINE</code>, <code>_.CIRCLE</code>, <code>_.POINT</code>, <code>_.COLOR</code>, etc.). Supports streaming multi-call sequences, 2D/3D point lists, <code>&quot;C&quot;</code> (close), <code>&quot;&quot;</code> (enter), and <code>PAUSE</code> for interactive user picks.</p>
+                    <p>Executes native ThryvoCAD Studio commands (<code>_.LINE</code>, <code>_.CIRCLE</code>, <code>_.POINT</code>, <code>_.COLOR</code>, etc.). Supports streaming multi-call sequences, 2D/3D point lists, <code>&quot;C&quot;</code> (close), <code>&quot;&quot;</code> (enter), and <code>PAUSE</code> for interactive user picks.</p>
                 </div>
                 
                 <div class="example-box">
@@ -4908,7 +4908,7 @@
                 </div>
                 
                 <div class="summary-body">
-                    <p>Reads or updates an OpenCAD Studio system variable (e.g., <code>&quot;CLAYER&quot;</code>, <code>&quot;OSMODE&quot;</code>).</p>
+                    <p>Reads or updates an ThryvoCAD Studio system variable (e.g., <code>&quot;CLAYER&quot;</code>, <code>&quot;OSMODE&quot;</code>).</p>
                 </div>
                 
                 <div class="example-box">
@@ -5541,7 +5541,7 @@
         <section class="category-section" id="cat-13-section" data-cat="cat-13">
             <div class="cat-section-header">
                 <span class="cat-num-pill">13</span>
-                <h2 class="cat-heading">OpenCAD Native UI (oc-*) — Dialogs &amp; Dockable Panels</h2>
+                <h2 class="cat-heading">ThryvoCAD Native UI (oc-*) — Dialogs &amp; Dockable Panels</h2>
                 <span class="cat-badge">17 functions</span>
             </div>
             <div class="cat-cards">
@@ -5862,7 +5862,7 @@
                 </div>
                 
                 <div class="summary-body">
-                    <p>Creates a clickable button. In a panel, <code>action</code> is an OpenCAD LISP command string executed on click.</p>
+                    <p>Creates a clickable button. In a panel, <code>action</code> is an ThryvoCAD LISP command string executed on click.</p>
                 </div>
                 
                 <div class="example-box">
@@ -6064,7 +6064,7 @@
                 </div>
                 
                 <div class="summary-body">
-                    <p>Registers a persistent dockable panel in the OpenCAD Studio side pane and seeds all default control states.</p>
+                    <p>Registers a persistent dockable panel in the ThryvoCAD Studio side pane and seeds all default control states.</p>
                 </div>
                 
                 <div class="example-box">

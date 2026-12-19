@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-/// Configuration options for OpenCAD LISP code formatting according to classic LISP standards.
+/// Configuration options for ThryvoCAD LISP code formatting according to classic LISP standards.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct LispFormatOptions {
@@ -23,7 +23,7 @@ impl Default for LispFormatOptions {
     }
 }
 
-/// Returns true if `head` is a standard OpenCAD LISP special form or control-flow construct
+/// Returns true if `head` is a standard ThryvoCAD LISP special form or control-flow construct
 /// that uses Narrow Style formatting (open_col + indent_size).
 pub fn is_lisp_special_form(head: &str) -> bool {
     let lower = head.to_ascii_lowercase();
@@ -43,7 +43,7 @@ pub fn is_lisp_special_form(head: &str) -> bool {
     )
 }
 
-/// Represents a parenthesis token in OpenCAD LISP source code (outside comments and strings).
+/// Represents a parenthesis token in ThryvoCAD LISP source code (outside comments and strings).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ParenToken {
     pub offset: usize,
@@ -110,7 +110,7 @@ pub fn offset_to_pos(text: &str, target_offset: usize) -> (usize, usize) {
     (line, col)
 }
 
-/// Scans OpenCAD LISP source text and collects all active parentheses outside of comments and strings.
+/// Scans ThryvoCAD LISP source text and collects all active parentheses outside of comments and strings.
 pub fn scan_parens(text: &str) -> Vec<ParenToken> {
     let bytes = text.as_bytes();
     let len = bytes.len();
@@ -796,7 +796,7 @@ pub fn compute_lisp_indent_at_offset(text: &str, cursor_offset: usize) -> usize 
     compute_lisp_indent_at_offset_with_options(text, cursor_offset, &LispFormatOptions::default())
 }
 
-/// Normalizes intra-line whitespace in a single line of OpenCAD LISP code (assuming leading
+/// Normalizes intra-line whitespace in a single line of ThryvoCAD LISP code (assuming leading
 /// indentation has already been stripped or is handled separately), while tracking
 /// multi-line string (`in_string`) and block comment (`block_comment_depth`) state.
 ///
@@ -805,7 +805,7 @@ pub fn compute_lisp_indent_at_offset(text: &str, cursor_offset: usize) -> usize 
 /// - No space immediately after `(`, `'`, `` ` ``, `,`, or `,@`.
 /// - No space immediately before `)`.
 /// - Single space between adjacent parameters/tokens and before `(` or `'` when preceded by a token or `)`.
-/// Normalizes intra-line whitespace in a single line of OpenCAD LISP code (assuming leading
+/// Normalizes intra-line whitespace in a single line of ThryvoCAD LISP code (assuming leading
 /// indentation has already been stripped or is handled separately), while tracking
 /// multi-line string (`in_string`) and block comment (`block_comment_depth`) state
 /// and formatting options (such as symbol casing normalization).
@@ -1069,7 +1069,7 @@ pub struct LispToken {
     pub newlines_before: usize,
 }
 
-/// Tokenizes OpenCAD LISP text while recording newlines before each token.
+/// Tokenizes ThryvoCAD LISP text while recording newlines before each token.
 pub fn tokenize_lisp_for_reflow(text: &str) -> Vec<LispToken> {
     let bytes = text.as_bytes();
     let len = bytes.len();
@@ -2072,7 +2072,7 @@ fn render_form_reflowed(form: &LispForm, out: &mut String, options: &LispFormatO
     }
 }
 
-/// Performs structural line re-flow (line breaking and line joining) on OpenCAD LISP code.
+/// Performs structural line re-flow (line breaking and line joining) on ThryvoCAD LISP code.
 pub fn reflow_lisp_text(text: &str, options: &LispFormatOptions) -> String {
     let tokens = tokenize_lisp_for_reflow(text);
     if tokens.is_empty() {
@@ -2172,7 +2172,7 @@ pub fn format_lisp_line_range_indent_only(
 }
 
 /// Re-indents, normalizes whitespace, and optionally performs structural line re-flow
-/// on lines `start_line..=end_line` (0-indexed, inclusive) according to OpenCAD LISP rules.
+/// on lines `start_line..=end_line` (0-indexed, inclusive) according to ThryvoCAD LISP rules.
 pub fn format_lisp_line_range_with_options(
     text: &str,
     start_line: usize,
@@ -2251,7 +2251,7 @@ pub fn format_lisp_code_with_options(text: &str, options: &LispFormatOptions) ->
     format_lisp_line_range_with_options(text, 0, usize::MAX, options)
 }
 
-/// Formats the indentation and intra-line whitespace of an entire OpenCAD LISP source buffer.
+/// Formats the indentation and intra-line whitespace of an entire ThryvoCAD LISP source buffer.
 pub fn format_lisp_code(text: &str) -> String {
     format_lisp_code_with_options(text, &LispFormatOptions::default())
 }
@@ -2280,7 +2280,7 @@ mod tests {
             (princ msg)
         "#;
         let parens = scan_parens(code);
-        // Only the actual OpenCAD LISP code parens should be captured:
+        // Only the actual ThryvoCAD LISP code parens should be captured:
         // (setq msg "...")
         // (princ msg)
         assert_eq!(parens.len(), 4);
@@ -2394,7 +2394,7 @@ mod tests {
             "(if (> a 0) (princ \"keep   inner   spaces\")) ;   comment   spaces"
         );
 
-        // 6. Full OpenCAD LISP format check (including collapsing extra spaces inside parens & between args)
+        // 6. Full ThryvoCAD LISP format check (including collapsing extra spaces inside parens & between args)
         let unformatted = "\
 (  defun   c:MyCommand   ( /   pt1   pt2   dist )
 (  setq   pt1    (  getpoint   \"\\nSpecify first point: \"  )

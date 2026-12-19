@@ -1,6 +1,6 @@
-# Translating OpenCAD LISP & IDE
+# Translating ThryvoCAD LISP & IDE
 
-OpenCAD LISP & IDE uses the same **[Mozilla Project Fluent](https://projectfluent.org/)** (`.ftl`) translation system as OpenCAD Studio. Translation catalogs live under `locales/`:
+ThryvoCAD LISP & IDE uses the same **[Mozilla Project Fluent](https://projectfluent.org/)** (`.ftl`) translation system as ThryvoCAD Studio. Translation catalogs live under `locales/`:
 
 ```text
 locales/en-US/opencad_lisp.ftl   Source catalog (English)
@@ -10,8 +10,8 @@ locales/<tag>/opencad_lisp.ftl   Additional languages (BCP 47 tags such as de-DE
 
 ## How Language Selection Works
 
-1. **Inside OpenCAD Studio**: OpenCAD Studio passes its active UI language via `OCS_LANGUAGE` (`ocs_plugin_api::host_language()`), which the plugin and OCIDE pick up automatically.
-2. **Override inside OCIDE**: Open **Settings › General & Debugger › Interface Language** to choose an explicit language (updates OCIDE live) or keep *Follow OpenCAD Studio / System*.
+1. **Inside ThryvoCAD Studio**: ThryvoCAD Studio passes its active UI language via `OCS_LANGUAGE` (`ocs_plugin_api::host_language()`), which the plugin and OCIDE pick up automatically.
+2. **Override inside OCIDE**: Open **Settings › General & Debugger › Interface Language** to choose an explicit language (updates OCIDE live) or keep *Follow ThryvoCAD Studio / System*.
 3. **Fallback**: Any missing or untranslated key falls back to `en-US` automatically.
 
 ## Testing a Translation Without Installing Rust

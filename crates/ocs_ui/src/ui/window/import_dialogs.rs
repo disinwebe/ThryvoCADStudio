@@ -457,7 +457,7 @@ fn badge<'a>(support: Support) -> Element<'a, Message> {
 pub fn unsupported_reason(support: Support) -> Option<std::borrow::Cow<'static, str>> {
     match support {
         Support::Yes | Support::ByExtension => None,
-        Support::No => Some(t!("OpenCAD Studio has no importer for this format.")),
+        Support::No => Some(t!("ThryvoCAD Studio has no importer for this format.")),
     }
 }
 

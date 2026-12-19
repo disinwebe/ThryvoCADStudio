@@ -28,7 +28,7 @@ pub(crate) use crate::command::aliases::{
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) use crate::command::aliases::DEFAULT_ALIASES_PGP;
 
-/// Path to the user's alias file, `<config>/ocad.pgp`. `None` when the platform
+/// Path to the user's alias file, `<config>/thryvo.pgp`. `None` when the platform
 /// config base can't be resolved (headless, no `HOME`).
 #[cfg(not(target_arch = "wasm32"))]
 fn alias_file_path() -> Option<PathBuf> {
@@ -37,15 +37,42 @@ fn alias_file_path() -> Option<PathBuf> {
     if cfg!(test) {
         return None;
     }
-    Some(crate::config::config_dir()?.join("ocad.pgp"))
+    let dir = crate::config::config_dir()?;
+    adopt_legacy_alias_files(&dir);
+    Some(dir.join(ALIAS_FILE))
+}
+
+/// The alias file's name in the config folder.
+#[cfg(not(target_arch = "wasm32"))]
+const ALIAS_FILE: &str = "thryvo.pgp";
+
+/// Profiles from before the ThryvoCAD Studio rename kept their aliases in
+/// `ocad.pgp`. Move it (and its version marker) to the new name once, so no
+/// one loses their aliases. Nothing happens when the new file already exists.
+#[cfg(not(target_arch = "wasm32"))]
+fn adopt_legacy_alias_files(dir: &std::path::Path) {
+    let new = dir.join(ALIAS_FILE);
+    let old = dir.join("ocad.pgp");
+    if new.exists() || !old.exists() {
+        return;
+    }
+    if std::fs::rename(&old, &new).is_ok() {
+        let old_version = dir.join("ocad.pgp.version");
+        let new_version = dir.join(format!("{ALIAS_FILE}.version"));
+        if old_version.exists() && !new_version.exists() {
+            let _ = std::fs::rename(old_version, new_version);
+        }
+    }
 }
 
 /// Path to the marker recording which default-alias version this profile has
-/// seen, `<config>/ocad.pgp.version`. Kept alongside the alias file; its absence
+/// seen, `<config>/thryvo.pgp.version`. Kept alongside the alias file; its absence
 /// means "predates versioning" (treated as version 1).
 #[cfg(not(target_arch = "wasm32"))]
 fn alias_version_file_path() -> Option<PathBuf> {
-    Some(crate::config::config_dir()?.join("ocad.pgp.version"))
+    let dir = crate::config::config_dir()?;
+    adopt_legacy_alias_files(&dir);
+    Some(dir.join(format!("{ALIAS_FILE}.version")))
 }
 
 /// Read the default-version a profile has seen. `0` when no marker exists —

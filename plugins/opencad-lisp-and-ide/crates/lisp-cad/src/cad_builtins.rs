@@ -151,7 +151,7 @@ pub fn register_cad_builtins(env: &mut Env, bridge: Arc<Mutex<dyn CadBridge>>) {
     let b_cmd = bridge.clone();
     env.command_hook = Some(Arc::new(move |cmd_name: &str| {
         let mut br = b_cmd.lock().unwrap_or_else(|e| e.into_inner());
-        let _ = br.register_command(cmd_name, "OpenCAD LISP Registered Command");
+        let _ = br.register_command(cmd_name, "ThryvoCAD LISP Registered Command");
     }));
     let b_uncmd = bridge.clone();
     env.unregister_command_hook = Some(Arc::new(move |cmd_name: &str| {

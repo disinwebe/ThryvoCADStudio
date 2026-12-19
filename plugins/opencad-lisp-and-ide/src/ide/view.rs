@@ -1,5 +1,5 @@
-//! OpenCAD LISP IDE (OCIDE) — an integrated development environment
-//! for writing, testing, and debugging OpenCAD LISP scripts directly in OpenCAD Studio.
+//! ThryvoCAD LISP IDE (OCIDE) — an integrated development environment
+//! for writing, testing, and debugging ThryvoCAD LISP scripts directly in ThryvoCAD Studio.
 //! Supports both a top-level native OS window (with Alt-Tab multitasking) and an in-canvas modal.
 
 use crate::i18n::{tr, tr_args};
@@ -200,7 +200,7 @@ pub fn active_function_call_in_line(
     }
 
     if let Some(idx) = open_paren_idx {
-        // In OpenCAD LISP prefix syntax: (func-name arg1 arg2 ...)
+        // In ThryvoCAD LISP prefix syntax: (func-name arg1 arg2 ...)
         // The function name is the first token immediately following '(' (skipping whitespace/quote)
         let mut start = idx + 1;
         while start < chars.len() && (chars[start].is_whitespace() || chars[start] == '\'') {
@@ -1648,7 +1648,7 @@ fn render_settings_dialog<'a>(
             ]
             .spacing(6);
 
-            // 6. Live Mini OpenCAD LISP Preview
+            // 6. Live Mini ThryvoCAD LISP Preview
             let preview_font = settings.editor_font();
             let preview_bg = c.background;
             let preview_comment = c.comment;
@@ -1669,7 +1669,7 @@ fn render_settings_dialog<'a>(
 
             let preview_box = container(
                 column![
-                    row![ptoken(";; OpenCAD LISP Syntax Preview", preview_comment)],
+                    row![ptoken(";; ThryvoCAD LISP Syntax Preview", preview_comment)],
                     row![
                         ptoken("(", preview_paren),
                         ptoken("defun", preview_kw),
@@ -4388,13 +4388,17 @@ fn render_experimental_notice_dialog<'a>() -> Element<'a, IdeMessage> {
                     color: Some(iced::Color::from_rgb(0.96, 0.76, 0.24)),
                 }),
             text(tr("experimental-notice-body")).size(12),
-            column![
-                text(tr("experimental-notice-issues-label"))
-                    .size(11)
-                    .style(muted_style),
-                issues_link,
-            ]
-            .spacing(2),
+            if crate::experimental_notice::ISSUES_URL.is_empty() {
+                column![]
+            } else {
+                column![
+                    text(tr("experimental-notice-issues-label"))
+                        .size(11)
+                        .style(muted_style),
+                    issues_link,
+                ]
+                .spacing(2)
+            },
             Space::new().height(Length::Fixed(6.0)),
             row![Space::new().width(Fill), btn_dismiss].align_y(iced::Center),
         ]
@@ -4441,7 +4445,7 @@ mod tests {
         assert_eq!(identifier_at_cursor(code, 1, 0), Some("oc".to_string()));
         assert_eq!(identifier_at_cursor(code, 1, 4), Some("add_line".to_string()));
 
-        // OpenCAD LISP identifiers with hyphens, colons, and leading numbers
+        // ThryvoCAD LISP identifiers with hyphens, colons, and leading numbers
         let lisp_code = "(defun c:draw-box (/ pt1 pt2)\n  (vl-string-search \"A\" str)\n  (1+ count))";
         assert_eq!(identifier_at_cursor(lisp_code, 0, 8), Some("c:draw-box".to_string()));
         assert_eq!(identifier_at_cursor(lisp_code, 1, 5), Some("vl-string-search".to_string()));
@@ -4545,7 +4549,7 @@ mod tests {
             780.0,
         );
 
-        // Case 3: Settings dialog open on OpenCAD LISP Formatting tab
+        // Case 3: Settings dialog open on ThryvoCAD LISP Formatting tab
         let _elem3 = view_standalone_window(
             &tabs,
             0,
@@ -4963,7 +4967,7 @@ mod tests {
         let _ = app.update(IdeMessage::ToggleApiDrawer);
         assert!(app.api_drawer_open);
 
-        // 3. Set tab content with OpenCAD LISP code
+        // 3. Set tab content with ThryvoCAD LISP code
         if let Some(tab) = app.tabs.get_mut(app.active_tab) {
             tab.content = text_editor::Content::with_text("(defun c:mycmd ()\n  (entmake (list '(0 . \"LINE\")))\n)");
         }

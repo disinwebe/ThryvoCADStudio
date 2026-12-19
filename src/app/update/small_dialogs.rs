@@ -1607,7 +1607,7 @@ impl ThryvoCADStudio {
                         async move {
                             let handle = rfd::AsyncFileDialog::new()
                                 .add_filter(crate::t!("Command aliases (*.pgp)").as_ref(), &["pgp"])
-                                .set_file_name("ocad.pgp")
+                                .set_file_name("thryvo.pgp")
                                 .save_file()
                                 .await?;
                             let path = handle.path().to_path_buf();

@@ -856,7 +856,7 @@ where
                 return Ok(func(&mut host));
             }
         }
-        return Err("No active OpenCAD Studio host session");
+        return Err("No active ThryvoCAD Studio host session");
     }
 
     // 4. Background thread fallback via global sender (e.g. IDE RunScript, DebugScript, or REPL)
@@ -865,7 +865,7 @@ where
         return Ok(f(&mut host));
     }
 
-    Err("No active OpenCAD Studio host session")
+    Err("No active ThryvoCAD Studio host session")
 }
 
 /// Obtain a clone of the active interactive bridge, if any.

@@ -1,41 +1,41 @@
-### OpenCAD LISP & IDE — Español (es-ES)
+### ThryvoCAD LISP & IDE — Español (es-ES)
 ### Mantenga los nombres de comandos CAD (OCIDE, APPLOAD, LSPLIST, etc.),
 ### símbolos LISP y marcadores { $variable } sin traducir.
 
 ## Language Selector
-language-auto = Seguir a OpenCAD Studio / Sistema
+language-auto = Seguir a ThryvoCAD Studio / Sistema
 
 ## Ribbon
-ribbon-tab-title = OpenCAD LISP
-ribbon-group-scripting = Scripts OpenCAD LISP
-ribbon-tool-ide = OpenCAD LISP IDE
+ribbon-tab-title = ThryvoCAD LISP
+ribbon-group-scripting = Scripts ThryvoCAD LISP
+ribbon-tool-ide = ThryvoCAD LISP IDE
 ribbon-tool-appload = Cargar app
 ribbon-tool-scripts = Scripts
 ribbon-tool-reload = Recargar
 ribbon-tool-folder = Carpeta
 
 ## Plugin Command-Line Messages
-cmd-loaded = OpenCAD LISP cargado ({ $scripts } scripts .lsp en { $dir }, { $commands } comandos c: registrados)
-cmd-reloaded = Motor OpenCAD LISP recargado: { $scripts } scripts .lsp en { $dir }, { $commands } nuevos comandos c: registrados
+cmd-loaded = ThryvoCAD LISP cargado ({ $scripts } scripts .lsp en { $dir }, { $commands } comandos c: registrados)
+cmd-reloaded = Motor ThryvoCAD LISP recargado: { $scripts } scripts .lsp en { $dir }, { $commands } nuevos comandos c: registrados
 cmd-reload-failed = Error al recargar la carpeta de scripts: { $error }
 cmd-scripts-dir = Carpeta de scripts: { $dir }
-cmd-opening-ide = Abriendo OpenCAD LISP IDE (OCIDE)...
+cmd-opening-ide = Abriendo ThryvoCAD LISP IDE (OCIDE)...
 cmd-usage-lsprun = Uso: LSPRUN <código_lisp> o (command ...)
 cmd-usage-lsp = Uso: LSP <nombre_o_archivo> o APPLOAD [<ruta>]
-cmd-registered-commands = Comandos OpenCAD LISP registrados ({ $count }):
-cmd-no-scripts-found = No se encontraron archivos OpenCAD LISP (.lsp) en { $dir }
-cmd-available-scripts = Archivos OpenCAD LISP (.lsp) disponibles ({ $count }):
-cmd-no-errors = No hay errores de OpenCAD LISP registrados en esta sesión.
-cmd-last-error-title = Último error de OpenCAD LISP
-cmd-python-shelved = El soporte de Python está desactivado actualmente. Use OpenCAD LISP (LSP, APPLOAD, LSPRUN o expresiones S directas).
+cmd-registered-commands = Comandos ThryvoCAD LISP registrados ({ $count }):
+cmd-no-scripts-found = No se encontraron archivos ThryvoCAD LISP (.lsp) en { $dir }
+cmd-available-scripts = Archivos ThryvoCAD LISP (.lsp) disponibles ({ $count }):
+cmd-no-errors = No hay errores de ThryvoCAD LISP registrados en esta sesión.
+cmd-last-error-title = Último error de ThryvoCAD LISP
+cmd-python-shelved = El soporte de Python está desactivado actualmente. Use ThryvoCAD LISP (LSP, APPLOAD, LSPRUN o expresiones S directas).
 
 ## APPLOAD Dialog
 appload-title = Cargar/Descargar aplicaciones (APPLOAD)
 appload-btn-ok = Aceptar
 appload-btn-cancel = Cancelar
-appload-filter-lisp = Archivos OpenCAD LISP (*.lsp;*.lisp)
+appload-filter-lisp = Archivos ThryvoCAD LISP (*.lsp;*.lisp)
 appload-section-load = Cargar en el dibujo actual
-appload-label-load-file = Archivo OpenCAD LISP a cargar:
+appload-label-load-file = Archivo ThryvoCAD LISP a cargar:
 appload-checkbox-add-startup = Añadir también este archivo a Scripts de inicio (carga automática en cada dibujo)
 appload-section-startup = Scripts de inicio (cargados automáticamente en cada dibujo nuevo)
 appload-label-pick-startup = Seleccione un script para añadir a Scripts de inicio:
@@ -45,7 +45,7 @@ appload-col-path = Ruta de archivo autocargado
 appload-status-added = Se añadió "{ $file }" a los scripts de inicio.
 appload-status-removed = Se eliminó "{ $file }" de los scripts de inicio.
 appload-err-not-found = APPLOAD: Script de inicio no encontrado: { $path }
-appload-err-load-failed = Error al cargar OpenCAD LISP en { $path }: { $error }
+appload-err-load-failed = Error al cargar ThryvoCAD LISP en { $path }: { $error }
 appload-err-save-failed = APPLOAD: Error al guardar Scripts de inicio: { $error }
 appload-info-updated = { $count ->
     [one] APPLOAD: Scripts de inicio actualizados ({ $count } archivo guardado).
@@ -53,10 +53,10 @@ appload-info-updated = { $count ->
 }
 
 ## OCIDE Window & Welcome
-ide-window-title = OpenCAD LISP IDE (OCIDE) - { $tab }
-ide-welcome = === OpenCAD LISP IDE (OCIDE) ===
-    Escriba código OpenCAD LISP arriba y pulse 'Cargar script' (F5) o 'Cargar selección' (F8).
-    Use la línea REPL inferior para evaluación interactiva de OpenCAD LISP.
+ide-window-title = ThryvoCAD LISP IDE (OCIDE) - { $tab }
+ide-welcome = === ThryvoCAD LISP IDE (OCIDE) ===
+    Escriba código ThryvoCAD LISP arriba y pulse 'Cargar script' (F5) o 'Cargar selección' (F8).
+    Use la línea REPL inferior para evaluación interactiva de ThryvoCAD LISP.
 
 ## OCIDE Menu Bar
 menu-file = Archivo
@@ -146,15 +146,15 @@ status-no-breakpoints = Sin puntos de ruptura
 status-ready = Lín { $line }, Col { $col }  |  { $lines ->
     [one] { $lines } línea
    *[other] { $lines } líneas
-}  |  { $bps }  |  OpenCAD LISP  |  F5: Ejecutar, F9: Punto de ruptura, Shift+Alt+F: Formatear
+}  |  { $bps }  |  ThryvoCAD LISP  |  F5: Ejecutar, F9: Punto de ruptura, Shift+Alt+F: Formatear
 
 ## Console & REPL
 console-title = Consola / Salida
-console-repl-hint = REPL interactivo OpenCAD LISP (Enter para ejecutar, Ctrl+Enter para nueva línea)
-repl-placeholder-lisp = Código / expresión OpenCAD LISP (p. ej. (+ 1 2) o (getpoint) - Enter para ejecutar, Ctrl+Enter nueva línea)...
+console-repl-hint = REPL interactivo ThryvoCAD LISP (Enter para ejecutar, Ctrl+Enter para nueva línea)
+repl-placeholder-lisp = Código / expresión ThryvoCAD LISP (p. ej. (+ 1 2) o (getpoint) - Enter para ejecutar, Ctrl+Enter nueva línea)...
 repl-placeholder-python = Código / expresión Python (Enter para ejecutar, Ctrl+Enter para nueva línea)...
 repl-btn-run = Ejecutar
-repl-btn-run-lisp-tip = Ejecutar código OpenCAD LISP (Enter para ejecutar, Ctrl+Enter nueva línea)
+repl-btn-run-lisp-tip = Ejecutar código ThryvoCAD LISP (Enter para ejecutar, Ctrl+Enter nueva línea)
 repl-btn-run-python-tip = Ejecutar código Python (Enter para ejecutar, Ctrl+Enter nueva línea)
 repl-btn-clear = Limpiar
 repl-btn-clear-tip = Limpiar entrada REPL
@@ -183,8 +183,8 @@ debug-breakpoints-title = Puntos de ruptura
 debug-breakpoints-empty = Sin puntos de ruptura (Pulse F9 en '(' o expresión S)
 
 ## API Reference Drawer
-api-drawer-title = λ Lista de funciones y referencia OpenCAD LISP
-api-search-placeholder = Buscar API OpenCAD LISP y DXF...
+api-drawer-title = λ Lista de funciones y referencia ThryvoCAD LISP
+api-search-placeholder = Buscar API ThryvoCAD LISP y DXF...
 api-btn-insert = + Insertar
 api-active-prefix = λ Activa: { $name }
 api-active-none = Expresión activa: (Ninguna en el cursor)
@@ -194,10 +194,10 @@ settings-title = ⚙ Ajustes del IDE
 settings-btn-done = Listo
 settings-tab-general = ⚙ General y Depurador
 settings-tab-editor = 🎨 Editor, Fuente y Sintaxis
-settings-tab-formatting = 📐 Formato OpenCAD LISP
+settings-tab-formatting = 📐 Formato ThryvoCAD LISP
 settings-language-title = Idioma de la interfaz
 settings-language-label = Idioma:
-settings-language-note = Los cambios se aplican inmediatamente en OCIDE. Reinicie OpenCAD Studio para actualizar la cinta.
+settings-language-note = Los cambios se aplican inmediatamente en OCIDE. Reinicie ThryvoCAD Studio para actualizar la cinta.
 settings-bp-color-title = Color de línea de punto de ruptura
 settings-exec-color-title = Color de línea de ejecución actual
 settings-transparency-label = Nivel de transparencia:
@@ -253,7 +253,7 @@ settings-color-mode-native = Igual que nativas
 settings-color-mode-dedicated = Color personalizado dedicado
 settings-manage-func-names = Administrar nombres de funciones:
 settings-live-preview-title = Vista previa de sintaxis en vivo
-settings-formatting-title = Reglas de formato OpenCAD LISP
+settings-formatting-title = Reglas de formato ThryvoCAD LISP
 settings-formatting-subtitle = Configure reglas de sangría automática, mayúsculas/minúsculas de símbolos y alineación según LISP clásico y especificaciones CAD estándar.
 settings-indent-label = Tamaño de sangría:
 settings-indent-2 = 2 espacios (predeterminado)
@@ -296,7 +296,7 @@ find-word-tip = Coincidir palabra completa
 find-close-tip = Cerrar (Esc)
 
 ## OCIDE File Dialog Filters & Console Status Messages
-dialog-filter-lisp = Rutina OpenCAD LISP (*.lsp, *.lisp)
+dialog-filter-lisp = Rutina ThryvoCAD LISP (*.lsp, *.lisp)
 dialog-filter-dcl = Dialog Control Language (*.dcl)
 dialog-filter-all = Todos los archivos (*.*)
 console-debug-paused = [DEPURACIÓN] Pausado en { $file }:{ $line }:{ $col }
@@ -353,7 +353,7 @@ color-sienna-brown = Marrón siena (#A0522D)
 
 ## Experimental Notice Dialog
 experimental-notice-title = Aviso de complemento experimental
-experimental-notice-heading = ⚠ OpenCAD LISP aún es experimental
+experimental-notice-heading = ⚠ ThryvoCAD LISP aún es experimental
 experimental-notice-body = Este complemento sigue siendo experimental y está en desarrollo activo. Es probable que encuentre funciones o comandos LISP que aún no funcionen correctamente. Si encuentra alguno, abra un issue en el repositorio para que podamos corregirlo.
 experimental-notice-issues-label = Abrir un issue en GitHub:
 experimental-notice-btn-dismiss = Descartar

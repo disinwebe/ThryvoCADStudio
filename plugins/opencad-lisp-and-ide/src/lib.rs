@@ -20,9 +20,9 @@ use ocs_plugin_api::ribbon::CadModule;
 
 pub static MANIFEST: PluginManifest = PluginManifest {
     id: "opencad.lisp_and_ide",
-    name: "OpenCAD LISP & IDE",
+    name: "ThryvoCAD LISP & IDE",
     version: env!("CARGO_PKG_VERSION"),
-    description: "Run OpenCAD LISP routines, commands, and OCIDE inside OpenCAD Studio",
+    description: "Run ThryvoCAD LISP routines, commands, and OCIDE inside ThryvoCAD Studio",
     api_version: ApiVersion::CURRENT,
     ribbon_order: 150,
     xdata_apps: &[],
@@ -612,7 +612,7 @@ mod tests {
         let ok_eval = plugin.dispatch(&mut host, "(+ 10 20 30)");
         assert!(ok_eval);
 
-        // 2. Define a CAD command via OpenCAD LISP: (defun c:lisp_box () ...)
+        // 2. Define a CAD command via ThryvoCAD LISP: (defun c:lisp_box () ...)
         let lisp_def = r#"
         (defun c:lisp_box ()
           (cad:add-line '(0 0 0) '(100 0 0) "LISP_LAYER")
@@ -880,7 +880,7 @@ mod tests {
         let mut host = MockHost::new();
         let plugin = OpenCadLispPlugin;
 
-        // 1. Set DYNMODE to 0 via OpenCAD LISP and verify SETVAR DYNMODE 0 is executed on the host
+        // 1. Set DYNMODE to 0 via ThryvoCAD LISP and verify SETVAR DYNMODE 0 is executed on the host
         let ok_dyn = plugin.dispatch(&mut host, "(setvar \"DYNMODE\" 0)");
         assert!(ok_dyn);
         assert!(
@@ -895,7 +895,7 @@ mod tests {
         assert!(ok_get_dyn);
         assert_eq!(host.outputs.last().map(|s| s.as_str()), Some("0"));
 
-        // 2. Set OSMODE to 35 via OpenCAD LISP and verify both HeaderVariables and SETVAR OSMODE 35 are updated
+        // 2. Set OSMODE to 35 via ThryvoCAD LISP and verify both HeaderVariables and SETVAR OSMODE 35 are updated
         let ok_osmode = plugin.dispatch(&mut host, "(setvar \"OSMODE\" 35)");
         assert!(ok_osmode);
         assert_eq!(host.doc.header.object_snap_mode, 35);
@@ -905,7 +905,7 @@ mod tests {
             host.commands
         );
 
-        // 3. Set CTAB to Layout1 via OpenCAD LISP and verify TableOperation::LayoutSetCurrent updated host CTAB
+        // 3. Set CTAB to Layout1 via ThryvoCAD LISP and verify TableOperation::LayoutSetCurrent updated host CTAB
         host.outputs.clear();
         let ok_ctab = plugin.dispatch(&mut host, "(setvar \"CTAB\" \"Layout1\")");
         assert!(ok_ctab);
@@ -1492,7 +1492,7 @@ mod tests {
         // 1. OCS command line should ONLY receive the concise function error, with no multi-line output clutter
         assert_eq!(
             host.errors,
-            vec!["OpenCAD LISP Error in CALC-OFFSET: Type error in +: expected number, got \"not-a-number\" [(+ BASE DELTA)]".to_string()],
+            vec!["ThryvoCAD LISP Error in CALC-OFFSET: Type error in +: expected number, got \"not-a-number\" [(+ BASE DELTA)]".to_string()],
             "Expected concise function error on OCS command line, got: {:?}",
             host.errors
         );
@@ -1518,7 +1518,7 @@ mod tests {
         assert!(
             host.errors
                 .iter()
-                .any(|e| e.contains("Last OpenCAD LISP Error: Type error in +")),
+                .any(|e| e.contains("Last ThryvoCAD LISP Error: Type error in +")),
             "Expected LSPERR headline, got: {:?}",
             host.errors
         );
@@ -1578,7 +1578,7 @@ mod tests {
         assert!(ok, "Expected vla-StartUndoMark/EndUndoMark eval to succeed; errors: {:?}", host.errors);
         assert_eq!(
             host.undo_events,
-            vec!["push:OpenCAD LISP", "begin:OpenCAD LISP", "add_entity", "add_entity", "end"]
+            vec!["push:ThryvoCAD LISP", "begin:ThryvoCAD LISP", "add_entity", "add_entity", "end"]
         );
 
         // 2. vlax-invoke StartUndoMark / EndUndoMark
@@ -1594,7 +1594,7 @@ mod tests {
         assert!(ok, "Expected vlax-invoke StartUndoMark/EndUndoMark eval to succeed; errors: {:?}", host.errors);
         assert_eq!(
             host.undo_events,
-            vec!["push:OpenCAD LISP", "begin:OpenCAD LISP", "add_entity", "end"]
+            vec!["push:ThryvoCAD LISP", "begin:ThryvoCAD LISP", "add_entity", "end"]
         );
 
         // 3. Nested StartUndoMark / EndUndoMark keeps one outer group open until outermost EndUndoMark
@@ -1615,7 +1615,7 @@ mod tests {
         assert!(ok, "Expected nested undo mark eval to succeed; errors: {:?}", host.errors);
         assert_eq!(
             host.undo_events,
-            vec!["push:OpenCAD LISP", "begin:OpenCAD LISP", "add_entity", "add_entity", "add_entity", "end"]
+            vec!["push:ThryvoCAD LISP", "begin:ThryvoCAD LISP", "add_entity", "add_entity", "add_entity", "end"]
         );
     }
 
@@ -1629,7 +1629,7 @@ mod tests {
             &mut host,
         );
         assert!(ok, "errors: {:?}", host.errors);
-        assert_eq!(host.undo_events, vec!["push:OpenCAD LISP", "add_entity"]);
+        assert_eq!(host.undo_events, vec!["push:ThryvoCAD LISP", "add_entity"]);
     }
 
     #[test]
@@ -1650,7 +1650,7 @@ mod tests {
         assert!(!ok, "Expected division by zero to fail");
         assert_eq!(
             host.undo_events,
-            vec!["push:OpenCAD LISP", "begin:OpenCAD LISP", "add_entity", "end"]
+            vec!["push:ThryvoCAD LISP", "begin:ThryvoCAD LISP", "add_entity", "end"]
         );
 
         // 2. Early (exit) inside an open undo mark must also close the host undo group
@@ -1665,7 +1665,7 @@ mod tests {
         );
         assert_eq!(
             host.undo_events,
-            vec!["push:OpenCAD LISP", "begin:OpenCAD LISP", "add_entity", "end"]
+            vec!["push:ThryvoCAD LISP", "begin:ThryvoCAD LISP", "add_entity", "end"]
         );
 
         // 3. Subsequent normal undo mark still works cleanly after cleanup
@@ -1678,7 +1678,7 @@ mod tests {
             &mut host,
         );
         assert!(ok);
-        assert_eq!(host.undo_events, vec!["push:OpenCAD LISP", "begin:OpenCAD LISP", "end"]);
+        assert_eq!(host.undo_events, vec!["push:ThryvoCAD LISP", "begin:ThryvoCAD LISP", "end"]);
     }
 
     #[test]
@@ -1717,7 +1717,7 @@ mod tests {
                 events: std::sync::Arc::clone(&events),
             });
         let mut host = crate::context::DebugHost::new(Some(sender));
-        host.begin_undo_group("OpenCAD LISP");
+        host.begin_undo_group("ThryvoCAD LISP");
         host.push_undo("Single Step");
         host.end_undo_group();
 
@@ -1725,7 +1725,7 @@ mod tests {
         let recorded = events.lock().unwrap().clone();
         assert_eq!(
             recorded,
-            vec!["begin:OpenCAD LISP", "push:Single Step", "end"]
+            vec!["begin:ThryvoCAD LISP", "push:Single Step", "end"]
         );
     }
 

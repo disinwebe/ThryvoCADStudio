@@ -7,7 +7,7 @@ use ocs_plugin_api::dialog::{
 };
 use ocs_plugin_api::host::{CommandStep, HostApi, InteractiveCommand};
 
-/// Persistent list of OpenCAD LISP (.lsp) files that are automatically loaded into every new drawing.
+/// Persistent list of ThryvoCAD LISP (.lsp) files that are automatically loaded into every new drawing.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
 pub struct StartupScripts {
     #[serde(default)]
@@ -574,7 +574,7 @@ mod tests {
         let step = cmd.process_response_with_file(DialogResponse::Submitted(values), &config_path);
         assert!(
             cmd.modal_dialog().is_none(),
-            "modal_dialog() must return None after response so OpenCAD Studio closes the modal"
+            "modal_dialog() must return None after response so ThryvoCAD Studio closes the modal"
         );
         match step {
             CommandStep::Dispatch(line) => {

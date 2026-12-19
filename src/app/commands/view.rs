@@ -18,38 +18,15 @@ use crate::ui::messages::ModalKind;
 // `SETVAR ?` (`modules::registry::VariableNames`).
 inventory::submit!(crate::modules::registry::VariableNames(|| vec!["USERI", "USERR"]));
 
-const WIKI_URL: &str = "https://github.com/HakanSeven12/OpenCADStudio/wiki";
+/// ThryvoCAD Studio has no online help, issue tracker or release notes yet.
+/// The upstream project's pages must not open under this name, so the
+/// commands that used to open them say so instead.
+const NO_ONLINE_PAGES: &str =
+    "Online help, feedback and release notes are not available in ThryvoCAD Studio yet.";
 
-/// The wiki page for a help topic: a system variable has a page of its own
-/// (`OSMODE-System-Variable`), and so has a registered command (`LINE-Command`;
-/// the `-LINE` command-line form and ribbon tokens such as `ARC_3P` share their
-/// command's page). Anything else is searched for, and no topic opens the
-/// wiki's home page.
-fn help_url(topic: Option<&str>) -> String {
-    let Some(topic) = topic.map(str::trim).filter(|topic| !topic.is_empty()) else {
-        return WIKI_URL.to_string();
-    };
-    if crate::modules::registry::is_system_variable(topic) {
-        return format!("{WIKI_URL}/{}-System-Variable", topic.to_ascii_uppercase());
-    }
-    let names = crate::app::commands::command_names();
-    let registered = |name: &str| names.iter().any(|known| known.eq_ignore_ascii_case(name));
-    let bare = topic.trim_start_matches(['-', '\'', '_']);
-    let base = [bare.split('_').next().unwrap_or(bare), bare]
-        .into_iter()
-        .find(|name| registered(name))
-        .or_else(|| registered(&format!("-{bare}")).then_some(bare));
-    match base {
-        Some(name) => format!("{WIKI_URL}/{}-Command", name.to_ascii_uppercase()),
-        None => format!(
-            "https://github.com/HakanSeven12/OpenCADStudio/search?type=wikis&q={}",
-            topic
-                .bytes()
-                .filter(u8::is_ascii_alphanumeric)
-                .map(char::from)
-                .collect::<String>()
-        ),
-    }
+fn online_unavailable(app: &mut ThryvoCADStudio) -> Option<Task<Message>> {
+    app.command_line.push_info(NO_ONLINE_PAGES);
+    Some(Task::none())
 }
 
 impl ThryvoCADStudio {
@@ -168,22 +145,6 @@ mod cuiimport_read_tests {
             Some("CUIIMPORT failed: a reader bug")
         );
         assert_eq!(app.shortcut_editor.shortcut_bindings, before);
-    }
-}
-
-#[cfg(test)]
-mod help_url_tests {
-    use super::help_url;
-
-    #[test]
-    fn help_opens_the_command_page_or_searches_the_wiki() {
-        assert!(help_url(None).ends_with("/wiki"));
-        assert!(help_url(Some("LINE")).ends_with("/wiki/LINE-Command"));
-        assert!(help_url(Some("-LAYER")).ends_with("/wiki/LAYER-Command"));
-        assert!(help_url(Some("ARC_3P")).ends_with("/wiki/ARC-Command"));
-        assert!(help_url(Some("-LAYOUT")).ends_with("/wiki/LAYOUT-Command"));
-        assert!(help_url(Some("osmode")).ends_with("/wiki/OSMODE-System-Variable"));
-        assert!(help_url(Some("NOSUCHTOPIC")).ends_with("search?type=wikis&q=NOSUCHTOPIC"));
     }
 }
 
@@ -967,12 +928,7 @@ inventory::submit!(crate::command::CommandStart::new(&["CUIEXPORT"], || {
 }));
 
 fn start_donate(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
-    app.command_line
-        .push_info(crate::t!("Opening Patreon page...").as_ref());
-    Some(crate::sys::open_url(
-        "https://patreon.com/HakanSeven12",
-        app.windows.main_window,
-    ))
+    online_unavailable(app)
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(
@@ -981,12 +937,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 fn start_webversion(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
-    app.command_line
-        .push_info(crate::t!("Opening OCS Web...").as_ref());
-    Some(crate::sys::open_url(
-        "https://hakanseven12.github.io/ThryvoCADStudio/",
-        app.windows.main_window,
-    ))
+    online_unavailable(app)
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(
@@ -1016,26 +967,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 fn start_report(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
-    // Pre-fill the GitHub issue body with version + platform so
-    // reports arrive with the basics already filled in. The rule
-    // is `***`: text typed right above a `---` line turns into a
-    // Markdown heading.
-    let body = format!(
-        "<!-- Describe the issue and the steps to reproduce it. -->\n\n\n\
-         ***\n- ThryvoCAD Studio: v{}\n- Revision: {} ({}, {})\n- Platform: {}\n",
-        env!("OCS_FULL_VERSION"),
-        env!("OCS_GIT_REV"),
-        env!("OCS_COMMIT_DATE"),
-        env!("OCS_BUILD_PROFILE"),
-        crate::sys::platform_info(),
-    );
-    let url = format!(
-        "https://github.com/HakanSeven12/OpenCADStudio/issues/new?body={}",
-        crate::sys::percent_encode(&body)
-    );
-    app.command_line
-        .push_info(crate::t!("Opening feedback page...").as_ref());
-    Some(crate::sys::open_url(&url, app.windows.main_window))
+    online_unavailable(app)
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(
@@ -1111,12 +1043,7 @@ inventory::submit!(crate::app::commands::AppCommandStart::new(
 ));
 
 fn start_changelog(app: &mut ThryvoCADStudio, _command_text: &str, _i: usize) -> Option<Task<Message>> {
-    app.command_line
-        .push_info(crate::t!("Opening release notes...").as_ref());
-    Some(crate::sys::open_url(
-        "https://github.com/HakanSeven12/OpenCADStudio/releases",
-        app.windows.main_window,
-    ))
+    online_unavailable(app)
 }
 
 inventory::submit!(crate::app::commands::AppCommandStart::new(
@@ -2143,10 +2070,9 @@ impl ThryvoCADStudio {
 
     /// Opens the help page of `topic` (the home page for `None`).
     pub(in crate::app) fn open_help(&mut self, topic: Option<&str>) -> Task<Message> {
-        let url = help_url(topic);
-        self.command_line
-            .push_info(crate::tf!("Opening help: {}", url).as_ref());
-        crate::sys::open_url(&url, self.windows.main_window)
+        let _ = topic;
+        self.command_line.push_info(NO_ONLINE_PAGES);
+        Task::none()
     }
 }
 

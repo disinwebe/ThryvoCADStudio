@@ -4525,57 +4525,12 @@ impl ThryvoCADStudio {
         };
         #[cfg(target_arch = "wasm32")]
         let plugin_failures = Task::none();
-        // Fetch the Patreon supporters list once at boot for the Start page.
-        #[cfg(not(target_arch = "wasm32"))]
-        let patrons_fetch = Task::perform(
-            async { crate::patreon::fetch_patrons() },
-            |v0| Message::StartPage(StartPageMsg::PatronsFetched(v0)),
-        );
-        #[cfg(target_arch = "wasm32")]
-        let patrons_fetch = Task::none();
-        // Tutorial videos: show the on-disk cache instantly, refresh from the
-        // live playlist in the background. Nothing ships in the binary. The
-        // fetch runs on its own OS thread — its several sequential HTTP
-        // requests would otherwise sit on the async executor and hold up the
-        // rest of the boot tasks (the Start page waited on it).
-        #[cfg(not(target_arch = "wasm32"))]
-        let videos_fetch = {
-            s.set_videos(crate::videos::load_cached());
-            s.start_feeds.videos_loading = true;
-            let (tx, rx) = iced::futures::channel::oneshot::channel();
-            std::thread::spawn(move || {
-                let _ = tx.send(crate::videos::fetch_playlist());
-            });
-            Task::perform(
-                async move {
-                    rx.await
-                        .unwrap_or_else(|_| Err("video fetch thread died".into()))
-                },
-                |v0| Message::StartPage(StartPageMsg::VideosFetched(v0)),
-            )
-        };
-        #[cfg(target_arch = "wasm32")]
-        let videos_fetch = Task::none();
-        // GitHub Discussions: seed from the last successful fetch, then refresh
-        // the public feed and pinned section on a background thread.
-        #[cfg(not(target_arch = "wasm32"))]
-        let discussions_fetch = {
-            s.start_feeds.discussions = crate::discussions::load_cached();
-            s.start_feeds.discussions_loading = true;
-            let (tx, rx) = iced::futures::channel::oneshot::channel();
-            std::thread::spawn(move || {
-                let _ = tx.send(crate::discussions::fetch_discussions());
-            });
-            Task::perform(
-                async move {
-                    rx.await
-                        .unwrap_or_else(|_| Err("discussion fetch thread died".into()))
-                },
-                |v0| Message::StartPage(StartPageMsg::DiscussionsFetched(v0)),
-            )
-        };
-        #[cfg(target_arch = "wasm32")]
-        let discussions_fetch = Task::none();
+        // ThryvoCAD Studio: the Patreon supporters, tutorial videos and
+        // GitHub Discussions feeds all belong to the upstream project, so
+        // nothing is fetched from them at boot.
+        let patrons_fetch: Task<Message> = Task::none();
+        let videos_fetch: Task<Message> = Task::none();
+        let discussions_fetch: Task<Message> = Task::none();
         // Recent-file thumbnails: decoded off-thread — parsing every recent
         // DWG's preview on the boot path held the first frame back.
         let thumbs_fetch = s.refresh_recent_thumbs();
@@ -4728,6 +4683,7 @@ use crate::ui::messages::TabMsg;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::ui::messages::FileOpenMsg;
 use crate::command::result::DocumentEdit;
+#[cfg(target_arch = "wasm32")]
 use crate::ui::messages::StartPageMsg;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::ui::messages::ScriptMsg;

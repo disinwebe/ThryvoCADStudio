@@ -7106,7 +7106,7 @@ fn start_page_content<'a>(
 // ── ThryvoCAD launchpad Start page ────────────────────────────────────────
 //
 // A sidebar with the product mark and the start actions (New, Open, From
-// template; Options, Plugins, Send feedback), beside the recent drawings
+// template; Options, Plugins), beside the recent drawings
 // shown as a grid of previews. Narrow windows stack the sidebar on top.
 const LAUNCHPAD_SIDEBAR_W: f32 = 236.0;
 const LAUNCHPAD_STACK_BELOW_W: f32 = 640.0;
@@ -7310,14 +7310,6 @@ fn launchpad_page<'a>(
             crate::ui::icons::PLUGIN_PANEL,
             crate::tr!("action", "plugins"),
             Message::Plugin(PluginMsg::ManagerOpen),
-        ),
-        ghost(
-            crate::ui::icons::HELP,
-            crate::tr!("start", "send-feedback"),
-            Message::Ribbon(RibbonMsg::ToolClick {
-                tool_id: "REPORT".to_string(),
-                event: crate::modules::ModuleEvent::Command("REPORT".to_string()),
-            }),
         ),
     ]
     .spacing(2);

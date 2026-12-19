@@ -1,18 +1,18 @@
-# OpenCAD LISP Runner & OCIDE Editor Plugin
+# ThryvoCAD LISP Runner & OCIDE Editor Plugin
 
 > [!WARNING]
 > **Status: Extreme Alpha / Active Development**  
 > This project is in an early experimental stage and under active development. APIs, internal structures, and features are subject to rapid change. Expect rough edges and ongoing improvements.
 
-A complete OpenCAD LISP scripting, interactive command runner, and integrated development environment (OCIDE) for **OpenCAD Studio**.
+A complete ThryvoCAD LISP scripting, interactive command runner, and integrated development environment (OCIDE) for **ThryvoCAD Studio**.
 
-Built with Rust and [Iced](https://github.com/iced-rs/iced), this plugin enables loading, running, and debugging OpenCAD LISP routines and scripts directly inside OpenCAD Studio with zero custom modifications required to the CAD engine.
+Built with Rust and [Iced](https://github.com/iced-rs/iced), this plugin enables loading, running, and debugging ThryvoCAD LISP routines and scripts directly inside ThryvoCAD Studio with zero custom modifications required to the CAD engine.
 
 ---
 
 ## Features
 
-- **Integrated OCIDE Editor**: A full-featured native GUI development environment tailored for OpenCAD LISP:
+- **Integrated OCIDE Editor**: A full-featured native GUI development environment tailored for ThryvoCAD LISP:
   - Tabbed editor buffers with syntax highlighting and line numbers.
   - S-expression bracket matching, structural auto-indent, and smart Enter.
   - Classic LISP formatting conventions and symbol casing normalization.
@@ -39,11 +39,11 @@ Built with Rust and [Iced](https://github.com/iced-rs/iced), this plugin enables
   - Native dialog prompts (`(oc-dialog ...)`).
   - DCL files without a translation step: `(load_dialog)`, `(new_dialog)`, `(action_tile)`, `(start_dialog)`, lists and images. Slide pictures and setting the focus are not supported.
 - **Dual Mode Execution**:
-  - Run embedded inside OpenCAD Studio via the ribbon button or typing `OCIDE`.
-  - Run standalone (`cargo run --bin opencad_lisp_ide --features ide-gui`) to edit and inspect OpenCAD LISP routines independently.
+  - Run embedded inside ThryvoCAD Studio via the ribbon button or typing `OCIDE`.
+  - Run standalone (`cargo run --bin opencad_lisp_ide --features ide-gui`) to edit and inspect ThryvoCAD LISP routines independently.
 - **Native Declarative UI (`oc-*`) & One-Time DCL Translator**:
   - Full suite of native modal dialog (`oc-dialog`, `oc-dialog-show`) and dockable panel (`oc-panel-register`, `oc-panel-update`) controls using pure association-list options: `oc-text`, `oc-number`, `oc-password`, `oc-checkbox`, `oc-choice`, `oc-radio`, `oc-listbox` (single & multi-select with double-click), `oc-slider`, `oc-color`, `oc-file`, `oc-folder`, `oc-date`, `oc-table`, `oc-fields`, `oc-button`, `oc-info`, `oc-label`, `oc-styled-text`, `oc-svg`, and `oc-svg-button` (file or declarative LISP shapes), plus live property-alist updates (`enabled`, `visible`, `selected`, `options`, `value`), in-place `ReplaceDialog`, and `'((validate . T))` submit validation.
-  - Built-in one-time DCL-to-OpenCAD LISP translator available via OCIDE (`File → Import DCL as Dialog...` / `Import DCL as Panel...`), LISP `(oc-dcl->lisp path [options])`, and CLI (`opencad_lisp_ide --translate-dcl file.dcl --mode dialog|panel -o out.lsp`).
+  - Built-in one-time DCL-to-ThryvoCAD LISP translator available via OCIDE (`File → Import DCL as Dialog...` / `Import DCL as Panel...`), LISP `(oc-dcl->lisp path [options])`, and CLI (`opencad_lisp_ide --translate-dcl file.dcl --mode dialog|panel -o out.lsp`).
 
 ---
 
@@ -52,9 +52,9 @@ Built with Rust and [Iced](https://github.com/iced-rs/iced), this plugin enables
 This plugin bundles the native Rust LISP engine directly under `crates/`:
 - **`crates/lisp-core/`**: Lexer, parser, evaluator, core LISP builtins, and `vl-*` string/list/file extensions.
 - **`crates/lisp-cad/`**: `CadBridge` trait, DXF/ActiveX/curve/dictionary/emulated-registry builtins, `oc-*` UI controls, and the pure-Rust DCL parser, dialog functions and translator (`dcl/`).
-- **`src/rust_lisp.rs`**: Implements the `CadBridge` trait against OpenCAD Studio's V4 host IPC.
+- **`src/rust_lisp.rs`**: Implements the `CadBridge` trait against ThryvoCAD Studio's V4 host IPC.
 - **`src/ide/`**: Contains the full Iced-based OCIDE interface, LSP/RPC server, and debugging coordinator.
-- **`src/lib.rs`**: Exposes the OpenCAD Studio V4 C-ABI plugin entry points (`on_load`, `dispatch`, `on_notification`).
+- **`src/lib.rs`**: Exposes the ThryvoCAD Studio V4 C-ABI plugin entry points (`on_load`, `dispatch`, `on_notification`).
 
 ---
 
@@ -62,7 +62,7 @@ This plugin bundles the native Rust LISP engine directly under `crates/`:
 
 ### Prerequisites
 - Rust 1.80+ (edition 2021)
-- OpenCAD Studio (v4 plugin API compatible)
+- ThryvoCAD Studio (v4 plugin API compatible)
 
 ### Build (Release)
 ```bash
@@ -71,11 +71,11 @@ cargo build --release --bin opencad_lisp_ide --features ide-gui
 ```
 
 This compiles:
-- `target/release/opencad_lisp.dll` (or `.so` / `.dylib`): The OpenCAD Studio plugin library.
+- `target/release/opencad_lisp.dll` (or `.so` / `.dylib`): The ThryvoCAD Studio plugin library.
 - `target/release/opencad_lisp_ide.exe`: The standalone OCIDE IDE application.
 
-### Installation in OpenCAD Studio
-Copy `plugin.toml` and the compiled library into your OpenCAD Studio user plugins folder:
+### Installation in ThryvoCAD Studio
+Copy `plugin.toml` and the compiled library into your ThryvoCAD Studio user plugins folder:
 - **Windows**:
   - Copy `plugin.toml` &rarr; `%APPDATA%\ThryvoCADStudio\plugins\opencad.lisp_and_ide\plugin.toml`
   - Copy `target\release\opencad_lisp.dll` &rarr; `%APPDATA%\ThryvoCADStudio\plugins\opencad.lisp_and_ide\opencad.lisp_and_ide.dll`
@@ -85,7 +85,7 @@ Copy `plugin.toml` and the compiled library into your OpenCAD Studio user plugin
 
 ---
 
-## Quick Start in OpenCAD LISP
+## Quick Start in ThryvoCAD LISP
 
 Save your `.lsp` routines in your scripts directory (e.g. `%APPDATA%\ThryvoCADStudio\scripts\` on Windows):
 
@@ -109,7 +109,7 @@ Save your `.lsp` routines in your scripts directory (e.g. `%APPDATA%\ThryvoCADSt
 )
 ```
 
-Type `DRAW_BOX` in the OpenCAD Studio console to run it, or open `OCIDE` to set breakpoints and step through execution!
+Type `DRAW_BOX` in the ThryvoCAD Studio console to run it, or open `OCIDE` to set breakpoints and step through execution!
 
 ---
 

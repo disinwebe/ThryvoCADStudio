@@ -500,7 +500,7 @@ pub fn register(env: &mut Env) {
         let test_on_seg = if args.len() == 5 {
             args[4].is_truthy()
         } else {
-            true // OpenCAD LISP default: nil means infinite lines, non-nil or omitted means bounded segments
+            true // ThryvoCAD LISP default: nil means infinite lines, non-nil or omitted means bounded segments
         };
 
         // Four 3D points: the lines must meet in space. Any 2D point makes it a 2D test and result.

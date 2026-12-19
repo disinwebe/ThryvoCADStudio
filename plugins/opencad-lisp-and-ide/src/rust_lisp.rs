@@ -1,5 +1,5 @@
-//! Pure Rust OpenCAD LISP engine integration for OpenCAD Studio.
-//! Bypasses Python completely, executing OpenCAD LISP via `lisp-core` and `lisp-cad`.
+//! Pure Rust ThryvoCAD LISP engine integration for ThryvoCAD Studio.
+//! Bypasses Python completely, executing ThryvoCAD LISP via `lisp-core` and `lisp-cad`.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -30,7 +30,7 @@ static TAB_BRIDGES: OnceLock<Mutex<HashMap<u64, Arc<Mutex<OpenCadRustBridge>>>>>
 static LISP_TASK_TX: OnceLock<std::sync::mpsc::Sender<LispTask>> = OnceLock::new();
 static LISP_OUTPUT_BUFFER: Mutex<String> = Mutex::new(String::new());
 
-/// Flush any buffered OpenCAD LISP output to the active host session.
+/// Flush any buffered ThryvoCAD LISP output to the active host session.
 ///
 /// While an interactive command is active the text stays buffered: the host answers
 /// requests that arrive during an interactive step with a placeholder host that discards
@@ -655,7 +655,7 @@ fn begin_host_dirty_batch(bridge: &Arc<Mutex<OpenCadRustBridge>>) {
 fn begin_command_batch(bridge: &Arc<Mutex<OpenCadRustBridge>>) {
     begin_host_dirty_batch(bridge);
     if active_interactive().is_none() {
-        let _ = crate::context::with_host(|h| h.push_undo("OpenCAD LISP"));
+        let _ = crate::context::with_host(|h| h.push_undo("ThryvoCAD LISP"));
     }
 }
 
@@ -779,14 +779,14 @@ fn finish_interactive_or_eval(
                 let err = format_and_store_eval_error(e);
                 if crate::ide::server::has_active_clients() {
                     crate::ide::server::ide_log(
-                        &format!("\n[OpenCAD LISP Error] {err}\n"),
+                        &format!("\n[ThryvoCAD LISP Error] {err}\n"),
                         true,
                     );
                 }
                 let cmdline = get_last_lisp_cmdline_error().unwrap_or_else(|| {
                     err.lines().next().unwrap_or(err.as_str()).to_string()
                 });
-                let err_msg = format_cmdline_with_prefix("OpenCAD LISP Error", &cmdline);
+                let err_msg = format_cmdline_with_prefix("ThryvoCAD LISP Error", &cmdline);
                 if let Some(s) = crate::context::get_global_sender() {
                     let _ = s.request(ocs_plugin_api::ipc::protocol::PluginRequest::PushError(
                         err_msg.clone(),
@@ -1221,7 +1221,7 @@ fn register_cad_reflection_builtins(env: &mut Env, bridge: Arc<Mutex<OpenCadRust
         });
     }
 
-    // CAD:LAST-ERROR -> returns the last formatted OpenCAD LISP error string (or nil)
+    // CAD:LAST-ERROR -> returns the last formatted ThryvoCAD LISP error string (or nil)
     env.def_subr("CAD:LAST-ERROR", |_, _| {
         Ok(get_last_lisp_error()
             .map(Value::Str)
@@ -1322,7 +1322,7 @@ pub enum StreamState {
     },
 }
 
-/// OpenCAD Studio native bridge for OpenCAD LISP
+/// ThryvoCAD Studio native bridge for ThryvoCAD LISP
 pub struct OpenCadRustBridge {
     pub executed_commands: Vec<String>,
     pub stream_state: Option<StreamState>,
@@ -2316,7 +2316,7 @@ fn default_sysvars() -> HashMap<String, DxfValue> {
             m.insert(key.to_string(), v);
         }
     }
-    // Additional standard CAD / OpenCAD Studio system variables
+    // Additional standard CAD / ThryvoCAD Studio system variables
     m.insert("CECOLOR".into(), DxfValue::Str("BYLAYER".into()));
     m.insert("CMDECHO".into(), DxfValue::Int(1));
     m.insert("CTAB".into(), DxfValue::Str("Model".into()));
@@ -2398,7 +2398,7 @@ fn default_sysvars() -> HashMap<String, DxfValue> {
     m.insert("DWGNAME".into(), DxfValue::Str("Drawing1.dwg".into()));
     m.insert("DWGPREFIX".into(), DxfValue::Str("".into()));
     m.insert("LOGINNAME".into(), DxfValue::Str("User".into()));
-    m.insert("PLATFORM".into(), DxfValue::Str("OpenCAD Studio".into()));
+    m.insert("PLATFORM".into(), DxfValue::Str("ThryvoCAD Studio".into()));
     for i in 1..=5 {
         m.insert(format!("USERI{i}"), DxfValue::Int(0));
         m.insert(format!("USERR{i}"), DxfValue::Real(0.0));
@@ -2628,7 +2628,7 @@ pub fn is_host_setvar_supported(key: &str) -> bool {
     )
 }
 
-/// Apply a system variable change to the live OpenCAD Studio host across IPC.
+/// Apply a system variable change to the live ThryvoCAD Studio host across IPC.
 pub fn apply_host_sysvar(host: &mut dyn HostApi, key: &str, val: &DxfValue) -> Result<DxfValue, String> {
     match key {
         "CTAB" => {
@@ -3213,7 +3213,7 @@ impl OpenCadRustBridge {
     }
 
     /// Process command tokens through the streaming CAD state machine.
-    /// Handles progressive (command ...) pipelines across multiple OpenCAD LISP calls
+    /// Handles progressive (command ...) pipelines across multiple ThryvoCAD LISP calls
     /// (e.g. (command "_.LINE" p1) followed by loop of (command pi) and ending with (command "C")).
     pub fn process_stream_tokens(&mut self, tokens: &[&str]) -> bool {
         let mut handled_anything = false;
@@ -4684,7 +4684,7 @@ fn is_pause_token(tok: &str) -> bool {
 
 /// Maps dual-mode CAD commands (which show a dialog/palette interactively) and
 /// their standard aliases to their command-line `-` variants when invoked via
-/// OpenCAD LISP `(command ...)` without `(initdia 1)`.
+/// ThryvoCAD LISP `(command ...)` without `(initdia 1)`.
 fn map_dual_mode_command_to_cmdline(upper_bare: &str, second_upper: &str) -> Option<&'static str> {
     match upper_bare {
         "LAYER" | "LAYERS" | "LA" => Some("-LAYER"),
@@ -4876,7 +4876,7 @@ impl OpenCadRustBridge {
         }
     }
 
-    /// Normalize OpenCAD LISP `(command ...)` tokens for host dispatch, resolving
+    /// Normalize ThryvoCAD LISP `(command ...)` tokens for host dispatch, resolving
     /// dual-mode commands to their `-` command-line equivalents unless `(initdia 1)`
     /// was called, and tracking multi-call prompt continuation state.
     fn normalize_and_track_command(&mut self, args: &[String]) -> Option<(Vec<String>, Option<String>)> {
@@ -8013,7 +8013,7 @@ impl CadBridge for OpenCadRustBridge {
                 .ok_or_else(|| format!("Unknown system variable: {}", key));
         }
 
-        // 2. When not interactive, query the live CAD host if connected to a real OpenCAD Studio instance
+        // 2. When not interactive, query the live CAD host if connected to a real ThryvoCAD Studio instance
         let known = self.sysvars.get(&key);
         if let Ok(Some(host_val)) = with_host(|h| {
             if let Some(sv) = h.system_variable(&key) {
@@ -8176,7 +8176,7 @@ impl CadBridge for OpenCadRustBridge {
     ) -> Result<i32, String> {
         use ocs_plugin_api::dialog::{DialogControl, DialogDef, DialogResponse, DialogRow};
 
-        let title_str = title.unwrap_or("OpenCAD Studio");
+        let title_str = title.unwrap_or("ThryvoCAD Studio");
         let (submit_lbl, cancel_lbl) = match buttons & 0xF {
             1 => ("OK", "Cancel"),
             4 => ("Yes", "No"),
@@ -8303,7 +8303,7 @@ impl CadBridge for OpenCadRustBridge {
             } else {
                 self.flush_host_writes_now();
                 let _ = crate::context::with_host(|h| {
-                    h.begin_undo_group("OpenCAD LISP");
+                    h.begin_undo_group("ThryvoCAD LISP");
                 });
             }
         }
@@ -9760,7 +9760,7 @@ fn current_dimstyle_from_host() -> Option<String> {
     .flatten()
 }
 
-/// Convert DXF records `&[(i16, DxfValue)]` to an OpenCAD Studio `EntityType`
+/// Convert DXF records `&[(i16, DxfValue)]` to an ThryvoCAD Studio `EntityType`
 fn dxf_to_entity(
     elist: &[(i16, DxfValue)],
     default_layer: &str,
@@ -10882,7 +10882,7 @@ fn entity_to_dxf(ent: &EntityType) -> Vec<(i16, DxfValue)> {
     list
 }
 
-/// Check if a command is registered in the OpenCAD LISP environment for a specific drawing tab
+/// Check if a command is registered in the ThryvoCAD LISP environment for a specific drawing tab
 pub fn has_lisp_command_for_tab(tab_id: u64, name: &str) -> bool {
     let upper = name.to_uppercase();
     get_registered_commands()
@@ -10892,7 +10892,7 @@ pub fn has_lisp_command_for_tab(tab_id: u64, name: &str) -> bool {
         .is_some_and(|cmds| cmds.contains_key(&upper))
 }
 
-/// Check if a command is registered in the active drawing tab's OpenCAD LISP environment
+/// Check if a command is registered in the active drawing tab's ThryvoCAD LISP environment
 pub fn has_lisp_command(name: &str) -> bool {
     has_lisp_command_for_tab(crate::context::get_active_tab_id(), name)
 }
@@ -10935,7 +10935,7 @@ pub fn ensure_tab_initialized_headless(tab_id: u64) -> usize {
     }
 }
 
-/// Clean up and drop the isolated OpenCAD LISP environment and commands for a closed drawing tab
+/// Clean up and drop the isolated ThryvoCAD LISP environment and commands for a closed drawing tab
 pub fn clean_tab_state(tab_id: u64) {
     get_initialized_tabs().lock().unwrap_or_else(|e| e.into_inner()).remove(&tab_id);
     get_registered_commands().lock().unwrap_or_else(|e| e.into_inner()).remove(&tab_id);
@@ -10948,7 +10948,7 @@ pub fn clean_tab_state(tab_id: u64) {
     }
 }
 
-/// Evaluate an OpenCAD LISP expression directly in the pure Rust environment
+/// Evaluate an ThryvoCAD LISP expression directly in the pure Rust environment
 pub fn eval_lisp_expr(expr: &str, host: &mut dyn HostApi) -> bool {
     let tab_id = host.tab_id();
     crate::context::set_thread_tab_id(Some(tab_id));
@@ -11086,7 +11086,7 @@ fn drive_eval(
             }
             Ok(Ok(None)) => return true,
             Ok(Err(err)) => {
-                push_cad_error_and_notify_ide(host, "OpenCAD LISP Error", &err);
+                push_cad_error_and_notify_ide(host, "ThryvoCAD LISP Error", &err);
                 return false;
             }
             Err(std::sync::mpsc::TryRecvError::Disconnected) => return false,
@@ -11095,20 +11095,20 @@ fn drive_eval(
     }
 }
 
-/// Evaluate OpenCAD LISP code returning the formatted result or error string.
+/// Evaluate ThryvoCAD LISP code returning the formatted result or error string.
 /// Used by OCIDE (`RunScript`, `DebugScript`, `ReplEval`) and `py_runtime::execute_lisp_named`.
 pub fn eval_lisp_str_headless(code: &str) -> Result<Option<String>, String> {
     eval_lisp_str_headless_tracked(code, false).0
 }
 
-/// Evaluate OpenCAD LISP code without attaching source spans to the top-level parsed expressions.
+/// Evaluate ThryvoCAD LISP code without attaching source spans to the top-level parsed expressions.
 /// Used for synthetic command invocations like `(c:mycmd)` during debugging so they do not
 /// trigger `(1, 1)` breakpoints while still stepping into the function's spanned body.
 pub fn eval_lisp_str_unspanned_headless(code: &str) -> Result<Option<String>, String> {
     eval_lisp_str_headless_tracked(code, true).0
 }
 
-/// Evaluate OpenCAD LISP code and also report whether the worker itself emitted `DebugEvent::Finished`.
+/// Evaluate ThryvoCAD LISP code and also report whether the worker itself emitted `DebugEvent::Finished`.
 pub fn eval_lisp_str_headless_tracked(code: &str, unspanned: bool) -> (Result<Option<String>, String>, bool) {
     let tab_id = crate::context::get_active_tab_id();
     let (tx, rx) = std::sync::mpsc::channel();
@@ -11163,7 +11163,7 @@ pub fn eval_lisp_str_headless_tracked(code: &str, unspanned: bool) -> (Result<Op
             }
             Err(std::sync::mpsc::TryRecvError::Disconnected) => {
                 return (
-                    Err("OpenCAD LISP worker disconnected".to_string()),
+                    Err("ThryvoCAD LISP worker disconnected".to_string()),
                     finished_emitted.load(std::sync::atomic::Ordering::SeqCst),
                 );
             }
@@ -11214,7 +11214,7 @@ pub fn ensure_scripts_dir() -> std::io::Result<PathBuf> {
     Ok(dir)
 }
 
-/// List all available OpenCAD LISP scripts in the scripts directory.
+/// List all available ThryvoCAD LISP scripts in the scripts directory.
 pub fn list_lisp_scripts() -> Vec<String> {
     let Ok(dir) = ensure_scripts_dir() else {
         return Vec::new();
@@ -11239,7 +11239,7 @@ pub fn list_lisp_scripts() -> Vec<String> {
     scripts
 }
 
-/// Return sorted list of registered OpenCAD LISP `c:NAME` commands for a specific drawing tab.
+/// Return sorted list of registered ThryvoCAD LISP `c:NAME` commands for a specific drawing tab.
 pub fn get_registered_lisp_commands_for_tab(tab_id: u64) -> Vec<String> {
     let mut list: Vec<String> = get_registered_commands()
         .lock()
@@ -11251,7 +11251,7 @@ pub fn get_registered_lisp_commands_for_tab(tab_id: u64) -> Vec<String> {
     list
 }
 
-/// Return sorted list of registered OpenCAD LISP `c:NAME` commands in the active drawing tab.
+/// Return sorted list of registered ThryvoCAD LISP `c:NAME` commands in the active drawing tab.
 pub fn get_registered_lisp_commands() -> Vec<String> {
     get_registered_lisp_commands_for_tab(crate::context::get_active_tab_id())
 }
@@ -11416,7 +11416,7 @@ pub(crate) fn match_initget_keyword(kws: &[InitGetKeyword], input: &str) -> Opti
         .map(|k| k.name.clone())
 }
 
-/// OpenCAD LISP integer input: optional sign and digits only.
+/// ThryvoCAD LISP integer input: optional sign and digits only.
 pub(crate) fn parse_lisp_int(text: &str) -> Option<i64> {
     let t = text.trim();
     let digits = t.strip_prefix(['+', '-']).unwrap_or(t);
@@ -11426,7 +11426,7 @@ pub(crate) fn parse_lisp_int(text: &str) -> Option<i64> {
     t.parse().ok()
 }
 
-/// OpenCAD LISP real input: decimal number, optional sign/exponent, no inf/nan.
+/// ThryvoCAD LISP real input: decimal number, optional sign/exponent, no inf/nan.
 pub(crate) fn parse_lisp_real(text: &str) -> Option<f64> {
     let t = text.trim();
     if t.is_empty() || !t.bytes().any(|b| b.is_ascii_digit()) {
@@ -11920,7 +11920,7 @@ pub fn auto_load_lisp_scripts_headless() -> usize {
     after_count.saturating_sub(before_count)
 }
 
-/// Load an OpenCAD LISP `.lsp` file into the active tab's environment without requiring a direct `HostApi` ref.
+/// Load an ThryvoCAD LISP `.lsp` file into the active tab's environment without requiring a direct `HostApi` ref.
 pub fn load_lisp_file_headless(path: &Path) -> Result<(), String> {
     if let Ok(content) = read_lsp_text(path) {
         let mut map = LOADED_LISP_SCRIPTS.lock().unwrap_or_else(|e| e.into_inner());
@@ -11966,7 +11966,7 @@ pub fn load_lisp_file_headless(path: &Path) -> Result<(), String> {
         match rx.try_recv() {
             Ok(res) => return res,
             Err(std::sync::mpsc::TryRecvError::Disconnected) => {
-                return Err("OpenCAD LISP worker disconnected".to_string());
+                return Err("ThryvoCAD LISP worker disconnected".to_string());
             }
             Err(std::sync::mpsc::TryRecvError::Empty) => {}
         }
@@ -12064,7 +12064,7 @@ fn resolve_lisp_script_path_for_env(
     resolve_lisp_script_path_with_drawing(filename, drawing_dir.as_deref())
 }
 
-/// Load an OpenCAD LISP `.lsp` file into the pure Rust environment
+/// Load an ThryvoCAD LISP `.lsp` file into the pure Rust environment
 pub fn load_lisp_file(path_str: &str, host: &mut dyn HostApi) -> bool {
     let tab_id = host.tab_id();
     crate::context::set_thread_tab_id(Some(tab_id));
@@ -12102,7 +12102,7 @@ pub fn load_lisp_file(path_str: &str, host: &mut dyn HostApi) -> bool {
                 {
                     return execute_lisp_command(clean_stem, &[], host);
                 }
-                host.push_info(&format!("Loaded OpenCAD LISP script from IDE: {path_str}"));
+                host.push_info(&format!("Loaded ThryvoCAD LISP script from IDE: {path_str}"));
             }
             return ok;
         }
@@ -12146,13 +12146,13 @@ pub fn load_lisp_file(path_str: &str, host: &mut dyn HostApi) -> bool {
         }
         match rx.try_recv() {
             Ok(Ok(_)) => {
-                host.push_info(&format!("Loaded OpenCAD LISP file: {}", resolved.display()));
+                host.push_info(&format!("Loaded ThryvoCAD LISP file: {}", resolved.display()));
                 return true;
             }
             Ok(Err(err)) => {
                 push_cad_error_and_notify_ide(
                     host,
-                    &format!("OpenCAD LISP Load Error in {}", resolved.display()),
+                    &format!("ThryvoCAD LISP Load Error in {}", resolved.display()),
                     &err,
                 );
                 return false;
@@ -12163,7 +12163,7 @@ pub fn load_lisp_file(path_str: &str, host: &mut dyn HostApi) -> bool {
     }
 }
 
-/// Execute a registered OpenCAD LISP command (like TARGET from c:target)
+/// Execute a registered ThryvoCAD LISP command (like TARGET from c:target)
 pub fn execute_lisp_command(cmd_name: &str, _args: &[String], host: &mut dyn HostApi) -> bool {
     let tab_id = host.tab_id();
     crate::context::set_thread_tab_id(Some(tab_id));
@@ -12212,7 +12212,7 @@ fn drive_command(worker_rx: std::sync::mpsc::Receiver<WorkerMsg>, host: &mut dyn
             }
             WorkerMsg::Finished(res) => {
                 if let Err(e) = res {
-                    push_cad_error_and_notify_ide(host, "OpenCAD LISP Error", &e);
+                    push_cad_error_and_notify_ide(host, "ThryvoCAD LISP Error", &e);
                 }
                 return true;
             }
@@ -12373,7 +12373,7 @@ mod tests {
         assert_eq!(decode_lsp_bytes(b"(princ \"caf\xE9\")"), "(princ \"caf\u{e9}\")");
         assert_eq!(decode_lsp_bytes(b"\x80 \x96 \x99 \xFC \xA7"), "\u{20AC} \u{2013} \u{2122} \u{fc} \u{a7}");
 
-        // Verify OpenCAD LISP (load ...) handles Windows-1252 files via host-aware LOAD override
+        // Verify ThryvoCAD LISP (load ...) handles Windows-1252 files via host-aware LOAD override
         let tmp_path = std::env::temp_dir().join("ocad_test_cp1252_load.lsp");
         std::fs::write(&tmp_path, b"(setq _cp1252_loaded \"caf\xE9 90\xB0\")").unwrap();
         let bridge = std::sync::Arc::new(std::sync::Mutex::new(OpenCadRustBridge::new()));
@@ -14529,11 +14529,11 @@ mod tests {
               )
 
               (setq dlg
-                (oc-dialog "OpenCAD LISP Reactive Dialog Test"
+                (oc-dialog "ThryvoCAD LISP Reactive Dialog Test"
                   '((width . 560.0) (submit . "Done") (cancel . "Cancel"))
                   (oc-info "lbl_status" "Ready - Pick a file or click buttons to test reactivity")
                   (oc-row
-                    (oc-file "picker" "Pick LISP File" "" '((filter . "OpenCAD LISP (*.lsp)") (extensions . ("lsp"))))
+                    (oc-file "picker" "Pick LISP File" "" '((filter . "ThryvoCAD LISP (*.lsp)") (extensions . ("lsp"))))
                     (oc-button "btn_clear" "Clear List")
                   )
                   (oc-row
@@ -14592,7 +14592,7 @@ mod tests {
 
         // Verify modal dialog was set
         let dlg = cmd.modal_dialog().expect("Dialog should be set");
-        assert_eq!(dlg.title, "OpenCAD LISP Reactive Dialog Test");
+        assert_eq!(dlg.title, "ThryvoCAD LISP Reactive Dialog Test");
 
         // Simulate button click: btn_inspect
         let mut current_vals = std::collections::HashMap::new();

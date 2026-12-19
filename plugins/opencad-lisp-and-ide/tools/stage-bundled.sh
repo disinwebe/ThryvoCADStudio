@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the in-tree OpenCAD LISP & IDE plugin (lean cdylib + OCIDE GUI)
+# Build the in-tree ThryvoCAD LISP & IDE plugin (lean cdylib + OCIDE GUI)
 # and stage a complete bundled plugin package.
 set -euo pipefail
 
@@ -108,4 +108,4 @@ cp "$plugin_dir/plugin.toml" "$stage_dir/plugin.toml"
 rm -rf "$stage_dir/tutorials"
 cp -R "$plugin_dir/tutorials" "$stage_dir/tutorials"
 
-echo "Staged bundled OpenCAD LISP & IDE plugin in $stage_dir"
+echo "Staged bundled ThryvoCAD LISP & IDE plugin in $stage_dir"

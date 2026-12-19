@@ -115,7 +115,7 @@ pub fn default_true() -> bool {
     true
 }
 
-/// User-customizable settings for the OpenCAD LISP IDE.
+/// User-customizable settings for the ThryvoCAD LISP IDE.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct IdeSettings {
@@ -246,7 +246,7 @@ impl IdeSettings {
         self.custom_functions_set.contains(&name.to_ascii_lowercase())
     }
 
-    /// Check whether an identifier is an exact match for a recognized valid OpenCAD LISP function,
+    /// Check whether an identifier is an exact match for a recognized valid ThryvoCAD LISP function,
     /// special form, or custom user function.
     pub fn is_valid_function(&self, name: &str) -> bool {
         let trimmed = name.trim().trim_start_matches('\'');
@@ -283,7 +283,7 @@ impl IdeSettings {
         ) {
             return true;
         }
-        // 3. OpenCAD LISP special forms / keyword functions
+        // 3. ThryvoCAD LISP special forms / keyword functions
         if matches!(
             lower.as_str(),
             "defun"

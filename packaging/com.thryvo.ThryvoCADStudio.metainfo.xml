@@ -136,10 +136,8 @@
     <category>Graphics</category>
     <category>Engineering</category>
   </categories>
-  <url type="homepage">https://github.com/HakanSeven12/OpenCADStudio</url>
-  <url type="bugtracker">https://github.com/HakanSeven12/OpenCADStudio/issues</url>
   <developer id="io.github.hakanseven12">
-    <name>Hakan Seven</name>
+    <name>Thryvo</name>
   </developer>
   <content_rating type="oars-1.1" />
   <provides>

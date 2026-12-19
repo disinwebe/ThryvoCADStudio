@@ -43,7 +43,7 @@ impl Parser {
         if self.depth > MAX_PARSE_DEPTH {
             self.depth -= 1;
             return Err(LispError::Syntax(
-                "Maximum nesting depth exceeded while parsing OpenCAD LISP".to_string(),
+                "Maximum nesting depth exceeded while parsing ThryvoCAD LISP".to_string(),
             ));
         }
         let res = self.parse_expr_inner();
@@ -154,7 +154,7 @@ impl Parser {
     fn next_spanned_token(&mut self) -> Result<SpannedToken, LispError> {
         if self.cursor >= self.tokens.len() {
             Err(LispError::Syntax(
-                "Unexpected EOF while parsing OpenCAD LISP".to_string(),
+                "Unexpected EOF while parsing ThryvoCAD LISP".to_string(),
             ))
         } else {
             let t = self.tokens[self.cursor].clone();

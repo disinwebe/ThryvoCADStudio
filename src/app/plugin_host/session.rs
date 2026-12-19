@@ -105,7 +105,7 @@ impl<'a> HostSession<'a> {
             )),
             // The program a routine runs in, for routines that branch on it
             // (#5223).
-            "PRODUCT" => Some(HostSettingValue::Text("OpenCAD Studio".to_string())),
+            "PRODUCT" => Some(HostSettingValue::Text("ThryvoCAD Studio".to_string())),
             "_VERNUM" => Some(HostSettingValue::Text(env!("CARGO_PKG_VERSION").to_string())),
             "_PKSER" => Some(HostSettingValue::Text(String::new())),
             // The drawing's file. A drawing never saved is in the Documents

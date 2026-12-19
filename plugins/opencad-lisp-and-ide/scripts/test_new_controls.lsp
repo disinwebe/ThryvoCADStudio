@@ -1,5 +1,5 @@
 ;; ============================================================================
-;; OpenCAD LISP — New UI Controls & Pure-Alist Showcase
+;; ThryvoCAD LISP — New UI Controls & Pure-Alist Showcase
 ;; ============================================================================
 ;; Commands:
 ;;   TESTCONTROLS  - Modal dialog exercising every Phase 1 + API v37 control,
@@ -30,7 +30,7 @@
   (oc-dialog "New Controls Showcase (API v37)"
     '((width . 520.0) (submit . "Apply") (cancel . "Cancel") (validate . T))
 
-    (oc-styled-text "OpenCAD Native Controls Demo" '((style . "heading")))
+    (oc-styled-text "ThryvoCAD Native Controls Demo" '((style . "heading")))
     (oc-styled-text "Pure association-list parameters, live property updates, and submit validation."
       '((style . "muted")))
 

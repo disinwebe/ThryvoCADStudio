@@ -1,41 +1,41 @@
-### OpenCAD LISP va IDE — Özbek (uz-UZ) tarjimasi
+### ThryvoCAD LISP va IDE — Özbek (uz-UZ) tarjimasi
 ### CAD buyruq nomlari (OCIDE, APPLOAD, LSPLIST va h.k.), LISP belgilari
 ### hamda { $variable } örinbosarlari tarjima qilinmasdan qoldirilsin.
 
 ## Til tanlagiçi
-language-auto = OpenCAD Studio / Tizim tiliga amal qiliş
+language-auto = ThryvoCAD Studio / Tizim tiliga amal qiliş
 
 ## Lenta
-ribbon-tab-title = OpenCAD LISP
-ribbon-group-scripting = OpenCAD LISP skriptlaş
-ribbon-tool-ide = OpenCAD LISP IDE
+ribbon-tab-title = ThryvoCAD LISP
+ribbon-group-scripting = ThryvoCAD LISP skriptlaş
+ribbon-tool-ide = ThryvoCAD LISP IDE
 ribbon-tool-appload = Appload
 ribbon-tool-scripts = Skriptlar
 ribbon-tool-reload = Qayta yuklaş
 ribbon-tool-folder = Jild
 
 ## Plagin buyruq satri xabarlari
-cmd-loaded = OpenCAD LISP yuklandi ({ $dir } jildida { $scripts } ta .lsp skript, { $commands } ta c:commands röyxatdan ötkazildi)
-cmd-reloaded = OpenCAD LISP ijroçisi qayta yuklandi: { $dir } jildida { $scripts } ta .lsp skript, { $commands } ta yangi c:commands röyxatdan ötkazildi
+cmd-loaded = ThryvoCAD LISP yuklandi ({ $dir } jildida { $scripts } ta .lsp skript, { $commands } ta c:commands röyxatdan ötkazildi)
+cmd-reloaded = ThryvoCAD LISP ijroçisi qayta yuklandi: { $dir } jildida { $scripts } ta .lsp skript, { $commands } ta yangi c:commands röyxatdan ötkazildi
 cmd-reload-failed = Skriptlar jildini qayta yuklaş amalga oşmadi: { $error }
 cmd-scripts-dir = Skriptlar jildi: { $dir }
-cmd-opening-ide = OpenCAD LISP IDE (OCIDE) oçilmoqda...
+cmd-opening-ide = ThryvoCAD LISP IDE (OCIDE) oçilmoqda...
 cmd-usage-lsprun = Foydalaniş: LSPRUN <lisp_kodi> yoki (command ...)
 cmd-usage-lsp = Foydalaniş: LSP <skript_nomi_yoki_fayl> yoki APPLOAD [<yöl>]
-cmd-registered-commands = Röyxatdan ötkazilgan OpenCAD LISP buyruqlari ({ $count }):
-cmd-no-scripts-found = { $dir } jildida OpenCAD LISP (.lsp) fayllari topilmadi
-cmd-available-scripts = Mavjud OpenCAD LISP (.lsp) fayllari ({ $count }):
-cmd-no-errors = Uşbu sessiyada OpenCAD LISP xatolari qayd etilmadi.
-cmd-last-error-title = Oxirgi OpenCAD LISP xatosi
-cmd-python-shelved = Python qöllab-quvvatlaşi hozirça töxtatilgan. OpenCAD LISP’dan (LSP, APPLOAD, LSPRUN yoki töğridan-töğri S-ifodalardan) foydalaning.
+cmd-registered-commands = Röyxatdan ötkazilgan ThryvoCAD LISP buyruqlari ({ $count }):
+cmd-no-scripts-found = { $dir } jildida ThryvoCAD LISP (.lsp) fayllari topilmadi
+cmd-available-scripts = Mavjud ThryvoCAD LISP (.lsp) fayllari ({ $count }):
+cmd-no-errors = Uşbu sessiyada ThryvoCAD LISP xatolari qayd etilmadi.
+cmd-last-error-title = Oxirgi ThryvoCAD LISP xatosi
+cmd-python-shelved = Python qöllab-quvvatlaşi hozirça töxtatilgan. ThryvoCAD LISP’dan (LSP, APPLOAD, LSPRUN yoki töğridan-töğri S-ifodalardan) foydalaning.
 
 ## APPLOAD muloqot oynasi
 appload-title = Ilovalarni yuklaş/tuşiriş (APPLOAD)
 appload-btn-ok = OK
 appload-btn-cancel = Bekor qiliş
-appload-filter-lisp = OpenCAD LISP fayllari (*.lsp;*.lisp)
+appload-filter-lisp = ThryvoCAD LISP fayllari (*.lsp;*.lisp)
 appload-section-load = Joriy çizmaga yuklaş
-appload-label-load-file = Yuklanadigan OpenCAD LISP fayli:
+appload-label-load-file = Yuklanadigan ThryvoCAD LISP fayli:
 appload-checkbox-add-startup = Uşbu faylni işga tuşiriş skriptlariga ham qöşiş (har bir çizmada avtomatik yuklaş)
 appload-section-startup = İşga tuşiriş skriptlari (har bir yangi çizma bilan avtomatik yuklanadi)
 appload-label-pick-startup = İşga tuşiriş skriptlariga qöşiş uçun skript tanlang:
@@ -45,7 +45,7 @@ appload-col-path = Avtomatik yuklanadigan fayl yöli
 appload-status-added = "{ $file }" işga tuşiriş skriptlariga qöşildi.
 appload-status-removed = "{ $file }" işga tuşiriş skriptlaridan olib taşlandi.
 appload-err-not-found = APPLOAD: İşga tuşiriş skripti topilmadi: { $path }
-appload-err-load-failed = { $path } faylida OpenCAD LISP yuklaş xatosi: { $error }
+appload-err-load-failed = { $path } faylida ThryvoCAD LISP yuklaş xatosi: { $error }
 appload-err-save-failed = APPLOAD: İşga tuşiriş skriptlarini saqlaş amalga oşmadi: { $error }
 appload-info-updated = { $count ->
     [one] APPLOAD: İşga tuşiriş skriptlari yangilandi ({ $count } ta fayl eslab qolindi).
@@ -53,10 +53,10 @@ appload-info-updated = { $count ->
 }
 
 ## OCIDE oynasi va xuş kelibsiz xabari
-ide-window-title = OpenCAD LISP IDE (OCIDE) - { $tab }
-ide-welcome = === OpenCAD LISP IDE (OCIDE) ===
-    Yuqoriga OpenCAD LISP kodini kiriting va «Skriptni yuklaş» (F5) yoki «Tanlanganini yuklaş» (F8) tugmasini bosing.
-    Interaktiv OpenCAD LISP bajarilişi uçun quyidagi REPL kiritiş satridan foydalaning.
+ide-window-title = ThryvoCAD LISP IDE (OCIDE) - { $tab }
+ide-welcome = === ThryvoCAD LISP IDE (OCIDE) ===
+    Yuqoriga ThryvoCAD LISP kodini kiriting va «Skriptni yuklaş» (F5) yoki «Tanlanganini yuklaş» (F8) tugmasini bosing.
+    Interaktiv ThryvoCAD LISP bajarilişi uçun quyidagi REPL kiritiş satridan foydalaning.
 
 ## OCIDE menyu satri
 menu-file = Fayl
@@ -146,15 +146,15 @@ status-no-breakpoints = Töxtov nuqtalari yöq
 status-ready = Satr { $line }, Ust { $col }  |  { $lines ->
     [one] { $lines } satr
    *[other] { $lines } satr
-}  |  { $bps }  |  OpenCAD LISP  |  F5: İşga tuşiriş, F9: Töxtov nuqtasi, Shift+Alt+F: Formatlaş
+}  |  { $bps }  |  ThryvoCAD LISP  |  F5: İşga tuşiriş, F9: Töxtov nuqtasi, Shift+Alt+F: Formatlaş
 
 ## Konsol va REPL
 console-title = Konsol / Çiqiş
-console-repl-hint = Interaktiv OpenCAD LISP REPL (bajariş uçun Enter, yangi satr uçun Ctrl+Enter)
-repl-placeholder-lisp = OpenCAD LISP kodi / ifodasi (masalan, (+ 1 2) yoki (getpoint) - bajariş uçun Enter, yangi satr uçun Ctrl+Enter)...
+console-repl-hint = Interaktiv ThryvoCAD LISP REPL (bajariş uçun Enter, yangi satr uçun Ctrl+Enter)
+repl-placeholder-lisp = ThryvoCAD LISP kodi / ifodasi (masalan, (+ 1 2) yoki (getpoint) - bajariş uçun Enter, yangi satr uçun Ctrl+Enter)...
 repl-placeholder-python = Python kodi / ifodasi (bajariş uçun Enter, yangi satr uçun Ctrl+Enter)...
 repl-btn-run = Bajariş
-repl-btn-run-lisp-tip = OpenCAD LISP kodini bajariş (bajariş uçun Enter, yangi satr uçun Ctrl+Enter)
+repl-btn-run-lisp-tip = ThryvoCAD LISP kodini bajariş (bajariş uçun Enter, yangi satr uçun Ctrl+Enter)
 repl-btn-run-python-tip = Python kodini bajariş (bajariş uçun Enter, yangi satr uçun Ctrl+Enter)
 repl-btn-clear = Tozalaş
 repl-btn-clear-tip = REPL kiritiş maydonini tozalaş
@@ -183,8 +183,8 @@ debug-breakpoints-title = Töxtov nuqtalari
 debug-breakpoints-empty = Töxtov nuqtalari belgilanmagan ('(' yoki S-ifodada F9 bosing)
 
 ## API ma’lumotnomasi paneli
-api-drawer-title = λ OpenCAD LISP funksiyalar röyxati va ma’lumotnomasi
-api-search-placeholder = OpenCAD LISP va DXF API’ni qidiriş...
+api-drawer-title = λ ThryvoCAD LISP funksiyalar röyxati va ma’lumotnomasi
+api-search-placeholder = ThryvoCAD LISP va DXF API’ni qidiriş...
 api-btn-insert = + Joylaş
 api-active-prefix = λ Faol: { $name }
 api-active-none = Faol qamrov: (Kursorda yöq)
@@ -194,10 +194,10 @@ settings-title = ⚙ IDE sozlamalari
 settings-btn-done = Tayyor
 settings-tab-general = ⚙ Umumiy va sozlagiç
 settings-tab-editor = 🎨 Muharrir, şrift va sintaksis
-settings-tab-formatting = 📐 OpenCAD LISP formatlaş
+settings-tab-formatting = 📐 ThryvoCAD LISP formatlaş
 settings-language-title = Interfeys tili
 settings-language-label = Til:
-settings-language-note = Özgarişlar OCIDE’ga darhol qöllaniladi. Lenta yorliqlarini yangilaş uçun OpenCAD Studio’ni qayta işga tuşiring.
+settings-language-note = Özgarişlar OCIDE’ga darhol qöllaniladi. Lenta yorliqlarini yangilaş uçun ThryvoCAD Studio’ni qayta işga tuşiring.
 settings-bp-color-title = Töxtov nuqtasi satri rangi
 settings-exec-color-title = Joriy bajariliş satri rangi
 settings-transparency-label = Şaffoflik darajasi:
@@ -253,7 +253,7 @@ settings-color-mode-native = Örnatilgan bilan bir xil
 settings-color-mode-dedicated = Alohida maxsus rang
 settings-manage-func-names = Funksiya nomlarini boşqariş:
 settings-live-preview-title = Jonli sintaksis körişi
-settings-formatting-title = OpenCAD LISP formatlaş qoidalari
+settings-formatting-title = ThryvoCAD LISP formatlaş qoidalari
 settings-formatting-subtitle = Klassik LISP va standart CAD talablariga mos avtomatik xatboşi, belgilar registri va tekislaş qoidalarini sozlang.
 settings-indent-label = Xatboşi ölçami:
 settings-indent-2 = 2 ta boşliq (standart)
@@ -296,7 +296,7 @@ find-word-tip = Butun sözni topiş
 find-close-tip = Yopiş (Esc)
 
 ## OCIDE fayl oynasi filtrlari va konsol holati xabarlari
-dialog-filter-lisp = OpenCAD LISP dasturi (*.lsp, *.lisp)
+dialog-filter-lisp = ThryvoCAD LISP dasturi (*.lsp, *.lisp)
 dialog-filter-dcl = Dialog Control Language (*.dcl)
 dialog-filter-all = Barça fayllar (*.*)
 console-debug-paused = [DEBUG] Töxtatildi: { $file }:{ $line }:{ $col }
@@ -353,7 +353,7 @@ color-sienna-brown = Siyena jigarrang (#A0522D)
 
 ## Tajribaviy plagin ogohlantiriş oynasi
 experimental-notice-title = Tajribaviy plagin haqida ogohlantiriş
-experimental-notice-heading = ⚠ OpenCAD LISP hali tajribaviy bosqiçda
+experimental-notice-heading = ⚠ ThryvoCAD LISP hali tajribaviy bosqiçda
 experimental-notice-body = Uşbu plagin hali tajribaviy bosqiçda va faol rivojlantirilmoqda. Ehtimol, hali töğri işlamaydigan LISP funksiyalari yoki buyruqlariga duç kelasiz. Agar şunday holatga duç kelsangiz, uni tuzatişimiz uçun repozitoriyda muammo (issue) oçing.
 experimental-notice-issues-label = GitHub’da muammo oçiş:
 experimental-notice-btn-dismiss = Yopiş
