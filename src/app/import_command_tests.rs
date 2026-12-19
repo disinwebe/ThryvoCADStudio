@@ -143,11 +143,11 @@ fn import_sends_each_file_to_its_importer() {
     for (file, message) in [
         (
             register("part.ipt", "x"),
-            "Inventor: OpenCAD Studio has no importer for this format.".to_string(),
+            "Inventor: ThryvoCAD Studio has no importer for this format.".to_string(),
         ),
         (
             register("data.xyz", "x"),
-            "OpenCAD Studio has no importer for this format.".to_string(),
+            "ThryvoCAD Studio has no importer for this format.".to_string(),
         ),
         (
             register("plan.dgn", "not a design file"),

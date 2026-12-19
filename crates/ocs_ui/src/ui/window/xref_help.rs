@@ -9,11 +9,6 @@ use crate::ui::style::common::muted_style;
 use crate::ui::style::form::dialog_button;
 use iced::widget::{Space, column, container, row, text};
 use iced::{Background, Element, Fill, Length, Theme};
-use crate::ui::messages::FileOpenMsg;
-
-/// GitHub issues page linked from the help window, so web users can report
-/// missing or broken behavior where it will be seen.
-pub const XREF_ISSUES_URL: &str = "https://github.com/HakanSeven12/OpenCADStudio/issues";
 
 pub fn view_window(sizing: crate::ui::modal::ModalSizing) -> Element<'static, Message> {
     // Fixed window width: paragraphs wrap against this instead of the
@@ -35,21 +30,9 @@ pub fn view_window(sizing: crate::ui::modal::ModalSizing) -> Element<'static, Me
         )
         .into_owned(),
     );
-    let report_hint = para(
-        crate::t!(
-            "Hit something broken or missing? Report it on the GitHub issues page so it can be fixed."
-        )
-        .into_owned(),
-    );
-
-    let report_button = dialog_button(
-        crate::t!("Report an issue"),
-        Message::FileOpen(FileOpenMsg::OpenUrl(XREF_ISSUES_URL.to_string())),
-        true,
-    );
     let close_button = dialog_button(crate::t!("Close"), Message::CloseModal, false);
     let action_row: Element<'static, Message> =
-        row![Space::new().width(Fill), report_button, close_button,]
+        row![Space::new().width(Fill), close_button,]
             .spacing(8)
             .align_y(iced::Center)
             .into();
@@ -62,7 +45,6 @@ pub fn view_window(sizing: crate::ui::modal::ModalSizing) -> Element<'static, Me
         intro,
         list,
         limits,
-        report_hint,
         Space::new().height(4),
         action_row,
     ]

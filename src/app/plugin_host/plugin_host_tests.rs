@@ -12859,6 +12859,6 @@ fn drawing_file_variables_of_an_unsaved_drawing() {
     ));
     assert!(matches!(
         host.system_variable("PRODUCT"),
-        Some(HostSettingValue::Text(name)) if name == "OpenCAD Studio"
+        Some(HostSettingValue::Text(name)) if name == "ThryvoCAD Studio"
     ));
 }
