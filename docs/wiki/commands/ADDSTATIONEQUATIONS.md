@@ -11,4 +11,4 @@ related: CREATEALIGNMENT, ADDDESIGNSPEEDS
 ## Notes
 - The station is where the equation lies, measured along the alignment before any equation; the station back is what the equations before it give there.
 - New equations must come after the alignment's own.
-- The alignment is written again, so it must be one OpenCAD Studio can write again.
+- The alignment is written again, so it must be one ThryvoCAD Studio can write again.

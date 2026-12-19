@@ -1,6 +1,6 @@
 # Translating
 
-ThryvoCAD Studio's interface texts are kept in [Fluent](https://projectfluent.org/) (`.ftl`) files, one per language, under [`locales/`](https://github.com/HakanSeven12/OpenCADStudio/tree/main/locales) in the repository:
+ThryvoCAD Studio's interface texts are kept in [Fluent](https://projectfluent.org/) (`.ftl`) files, one per language, under `locales/` in the repository:
 
 ```text
 locales/en-US/thryvocadstudio.ftl   the source catalog, in English
@@ -45,7 +45,7 @@ For example `~/.config/ThryvoCADStudio/locales/fr-FR/thryvocadstudio.ftl`. A fil
 
 ## Command summaries
 
-The one-line help in ribbon tooltips and in the command line's suggestions comes from the `summary:` line of each command's and system variable's help page, in English. A language can translate them in `locales/<tag>/command-summaries.txt`, one `NAME = summary` per line (German has one: [`locales/de-DE/command-summaries.txt`](https://github.com/HakanSeven12/OpenCADStudio/blob/main/locales/de-DE/command-summaries.txt)). A name missing from the file shows the English summary, so the file can grow a few lines at a time. Keep `NAME` as it is, and command names and options inside the text in English.
+The one-line help in ribbon tooltips and in the command line's suggestions comes from the `summary:` line of each command's and system variable's help page, in English. A language can translate them in `locales/<tag>/command-summaries.txt`, one `NAME = summary` per line (German has one: `locales/de-DE/command-summaries.txt`). A name missing from the file shows the English summary, so the file can grow a few lines at a time. Keep `NAME` as it is, and command names and options inside the text in English.
 
 ## Adding a new language
 

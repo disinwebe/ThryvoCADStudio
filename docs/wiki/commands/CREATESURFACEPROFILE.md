@@ -10,5 +10,5 @@ related: CREATEPROFILE, CREATESURFACE, CREATEPROFILEVIEW
 
 ## Notes
 - The profile samples the surface along the whole alignment.
-- It stores the surface and the offset, not elevations: its elevations are computed from the surface when the profile is rebuilt. OpenCAD Studio does not draw it yet.
-- The alignment is written again with the profile in its list, so it must be one OpenCAD Studio can write again.
+- It stores the surface and the offset, not elevations: its elevations are computed from the surface when the profile is rebuilt. ThryvoCAD Studio does not draw it yet.
+- The alignment is written again with the profile in its list, so it must be one ThryvoCAD Studio can write again.

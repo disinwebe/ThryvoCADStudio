@@ -205,7 +205,7 @@ A plugin is a standalone crate that builds a `cdylib`:
 crate-type = ["cdylib"]
 
 [dependencies]
-ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", features = ["host"] }
+ocs_plugin_api = { git = "https://github.com/disinwebe/ThryvoCADStudio", features = ["host"] }
 
 # Match the host's acadrust so the loaded library is binary-compatible.
 [patch.crates-io]

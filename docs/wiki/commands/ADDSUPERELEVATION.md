@@ -13,4 +13,4 @@ related: CREATEALIGNMENT, ADDDESIGNSPEEDS, CREATECORRIDOR
 ## Notes
 - Each curve (an arc or a spiral-curve-spiral) gets critical stations: level crown, reverse crown and full superelevation a third of the runoff into the curve, then the same back out at its end.
 - The outside of the curve rises to the rate and the inside falls to it; shoulders follow their lanes.
-- The new superelevation replaces the alignment's own. The alignment is written again, so it must be one OpenCAD Studio can write again; offset alignments take none.
+- The new superelevation replaces the alignment's own. The alignment is written again, so it must be one ThryvoCAD Studio can write again; offset alignments take none.

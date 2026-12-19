@@ -8,7 +8,7 @@ The program draws with the graphics card. Most display problems come from the gr
 2. Choose another backend under **Options › Graphics › Graphics backend**, then restart. The available backends depend on the system (Vulkan, DirectX 12, Metal or OpenGL).
 3. On Linux with a dedicated card, check that its driver is loaded; the program falls back to software drawing otherwise, which is slow.
 
-Very old integrated graphics chips (around ten years old and more) do not offer the features the program needs. On such computers, use the [web app](https://www.opencadstudio.com) in a current browser.
+Very old integrated graphics chips (around ten years old and more) do not offer the features the program needs.
 
 ## A drawing does not open, or opens with errors
 
@@ -56,4 +56,4 @@ The program saves settings in one step, so a crash or a full disk during a save 
 
 ## Reporting a problem
 
-<img src="images/icons/report.svg" width="20" alt=""> `REPORT` opens a new issue on the project's [issue tracker](https://github.com/HakanSeven12/OpenCADStudio/issues) with the program version and platform already filled in. Describe the steps that lead to the problem, and attach the drawing if you can (zipped). Questions and ideas are welcome in [Discussions](https://github.com/HakanSeven12/OpenCADStudio/discussions).
+Report problems to the ThryvoCAD Studio team. Give the program version (from **Help › About**), describe the steps that lead to the problem, and attach the drawing if you can (zipped).

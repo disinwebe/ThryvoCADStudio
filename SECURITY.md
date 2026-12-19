@@ -28,9 +28,7 @@ Use GitHub Private Vulnerability Reporting when it is available:
 3. Select **Report a vulnerability**.
 4. Provide the information requested below.
 
-Repository:
-
-`https://github.com/HakanSeven12/OpenCADStudio`
+Repository: the ThryvoCAD Studio repository on GitHub.
 
 ### When private vulnerability reporting is unavailable
 
@@ -235,9 +233,7 @@ Security fixes may be delivered through:
 * Repository documentation
 * A commit to the `main` branch
 
-Users should download releases only from the official repository:
-
-`https://github.com/HakanSeven12/OpenCADStudio/releases`
+Users should install ThryvoCAD Studio only from packages provided by the ThryvoCAD Studio team.
 
 Users are encouraged to verify that the repository owner and release source are correct before running downloaded binaries.
 
@@ -260,4 +256,4 @@ This safe-harbor statement does not authorize testing of third-party systems and
 
 Regular bugs, crashes, feature requests, and usability issues that do not contain sensitive security information may be reported through GitHub Issues:
 
-`https://github.com/HakanSeven12/OpenCADStudio/issues`
+the ThryvoCAD Studio repository's Issues page

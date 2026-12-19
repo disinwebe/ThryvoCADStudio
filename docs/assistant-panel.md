@@ -4,7 +4,7 @@
 chat pallet for an AI agent that drives the open drawing. The pallet is only
 the user interface: the agent itself is an external service running on the
 same machine, usually an LLM client that operates OCS through the existing
-`--mcp` endpoint. No model, API key or vendor is built into OpenCAD Studio.
+`--mcp` endpoint. No model, API key or vendor is built into ThryvoCAD Studio.
 
 What the user sees:
 
@@ -34,7 +34,7 @@ set, OCS starts that command hidden and keeps retrying for up to 40 seconds:
 | `OCS_ASSISTANT_PORT` | Loopback port (default `8766`). Also passed to the service it starts. |
 
 A service started this way also receives `OCS_EXE`, the path of the running
-OpenCAD Studio executable, so it can spawn `"%OCS_EXE%" --mcp` and drive this
+ThryvoCAD Studio executable, so it can spawn `"%OCS_EXE%" --mcp` and drive this
 very build. Its output goes to `ocs-assistant-service.log` in the temp folder.
 
 Example (Windows):

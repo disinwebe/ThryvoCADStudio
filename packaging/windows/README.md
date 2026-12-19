@@ -1,54 +1,29 @@
-# Windows Packaging & WinGet
+# Windows packaging
 
-This directory contains the WiX toolset configuration for building the signed Windows MSI installers, as well as documentation for the official WinGet package.
+This directory holds the WiX configuration (`main.wxs`), the icons, and `build-windows.ps1`, which builds the Windows packages of ThryvoCAD Studio.
 
-## Windows Package Manager (WinGet)
+## Building the packages
 
-ThryvoCAD Studio is published to the official Microsoft community repository (`microsoft/winget-pkgs`) under the package identifier:
-
-* **Package Identifier:** `Thryvo.ThryvoCADStudio`
-
-Users can install or upgrade ThryvoCAD Studio on Windows via Terminal or PowerShell:
+From the repository root:
 
 ```powershell
-winget install Thryvo.ThryvoCADStudio
+powershell -ExecutionPolicy Bypass -File packaging\windows\build-windows.ps1 -Msi
 ```
 
-### Version Scheme
+The script builds the application in release mode and writes to `dist\`:
 
-ThryvoCAD Studio uses calendar-based weekly tags (e.g. `v2026.45`). Because Windows Installer MSI `ProductVersion` restricts the major version component to $\le 255$, `scripts/release.py` maps the year from `2026` to `26` for MSI packages:
+- `ThryvoCAD Studio\` — the portable folder (`ThryvoCADStudio.exe`, `LICENSE`, `NOTICE.md`).
+- `ThryvoCADStudio-windows-x64.zip` — that folder, zipped.
+- `ThryvoCADStudio-x64.msi` — the installer (only with `-Msi`): Start menu and desktop shortcuts, DWG/DXF file associations, and the File Explorer thumbnail handler.
 
-* Git release tag: `v2026.45`
-* MSI / WinGet package version: `26.45.0`
+`-Msi` needs the [WiX Toolset 3.14](https://github.com/wixtoolset/wix3/releases) binaries (`candle.exe`, `light.exe`). The script looks for them in `..\.tools\wix` next to the repository, then in the WiX install folder under Program Files. Unpacking `wix314-binaries.zip` into `.tools\wix` avoids the WiX installer, which needs .NET 3.5.
 
-### Automated Release Workflow
+## Version scheme
 
-The [`.github/workflows/winget.yml`](../../.github/workflows/winget.yml) workflow automates submitting manifest pull requests to `microsoft/winget-pkgs`:
+Versions are calendar based (`2026.51` = year and week). Windows Installer limits the major version to 255, so the MSI maps the year `2026` to `26`: version `2026.51` installs as `26.51.0`.
 
-1. It runs when the Release workflow has finished uploading the installers, or by hand via `workflow_dispatch` (optionally with a tag).
-2. It calls `scripts/release.py versions --tag <tag>` to resolve the MSI version (`26.45.0`).
-3. It uses `michidk/run-komac@v2` ([Komac](https://github.com/russellbanks/Komac)) to:
-   - Point the manifest at the release's x64 and arm64 MSI installers.
-   - Update and submit the package manifest to `microsoft/winget-pkgs`.
+The installer's `UpgradeCode` in `main.wxs` must stay the same across releases so a new MSI replaces the installed one.
 
-#### Required Repository Secret
+## Signing
 
-To enable automated WinGet submissions:
-
-1. Create a Classic GitHub Personal Access Token (PAT) with `public_repo` scope.
-2. Ensure a fork of [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) exists under the repository owner account.
-3. Add the token to repository secrets under the name `WINGET_TOKEN`.
-
-If `WINGET_TOKEN` is not configured, the workflow safely logs an informational step summary and exits cleanly.
-
-### Manual Update with Komac
-
-To manually submit or update a release using the [Komac CLI](https://github.com/russellbanks/Komac):
-
-```powershell
-komac update Thryvo.ThryvoCADStudio `
-  --version 26.45.0 `
-  --urls "https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.45/ThryvoCADStudio-v2026.45-windows-x86_64-installer.msi" `
-         "https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.45/ThryvoCADStudio-v2026.45-windows-arm64-installer.msi" `
-  --submit
-```
+The packages are not code-signed yet, so Windows SmartScreen warns about an unknown publisher. Sign `ThryvoCADStudio.exe` and the MSI with `signtool` once a code-signing certificate is available.

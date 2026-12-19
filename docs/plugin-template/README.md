@@ -40,9 +40,7 @@ plugin. (`<config>` = `%APPDATA%` / `~/Library/Application Support` /
 
 Push a `v*` tag — the workflow builds the cdylib on Linux/Windows/macOS and
 uploads each binary plus `plugin.toml` to a GitHub Release. Users install it from
-the **Plugin Manager** by linking your `owner/repo`, or — once your repo is added
-to [`plugins/registry.json`](https://github.com/HakanSeven12/OpenCADStudio/blob/main/plugins/registry.json)
-via PR — straight from *Available plugins*.
+the **Plugin Manager** by linking your `owner/repo`.
 
 > The binary must be built with the same toolchain and `ocs_plugin_api` version
 > as the host (approach B). See `docs/plugin-architecture.md`.

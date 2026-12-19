@@ -9,5 +9,5 @@ related: CREATEALIGNMENT, CREATECORRIDOR
 
 ## Notes
 - The offset alignment runs along the whole parent: each line of the parent gives a parallel line, each arc a concentric arc.
-- The parent is written again with an anchor at each end of the offset alignment, so it must be an alignment OpenCAD Studio can write again, not on a site, made of lines and arcs only.
+- The parent is written again with an anchor at each end of the offset alignment, so it must be an alignment ThryvoCAD Studio can write again, not on a site, made of lines and arcs only.
 - The offset alignment is named Alignment and a number.

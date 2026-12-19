@@ -46,7 +46,7 @@ The same editing core can be driven by other programs:
 
 Through these you can open and save drawings, read every object and property, create and change objects as one undoable step, run commands, measure, select, and take pictures of the drawing. `audit` and `save_verified` check that a save kept everything before you rely on it.
 
-The full reference is in the repository: [automation guide](https://github.com/HakanSeven12/OpenCADStudio/blob/main/docs/automation/README.md) and [API specification](https://github.com/HakanSeven12/OpenCADStudio/blob/main/docs/automation/API-SPEC.md).
+The full reference is in the repository: automation guide (`docs/automation/README.md`) and API specification (`docs/automation/API-SPEC.md`).
 
 ## Plugins
 
@@ -55,9 +55,9 @@ Plugins add commands, ribbon tabs, palettes, grips, object types and file format
 <img src="images/icons/ui/gear.svg" width="20" alt=""> `PLUGINMANAGER` (or `PLUGINS`) opens the Plugin Manager:
 
 - **Installed** lists your plugins; **Enable**, **Disable** or **Uninstall** them.
-- **Available plugins** lists the plugins published by the community. **Install** downloads the build for your system and installs it.
+- Plugins are installed from a folder on your computer; there is no online plugin list.
 
-The marketplace list is curated in [`plugins/registry.json`](https://github.com/HakanSeven12/OpenCADStudio/blob/main/plugins/registry.json). Listing a plugin there is not a security review: a plugin runs its own native code, so install only plugins you trust.
+A plugin runs its own native code, so install only plugins you trust.
 
 A number box in a plugin's dialog, panel or table takes arithmetic (`=3/2`), but not a unit name: the plugin's label names its unit.
 
@@ -90,7 +90,7 @@ The bundled Python plugin runs Python code against the open drawing through an `
 
 ### Writing a plugin
 
-Plugins are written in Rust against the versioned plugin API (`ocs_plugin_api`). Start from the [plugin template](https://github.com/HakanSeven12/OpenCADStudio/tree/main/docs/plugin-template) and the [example plugin](https://github.com/HakanSeven12/opencad-example-plugin), and read the [plugin architecture](https://github.com/HakanSeven12/OpenCADStudio/blob/main/docs/plugin-architecture.md). To list your plugin in the marketplace, open a pull request that adds it to `plugins/registry.json`.
+Plugins are written in Rust against the versioned plugin API (`ocs_plugin_api`). Start from the plugin template (`docs/plugin-template` in the repository) and read the plugin architecture (`docs/plugin-architecture.md`).
 
 ## Node graph
 

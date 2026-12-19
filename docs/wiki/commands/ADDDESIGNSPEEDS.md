@@ -10,4 +10,4 @@ related: CREATEALIGNMENT, ADDSTATIONEQUATIONS
 ## Notes
 - Each speed applies from its station on, until the next one.
 - The stations must lie on the alignment.
-- The alignment is written again, so it must be one OpenCAD Studio can write again.
+- The alignment is written again, so it must be one ThryvoCAD Studio can write again.

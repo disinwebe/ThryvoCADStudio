@@ -86,4 +86,4 @@ This wiki explains how to use it, from the first line you draw to plotting a set
 
 ---
 
-Something missing or wrong? Ask in [Discussions](https://github.com/HakanSeven12/OpenCADStudio/discussions) or open an [issue](https://github.com/HakanSeven12/OpenCADStudio/issues).
+Something missing or wrong? Tell the ThryvoCAD Studio team.

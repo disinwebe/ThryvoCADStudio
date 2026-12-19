@@ -1,6 +1,6 @@
 # Web App and Desktop Program
 
-ThryvoCAD Studio runs as a desktop program (Windows, Linux, macOS) and as a web app at [opencadstudio.com](https://www.opencadstudio.com). Both are built from the same code: the drawing tools, the 2D and 3D editing, DWG and DXF reading and writing are the same. The differences come from what a browser allows.
+ThryvoCAD Studio is a desktop program for Windows, and the same code can also be built as a web app. Both are built from the same code: the drawing tools, the 2D and 3D editing, DWG and DXF reading and writing are the same. The differences come from what a browser allows.
 
 | Area | Desktop | Web app |
 |---|---|---|
@@ -15,7 +15,7 @@ ThryvoCAD Studio runs as a desktop program (Windows, Linux, macOS) and as a web 
 | Plugins | Yes, through the Plugin Manager | No |
 | Command scripts, command-line conversion, automation API | Yes | No |
 | File associations and thumbnails | Yes (installer) | No |
-| Update check | At start-up | Always the latest version |
+| Update check | None; install new versions by hand | Always the latest version |
 | Graphics | Vulkan, DirectX 12, Metal or OpenGL | WebGL2 |
 
 Big drawings open faster on the desktop, which uses all processor cores; the web app parses drawings in a background worker.

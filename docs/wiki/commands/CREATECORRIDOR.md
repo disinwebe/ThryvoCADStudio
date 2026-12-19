@@ -15,4 +15,4 @@ related: CREATEALIGNMENT, CREATEPROFILE, CREATESAMPLELINES
 - Each surface follows the assembly's links of its code (Top or Datum), added as breaklines, with the overhang corrected to the top or the bottom links, and is bounded by the corridor's extents. Without a choice the corridor gets a Top surface.
 - It is written out of date, as a corridor before its first rebuild: it is built, with its surfaces, when the corridor is rebuilt.
 - The drawing needs a corridor style and an assembly.
-- With the Geometry lock the alignment is written again with an anchor at each region end, so it must be one OpenCAD Studio can write again.
+- With the Geometry lock the alignment is written again with an anchor at each region end, so it must be one ThryvoCAD Studio can write again.
