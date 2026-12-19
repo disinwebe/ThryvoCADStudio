@@ -50,7 +50,6 @@ pub fn load_cached() -> Vec<DiscussionEntry> {
     cache_path()
         .and_then(|path| std::fs::read_to_string(path).ok())
         .and_then(|body| parse_json(&body).ok())
-        .or_else(|| parse_json(include_str!("../web/discussions.json")).ok())
         .unwrap_or_default()
 }
 
